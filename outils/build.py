@@ -200,6 +200,7 @@ def page_guide(i, g):
         <div class="ask">
           <p>Une question qui n'est pas ici&nbsp;? Pose-la dans le salon support du Discord, un joueur te répond.</p>
           <a class="btn btn--primary" href="{DISCORD}">Rejoindre le Discord</a>
+          <p class="dc-live" data-discord-live hidden></p>
         </div>
       </aside>
       <article class="guide-article span-8 start-5">
@@ -227,15 +228,42 @@ def page_guide(i, g):
     return TETE.format(titre=html.escape(g["titre"]), desc=html.escape(desc), img=g["img"]) + corps
 
 
+def finaliser(s, prefixe, slug=None):
+    """Images en WebP avec leurs dimensions (pas de saut de mise en page), guide en cours marqué."""
+    from PIL import Image
+
+    def img(m):
+        tag = m.group(0)
+        src = re.search(r'src="([^"]+)"', tag).group(1)
+        nom = src[len(prefixe):] if src.startswith(prefixe) else src
+        if not nom.startswith("img/"):
+            return tag
+        webp = re.sub(r"\.(jpg|png)$", ".webp", nom)
+        if (RACINE / webp).exists():
+            tag = tag.replace(f'src="{src}"', f'src="{prefixe}{webp}"')
+            nom = webp
+        if "width=" not in tag:
+            w, h = Image.open(RACINE / nom).size
+            tag = tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+        return tag
+
+    s = re.sub(r"<img [^>]*>", img, s)
+    if slug:
+        s = s.replace(f'<a href="{prefixe}guides/{slug}.html"', f'<a aria-current="page" href="{prefixe}guides/{slug}.html"')
+    if f'src="{prefixe}assets/site.js"' not in s:
+        s = s.replace("</body>", f'<script src="{prefixe}assets/site.js" defer></script>' + "\n</body>", 1)
+    return s
+
+
 def main():
     (RACINE / "guides").mkdir(exist_ok=True)
     for i, g in enumerate(GUIDES):
-        (RACINE / "guides" / f'{g["slug"]}.html').write_text(page_guide(i, g), encoding="utf-8")
+        (RACINE / "guides" / f'{g["slug"]}.html').write_text(finaliser(page_guide(i, g), "../", g["slug"]), encoding="utf-8")
     idx = RACINE / "index.html"
     s = idx.read_text(encoding="utf-8")
     s = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda _: "<!--NAV-->\n" + nav("") + "\n<!--/NAV-->", s, flags=re.S)
     s = re.sub(r"<!--FOOT-->.*?<!--/FOOT-->", lambda _: "<!--FOOT-->\n" + liens_pied("") + "\n    <!--/FOOT-->", s, flags=re.S)
-    idx.write_text(s, encoding="utf-8")
+    idx.write_text(finaliser(s, ""), encoding="utf-8")
     print(f"{len(GUIDES)} guides, index mis à jour")
 
 

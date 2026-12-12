@@ -54,3 +54,8 @@
 @media (max-width: 639px) { .nav-long { display: none; } }
 .logo-mask { width: 40px; height: auto; margin-right: 10px; flex: none; }
 @media (max-width: 359px) { .logo-mask { display: none; } }
+.nav__x { width: 44px; height: 44px; }
+.dc-live { font-size: var(--t-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+.dc-live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #3ba55d; margin-right: 8px; vertical-align: .05em; }
+.nav__menu a[aria-current="page"], .footer__col a[aria-current="page"] { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .pager a, .pager a:hover { transition: none; transform: none; } }

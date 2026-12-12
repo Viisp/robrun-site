@@ -29,13 +29,13 @@
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
 <style>
+  .hero-split > .hero-copy { height: auto !important; align-self: center !important; }
+  .hero-split > .hero-copy > .hero-facts { margin-top: var(--s-8) !important; padding-top: var(--s-5); border-top: 1px solid var(--line); }
   .mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--gutter); height: 100%; }
   .mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-lg); }
   #roles .panel, #guides .panel { --p-h: 180px; }
   .side-photo { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; }
   .side-photo img { width: 100%; height: 100%; object-fit: cover; }
-  .cmds { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-5); margin-top: var(--s-6); }
-  .cmds dd { margin: 0; }
   .guide-list--2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); margin-top: var(--s-7); }
   .guide-list--2 li:nth-child(2) a { padding-top: 0; }
   .close__word { line-height: 1; }
@@ -57,7 +57,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="#top"><img class="logo-mask" src="img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
+    <a class="nav__logo" href="#top"><img class="logo-mask" src="img/masque.webp" width="40" height="14" alt="">RobRun.exe</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="index.html#guides">Guides <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -78,7 +78,7 @@
               <a href="guides/objets-vehicules.html">Objets, production et véhicules<span>5 questions</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="guides/wipes-serveurs.html">
-              <div class="panel"><img class="frame__img" src="img/nouveau-serveur.jpg" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy"></div>
+              <div class="panel"><img width="900" height="568" class="frame__img" src="img/nouveau-serveur.webp" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy"></div>
               <span class="t-card">Un serveur neuf chaque jour</span>
               <span class="t-small muted">Vers 18 h, heure de Paris</span>
             </a>
@@ -119,10 +119,10 @@
         </div>
         <div class="hero-visual span-6 start-7">
           <div class="mosaic">
-            <img src="img/s-poursuite.jpg" alt="Course-poursuite entre la police et une voiture noire en ville" fetchpriority="high" data-source="client" data-subject="le désert du jeu">
-            <img src="img/s-casino.jpg" alt="Des joueurs autour de la roulette du casino" data-source="client" data-subject="la ville">
-            <img src="img/s-maison.jpg" alt="Un joueur devant sa maison et le plan de parcelle" data-source="client" data-subject="un braquage">
-            <img src="img/s-prison.jpg" alt="La cour de la prison, un détenu tatoué au premier plan" data-source="client" data-subject="la police">
+            <img width="1280" height="720" src="img/s-poursuite.webp" alt="Course-poursuite entre la police et une voiture noire en ville" fetchpriority="high" data-source="client" data-subject="le désert du jeu">
+            <img width="1280" height="720" src="img/s-casino.webp" alt="Des joueurs autour de la roulette du casino" data-source="client" data-subject="la ville">
+            <img width="1280" height="720" src="img/s-maison.webp" alt="Un joueur devant sa maison et le plan de parcelle" data-source="client" data-subject="un braquage">
+            <img width="1280" height="720" src="img/s-prison.webp" alt="La cour de la prison, un détenu tatoué au premier plan" data-source="client" data-subject="la police">
           </div>
         </div>
       </div>
@@ -136,7 +136,7 @@
           <h2 id="jeu-h">Rob Run, le jeu. <span class="muted">Flics et braqueurs, tous de vrais joueurs.</span></h2>
         </div>
         <p>Un jeu criminel en ligne&nbsp;: tu arrives à Looty Bay sans rien, tu braques, tu revends, tu bâtis ta base, ou tu prends ton service au commissariat. Seul, en groupe de 3 ou en clan. Une semaine plus tard, ton serveur repart de zéro.</p>
-        <div class="side-photo" style="margin-top: var(--s-7)"><img src="img/s-carte.jpg" alt="La carte des États et des districts autour de Looty Bay" loading="lazy"></div>
+        <div class="side-photo" style="margin-top: var(--s-7)"><img width="1280" height="720" src="img/s-carte.webp" alt="La carte des États et des districts autour de Looty Bay" loading="lazy"></div>
       </div>
       <div class="span-5 start-8">
         <ul class="rows rows--spec">
@@ -162,25 +162,25 @@
           <p class="t-label muted">Débutant</p>
           <h3>Premiers pas</h3>
           <p>Ta première soirée, du motel de Lenny à Looty Bay.</p>
-          <div class="panel"><img class="frame__img" src="img/s-poursuite.jpg" alt="Course-poursuite en ville" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-poursuite.webp" alt="Course-poursuite en ville" loading="lazy"></div>
         </a>
         <a class="card card--row card--open span-3" href="guides/parcelle-maison.html">
           <p class="t-label muted">Base</p>
           <h3>Parcelle et maison</h3>
           <p>Ta base à 100 000 $, puis la colonie.</p>
-          <div class="panel"><img class="frame__img" src="img/s-maison.jpg" alt="Un joueur devant sa maison et le plan de parcelle" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-maison.webp" alt="Un joueur devant sa maison et le plan de parcelle" loading="lazy"></div>
         </a>
         <a class="card card--row card--open span-3" href="guides/braquages.html">
           <p class="t-label muted">Criminel</p>
           <h3>Braquages</h3>
           <p>Vider un commerce sans déclencher l'alarme.</p>
-          <div class="panel"><img class="frame__img" src="img/s-bijouterie.jpg" alt="Braquage d'une bijouterie" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-bijouterie.webp" alt="Braquage d'une bijouterie" loading="lazy"></div>
         </a>
         <a class="card card--row card--open span-3" href="guides/police-prison.html">
           <p class="t-label muted">Police</p>
           <h3>Police et prison</h3>
           <p>L'insigne, la peine et l'autorité.</p>
-          <div class="panel"><img class="frame__img" src="img/s-prison.jpg" alt="La cour de la prison" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-prison.webp" alt="La cour de la prison" loading="lazy"></div>
         </a>
       </div>
       <ul class="guide-list guide-list--2">
@@ -201,17 +201,17 @@
         <article class="card card--row card--open span-4">
           <h3>Joueur citoyen</h3>
           <p>Pas d'arme, soins gratuits, et tu ne perds rien en mourant. Le rôle pour visiter et faire du commerce.</p>
-          <div class="panel"><img class="frame__img" src="img/s-casino.jpg" alt="Des joueurs autour de la roulette du casino" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-casino.webp" alt="Des joueurs autour de la roulette du casino" loading="lazy"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Joueur criminel</h3>
           <p>Masqué, tu braques les commerces et la banque. En échange, tout le monde a le droit de te tirer dessus.</p>
-          <div class="panel"><img class="frame__img" src="img/s-bijouterie.jpg" alt="Un braqueur tient en joue le vendeur d'une bijouterie" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-bijouterie.webp" alt="Un braqueur tient en joue le vendeur d'une bijouterie" loading="lazy"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Joueur policier</h3>
           <p>Équipement et voiture fournis au commissariat. Tu ne peux tuer que les criminels.</p>
-          <div class="panel"><img class="frame__img" src="img/s-fusillade.jpg" alt="Des policiers en fusillade derrière leurs voitures" loading="lazy"></div>
+          <div class="panel"><img width="1280" height="720" class="frame__img" src="img/s-fusillade.webp" alt="Des policiers en fusillade derrière leurs voitures" loading="lazy"></div>
         </article>
       </div>
       <p style="margin-top: var(--s-7)"><a class="link" href="guides/premiers-pas.html">Tout sur le choix du rôle dans Premiers pas</a></p>
@@ -233,7 +233,7 @@
         <p style="margin-top: var(--s-6)"><a class="link" href="guides/wipes-serveurs.html">Lire le guide des wipes</a> &nbsp;·&nbsp; <a class="link" href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur de Zap-Hosting</a></p>
       </div>
       <div class="span-5 start-8">
-        <div class="side-photo"><img src="img/nouveau-serveur.jpg" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy" style="object-position: 0% 50%"></div>
+        <div class="side-photo"><img width="900" height="568" src="img/nouveau-serveur.webp" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy" style="object-position: 0% 50%"></div>
       </div>
     </div>
   </section>
@@ -249,17 +249,14 @@
           <li><span class="rows__name">Support</span><p>Ouvre un fil privé&nbsp;: seuls toi et l'équipe le voient.</p></li>
           <li><span class="rows__name">Soirées clan</span><p>De temps en temps, on entre tous ensemble sur un serveur neuf.</p></li>
         </ul>
-        <dl class="cmds" aria-label="Commandes du bot">
-          <dt>!parcelle</dt><dd>avoir sa première base, étape par étape</dd>
-          <dt>!wipe</dt><dd>ce que tu gardes et quand ton serveur wipe</dd>
-        </dl>
         <div class="btn-row" style="margin-top: var(--s-7)">
           <a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>
           <a class="btn btn--secondary" href="https://x.com/RobRun_exe">Suivre @RobRun_exe sur X</a>
         </div>
+        <p class="dc-live" data-discord-live hidden style="margin-top: var(--s-4)"></p>
       </div>
       <div class="span-5 start-8">
-        <div class="side-photo"><img src="img/s-labo.jpg" alt="Un groupe de trois joueurs dans un garage" loading="lazy"></div>
+        <div class="side-photo"><img width="1280" height="720" src="img/s-labo.webp" alt="Un groupe de trois joueurs dans un garage" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -271,7 +268,7 @@
           <h2 id="faq-h">Les questions des joueurs</h2>
           <p>Les 50 réponses complètes sont dans les <a class="link" href="#guides">8 guides</a>.</p>
         </div>
-        <div class="side-photo" style="margin-top: var(--s-7)"><img src="img/desert-mesas.jpg" alt="Le désert de Rob Run et ses mesas rouges" loading="lazy"></div>
+        <div class="side-photo" style="margin-top: var(--s-7)"><img width="900" height="568" src="img/desert-mesas.webp" alt="Le désert de Rob Run et ses mesas rouges" loading="lazy"></div>
       </div>
       <div class="faq span-5 start-8">
         <details open><summary>Qu'est-ce que je perds en mourant&nbsp;?</summary><p>Criminel tué&nbsp;: équipement et sac. Arrêté&nbsp;: le sac seulement. Citoyen&nbsp;: rien. Ta voiture reste.</p></details>
@@ -296,7 +293,7 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="index.html"><img class="logo-mask" src="img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
+          <a class="nav__logo" href="index.html"><img class="logo-mask" src="img/masque.webp" width="40" height="14" alt="">RobRun.exe</a>
           <p class="footer__lede">Le guide Rob Run des joueurs francophones. Site de fans, non officiel.</p>
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul><li><a href="guides/premiers-pas.html">Premiers pas</a></li><li><a href="guides/wipes-serveurs.html">Wipes et serveurs</a></li><li><a href="guides/groupe-clan.html">Groupe et clan</a></li><li><a href="guides/parcelle-maison.html">Parcelle et maison</a></li></ul></div>
@@ -330,5 +327,6 @@
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

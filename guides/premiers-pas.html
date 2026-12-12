@@ -30,7 +30,7 @@
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="../index.html"><img class="logo-mask" src="../img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
+    <a class="nav__logo" href="../index.html"><img class="logo-mask" src="../img/masque.webp" width="40" height="14" alt="">RobRun.exe</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="../index.html#guides">Guides <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -38,7 +38,7 @@
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Bien démarrer</p>
-              <a href="../guides/premiers-pas.html">Premiers pas<span>7 questions</span></a>
+              <a aria-current="page" href="../guides/premiers-pas.html">Premiers pas<span>7 questions</span></a>
               <a href="../guides/wipes-serveurs.html">Wipes et serveurs<span>8 questions</span></a>
               <a href="../guides/groupe-clan.html">Groupe et clan<span>4 questions</span></a>
               <a href="../guides/parcelle-maison.html">Parcelle et maison<span>9 questions</span></a>
@@ -51,7 +51,7 @@
               <a href="../guides/objets-vehicules.html">Objets, production et véhicules<span>5 questions</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="../guides/wipes-serveurs.html">
-              <div class="panel"><img class="frame__img" src="../img/nouveau-serveur.jpg" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy"></div>
+              <div class="panel"><img width="900" height="568" class="frame__img" src="../img/nouveau-serveur.webp" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy"></div>
               <span class="t-card">Un serveur neuf chaque jour</span>
               <span class="t-small muted">Vers 18 h, heure de Paris</span>
             </a>
@@ -82,7 +82,7 @@
         <p class="meta">7 questions · à jour au 4 décembre 2026</p>
       </div>
       <div class="span-5 start-8">
-        <div class="guide-photo"><img src="../img/s-poursuite.jpg" alt="Course-poursuite entre la police et une voiture noire en ville" fetchpriority="high"></div>
+        <div class="guide-photo"><img width="1280" height="720" src="../img/s-poursuite.webp" alt="Course-poursuite entre la police et une voiture noire en ville" fetchpriority="high"></div>
       </div>
     </div>
   </header>
@@ -94,6 +94,7 @@
         <div class="ask">
           <p>Une question qui n'est pas ici&nbsp;? Pose-la dans le salon support du Discord, un joueur te répond.</p>
           <a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>
+          <p class="dc-live" data-discord-live hidden></p>
         </div>
       </aside>
       <article class="guide-article span-8 start-5">
@@ -119,10 +120,10 @@
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="../index.html"><img class="logo-mask" src="../img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
+          <a class="nav__logo" href="../index.html"><img class="logo-mask" src="../img/masque.webp" width="40" height="14" alt="">RobRun.exe</a>
           <p class="footer__lede">Le guide Rob Run des joueurs francophones. Site de fans, non officiel.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul><li><a href="../guides/premiers-pas.html">Premiers pas</a></li><li><a href="../guides/wipes-serveurs.html">Wipes et serveurs</a></li><li><a href="../guides/groupe-clan.html">Groupe et clan</a></li><li><a href="../guides/parcelle-maison.html">Parcelle et maison</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul><li><a aria-current="page" href="../guides/premiers-pas.html">Premiers pas</a></li><li><a href="../guides/wipes-serveurs.html">Wipes et serveurs</a></li><li><a href="../guides/groupe-clan.html">Groupe et clan</a></li><li><a href="../guides/parcelle-maison.html">Parcelle et maison</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul><li><a href="../guides/argent-revente.html">Argent et revente</a></li><li><a href="../guides/police-prison.html">Police et prison</a></li><li><a href="../guides/braquages.html">Braquages</a></li><li><a href="../guides/objets-vehicules.html">Objets, production et véhicules</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="../index.html#jeu">Le jeu</a></li><li><a href="../index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="../index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="https://discord.gg/Tfgf46ymF5">Discord</a></li><li><a href="https://x.com/RobRun_exe">X (@RobRun_exe)</a></li><li><a href="https://robrun.info/fr/faq/">FAQ de robrun.info</a></li></ul></div>
@@ -137,5 +138,6 @@
 </footer>
 <script type="module" src="../assets/system.js"></script>
 <script type="module" src="../assets/motion/motion.js"></script>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>
