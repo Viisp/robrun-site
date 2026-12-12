@@ -52,3 +52,5 @@
 .guide-article .steps li::marker { color: var(--accent); font-family: var(--font-mono); }
 .nav__x, .socials a { color: var(--ink); }
 @media (max-width: 639px) { .nav-long { display: none; } }
+.logo-mask { width: 40px; height: auto; margin-right: 10px; flex: none; }
+@media (max-width: 359px) { .logo-mask { display: none; } }

@@ -67,7 +67,7 @@ def nav(p):
     return f'''<header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
-    <a class="nav__logo" href="{accueil}"><span class="mark mark--initial" aria-hidden="true">R</span>RobRun.exe</a>
+    <a class="nav__logo" href="{accueil}"><img class="logo-mask" src="{p}img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="{p}index.html#guides">Guides <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -110,7 +110,7 @@ def liens_pied(p):
     return f'''    <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="{p}index.html">RobRun.exe</a>
+          <a class="nav__logo" href="{p}index.html"><img class="logo-mask" src="{p}img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
           <p class="footer__lede">Le guide Rob Run des joueurs francophones. Site de fans, non officiel.</p>
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
