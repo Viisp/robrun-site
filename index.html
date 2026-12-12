@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RobRun.exe : la communauté Rob Run en français</title>
-<meta name="description" content="Le Discord des joueurs francophones de Rob Run : trouver un groupe, savoir quand ton serveur wipe et poser tes questions à des joueurs qui y jouent tous les jours.">
+<title>RobRun.exe : le guide Rob Run en français</title>
+<meta name="description" content="Guides, calendrier des wipes et FAQ de Rob Run, écrits par des joueurs francophones. Débuter, avoir sa parcelle, braquer sans alarme, et une communauté Discord pour jouer ensemble.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="RobRun.exe : la communauté Rob Run en français">
-<meta property="og:description" content="Trouve un groupe, suis les wipes, pose tes questions. Le Discord francophone de Rob Run.">
+<meta property="og:title" content="RobRun.exe : le guide Rob Run en français">
+<meta property="og:description" content="8 guides, le calendrier des wipes et la FAQ de Rob Run, par des joueurs francophones.">
 <meta property="og:image" content="share.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RobRun_exe">
 <link rel="icon" href="favicon.png" type="image/png">
 <meta name="theme-color" content="#16161a">
 <meta name="site-kind" content="gaming">
@@ -23,90 +24,73 @@
 <link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
 <link rel="stylesheet" href="assets/layout/layout.css">
 <link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #16161a; --p-surface: #1f1f24; --p-ink: #f2f2f2; --p-muted: #8e8e90;
-  --p-accent: #e0a526; --p-accent-ink: #16161a; --p-action: #e0a526; --p-action-ink: #16161a;
-  --p-inv-bg: #f2f2f2; --p-inv-surface: #e0e0e1; --p-inv-ink: #16161a; --p-inv-muted: #606063;
-  --p-inv-accent: #16161a; --p-inv-accent-ink: #f2f2f2; --p-inv-action: #16161a; --p-inv-action-ink: #f2f2f2;
-  --font-display: "Mona Sans", system-ui, sans-serif;
-  --font-text: "Mona Sans", system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.03em;
-  --display-tracking-xl: -0.04em;
-  --display-stretch: 104%;
-  --ly-scale: 0.96;
-}
-</style>
+<link rel="stylesheet" href="assets/palette.css">
+<link rel="stylesheet" href="assets/site.css">
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/letters-assemble/moment.js">
 <style>
-  #roles .panel { --p-h: 300px; }
-  .split-photo { position: relative; overflow: hidden; border-radius: var(--r-lg); height: min(560px, var(--ly-fit, 560px)); }
-  .split-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .mosaic { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: var(--gutter); height: 100%; }
+  .mosaic img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-lg); }
+  #roles .panel, #guides .panel { --p-h: 180px; }
+  .side-photo { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; }
+  .side-photo img { width: 100%; height: 100%; object-fit: cover; }
   .cmds { display: grid; grid-template-columns: max-content 1fr; gap: var(--s-2) var(--s-5); margin-top: var(--s-6); }
-  .cmds dt { font-family: var(--font-mono); color: var(--accent); }
   .cmds dd { margin: 0; }
-  @media (max-width: 1023px) { .split-photo { height: auto; aspect-ratio: 16 / 10; margin-top: var(--s-7); } }
-  .statement-photo { display: none; }
-  #statement .mo-la__sub { color: var(--ink); }
-  .faq-photo { margin-top: var(--s-7); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 9; }
-  .faq-photo img { width: 100%; height: 100%; object-fit: cover; }
-  @media (max-width: 1024px) { .statement-photo { display: block; margin-top: var(--s-7); border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; max-height: 34vh; width: 100%; }
-    .statement-photo img { width: 100%; height: 100%; object-fit: cover; } }
-  @media (max-width: 639px) { #roles .panel { --p-h: 200px; } .close__word { font-size: 14vw; }
-    .nav-long { display: none; } }
-  @media (max-width: 1024px) { #roles { --h: 2; } }
-  @media (max-width: 639px) { #wipes .split-photo { display: none; } }
+  .guide-list--2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gutter); margin-top: var(--s-7); }
+  .guide-list--2 li:nth-child(2) a { padding-top: 0; }
   .close__word { line-height: 1; }
   @media (min-width: 640px) { .close__word { font-size: clamp(64px, 11vw, 160px); } }
+  @media (max-width: 1023px) { .side-photo { margin-top: var(--s-7); } }
+  @media (max-width: 1024px) { #roles, #guides { --h: 2; } }
+  @media (max-width: 639px) { .close__word { font-size: 14vw; } .nav-long { display: none; }
+    .mosaic img:nth-child(n+3) { display: none; } .mosaic { grid-template-rows: 1fr; }
+    #wipes .side-photo, #faq .side-photo { display: none; }
+    .guide-list--2 { grid-template-columns: 1fr; } .guide-list--2 li:nth-child(2) a { padding-top: var(--s-4); } }
 </style>
 </head>
 <body>
-<!-- type: software (site-kind gaming)
-     deal: hero photo (desert, box on the calm right), nav nav-centre, close close-word, footer footer-dark,
-     rhythm space, buttons solid, mark initial, grounds none
-     palette: the server's own colours via start.mjs brand (gold on near-black, the logo's), type mona
-     moments: letters-assemble on #statement -->
-
+<!-- type: software (site-kind gaming): a fan guide site for a game, its Discord the community action
+     deal: hero split (words left, four in-game shots right, small so they stay sharp), nav nav-centre,
+     close close-word, footer footer-dark, rhythm space, buttons solid, mark initial; palette: the server's gold on near-black
+     nav and footer links are written by outils/build.py from data/guides.json -->
+<!--NAV-->
 <header class="nav nav--centre">
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
     <a class="nav__logo" href="#top"><span class="mark mark--initial" aria-hidden="true">R</span>RobRun.exe</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
-        <a class="nav__link" href="#roles">Le jeu <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="nav__link" href="index.html#guides">Guides <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
-              <p class="t-label">Jouer</p>
-              <a href="#roles">Les trois rôles<span>Citoyen, criminel ou policier</span></a>
-              <a href="#wipes">Les wipes<span>Sept jours par serveur</span></a>
-              <a href="#faq">La FAQ<span>Les questions qui reviennent</span></a>
+              <p class="t-label">Bien démarrer</p>
+              <a href="guides/premiers-pas.html">Premiers pas<span>7 questions</span></a>
+              <a href="guides/wipes-serveurs.html">Wipes et serveurs<span>8 questions</span></a>
+              <a href="guides/groupe-clan.html">Groupe et clan<span>4 questions</span></a>
+              <a href="guides/parcelle-maison.html">Parcelle et maison<span>9 questions</span></a>
             </div>
             <div class="menu-col span-3">
-              <p class="t-label">Le Discord</p>
-              <a href="#discord">Ce qu'on y trouve<span>Groupes, aide, soirées clan</span></a>
-              <a href="#discord">Les commandes<span>Réponses rapides avec !</span></a>
+              <p class="t-label">Progresser</p>
+              <a href="guides/argent-revente.html">Argent et revente<span>6 questions</span></a>
+              <a href="guides/police-prison.html">Police et prison<span>5 questions</span></a>
+              <a href="guides/braquages.html">Braquages<span>6 questions</span></a>
+              <a href="guides/objets-vehicules.html">Objets, production et véhicules<span>5 questions</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="#wipes">
-              <div class="panel"><img class="frame__img" src="img/nouveau-serveur.jpg" alt="Bandeau en jeu annonçant un nouveau serveur disponible dans le désert" loading="lazy"></div>
+            <a class="menu-card span-3 start-10" href="guides/wipes-serveurs.html">
+              <div class="panel"><img class="frame__img" src="img/nouveau-serveur.jpg" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy"></div>
               <span class="t-card">Un serveur neuf chaque jour</span>
               <span class="t-small muted">Vers 18 h, heure de Paris</span>
             </a>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="#wipes">Wipes</a></div>
-      <div class="nav__item"><a class="nav__link" href="#discord">Discord</a></div>
-      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#wipes">Wipes</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="index.html#discord">Communauté</a></div>
     </nav>
     <div class="nav__actions">
+      <a class="nav__link nav__x" href="https://x.com/RobRun_exe" aria-label="RobRun.exe sur X"><svg aria-hidden="true" focusable="false" data-ic="ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a>
       <a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5"><span>Rejoindre<span class="nav-long"> le Discord</span></span></a>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -114,20 +98,98 @@
     </button>
   </div>
 </header>
+<!--/NAV-->
 
 <main id="top">
-  <section class="hero hero--photo" data-enter data-calm="right" aria-labelledby="hero-h">
-    <img class="hero__bg" src="img/desert-mesas.jpg" alt="Une voiture roule dans le désert de Rob Run, entre de grandes mesas rouges" style="--ly-pos: 30% 50%; --ly-pos-phone: 40% 50%" fetchpriority="high" data-source="client" data-subject="le désert du jeu">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__text">
-        <h1 id="hero-h">Rob Run, entre joueurs français</h1>
-        <p class="hero__lead">Le Discord des fans francophones de Rob Run&nbsp;: trouve un groupe de 3 joueurs, suis les wipes, pose tes questions. Un serveur neuf ouvre chaque jour vers 18 h.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-          <a class="btn btn--secondary" href="#faq">Lire la FAQ</a>
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero-split">
+        <div class="hero-copy span-6">
+          <h1 id="hero-h">Le guide Rob Run en français</h1>
+          <p class="t-lead">8 guides pour débuter et progresser, le calendrier des wipes et une FAQ, écrits par des joueurs francophones.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="#guides">Lire les guides<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt>Guides</dt><dd>8 thèmes</dd></div>
+            <div><dt>Réponses</dt><dd>50 questions</dd></div>
+            <div><dt>À jour</dt><dd>4 décembre 2026</dd></div>
+          </dl>
+        </div>
+        <div class="hero-visual span-6 start-7">
+          <div class="mosaic">
+            <img src="img/s-poursuite.jpg" alt="Course-poursuite entre la police et une voiture noire en ville" fetchpriority="high" data-source="client" data-subject="le désert du jeu">
+            <img src="img/s-casino.jpg" alt="Des joueurs autour de la roulette du casino" data-source="client" data-subject="la ville">
+            <img src="img/s-maison.jpg" alt="Un joueur devant sa maison et le plan de parcelle" data-source="client" data-subject="un braquage">
+            <img src="img/s-prison.jpg" alt="La cour de la prison, un détenu tatoué au premier plan" data-source="client" data-subject="la police">
+          </div>
         </div>
       </div>
-    </div></div>
+    </div>
+  </section>
+
+  <section class="section" id="jeu" aria-labelledby="jeu-h">
+    <div class="wrap grid grid--middle">
+      <div class="span-6">
+        <div class="section-head">
+          <h2 id="jeu-h">Rob Run, le jeu. <span class="muted">Flics et braqueurs, tous de vrais joueurs.</span></h2>
+        </div>
+        <p>Un jeu criminel en ligne&nbsp;: tu arrives à Looty Bay sans rien, tu braques, tu revends, tu bâtis ta base, ou tu prends ton service au commissariat. Seul, en groupe de 3 ou en clan. Une semaine plus tard, ton serveur repart de zéro.</p>
+        <div class="side-photo" style="margin-top: var(--s-7)"><img src="img/s-carte.jpg" alt="La carte des États et des districts autour de Looty Bay" loading="lazy"></div>
+      </div>
+      <div class="span-5 start-8">
+        <ul class="rows rows--spec">
+          <li><span class="rows__name">Studio</span><span class="rows__value">Kefir</span></li>
+          <li><span class="rows__name">Sortie</span><span class="rows__value">4 novembre 2026, accès anticipé</span></li>
+          <li><span class="rows__name">Prix</span><span class="rows__value">Gratuit</span></li>
+          <li><span class="rows__name">Plateforme</span><span class="rows__value">PC, sur Steam</span></li>
+          <li><span class="rows__name">Joueurs</span><span class="rows__value">Groupe de 3, clan de 100</span></li>
+          <li><span class="rows__name">Wipe</span><span class="rows__value">7 jours par serveur</span></li>
+        </ul>
+        <p style="margin-top: var(--s-6)"><a class="link" href="https://store.steampowered.com/app/4262460/ROB_RUN/">Voir Rob Run sur Steam</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guides" aria-labelledby="guides-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="guides-h">8 guides pour jouer à Rob Run. <span class="muted">Des réponses courtes, vérifiées en jeu.</span></h2>
+      </div>
+      <div class="grid">
+        <a class="card card--row card--open span-3" href="guides/premiers-pas.html">
+          <p class="t-label muted">Débutant</p>
+          <h3>Premiers pas</h3>
+          <p>Ta première soirée, du motel de Lenny à Looty Bay.</p>
+          <div class="panel"><img class="frame__img" src="img/s-poursuite.jpg" alt="Course-poursuite en ville" loading="lazy"></div>
+        </a>
+        <a class="card card--row card--open span-3" href="guides/parcelle-maison.html">
+          <p class="t-label muted">Base</p>
+          <h3>Parcelle et maison</h3>
+          <p>Ta base à 100 000 $, puis la colonie.</p>
+          <div class="panel"><img class="frame__img" src="img/s-maison.jpg" alt="Un joueur devant sa maison et le plan de parcelle" loading="lazy"></div>
+        </a>
+        <a class="card card--row card--open span-3" href="guides/braquages.html">
+          <p class="t-label muted">Criminel</p>
+          <h3>Braquages</h3>
+          <p>Vider un commerce sans déclencher l'alarme.</p>
+          <div class="panel"><img class="frame__img" src="img/s-bijouterie.jpg" alt="Braquage d'une bijouterie" loading="lazy"></div>
+        </a>
+        <a class="card card--row card--open span-3" href="guides/police-prison.html">
+          <p class="t-label muted">Police</p>
+          <h3>Police et prison</h3>
+          <p>L'insigne, la peine et l'autorité.</p>
+          <div class="panel"><img class="frame__img" src="img/s-prison.jpg" alt="La cour de la prison" loading="lazy"></div>
+        </a>
+      </div>
+      <ul class="guide-list guide-list--2">
+        <li><a href="guides/wipes-serveurs.html"><b>Wipes et serveurs</b><span>Ce que tu gardes, changer de serveur</span><i>8 questions</i></a></li>
+        <li><a href="guides/groupe-clan.html"><b>Groupe et clan</b><span>Jouer à 3, puis à 100</span><i>4 questions</i></a></li>
+        <li><a href="guides/argent-revente.html"><b>Argent et revente</b><span>Receleur, blanchiment, banque</span><i>6 questions</i></a></li>
+        <li><a href="guides/objets-vehicules.html"><b>Objets, production et véhicules</b><span>Labo, culture, ta propre voiture</span><i>5 questions</i></a></li>
+      </ul>
+    </div>
   </section>
 
   <section class="section" id="roles" aria-labelledby="roles-h">
@@ -139,27 +201,20 @@
         <article class="card card--row card--open span-4">
           <h3>Joueur citoyen</h3>
           <p>Pas d'arme, soins gratuits, et tu ne perds rien en mourant. Le rôle pour visiter et faire du commerce.</p>
-          <div class="panel"><img class="frame__img" src="img/looty-bay.jpg" alt="Une voiture garée dans une rue de Looty Bay, entre palmiers et immeubles" loading="lazy"></div>
+          <div class="panel"><img class="frame__img" src="img/s-casino.jpg" alt="Des joueurs autour de la roulette du casino" loading="lazy"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Joueur criminel</h3>
           <p>Masqué, tu braques les commerces et la banque. En échange, tout le monde a le droit de te tirer dessus.</p>
-          <div class="panel"><img class="frame__img" src="img/braquage-burgers.jpg" alt="Un joueur masqué entre dans un fast-food pour le braquer" loading="lazy"></div>
+          <div class="panel"><img class="frame__img" src="img/s-bijouterie.jpg" alt="Un braqueur tient en joue le vendeur d'une bijouterie" loading="lazy"></div>
         </article>
         <article class="card card--row card--open span-4">
           <h3>Joueur policier</h3>
           <p>Équipement et voiture fournis au commissariat. Tu ne peux tuer que les criminels.</p>
-          <div class="panel"><img class="frame__img" src="img/police-poursuite.jpg" alt="Une voiture de police bloque un suspect dans une avenue de Looty Bay" loading="lazy"></div>
+          <div class="panel"><img class="frame__img" src="img/s-fusillade.jpg" alt="Des policiers en fusillade derrière leurs voitures" loading="lazy"></div>
         </article>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="statement" data-moment="letters-assemble" aria-labelledby="statement-h">
-    <div class="wrap">
-      <h2 class="mo-la__type" id="statement-h">7 jours, puis tout repart</h2>
-      <p class="mo-la__sub">Chaque serveur est remis à zéro une semaine après son ouverture. Argent, voitures et base disparaissent&nbsp;; tes tatouages, ton autorité et tes skins restent.</p>
-      <div class="statement-photo"><img src="img/coucher-soleil.jpg" alt="Deux voitures soulèvent la poussière dans le désert au coucher du soleil" loading="lazy"></div>
+      <p style="margin-top: var(--s-7)"><a class="link" href="guides/premiers-pas.html">Tout sur le choix du rôle dans Premiers pas</a></p>
     </div>
   </section>
 
@@ -173,12 +228,12 @@
           <li><span class="rows__name">Nouveau serveur EU</span><span class="rows__value" data-next-server>tous les jours vers 18 h</span><p>Un serveur neuf ouvre chaque jour en Europe, à 17 h UTC. D'autres s'ajoutent quand les serveurs se remplissent.</p></li>
           <li><span class="rows__name">Ton wipe</span><span class="rows__value">7 jours, même heure</span><p>Ouvert un lundi à 18 h, ton serveur wipe le lundi suivant à 18 h. Son numéro est dans le menu Échap, en haut.</p></li>
           <li><span class="rows__name">Ce qui reste</span><span class="rows__value">d'un wipe à l'autre</span><p>Tatouages, autorité, skins, B-coins et premium. Tes biens deviennent de la peine, même hors ligne.</p></li>
-          <li><span class="rows__name">Changer de serveur</span><span class="rows__value">par la prison</span><p>Carte globale, prison, «&nbsp;Se rendre aux fédéraux&nbsp;», puis choisis l'État en t'évadant. Mieux vaut le faire tôt.</p></li>
+          <li><span class="rows__name">Changer de serveur</span><span class="rows__value">par la prison</span><p>«&nbsp;Se rendre aux fédéraux&nbsp;», puis choisis l'État en t'évadant. Mieux vaut le faire tôt.</p></li>
         </ul>
-        <p style="margin-top: var(--s-6)"><a class="link" href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Calculer mon wipe sur le minuteur de Zap-Hosting</a></p>
+        <p style="margin-top: var(--s-6)"><a class="link" href="guides/wipes-serveurs.html">Lire le guide des wipes</a> &nbsp;·&nbsp; <a class="link" href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur de Zap-Hosting</a></p>
       </div>
       <div class="span-5 start-8">
-        <div class="split-photo"><img src="img/nouveau-serveur.jpg" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy" style="object-position: 0% 50%"></div>
+        <div class="side-photo"><img src="img/nouveau-serveur.jpg" alt="Bandeau en jeu : nouveau serveur disponible, Hidden Creek" loading="lazy" style="object-position: 0% 50%"></div>
       </div>
     </div>
   </section>
@@ -187,7 +242,7 @@
     <div class="wrap grid grid--middle">
       <div class="span-6">
         <div class="section-head">
-          <h2 id="discord-h">Les salons du Discord. <span class="muted">Faits pour jouer ensemble.</span></h2>
+          <h2 id="discord-h">La communauté sur Discord. <span class="muted">Pour jouer ensemble, pas seul.</span></h2>
         </div>
         <ul class="rows">
           <li><span class="rows__name">Serveurs</span><p>Poste ton numéro de serveur et ton rôle&nbsp;: un joueur du même État te rejoint.</p></li>
@@ -197,11 +252,14 @@
         <dl class="cmds" aria-label="Commandes du bot">
           <dt>!parcelle</dt><dd>avoir sa première base, étape par étape</dd>
           <dt>!wipe</dt><dd>ce que tu gardes et quand ton serveur wipe</dd>
-          <dt>!peine</dt><dd>comment marchent la peine et l'autorité</dd>
         </dl>
+        <div class="btn-row" style="margin-top: var(--s-7)">
+          <a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>
+          <a class="btn btn--secondary" href="https://x.com/RobRun_exe">Suivre @RobRun_exe sur X</a>
+        </div>
       </div>
       <div class="span-5 start-8">
-        <div class="split-photo"><img src="img/colonie-abri.jpg" alt="Un joueur devant sa voiture sous l'abri d'une colonie dans le désert" loading="lazy"></div>
+        <div class="side-photo"><img src="img/s-labo.jpg" alt="Un groupe de trois joueurs dans un garage" loading="lazy"></div>
       </div>
     </div>
   </section>
@@ -211,9 +269,9 @@
       <div class="span-6">
         <div class="section-head">
           <h2 id="faq-h">Les questions des joueurs</h2>
-          <p>La suite est dans le salon FAQ du Discord, en 8 thèmes.</p>
+          <p>Les 50 réponses complètes sont dans les <a class="link" href="#guides">8 guides</a>.</p>
         </div>
-        <div class="faq-photo"><img src="img/maison-base.jpg" alt="Un joueur dans la cuisine de sa maison, sa base dans une colonie" loading="lazy"></div>
+        <div class="side-photo" style="margin-top: var(--s-7)"><img src="img/desert-mesas.jpg" alt="Le désert de Rob Run et ses mesas rouges" loading="lazy"></div>
       </div>
       <div class="faq span-5 start-8">
         <details open><summary>Qu'est-ce que je perds en mourant&nbsp;?</summary><p>Criminel tué&nbsp;: équipement et sac. Arrêté&nbsp;: le sac seulement. Citoyen&nbsp;: rien. Ta voiture reste.</p></details>
@@ -229,27 +287,30 @@
   <div class="wrap">
     <div class="closing__cta close--word">
       <div class="section-head--split">
-        <div><h2 id="close-h">Viens jouer avec nous</h2><p class="t-lead">L'invitation est gratuite et n'expire jamais.</p></div>
+        <div><h2 id="close-h">Viens jouer avec nous</h2><p class="t-lead">Trouve un groupe sur le Discord, l'invitation n'expire jamais.</p></div>
         <a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
       </div>
       <p class="close__word" aria-hidden="true">RobRun.exe</p>
     </div>
+<!--FOOT-->
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
-          <a class="nav__logo" href="#top">RobRun.exe</a>
-          <p class="footer__lede">Fans francophones de Rob Run. Site non officiel.</p>
+          <a class="nav__logo" href="index.html">RobRun.exe</a>
+          <p class="footer__lede">Le guide Rob Run des joueurs francophones. Site de fans, non officiel.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Le jeu</h3><ul><li><a href="#roles">Les rôles</a></li><li><a href="#wipes">Les wipes</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Aide</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Discord</h3><ul><li><a href="#discord">Les salons</a></li><li><a href="https://discord.gg/Tfgf46ymF5">Rejoindre</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Sources</h3><ul><li><a href="https://robrun.info/fr/faq/">FAQ de robrun.info</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul><li><a href="guides/premiers-pas.html">Premiers pas</a></li><li><a href="guides/wipes-serveurs.html">Wipes et serveurs</a></li><li><a href="guides/groupe-clan.html">Groupe et clan</a></li><li><a href="guides/parcelle-maison.html">Parcelle et maison</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Progresser</h3><ul><li><a href="guides/argent-revente.html">Argent et revente</a></li><li><a href="guides/police-prison.html">Police et prison</a></li><li><a href="guides/braquages.html">Braquages</a></li><li><a href="guides/objets-vehicules.html">Objets, production et véhicules</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="index.html#jeu">Le jeu</a></li><li><a href="index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="https://discord.gg/Tfgf46ymF5">Discord</a></li><li><a href="https://x.com/RobRun_exe">X (@RobRun_exe)</a></li><li><a href="https://robrun.info/fr/faq/">FAQ de robrun.info</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RobRun.exe</span>
-        <span class="credits">Images tirées de nos propres parties</span>
+        <div class="socials"><a href="https://discord.gg/Tfgf46ymF5" aria-label="Discord"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a><a href="https://x.com/RobRun_exe" aria-label="X"><svg aria-hidden="true" focusable="false" data-ic="ink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></div>
+        <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Données à jour au 4 décembre 2026.</span>
       </div>
     </div>
+    <!--/FOOT-->
   </div>
 </footer>
 
@@ -260,7 +321,7 @@
     function tick() {
       var now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 17));
       if (next <= now) next.setUTCDate(next.getUTCDate() + 1);
-      var m = Math.round((next - now) / 60000), h = Math.floor(m / 60);
+      var m = Math.ceil((next - now) / 60000), h = Math.floor(m / 60);
       el.textContent = 'dans ' + (h ? h + ' h ' : '') + String(m % 60).padStart(2, '0') + ' min';
     }
     tick(); setInterval(tick, 30000);

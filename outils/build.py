@@ -1,0 +1,243 @@
+"""Construit les pages du site à partir de data/guides.json.
+
+- guides/<slug>.html : une page par guide
+- index.html : remplace la barre de navigation et le pied de page entre les marqueurs <!--NAV--> et <!--FOOT-->
+
+Lancer : python outils/build.py
+"""
+import html
+import json
+import re
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent.parent
+DISCORD = "https://discord.gg/Tfgf46ymF5"
+X = "https://x.com/RobRun_exe"
+MAJ = "4 décembre 2026"
+ALTS = {
+    "s-bijouterie": "Braquage d'une bijouterie, le vendeur tenu en joue",
+    "s-fusillade": "Des policiers en fusillade derrière leurs voitures",
+    "s-prison": "La cour de la prison, un détenu tatoué au premier plan",
+    "s-labo": "Un groupe de trois joueurs dans un garage avec un laboratoire",
+    "s-poursuite": "Course-poursuite entre la police et une voiture noire en ville",
+    "s-casino": "Des joueurs autour de la roulette du casino",
+    "s-maison": "Un joueur devant sa maison et le plan de parcelle",
+    "s-carte": "La carte des États et des districts autour de Looty Bay",
+    "looty-bay": "Une voiture garée dans une rue de Looty Bay, entre palmiers et immeubles",
+    "nouveau-serveur": "Bandeau en jeu : nouveau serveur disponible, Hidden Creek",
+    "colonie-abri": "Un joueur devant sa voiture sous l'abri d'une colonie dans le désert",
+    "maison-base": "Un joueur dans la cuisine de sa maison, sa base dans une colonie",
+    "coucher-soleil": "Deux voitures soulèvent la poussière dans le désert au coucher du soleil",
+    "police-poursuite": "Une voiture de police bloque un suspect dans une avenue de Looty Bay",
+    "braquage-burgers": "Un joueur masqué entre dans un fast-food pour le braquer",
+    "desert-mesas": "Une voiture roule dans le désert, entre de grandes mesas rouges",
+}
+GUIDES = json.loads((RACINE / "data/guides.json").read_text(encoding="utf-8"))
+X_SVG = (RACINE / "assets/icons/x.svg").read_text(encoding="utf-8").strip()
+DC_SVG = (RACINE / "assets/icons/discord.svg").read_text(encoding="utf-8").strip()
+
+
+def svg(code, label):
+    code = re.sub(r"<\?xml[^>]*>", "", code)
+    code = re.sub(r'fill="#[0-9a-fA-F]{3,6}"', 'fill="currentColor"', code)
+    if "fill=" not in code.split(">", 1)[0]:
+        code = code.replace("<svg", '<svg fill="currentColor"', 1)
+    return re.sub(r"<svg", f'<svg aria-hidden="true" focusable="false"', code, count=1).replace(f'aria-label="{label}"', "")
+
+
+def ancre(texte):
+    t = texte.lower()
+    for a, b in (("àâä", "a"), ("éèêë", "e"), ("îï", "i"), ("ôö", "o"), ("ùûü", "u"), ("ç", "c")):
+        for c in a:
+            t = t.replace(c, b)
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:48]
+
+
+def nav(p):
+    """p : préfixe vers la racine ('' ou '../')."""
+    liens = "\n".join(
+        f'              <a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}<span>{len(g["questions"])} questions</span></a>'
+        for g in GUIDES[:4]
+    )
+    liens2 = "\n".join(
+        f'              <a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}<span>{len(g["questions"])} questions</span></a>'
+        for g in GUIDES[4:]
+    )
+    accueil = "#top" if not p else f"{p}index.html"
+    return f'''<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Aller au contenu</a>
+    <a class="nav__logo" href="{accueil}"><span class="mark mark--initial" aria-hidden="true">R</span>RobRun.exe</a>
+    <nav class="nav__links" aria-label="Principal">
+      <div class="nav__item">
+        <a class="nav__link" href="{p}index.html#guides">Guides <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Bien démarrer</p>
+{liens}
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Progresser</p>
+{liens2}
+            </div>
+            <a class="menu-card span-3 start-10" href="{p}guides/wipes-serveurs.html">
+              <div class="panel"><img class="frame__img" src="{p}img/nouveau-serveur.jpg" alt="{ALTS['nouveau-serveur']}" loading="lazy"></div>
+              <span class="t-card">Un serveur neuf chaque jour</span>
+              <span class="t-small muted">Vers 18 h, heure de Paris</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}index.html#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link nav__x" href="{X}" aria-label="RobRun.exe sur X">{svg(X_SVG, "X")}</a>
+      <a class="btn btn--primary" href="{DISCORD}"><span>Rejoindre<span class="nav-long"> le Discord</span></span></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>'''
+
+
+def liens_pied(p):
+    a = "".join(f'<li><a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}</a></li>' for g in GUIDES[:4])
+    b = "".join(f'<li><a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}</a></li>' for g in GUIDES[4:])
+    return f'''    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="{p}index.html">RobRun.exe</a>
+          <p class="footer__lede">Le guide Rob Run des joueurs francophones. Site de fans, non officiel.</p>
+        </div>
+        <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
+        <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}index.html#jeu">Le jeu</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li><li><a href="https://robrun.info/fr/faq/">FAQ de robrun.info</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 RobRun.exe</span>
+        <div class="socials"><a href="{DISCORD}" aria-label="Discord">{svg(DC_SVG, "Discord")}</a><a href="{X}" aria-label="X">{svg(X_SVG, "X")}</a></div>
+        <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Données à jour au {MAJ}.</span>
+      </div>
+    </div>'''
+
+
+TETE = '''<!doctype html>
+<html lang="fr" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{titre} : guide Rob Run en français | RobRun.exe</title>
+<meta name="description" content="{desc}">
+<meta property="og:type" content="article">
+<meta property="og:title" content="{titre} : guide Rob Run en français">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="../img/{img}.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@RobRun_exe">
+<link rel="icon" href="../favicon.png" type="image/png">
+<meta name="theme-color" content="#16161a">
+<meta name="site-kind" content="gaming">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/system.css">
+<link rel="stylesheet" href="../assets/ui/cards.css">
+<link rel="stylesheet" href="../assets/motion/motion.css">
+<link rel="stylesheet" href="../assets/layout/layout.css">
+<link rel="stylesheet" href="../assets/icons/icon.css">
+<link rel="stylesheet" href="../assets/palette.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+'''
+
+
+def etapes(t):
+    """'1. A 2. B 3. C' devient une liste numérotée."""
+    morceaux = re.split(r"(?:^|\s)(\d)\. ", t)
+    if len(morceaux) < 5 or morceaux[1] != "1":
+        return f"<p>{t}</p>"
+    intro = morceaux[0].strip()
+    items = "".join(f"<li>{morceaux[k + 1].strip()}</li>" for k in range(1, len(morceaux) - 1, 2))
+    return (f"<p>{intro}</p>" if intro else "") + f"<ol class=\"steps\">{items}</ol>"
+
+
+def page_guide(i, g):
+    prev_g, next_g = GUIDES[i - 1], GUIDES[(i + 1) % len(GUIDES)]
+    sommaire = "".join(f'<li><a href="#{ancre(q["q"])}">{html.escape(q["q"])}</a></li>' for q in g["questions"])
+    sections = "\n".join(
+        f'        <section id="{ancre(q["q"])}"><h2>{html.escape(q["q"])}</h2>{etapes(q["r"])}</section>'
+        for q in g["questions"]
+    )
+    desc = f'{g["intro"]} {len(g["questions"])} réponses courtes, à jour au {MAJ}.'
+    corps = f'''{nav("../")}
+
+<main id="top">
+  <header class="guide-head">
+    <div class="wrap grid grid--middle">
+      <div class="span-6">
+        <p class="crumb t-small"><a href="../index.html#guides">Guides</a> / {html.escape(g["titre"])}</p>
+        <h1>{html.escape(g["titre"])}</h1>
+        <p class="t-lead">{html.escape(g["intro"])}</p>
+        <p class="meta">{len(g["questions"])} questions · à jour au {MAJ}</p>
+      </div>
+      <div class="span-5 start-8">
+        <div class="guide-photo"><img src="../img/{g["img"]}.jpg" alt="{html.escape(ALTS[g["img"]])}" fetchpriority="high"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="guide-body">
+    <div class="wrap grid grid--top">
+      <aside class="guide-aside span-3">
+        <nav aria-label="Sur cette page"><p class="t-label muted">Sur cette page</p><ol>{sommaire}</ol></nav>
+        <div class="ask">
+          <p>Une question qui n'est pas ici&nbsp;? Pose-la dans le salon support du Discord, un joueur te répond.</p>
+          <a class="btn btn--primary" href="{DISCORD}">Rejoindre le Discord</a>
+        </div>
+      </aside>
+      <article class="guide-article span-8 start-5">
+{sections}
+        <p class="guide-source">Réponses tirées de la FAQ communautaire de <a class="link" href="https://robrun.info/fr/faq/">robrun.info</a>, réécrites et vérifiées en jeu. Le jeu est en accès anticipé&nbsp;: les chiffres peuvent changer à chaque mise à jour.</p>
+        <nav class="pager" aria-label="Autres guides">
+          <a href="{prev_g["slug"]}.html"><span>Guide précédent</span>{html.escape(prev_g["titre"])}</a>
+          <a href="{next_g["slug"]}.html"><span>Guide suivant</span>{html.escape(next_g["titre"])}</a>
+        </nav>
+      </article>
+    </div>
+  </div>
+</main>
+
+<footer class="footer footer--dark" id="contact">
+  <div class="wrap">
+{liens_pied("../")}
+  </div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>
+'''
+    return TETE.format(titre=html.escape(g["titre"]), desc=html.escape(desc), img=g["img"]) + corps
+
+
+def main():
+    (RACINE / "guides").mkdir(exist_ok=True)
+    for i, g in enumerate(GUIDES):
+        (RACINE / "guides" / f'{g["slug"]}.html').write_text(page_guide(i, g), encoding="utf-8")
+    idx = RACINE / "index.html"
+    s = idx.read_text(encoding="utf-8")
+    s = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda _: "<!--NAV-->\n" + nav("") + "\n<!--/NAV-->", s, flags=re.S)
+    s = re.sub(r"<!--FOOT-->.*?<!--/FOOT-->", lambda _: "<!--FOOT-->\n" + liens_pied("") + "\n    <!--/FOOT-->", s, flags=re.S)
+    idx.write_text(s, encoding="utf-8")
+    print(f"{len(GUIDES)} guides, index mis à jour")
+
+
+if __name__ == "__main__":
+    main()

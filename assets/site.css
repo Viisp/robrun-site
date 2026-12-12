@@ -1,0 +1,54 @@
+/* RobRun.exe: the site's own rules, on top of the kit (system.css and friends) */
+.nav__x { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; color: var(--ink); }
+.nav__x svg { width: 18px; height: 18px; }
+.nav__x:hover { background: var(--surface); }
+
+/* guide pages: a reading layout, not a stack of screens */
+.guide-head { padding-top: calc(var(--nav-h, 72px) + var(--s-8)); padding-bottom: var(--s-8); }
+.guide-head .crumb { display: inline-block; margin-bottom: var(--s-5); color: var(--muted); }
+.guide-head .crumb a { color: var(--muted); }
+.guide-head .crumb a:hover { color: var(--ink); }
+.guide-head h1 { font-size: clamp(40px, 5.4vw, 72px); max-width: 14ch; }
+.guide-head .t-lead { margin-top: var(--s-5); max-width: 44ch; }
+.guide-head .meta { margin-top: var(--s-5); color: var(--muted); font-size: var(--t-small); }
+.guide-photo { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 16 / 10; }
+.guide-photo img { width: 100%; height: 100%; object-fit: cover; }
+.guide-body { padding-block: var(--s-8) var(--s-9, 96px); border-top: 1px solid var(--line); }
+.guide-aside { position: sticky; top: calc(var(--nav-h, 72px) + var(--s-6)); align-self: start; display: grid; gap: var(--s-7); }
+.guide-aside ol { list-style: none; padding: 0; margin: var(--s-3) 0 0; display: grid; gap: var(--s-2); }
+.guide-aside ol a { color: var(--muted); font-size: var(--t-small); }
+.guide-aside ol a:hover { color: var(--ink); }
+.ask { padding: var(--s-6); border-radius: var(--r-lg); background: var(--surface); display: grid; gap: var(--s-4); }
+.ask p { font-size: var(--t-small); }
+.guide-article > section { padding-block: var(--s-6); border-bottom: 1px solid var(--line); scroll-margin-top: calc(var(--nav-h, 72px) + var(--s-5)); }
+.guide-article > section:first-child { padding-top: 0; }
+.guide-article h2 { font: 500 var(--t-h3)/1.25 var(--font-display); letter-spacing: -0.01em; }
+.guide-article p { margin-top: var(--s-3); max-width: 64ch; }
+.guide-article strong { color: var(--accent); font-weight: 500; }
+.guide-article code, .cmds dt { font-family: var(--font-mono); color: var(--accent); }
+.guide-source { margin-top: var(--s-6); color: var(--muted); font-size: var(--t-small); }
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); margin-top: var(--s-8); }
+.pager a { display: grid; gap: var(--s-1); padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-lg); transition: border-color .2s, transform .2s; }
+.pager a:hover { border-color: var(--line-strong); transform: translateY(-2px); }
+.pager span { color: var(--muted); font-size: var(--t-small); }
+.pager a:last-child { text-align: right; }
+@media (max-width: 1023px) {
+  .guide-photo { margin-top: var(--s-7); }
+  .guide-aside { position: static; }
+  .guide-aside ol { display: none; }
+  .guide-article { margin-top: var(--s-7); }
+}
+@media (max-width: 639px) { .pager { grid-template-columns: 1fr; } .pager a:last-child { text-align: left; } }
+
+/* home: the guide list */
+.guide-list { list-style: none; padding: 0; margin: 0; }
+.guide-list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-5); padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.guide-list li:first-child a { padding-top: 0; }
+.guide-list b { font-weight: 500; }
+.guide-list span { grid-column: 1; color: var(--muted); }
+.guide-list i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--muted); font-size: var(--t-small); }
+.guide-list a:hover b { color: var(--accent); }
+.guide-article .steps { margin: var(--s-3) 0 0; padding-left: 1.4em; display: grid; gap: var(--s-2); max-width: 64ch; }
+.guide-article .steps li::marker { color: var(--accent); font-family: var(--font-mono); }
+.nav__x, .socials a { color: var(--ink); }
+@media (max-width: 639px) { .nav-long { display: none; } }
