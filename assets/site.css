@@ -146,3 +146,4 @@ html.srch-on { overflow: hidden; }
 .home-tool small { display: block; overflow-wrap: anywhere; }
 main > section#guides { height: auto; min-height: 0; }
 main > section#guides > .wrap { height: auto; }
+.note__img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; margin-bottom: 16px; }

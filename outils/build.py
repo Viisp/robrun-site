@@ -279,6 +279,7 @@ def page_notes(liste):
     articles = "\n".join(f'''        <article class="note" id="maj-{n["gid"]}">
           <div class="note__date"><time datetime="{__import__("datetime").datetime.fromtimestamp(n["date"], __import__("datetime").timezone.utc).date()}">{date_fr(n["date"])}</time>{"" if i else '<span class="note__new">Dernière</span>'}</div>
           <div class="note__body">
+            {"" if i else '<img class="note__img" src="../img/patch-notes/banniere.webp" width="1200" height="675" alt="Bannière de mise à jour de Rob Run">'}
             <h2>{html.escape(n["titre"])}</h2>
             {"" if n["fr"] else '<p class="note__lang">Texte original en anglais, traduction à venir.</p>'}
             {n["html"]}

@@ -39,6 +39,7 @@ def envoyer(url, note):
             "description": texte(note["html"]) + f"\n\n**[Lire la mise à jour complète]({PAGE}#maj-{note['gid']})**"
                            + ("" if note["fr"] else "\n*Texte original en anglais, traduction à venir.*"),
             "color": 0xE0A526,
+            "image": {"url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"},
             "footer": {"text": "Patch notes officielles de Rob Run · robrun-exe.fr"},
             "timestamp": __import__("datetime").datetime.fromtimestamp(note["date"], __import__("datetime").timezone.utc).isoformat(),
         }],
