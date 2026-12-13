@@ -84,10 +84,6 @@ def page(b, objets, TETE, nav, liens_pied, total):
         alea = f' Plus {h["random"]} emplacement{"s" if h["random"] > 1 else ""} au contenu tiré au hasard, non compté.' if h.get("random") else ""
         bloc_butin = f'''<section class="obj-sec"><h2>Butin garanti</h2><p>Ce que le bâtiment contient à coup sûr, estimé au prix du receleur.{alea}</p>
           <div class="table-scroll"><table class="bat-table"><thead><tr><th scope="col">Emplacement</th><th scope="col">Objet</th><th scope="col">Nombre</th><th scope="col">Valeur</th><th scope="col">Chance</th></tr></thead><tbody>{tr}</tbody></table></div></section>'''
-    spots = "".join(f'<li><span>{SPOTS.get(s["type"], s["type"])}</span><span class="t-mono">{s["count"]}</span></li>' for s in sorted(b.get("spots", []), key=lambda s: -s["count"]))
-    bloc_spots = (f'<section class="obj-sec"><h2>Les {places} endroits à fouiller</h2>'
-                  f'<p>Ce que tu peux ouvrir ou fouiller dans le bâtiment, par type. Leur contenu est tiré au hasard à chaque passage, '
-                  f'sauf le butin garanti au-dessus.</p><ul class="ocarte__list bat-spots">{spots}</ul></section>')
     found = b.get("found", [])
     bloc_found = ""
     if found:
@@ -116,7 +112,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
         {'<button type="button" role="tab" id="t-obj" aria-controls="p-obj" aria-selected="false" tabindex="-1">Objets</button>' if bloc_found else ''}
       </div>
       <div class="btab" role="tabpanel" id="p-prep" aria-labelledby="t-prep">{bloc_gear}{bloc_carte}</div>
-      <div class="btab" role="tabpanel" id="p-butin" aria-labelledby="t-butin" hidden>{bloc_butin}{bloc_spots}</div>
+      <div class="btab" role="tabpanel" id="p-butin" aria-labelledby="t-butin" hidden>{bloc_butin}</div>
       {f'<div class="btab" role="tabpanel" id="p-obj" aria-labelledby="t-obj" hidden>{bloc_found}</div>' if bloc_found else ''}
       {wiki.credit()}
       <script>
