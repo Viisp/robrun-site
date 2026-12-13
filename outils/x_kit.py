@@ -168,7 +168,7 @@ def carte_objet(o, livr, chemin):
     n = next((n for n in livr["nodes"] if livr["items"].get(n["item"], {}).get("icon") == o["icon"]), None)
     faits = [("Revente", wiki.prix(o["sell"]))]
     if n:
-        faits += [("Recherche", wiki.prix(n["cost"])), ("Achat", wiki.prix(n["buy"]))]
+        faits += [("Déblocage", wiki.prix(n["cost"])), ("Marché noir", wiki.prix(n["buy"]))]
     elif o["buy"]:
         faits.append(("Achat", wiki.prix(o["buy"])))
     y = 560
@@ -188,7 +188,7 @@ def tweet_objet(o, n):
     desc = html.unescape(re.sub(r"<[^>]+>", "", wiki.description(o)))
     t = f"Objet du jour : {o['name']}\n\n{desc}\n\nRevente au receleur : {wiki.prix(o['sell'])}"
     if n:
-        t += f"\nRecherche chez Lenny : {wiki.prix(n['cost'])}"
+        t += f"\nDéblocage (livraisons) : {wiki.prix(n['cost'])}\nPuis achat au marché noir : {wiki.prix(n['buy'])}"
     t = t.replace("\u00a0", " ")
     return t + f"\n\n{SITE}wiki/{o['slug']}.html"
 
