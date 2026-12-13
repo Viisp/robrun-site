@@ -284,3 +284,10 @@
 @media (max-width: 959px) { .carte-map #carte { height: 70vh; } .carte-filtres[open] summary { margin-bottom: var(--s-2); } }
 .ocarte__map #carte { height: 420px; background: #5aa9b1; }
 @media (max-width: 859px) { .ocarte__map #carte { height: 340px; } }
+/* barre de défilement discrète pour la colonne des filtres */
+.carte-side { scrollbar-width: thin; scrollbar-color: rgb(255 255 255 / .18) transparent; padding-right: 6px; }
+.carte-side::-webkit-scrollbar { width: 6px; }
+.carte-side::-webkit-scrollbar-track { background: transparent; }
+.carte-side::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .18); border-radius: 3px; }
+.carte-side::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / .3); }
+.carte-side::-webkit-scrollbar-button { display: none; height: 0; }
