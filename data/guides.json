@@ -43,11 +43,11 @@
   "questions": [
    {
     "q": "Quand a lieu le wipe ?",
-    "r": "7 jours après l'ouverture de chaque serveur, chacun de son côté : il n'y a pas de wipe commun. Les développeurs peuvent changer cette durée."
+    "r": "7 jours après l'ouverture de chaque serveur, chacun de son côté : il n'y a pas de wipe commun. Dans le jeu, il s'appelle la descente des fédéraux (Federal Raid). Les développeurs peuvent changer cette durée."
    },
    {
     "q": "Qu'est-ce que je perds, qu'est-ce que je garde ?",
-    "r": "Perdu : argent, objets, voitures, base, tout ce que tu as gagné sur ce serveur. Gardé : tatouages, autorité, skins achetés, B-coins et premium."
+    "r": "Perdu : liquide et compte en banque, objets et cargaisons, voitures, parcelle, base et productions en cours, tout ce que tu as débloqué sur ce serveur. Gardé : ta peine de prison, donc ton autorité et tes tatouages, les skins achetés, les B-coins, le premium, ton pseudo et tes réglages."
    },
    {
     "q": "Je dois me rendre avant le wipe ?",
@@ -56,6 +56,14 @@
    {
     "q": "C'est quoi l'autorité ?",
     "r": "Le seul niveau du jeu : elle est égale à ta peine de prison. Elle débloque l'artisanat et les tatouages, et ne disparaît jamais au wipe."
+   },
+   {
+    "q": "Combien de peine je gagne au wipe ?",
+    "r": "Tes biens sont convertis en années de peine. Depuis le 4 décembre, un même serveur ne peut te rapporter que 40 ans au total, et tu ne peux pas gagner plus de 40 ans par jour."
+   },
+   {
+    "q": "Comment préparer le wipe ?",
+    "r": "1. Regarde dans le menu quand arrive la descente des fédéraux. 2. Ne lance pas de longue construction ou recherche juste avant : elle serait perdue. 3. Choisis avec ton groupe le prochain serveur et l'État où vous repartez, pour rester ensemble."
    },
    {
     "q": "Quand ouvrent les nouveaux serveurs ?",

@@ -13,7 +13,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DISCORD = "https://discord.gg/Tfgf46ymF5"
 X = "https://x.com/RobRun_exe"
-MAJ = "4 décembre 2026"
+MAJ = "13 décembre 2026"
 ALTS = {
     "s-bijouterie": "Braquage d'une bijouterie, le vendeur tenu en joue",
     "s-fusillade": "Des policiers en fusillade derrière leurs voitures",
