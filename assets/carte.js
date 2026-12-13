@@ -64,7 +64,11 @@
           .bindPopup(function () { return popup(p); }, { maxWidth: 280 }).addTo(map);
       });
       map.setMaxBounds(L.latLngBounds(D.p.map(function (p) { return [p[0], p[1]]; })).pad(0.4));
-      if (pb.length) map.fitBounds(L.latLngBounds(pb.map(function (p) { return [p[0], p[1]]; })).pad(0.6), { maxZoom: 2 });
+      if (pb.length) map.fitBounds(L.latLngBounds(pb.map(function (p) { return [p[0], p[1]]; })).pad(0.35), { maxZoom: 3.5, animate: false });
+      // carte figée sur le bâtiment : ni déplacement ni zoom, seuls les clics sur les points restent
+      [map.dragging, map.touchZoom, map.doubleClickZoom, map.scrollWheelZoom, map.boxZoom, map.keyboard].forEach(function (h) { if (h) h.disable(); });
+      if (map.zoomControl) map.zoomControl.remove();
+      el.style.cursor = "default";
       return;
     }
 
