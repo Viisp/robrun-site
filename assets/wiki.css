@@ -241,3 +241,13 @@
 .jcard__imgs--3 img:first-child { grid-column: auto; }
 .jcard__imgs--1 { grid-template-columns: minmax(0, 1fr); }
 .jcard__imgs--1 img { max-height: 249px; object-fit: cover; }
+/* où le trouver : carte de Looty Bay et liste des endroits */
+.ocarte { display: grid; gap: var(--s-4); margin-top: var(--s-4); }
+@media (min-width: 860px) { .ocarte { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+.ocarte__map { position: relative; margin: 0; border-radius: 12px; overflow: hidden; border: 1px solid rgb(255 255 255 / .08); }
+.ocarte__map img { display: block; width: 100%; height: auto; }
+.ocarte__map i { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%;
+  background: #E0A526; border: 1.5px solid #17130f; }
+.ocarte__list { list-style: none; margin: 0; padding: 0; }
+.ocarte__list li { display: flex; justify-content: space-between; gap: var(--s-3); padding: 8px 0; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.ocarte__list li span:last-child { color: var(--muted, #9a948c); }

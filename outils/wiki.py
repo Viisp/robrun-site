@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=171900">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172000">')
 
 
 def pied(liens_pied, scripts=""):
@@ -184,6 +184,74 @@ def page_liste(objets, TETE, nav, liens_pied):
 
 # ---------- fiche d'un objet ----------
 
+# ---------- emplacements sur la carte (données MetaForge) ----------
+
+CADRE = (80, 160, 1010, 900)  # recadrage de l'image de 1024 px
+SOUS = {"weapons": "caisses d'armes", "medicine": "armoires à pharmacie", "electronics": "électronique",
+        "jewellery": "bijoux", "alcohol": "alcool", "art": "œuvres d'art", "cash_register": "caisses enregistreuses",
+        "drugs": "drogue", "gear": "équipement", "car_parts": "pièces auto", "bank_vault": "coffres de banque",
+        "safe": "coffres-forts", "deposit_box": "coffres de dépôt", "container": "conteneurs", "trash": "poubelles"}
+BAT = [("Looty Bay Bank", "Banque de Looty Bay"), ("Art Gallery", "Galerie d'art"), ("Police Station", "Commissariat"),
+       ("Gas Station", "Station-service"), ("Convenience Store", "Supérette"), ("Electronics Store", "Magasin d'électronique"),
+       ("Equipment Store", "Magasin d'équipement"), ("Gun Shop", "Armurerie"), ("Jewelry Store", "Bijouterie"),
+       ("Pharmacy", "Pharmacie"), ("Luxury Cottage", "Villa de luxe"), ("Cottage No.", "Villa n°"),
+       ("Aristocrat's Mansion", "Manoir de l'aristocrate"), ("Strip Club", "Club de strip-tease"),
+       (": East", " est"), (": West", " ouest"), ("Downtown", "centre-ville"), (" · Center", " centre"),
+       (" · North", " nord"), ("Café", "café")]
+ZONES = {"Downtown": "Centre-ville", "Sunny Beach": "Sunny Beach", "Palmside": "Palmside", "Loraine Hills": "Loraine Hills"}
+_CARTE = None
+
+
+def _carte():
+    global _CARTE
+    if _CARTE is None:
+        f = RACINE / "data/mf-carte.json"
+        _CARTE = json.loads(f.read_text(encoding="utf-8")) if f.exists() else {"points": [], "types": {}, "zones": []}
+    return _CARTE
+
+
+def _xy(p):
+    x = (0.3657142857 * p["lng"] + 272.4571428) * 2
+    y = (-0.3657142857 * p["lat"] + 340.1142857) * 2
+    l, t, r, b = CADRE
+    return round(100 * (x - l) / (r - l), 2), round(100 * (y - t) / (b - t), 2)
+
+
+def _batiment(b):
+    for a, c in BAT:
+        b = b.replace(a, c)
+    return b
+
+
+def _zone(p, zones):
+    z = min(zones, key=lambda z: (z["lat"] - p["lat"]) ** 2 + (z["lng"] - p["lng"]) ** 2)
+    return ZONES.get(z["text"], z["text"])
+
+
+def bloc_carte(o, prefixe="../"):
+    c = _carte()
+    cats = {k for k, v in c["types"].items() if o["slug"] in v}
+    pts = [p for p in c["points"] if p["sub"] in cats or o["slug"] in p["found"]]
+    if not pts:
+        return ""
+    lieux = {}
+    for p in pts:
+        nom = _batiment(p["b"]) if p["b"] else f"Dehors, {_zone(p, c['zones'])}" if c["zones"] else "Dehors"
+        lieux[nom] = lieux.get(nom, 0) + 1
+    tri = sorted(lieux.items(), key=lambda kv: -kv[1])
+    lis = "".join(f"<li><span>{html.escape(n)}</span><span class=\"t-mono\">{k}</span></li>" for n, k in tri[:10])
+    if len(tri) > 10:
+        lis += f"<li><span>{len(tri) - 10} autres endroits</span><span></span></li>"
+    points = "".join('<i style="left:{}%;top:{}%"></i>'.format(*_xy(p)) for p in pts)
+    sources = ", ".join(SOUS.get(k, k) for k in sorted(cats))
+    texte = f"Il apparaît dans les {sources} : {len(pts)} emplacements à Looty Bay." if cats else f"On le trouve à {len(pts)} endroit{'s' if len(pts) > 1 else ''} de Looty Bay."
+    return f'''<section class="obj-sec"><h2>Où le trouver</h2>
+          <p>{texte} Les emplacements peuvent être vides : le butin est tiré au hasard.</p>
+          <div class="ocarte"><figure class="ocarte__map"><img src="{prefixe}img/carte/looty-bay.webp" width="930" height="740" alt="Carte de Looty Bay avec les emplacements de {html.escape(o["name"])}" loading="lazy">{points}</figure>
+          <ul class="ocarte__list">{lis}</ul></div>
+          <p class="t-small"><a class="link" href="https://metaforge.app/rob-run/map/looty-bay">Carte interactive sur MetaForge</a></p></section>'''
+
+
 def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
     type_fr = TYPES.get(o["type"], o["type"] or "Objet")
     r = o.get("rarity") or 1
@@ -238,6 +306,7 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
   <div class="guide-body">
     <div class="wrap obj-body">
       {bloc_stats}
+      {bloc_carte(o)}
       {bloc_livr}
       {bloc_proches}
       {credit()}

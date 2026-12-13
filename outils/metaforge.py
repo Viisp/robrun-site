@@ -43,6 +43,35 @@ def icone(nom, dossier="items"):
         return 0
 
 
+def carte():
+    """Points de la carte de Looty Bay (butin, bâtiments) et image de fond assemblée une fois."""
+    d = json.loads(lire(f"{API}/map/looty-bay"))
+    points = []
+    for m in d["markers"]:
+        rr = m.get("robrun") or {}
+        found = [i["slug"] for i in rr.get("found", [])]
+        if m["category"] != "loot" and not found:
+            continue
+        points.append({"lat": m["lat"], "lng": m["lng"], "sub": m["subcategory"],
+                       "b": rr.get("building") or (m["instanceName"] if m["category"] == "buildings" else ""), "found": found})
+    types = {c: [i["slug"] for i in L] for c, L in d["lootTypes"].items()}
+    chg = ecrire_si_change(RACINE / "data/mf-carte.json", {"points": points, "types": types, "zones": d["labels"]})
+    fond = RACINE / "img/carte/looty-bay.webp"
+    if not fond.exists():
+        from io import BytesIO
+        from PIL import Image
+        fond.parent.mkdir(parents=True, exist_ok=True)
+        im = Image.new("RGB", (2048, 2048))
+        for x in range(4):
+            for y in range(4):
+                t = lire(f"{STATIQUE}/maptiles-game/looty-bay/tiles/2/{x}/{y}.webp")
+                im.paste(Image.open(BytesIO(t)).convert("RGB"), (x * 512, y * 512))
+                time.sleep(0.05)
+        # recadrée sur les îles : x 80-1010, y 160-900 sur 1024 (CADRE dans wiki.py)
+        im.resize((1024, 1024), Image.LANCZOS).crop((80, 160, 1010, 900)).save(fond, "WEBP", quality=82, method=6)
+    return chg
+
+
 def main():
     ICONES.mkdir(parents=True, exist_ok=True)
     objets = json.loads(lire(f"{API}/items?locale=fr"))
@@ -52,6 +81,7 @@ def main():
         ecrire_si_change(RACINE / "data/mf-objets.json", objets),
         ecrire_si_change(RACINE / "data/mf-armes.json", armes),
         ecrire_si_change(RACINE / "data/mf-livraisons.json", livraisons),
+        carte(),
     ]
     noms = {o["icon"] for o in objets["items"]} | {i["icon"] for i in livraisons["items"].values()}
     neuves = sum(icone(n) for n in sorted(noms))

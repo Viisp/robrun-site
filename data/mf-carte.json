@@ -1,0 +1,7260 @@
+{
+ "points": [
+  {
+   "lat": 380.95,
+   "lng": 341.51,
+   "sub": "bank",
+   "b": "Looty Bay Bank",
+   "found": [
+    "cash",
+    "ruby-in-case",
+    "gold-bar"
+   ]
+  },
+  {
+   "lat": -236.47,
+   "lng": -326.89,
+   "sub": "cafe",
+   "b": "Ocean Breeze Café",
+   "found": [
+    "diamond-breeze-bottle",
+    "black-pirate-bottle",
+    "krystal-light-bottle",
+    "golden-jaguar-bottle"
+   ]
+  },
+  {
+   "lat": 37.37,
+   "lng": 242.42,
+   "sub": "cafe",
+   "b": "Rusty Burgers Café",
+   "found": [
+    "diamond-breeze-bottle",
+    "black-pirate-bottle",
+    "krystal-light-bottle",
+    "golden-jaguar-bottle"
+   ]
+  },
+  {
+   "lat": 47.86,
+   "lng": -254.08,
+   "sub": "electronics_store",
+   "b": "Electronics Store",
+   "found": [
+    "airheads-headphones",
+    "flip-ring-smartphone",
+    "g-cube-console",
+    "pd-station-laptop"
+   ]
+  },
+  {
+   "lat": 257.82,
+   "lng": 220.05,
+   "sub": "electronics_store",
+   "b": "Electronics Store",
+   "found": [
+    "airheads-headphones",
+    "flip-ring-smartphone",
+    "g-cube-console",
+    "pd-station-laptop"
+   ]
+  },
+  {
+   "lat": 74.61,
+   "lng": -307.45,
+   "sub": "equipment_store",
+   "b": "Equipment Store: West",
+   "found": [
+    "binoculars",
+    "field-stove",
+    "collectible-multitool"
+   ]
+  },
+  {
+   "lat": -122.53,
+   "lng": 319.3,
+   "sub": "equipment_store",
+   "b": "Equipment Store: East",
+   "found": [
+    "binoculars",
+    "field-stove",
+    "collectible-multitool"
+   ]
+  },
+  {
+   "lat": -119.44,
+   "lng": -11.06,
+   "sub": "gallery",
+   "b": "Art Gallery",
+   "found": [
+    "deity-statue",
+    "golden-cat-statue",
+    "stone-maiden-statue",
+    "painting-3"
+   ]
+  },
+  {
+   "lat": 124.03,
+   "lng": 239.74,
+   "sub": "gas_station",
+   "b": "Gas Station",
+   "found": [
+    "black-pirate-bottle",
+    "cheap-car-stereo",
+    "steering-wheel",
+    "premium-car-compressor"
+   ]
+  },
+  {
+   "lat": 38.08,
+   "lng": -316.63,
+   "sub": "gun_shop",
+   "b": "Gun Shop: West",
+   "found": [
+    "assault-rifle-ammo",
+    "professional-gun-cleaning-kit",
+    "rc-5-56-mk3",
+    "drone-controller"
+   ]
+  },
+  {
+   "lat": -108.86,
+   "lng": 434.68,
+   "sub": "gun_shop",
+   "b": "Gun Shop: East",
+   "found": [
+    "assault-rifle-ammo",
+    "professional-gun-cleaning-kit",
+    "rc-5-56-mk3",
+    "drone-controller"
+   ]
+  },
+  {
+   "lat": -30.36,
+   "lng": -369.21,
+   "sub": "hotel",
+   "b": "Reef Hotel",
+   "found": [
+    "collectitoy-2-figure",
+    "redolive-lighter",
+    "aces-dominion-deck",
+    "platinum-disc"
+   ]
+  },
+  {
+   "lat": 218.99,
+   "lng": -338.41,
+   "sub": "hotel",
+   "b": "Grand Hotel",
+   "found": [
+    "penarai-necklace",
+    "polex-watch",
+    "pride-ring",
+    "amina-earrings"
+   ]
+  },
+  {
+   "lat": -28.93,
+   "lng": -283.78,
+   "sub": "hotel",
+   "b": "Seasons Hotel",
+   "found": [
+    "collectitoy-2-figure",
+    "redolive-lighter",
+    "aces-dominion-deck",
+    "platinum-disc"
+   ]
+  },
+  {
+   "lat": 113.62,
+   "lng": -423.3,
+   "sub": "jewellery_store",
+   "b": "Jewelry Store: West",
+   "found": [
+    "guddi-necklace",
+    "nurdan-watch",
+    "maffi-ring",
+    "amina-earrings"
+   ]
+  },
+  {
+   "lat": 41.81,
+   "lng": 364.29,
+   "sub": "jewellery_store",
+   "b": "Jewelry Store: East",
+   "found": [
+    "guddi-necklace",
+    "nurdan-watch",
+    "maffi-ring",
+    "amina-earrings"
+   ]
+  },
+  {
+   "lat": 89.45,
+   "lng": -390.63,
+   "sub": "mini_market",
+   "b": "Convenience Store",
+   "found": [
+    "diamond-breeze-bottle",
+    "black-pirate-bottle",
+    "krystal-light-bottle",
+    "golden-jaguar-bottle"
+   ]
+  },
+  {
+   "lat": 102.71,
+   "lng": 462.41,
+   "sub": "mini_market",
+   "b": "Convenience Store",
+   "found": [
+    "diamond-breeze-bottle",
+    "black-pirate-bottle",
+    "krystal-light-bottle",
+    "golden-jaguar-bottle"
+   ]
+  },
+  {
+   "lat": 270.16,
+   "lng": 505.38,
+   "sub": "mini_market",
+   "b": "Convenience Store",
+   "found": [
+    "diamond-breeze-bottle",
+    "black-pirate-bottle",
+    "krystal-light-bottle",
+    "golden-jaguar-bottle"
+   ]
+  },
+  {
+   "lat": 53.76,
+   "lng": -271.56,
+   "sub": "pharmacy",
+   "b": "Pharmacy",
+   "found": [
+    "painkillers-1",
+    "zipit-condoms",
+    "blood-pressure-monitor",
+    "cosmetic-ampule"
+   ]
+  },
+  {
+   "lat": 107.27,
+   "lng": 364.84,
+   "sub": "pharmacy",
+   "b": "Pharmacy",
+   "found": [
+    "painkillers-1",
+    "zipit-condoms",
+    "blood-pressure-monitor",
+    "cosmetic-ampule"
+   ]
+  },
+  {
+   "lat": -1.5,
+   "lng": -64.8,
+   "sub": "police",
+   "b": "Police Station",
+   "found": [
+    "cash",
+    "powder",
+    "rc-5-56-mk3"
+   ]
+  },
+  {
+   "lat": -15.44,
+   "lng": -466.97,
+   "sub": "strip_club",
+   "b": "Strip Club",
+   "found": [
+    "cash",
+    "mystic-card-chronicles-deck",
+    "lux-condoms",
+    "golden-jaguar-bottle"
+   ]
+  },
+  {
+   "lat": -0.61,
+   "lng": -490.77,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 1.25,
+   "lng": -488.66,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -13.35,
+   "lng": -484.48,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -13.47,
+   "lng": -484.15,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -8.28,
+   "lng": -483.81,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -8.2,
+   "lng": -483.45,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -3.69,
+   "lng": -468.74,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -6.44,
+   "lng": -461.18,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -29.91,
+   "lng": -460.82,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -9.19,
+   "lng": -458.54,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -22.64,
+   "lng": -458.27,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -10.2,
+   "lng": -458.13,
+   "sub": "alcohol",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 81.11,
+   "lng": -401.18,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 80.28,
+   "lng": -400.4,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 92.88,
+   "lng": -397.8,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 94.62,
+   "lng": -396.06,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 81.83,
+   "lng": -395.64,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 80.93,
+   "lng": -390.81,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 84.82,
+   "lng": -390.04,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 83.64,
+   "lng": -386.15,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 85.37,
+   "lng": -384.43,
+   "sub": "alcohol",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": -30.41,
+   "lng": -381.98,
+   "sub": "alcohol",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -32.09,
+   "lng": -378.87,
+   "sub": "alcohol",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 505.3,
+   "lng": -378.23,
+   "sub": "alcohol",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 207.49,
+   "lng": -376.42,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 205.41,
+   "lng": -373.74,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 514.85,
+   "lng": -372.18,
+   "sub": "alcohol",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 202.06,
+   "lng": -367.51,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 203.39,
+   "lng": -366.71,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 204.81,
+   "lng": -362.17,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -13.1,
+   "lng": -361.56,
+   "sub": "alcohol",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -13.92,
+   "lng": -361.48,
+   "sub": "alcohol",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -29.2,
+   "lng": -360.23,
+   "sub": "alcohol",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 208.52,
+   "lng": -358.97,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 207.83,
+   "lng": -354.49,
+   "sub": "alcohol",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -234.12,
+   "lng": -341.24,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -230.79,
+   "lng": -341.21,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -235.61,
+   "lng": -335.3,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -238.62,
+   "lng": -335.22,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -232.62,
+   "lng": -335.22,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -232.56,
+   "lng": -331.97,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -238.58,
+   "lng": -330.22,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -228.86,
+   "lng": -328.16,
+   "sub": "alcohol",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": 546.74,
+   "lng": -314.91,
+   "sub": "alcohol",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 469.36,
+   "lng": -302.19,
+   "sub": "alcohol",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": -20.75,
+   "lng": -288.3,
+   "sub": "alcohol",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -19.58,
+   "lng": -288.01,
+   "sub": "alcohol",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -31.64,
+   "lng": -279.61,
+   "sub": "alcohol",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -21.26,
+   "lng": -279.35,
+   "sub": "alcohol",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 461.32,
+   "lng": -260.98,
+   "sub": "alcohol",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 544.48,
+   "lng": -259.31,
+   "sub": "alcohol",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 534.39,
+   "lng": -249.27,
+   "sub": "alcohol",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 125.38,
+   "lng": 235.23,
+   "sub": "alcohol",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 121.21,
+   "lng": 235.33,
+   "sub": "alcohol",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 121.22,
+   "lng": 235.45,
+   "sub": "alcohol",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 136.77,
+   "lng": 236.36,
+   "sub": "alcohol",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 115.71,
+   "lng": 237.95,
+   "sub": "alcohol",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 121.23,
+   "lng": 239.96,
+   "sub": "alcohol",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 30.56,
+   "lng": 250.34,
+   "sub": "alcohol",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 39.75,
+   "lng": 253.74,
+   "sub": "alcohol",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 34.73,
+   "lng": 254.58,
+   "sub": "alcohol",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 35.6,
+   "lng": 254.6,
+   "sub": "alcohol",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 102.25,
+   "lng": 451,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 102.57,
+   "lng": 455.43,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 105,
+   "lng": 455.43,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 97.19,
+   "lng": 457.12,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 100.27,
+   "lng": 463.59,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 104.16,
+   "lng": 464.54,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 104.17,
+   "lng": 465.5,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 276.8,
+   "lng": 502.05,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 277.43,
+   "lng": 504.41,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 274.47,
+   "lng": 507.19,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 262.98,
+   "lng": 507.5,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 277.46,
+   "lng": 509.8,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 263.61,
+   "lng": 509.88,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 274.26,
+   "lng": 513.53,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 273.22,
+   "lng": 518.43,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 272.11,
+   "lng": 518.69,
+   "sub": "alcohol",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": -10.3,
+   "lng": -453.2,
+   "sub": "art",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 512.98,
+   "lng": -378.83,
+   "sub": "art",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 507.62,
+   "lng": -376.64,
+   "sub": "art",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 506.42,
+   "lng": -375.8,
+   "sub": "art",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": -23.53,
+   "lng": -372.88,
+   "sub": "art",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -19.72,
+   "lng": -372.88,
+   "sub": "art",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 211.35,
+   "lng": -372.8,
+   "sub": "art",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 200.06,
+   "lng": -371.91,
+   "sub": "art",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 497.21,
+   "lng": -371.66,
+   "sub": "art",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 198.83,
+   "lng": -370.68,
+   "sub": "art",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 212.89,
+   "lng": -366.16,
+   "sub": "art",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -23.52,
+   "lng": -365.49,
+   "sub": "art",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -19.77,
+   "lng": -365.49,
+   "sub": "art",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 215.04,
+   "lng": -364.01,
+   "sub": "art",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 199.44,
+   "lng": -363.95,
+   "sub": "art",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 497.01,
+   "lng": -359.58,
+   "sub": "art",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 473.61,
+   "lng": -322.44,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 473.01,
+   "lng": -322.39,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 475,
+   "lng": -321.29,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 485.98,
+   "lng": -319.72,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 475.03,
+   "lng": -319.61,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 543.73,
+   "lng": -315.88,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 547.47,
+   "lng": -310.11,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 543.39,
+   "lng": -308.97,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 548.21,
+   "lng": -307.34,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 475.97,
+   "lng": -306.95,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 471.11,
+   "lng": -305.83,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 477.71,
+   "lng": -302.54,
+   "sub": "art",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 548.21,
+   "lng": -302.18,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 543.39,
+   "lng": -300.18,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 545.78,
+   "lng": -299.48,
+   "sub": "art",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": -23.35,
+   "lng": -292.36,
+   "sub": "art",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -27.35,
+   "lng": -285.76,
+   "sub": "art",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -24.85,
+   "lng": -285.76,
+   "sub": "art",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 482.48,
+   "lng": -270.26,
+   "sub": "art",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 466.82,
+   "lng": -263.14,
+   "sub": "art",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 460.12,
+   "lng": -255.72,
+   "sub": "art",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 544.74,
+   "lng": -251.44,
+   "sub": "art",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 549.44,
+   "lng": -247.27,
+   "sub": "art",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": -116.08,
+   "lng": -37.93,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -127.07,
+   "lng": -36.41,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -127.69,
+   "lng": -36.11,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -132.36,
+   "lng": -34.41,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -114.81,
+   "lng": -33.5,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -141.83,
+   "lng": -33.03,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -143.67,
+   "lng": -32.36,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -146.77,
+   "lng": -32.29,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -123.61,
+   "lng": -32.07,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -149.07,
+   "lng": -31.45,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -142.49,
+   "lng": -30.75,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -128.12,
+   "lng": -30.39,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -113.2,
+   "lng": -29.98,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -146.17,
+   "lng": -29.41,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -119.06,
+   "lng": -28.2,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -150.57,
+   "lng": -26.48,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -111.86,
+   "lng": -26.31,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -117.99,
+   "lng": -25.27,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -136.95,
+   "lng": -25.15,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -148.92,
+   "lng": -24.96,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -130.77,
+   "lng": -24.76,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -117.69,
+   "lng": -24.65,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -130.47,
+   "lng": -24.14,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.85,
+   "lng": -24.13,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.47,
+   "lng": -23.83,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -136.42,
+   "lng": -21.98,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -110.66,
+   "lng": -21.69,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -147.68,
+   "lng": -21.54,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -136.12,
+   "lng": -21.36,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -129.34,
+   "lng": -21.05,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -140.96,
+   "lng": -20.46,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -134.74,
+   "lng": -19.04,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -146.06,
+   "lng": -18.55,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -134.54,
+   "lng": -17.97,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -135.16,
+   "lng": -17.66,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -108.66,
+   "lng": -17.4,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.45,
+   "lng": -17.07,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.98,
+   "lng": -17.01,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.63,
+   "lng": -16.85,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.25,
+   "lng": -16.6,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.88,
+   "lng": -16.3,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -145.02,
+   "lng": -14.23,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -113.97,
+   "lng": -14.21,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -107.22,
+   "lng": -13.59,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -131.92,
+   "lng": -12.55,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -112.89,
+   "lng": -11.25,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -125.38,
+   "lng": -10.15,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -106.24,
+   "lng": -9.94,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -130.76,
+   "lng": -9.35,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -144.1,
+   "lng": -7.79,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -124.59,
+   "lng": -7.77,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -143.79,
+   "lng": -7.16,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -124.29,
+   "lng": -7.15,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -104.71,
+   "lng": -6.65,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -131.12,
+   "lng": -6.38,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -131.74,
+   "lng": -6.07,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -129.51,
+   "lng": -5.89,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -134.77,
+   "lng": -5.05,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -135.32,
+   "lng": -4.95,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -135.4,
+   "lng": -4.74,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -129.26,
+   "lng": -3.98,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -126.31,
+   "lng": -2.41,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -123.21,
+   "lng": -1.13,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -101.59,
+   "lng": -1,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -137.85,
+   "lng": 0.84,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -140.07,
+   "lng": 3.11,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -111.08,
+   "lng": 9.96,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -111.7,
+   "lng": 10.27,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -122.14,
+   "lng": 13.14,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -122.76,
+   "lng": 13.44,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -126.52,
+   "lng": 14.73,
+   "sub": "art",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -14.86,
+   "lng": -487.17,
+   "sub": "bank_vault",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 202.59,
+   "lng": -366.72,
+   "sub": "bank_vault",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 545.71,
+   "lng": -264.81,
+   "sub": "bank_vault",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 16.06,
+   "lng": -54.09,
+   "sub": "bank_vault",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 21.82,
+   "lng": -52.97,
+   "sub": "bank_vault",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 119.28,
+   "lng": 243.61,
+   "sub": "bank_vault",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 407.77,
+   "lng": 331.89,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 406.38,
+   "lng": 332.26,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 408.97,
+   "lng": 332.58,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 409.34,
+   "lng": 333.97,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 401.05,
+   "lng": 335.04,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 401.9,
+   "lng": 335.21,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 409.71,
+   "lng": 335.37,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 401.2,
+   "lng": 335.77,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 402.07,
+   "lng": 335.84,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 402.24,
+   "lng": 336.47,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 409.02,
+   "lng": 336.57,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 407.64,
+   "lng": 336.94,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 399,
+   "lng": 339.88,
+   "sub": "bank_vault",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 498,
+   "lng": -385.25,
+   "sub": "car_parts",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 498.21,
+   "lng": -383.39,
+   "sub": "car_parts",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 492.83,
+   "lng": -377.79,
+   "sub": "car_parts",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 548.86,
+   "lng": -295.09,
+   "sub": "car_parts",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 562.68,
+   "lng": -291.14,
+   "sub": "car_parts",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 550.08,
+   "lng": -263.56,
+   "sub": "car_parts",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 551.56,
+   "lng": -256.45,
+   "sub": "car_parts",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 486.44,
+   "lng": -249.11,
+   "sub": "car_parts",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 477.54,
+   "lng": -247.6,
+   "sub": "car_parts",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 93.04,
+   "lng": 237.19,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 93.04,
+   "lng": 239.19,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 107.78,
+   "lng": 239.81,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 115.5,
+   "lng": 241.82,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 112.63,
+   "lng": 242.3,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 112.63,
+   "lng": 244.21,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 113.57,
+   "lng": 244.5,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 114.61,
+   "lng": 244.54,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 117.73,
+   "lng": 244.69,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 116.56,
+   "lng": 244.72,
+   "sub": "car_parts",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": -11.78,
+   "lng": -487.91,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 1.46,
+   "lng": -487.84,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -12.34,
+   "lng": -487.68,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -11.42,
+   "lng": -487.55,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -12.26,
+   "lng": -487.22,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -11.67,
+   "lng": -487.15,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -8.45,
+   "lng": -463.33,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -24.1,
+   "lng": -460.59,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -24.4,
+   "lng": -460.3,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -21.9,
+   "lng": -458.45,
+   "sub": "cash_register",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 111.14,
+   "lng": -423.87,
+   "sub": "cash_register",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 84.29,
+   "lng": -389.71,
+   "sub": "cash_register",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 512.52,
+   "lng": -379.54,
+   "sub": "cash_register",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 513.11,
+   "lng": -379.21,
+   "sub": "cash_register",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 512.86,
+   "lng": -379.14,
+   "sub": "cash_register",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": -29.19,
+   "lng": -378.86,
+   "sub": "cash_register",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 224.35,
+   "lng": -362.43,
+   "sub": "cash_register",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -236.83,
+   "lng": -331.1,
+   "sub": "cash_register",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -234.55,
+   "lng": -331.1,
+   "sub": "cash_register",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": 215.3,
+   "lng": -324.33,
+   "sub": "cash_register",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 32.62,
+   "lng": -317.16,
+   "sub": "cash_register",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 76.86,
+   "lng": -305.13,
+   "sub": "cash_register",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": -25.22,
+   "lng": -280.4,
+   "sub": "cash_register",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 54.32,
+   "lng": -267.51,
+   "sub": "cash_register",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 47.55,
+   "lng": -257.47,
+   "sub": "cash_register",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 251.66,
+   "lng": 219.9,
+   "sub": "cash_register",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 125.68,
+   "lng": 237.22,
+   "sub": "cash_register",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 37.3,
+   "lng": 245.17,
+   "sub": "cash_register",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 39.17,
+   "lng": 245.17,
+   "sub": "cash_register",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": -119.04,
+   "lng": 320.41,
+   "sub": "cash_register",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": 40.45,
+   "lng": 362.14,
+   "sub": "cash_register",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 103.18,
+   "lng": 365.04,
+   "sub": "cash_register",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": -114.36,
+   "lng": 434.26,
+   "sub": "cash_register",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": 100.31,
+   "lng": 462.36,
+   "sub": "cash_register",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 275.09,
+   "lng": 507.17,
+   "sub": "cash_register",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": -9.24,
+   "lng": -490.75,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -5.48,
+   "lng": -490.68,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -4.46,
+   "lng": -483.47,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -5.11,
+   "lng": -477.12,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -5.98,
+   "lng": -466.72,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -3.5,
+   "lng": -457.63,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -11.2,
+   "lng": -455.4,
+   "sub": "container",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 89.11,
+   "lng": -422.49,
+   "sub": "container",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 90.04,
+   "lng": -421.57,
+   "sub": "container",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 105.91,
+   "lng": -414.43,
+   "sub": "container",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 106.82,
+   "lng": -413.52,
+   "sub": "container",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 88.96,
+   "lng": -408.73,
+   "sub": "container",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 90.78,
+   "lng": -406.95,
+   "sub": "container",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 91.1,
+   "lng": -406.62,
+   "sub": "container",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 82.71,
+   "lng": -396.19,
+   "sub": "container",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 82.16,
+   "lng": -391.96,
+   "sub": "container",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 81.05,
+   "lng": -390.85,
+   "sub": "container",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": -34.14,
+   "lng": -382.1,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -26.74,
+   "lng": -382.1,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 491.51,
+   "lng": -375.81,
+   "sub": "container",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 511.96,
+   "lng": -373.87,
+   "sub": "container",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 496.08,
+   "lng": -370.37,
+   "sub": "container",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 511.96,
+   "lng": -370.29,
+   "sub": "container",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 489.5,
+   "lng": -366.26,
+   "sub": "container",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 198.04,
+   "lng": -365.4,
+   "sub": "container",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -18.29,
+   "lng": -364.87,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 199.95,
+   "lng": -363.49,
+   "sub": "container",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -20.09,
+   "lng": -363.38,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -19.11,
+   "lng": -359.62,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -20.09,
+   "lng": -358.72,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -19.11,
+   "lng": -358.44,
+   "sub": "container",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -243.33,
+   "lng": -336.14,
+   "sub": "container",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -242.13,
+   "lng": -336.14,
+   "sub": "container",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": 25.59,
+   "lng": -326.1,
+   "sub": "container",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 487.79,
+   "lng": -322.54,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 491.09,
+   "lng": -322.53,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 27.7,
+   "lng": -320.85,
+   "sub": "container",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 479.95,
+   "lng": -319.57,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 27.7,
+   "lng": -319.53,
+   "sub": "container",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 476.36,
+   "lng": -315.42,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 487,
+   "lng": -314.25,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 28.82,
+   "lng": -309.06,
+   "sub": "container",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 471.81,
+   "lng": -306.48,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 468.37,
+   "lng": -305.46,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 475.23,
+   "lng": -302.34,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 475.23,
+   "lng": -301.32,
+   "sub": "container",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 80.29,
+   "lng": -299.53,
+   "sub": "container",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 81.15,
+   "lng": -298.67,
+   "sub": "container",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 85.63,
+   "lng": -297.54,
+   "sub": "container",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 543.04,
+   "lng": -295.65,
+   "sub": "container",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 562.36,
+   "lng": -295.38,
+   "sub": "container",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 531.5,
+   "lng": -292.42,
+   "sub": "container",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 539.42,
+   "lng": -291.5,
+   "sub": "container",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": -17.04,
+   "lng": -289.97,
+   "sub": "container",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 531.5,
+   "lng": -289.17,
+   "sub": "container",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": -24.86,
+   "lng": -288.17,
+   "sub": "container",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -27.89,
+   "lng": -286.52,
+   "sub": "container",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": -26.39,
+   "lng": -286.51,
+   "sub": "container",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 485.44,
+   "lng": -273.95,
+   "sub": "container",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 488.79,
+   "lng": -273.36,
+   "sub": "container",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 471.13,
+   "lng": -270.32,
+   "sub": "container",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 42.64,
+   "lng": -266.44,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 36.88,
+   "lng": -266.43,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 41.45,
+   "lng": -266.34,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 546.99,
+   "lng": -264.95,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 548.18,
+   "lng": -264.95,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 57.13,
+   "lng": -264.35,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 54.38,
+   "lng": -264.11,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 51.69,
+   "lng": -263.87,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 47.13,
+   "lng": -262.52,
+   "sub": "container",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 50.27,
+   "lng": -260.86,
+   "sub": "container",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 538.97,
+   "lng": -260.05,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 545.89,
+   "lng": -260.02,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 42.44,
+   "lng": -259.24,
+   "sub": "container",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 534.65,
+   "lng": -257.16,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 544.06,
+   "lng": -256.14,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 484.25,
+   "lng": -253.96,
+   "sub": "container",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 474.7,
+   "lng": -252.82,
+   "sub": "container",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 468.41,
+   "lng": -251.56,
+   "sub": "container",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 544.44,
+   "lng": -247.06,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 544.42,
+   "lng": -245.8,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 544.43,
+   "lng": -244.52,
+   "sub": "container",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 19.93,
+   "lng": -61.1,
+   "sub": "container",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": -4.05,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -3.64,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -3.22,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -2.8,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -2.39,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -1.97,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -1.55,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -1.14,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -0.72,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -0.31,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 0.11,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 0.53,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 0.94,
+   "lng": -59.1,
+   "sub": "container",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 255.47,
+   "lng": 207.95,
+   "sub": "container",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 253.2,
+   "lng": 208.6,
+   "sub": "container",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 252.42,
+   "lng": 211.38,
+   "sub": "container",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 252.77,
+   "lng": 212.69,
+   "sub": "container",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 96.56,
+   "lng": 232.5,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 98.89,
+   "lng": 232.5,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 110.82,
+   "lng": 232.5,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 131.32,
+   "lng": 237.4,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 132.62,
+   "lng": 237.4,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 96.41,
+   "lng": 238.65,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 111.59,
+   "lng": 239.11,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 94.52,
+   "lng": 243.05,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 94.52,
+   "lng": 244.21,
+   "sub": "container",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 29.77,
+   "lng": 245,
+   "sub": "container",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 29.71,
+   "lng": 249.2,
+   "sub": "container",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 32.94,
+   "lng": 249.2,
+   "sub": "container",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 33.72,
+   "lng": 254.69,
+   "sub": "container",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": -107.42,
+   "lng": 318.19,
+   "sub": "container",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -112.63,
+   "lng": 321.08,
+   "sub": "container",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -111.42,
+   "lng": 321.08,
+   "sub": "container",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": 23.91,
+   "lng": 347.54,
+   "sub": "container",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 103.63,
+   "lng": 347.58,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 23.91,
+   "lng": 348.84,
+   "sub": "container",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 103.14,
+   "lng": 352.12,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 103.14,
+   "lng": 353.32,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 98.84,
+   "lng": 357.45,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 99.79,
+   "lng": 362.1,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 99.79,
+   "lng": 364.81,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 30.08,
+   "lng": 365.11,
+   "sub": "container",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 30.08,
+   "lng": 366.4,
+   "sub": "container",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 99.79,
+   "lng": 367.57,
+   "sub": "container",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": -121.39,
+   "lng": 425.32,
+   "sub": "container",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -119.28,
+   "lng": 430.57,
+   "sub": "container",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -119.28,
+   "lng": 431.89,
+   "sub": "container",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -118.16,
+   "lng": 442.36,
+   "sub": "container",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": 102.51,
+   "lng": 446.72,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 106.63,
+   "lng": 451.97,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 97.31,
+   "lng": 462.41,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 97.31,
+   "lng": 464.01,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 277.33,
+   "lng": 509.77,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 275.81,
+   "lng": 510.18,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 273.22,
+   "lng": 513.57,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 260.74,
+   "lng": 518.41,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 260.86,
+   "lng": 518.85,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 261.54,
+   "lng": 521.3,
+   "sub": "container",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 406.75,
+   "lng": 340.36,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 406.15,
+   "lng": 340.52,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 405.5,
+   "lng": 340.69,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 404.9,
+   "lng": 340.85,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 404.25,
+   "lng": 341.03,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 403.65,
+   "lng": 341.19,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 403,
+   "lng": 341.36,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 402.4,
+   "lng": 341.52,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 401.75,
+   "lng": 341.7,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 401.16,
+   "lng": 341.86,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 400.5,
+   "lng": 342.03,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 399.91,
+   "lng": 342.19,
+   "sub": "deposit_box",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 0.53,
+   "lng": -490.86,
+   "sub": "drugs",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -6.64,
+   "lng": -489.33,
+   "sub": "drugs",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -6.57,
+   "lng": -488.96,
+   "sub": "drugs",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -12.63,
+   "lng": -488.85,
+   "sub": "drugs",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -7.6,
+   "lng": -487.82,
+   "sub": "drugs",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 208.12,
+   "lng": -372.33,
+   "sub": "drugs",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 197.73,
+   "lng": -368.49,
+   "sub": "drugs",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 202.47,
+   "lng": -367.57,
+   "sub": "drugs",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 470.04,
+   "lng": -305.43,
+   "sub": "drugs",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 471.7,
+   "lng": -305.41,
+   "sub": "drugs",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 542.25,
+   "lng": -264.88,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 541.04,
+   "lng": -262.9,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 536.33,
+   "lng": -259.92,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 538.44,
+   "lng": -259.9,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 537.48,
+   "lng": -259.88,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 536.62,
+   "lng": -259.76,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 548.57,
+   "lng": -245.59,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 548.55,
+   "lng": -244.66,
+   "sub": "drugs",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 12.69,
+   "lng": -61.06,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 18.27,
+   "lng": -61.05,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 22.75,
+   "lng": -58.81,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 10.91,
+   "lng": -58.36,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 13.74,
+   "lng": -57.7,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 14.85,
+   "lng": -53.86,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 17.86,
+   "lng": -50.93,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 16.22,
+   "lng": -50.9,
+   "sub": "drugs",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": -140.53,
+   "lng": -31.11,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -141.28,
+   "lng": -30.55,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.59,
+   "lng": -28.37,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.33,
+   "lng": -27.79,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.33,
+   "lng": -27.65,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -149.66,
+   "lng": -27.5,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.08,
+   "lng": -26.98,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -150.46,
+   "lng": -25.5,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -145.81,
+   "lng": -18.24,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -136.87,
+   "lng": -17.88,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -145.17,
+   "lng": -17.61,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -137.74,
+   "lng": -17.56,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -138.82,
+   "lng": -17.16,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.89,
+   "lng": -13.36,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.28,
+   "lng": -13.04,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -143.82,
+   "lng": -12.38,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -143.67,
+   "lng": -11.18,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -142.86,
+   "lng": -10.99,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -142.18,
+   "lng": -10.18,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -135.99,
+   "lng": -4.05,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -140.36,
+   "lng": -2.98,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -139.75,
+   "lng": -2.71,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -140.25,
+   "lng": -2.25,
+   "sub": "drugs",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": 94.65,
+   "lng": 239.86,
+   "sub": "drugs",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": -1.12,
+   "lng": -490.84,
+   "sub": "electronics",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -7.64,
+   "lng": -483.66,
+   "sub": "electronics",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -7.98,
+   "lng": -464.66,
+   "sub": "electronics",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -21.86,
+   "lng": -452.23,
+   "sub": "electronics",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -28.93,
+   "lng": -378.3,
+   "sub": "electronics",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -30.16,
+   "lng": -378.2,
+   "sub": "electronics",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 508.08,
+   "lng": -378.04,
+   "sub": "electronics",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 493.32,
+   "lng": -370.68,
+   "sub": "electronics",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": -237.46,
+   "lng": -331.95,
+   "sub": "electronics",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -242.49,
+   "lng": -328.83,
+   "sub": "electronics",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -242.11,
+   "lng": -327.44,
+   "sub": "electronics",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -236.14,
+   "lng": -322.7,
+   "sub": "electronics",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": -233.87,
+   "lng": -319.55,
+   "sub": "electronics",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": 476.33,
+   "lng": -317.43,
+   "sub": "electronics",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 536.56,
+   "lng": -314.56,
+   "sub": "electronics",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 489.53,
+   "lng": -314.27,
+   "sub": "electronics",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 538.2,
+   "lng": -310.67,
+   "sub": "electronics",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 541.81,
+   "lng": -291.46,
+   "sub": "electronics",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 487.55,
+   "lng": -271.62,
+   "sub": "electronics",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 485.97,
+   "lng": -265.38,
+   "sub": "electronics",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 57.81,
+   "lng": -260.98,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 48.38,
+   "lng": -260.42,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 46.79,
+   "lng": -260.28,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 45.26,
+   "lng": -260.15,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 53.33,
+   "lng": -259.16,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 35.69,
+   "lng": -259.11,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 40.46,
+   "lng": -258.04,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 49.79,
+   "lng": -257.22,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 46.86,
+   "lng": -256.86,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 44.35,
+   "lng": -256.76,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 46.32,
+   "lng": -256.67,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 462.66,
+   "lng": -255.86,
+   "sub": "electronics",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 534.43,
+   "lng": -253.92,
+   "sub": "electronics",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 470.61,
+   "lng": -251.16,
+   "sub": "electronics",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 58.85,
+   "lng": -248.74,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 55.83,
+   "lng": -248.51,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 51.34,
+   "lng": -248.13,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 44.62,
+   "lng": -247.54,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 40.13,
+   "lng": -247.15,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 536.31,
+   "lng": -247.07,
+   "sub": "electronics",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 37.04,
+   "lng": -246.9,
+   "sub": "electronics",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 539.18,
+   "lng": -246.78,
+   "sub": "electronics",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": -137,
+   "lng": 4.27,
+   "sub": "electronics",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": 257.61,
+   "lng": 205.23,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 249.74,
+   "lng": 208.29,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 251.55,
+   "lng": 208.64,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 251.44,
+   "lng": 209.27,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 251.76,
+   "lng": 209.81,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 260.15,
+   "lng": 212.06,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 253.43,
+   "lng": 213.94,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 258,
+   "lng": 219.13,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 254.45,
+   "lng": 227.46,
+   "sub": "electronics",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 34.01,
+   "lng": 235.51,
+   "sub": "electronics",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 42.98,
+   "lng": 239.34,
+   "sub": "electronics",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 33.98,
+   "lng": 240.83,
+   "sub": "electronics",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 42.89,
+   "lng": 243.24,
+   "sub": "electronics",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 35.53,
+   "lng": 245.2,
+   "sub": "electronics",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": 76.71,
+   "lng": -314.88,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 73.62,
+   "lng": -311.81,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 70.47,
+   "lng": -308.66,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 78.14,
+   "lng": -306.39,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 67.39,
+   "lng": -305.58,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 75.58,
+   "lng": -303.83,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 75.88,
+   "lng": -301.36,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 86.52,
+   "lng": -301.13,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 87.12,
+   "lng": -300.57,
+   "sub": "gear",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 24.73,
+   "lng": -55.16,
+   "sub": "gear",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": -134.22,
+   "lng": -11.33,
+   "sub": "gear",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -134.69,
+   "lng": -11.17,
+   "sub": "gear",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": 97.13,
+   "lng": 241.98,
+   "sub": "gear",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": -126.04,
+   "lng": 312.77,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -109.68,
+   "lng": 315.56,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -110.51,
+   "lng": 315.59,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -117.08,
+   "lng": 315.8,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -126.05,
+   "lng": 317.13,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -119.05,
+   "lng": 318.66,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -126.05,
+   "lng": 321.59,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -119.03,
+   "lng": 322.14,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -126.05,
+   "lng": 325.95,
+   "sub": "gear",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": 112.86,
+   "lng": -435.08,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 115.14,
+   "lng": -434.46,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 111.63,
+   "lng": -433.86,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 107.77,
+   "lng": -430,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 106.56,
+   "lng": -428.79,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 121.49,
+   "lng": -427.44,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 115.67,
+   "lng": -427.33,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 110.64,
+   "lng": -427.09,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 91.28,
+   "lng": -426.2,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 94.57,
+   "lng": -425.93,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 107.17,
+   "lng": -425.01,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 107.16,
+   "lng": -423.93,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 107.16,
+   "lng": -422.86,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 107.15,
+   "lng": -421.8,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 110.64,
+   "lng": -419.71,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 115.67,
+   "lng": -419.42,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 121.5,
+   "lng": -419.35,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 106.24,
+   "lng": -416.65,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 107.37,
+   "lng": -415.53,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 110.47,
+   "lng": -412.42,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 114.63,
+   "lng": -411.85,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 111.6,
+   "lng": -411.3,
+   "sub": "jewellery",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 222.32,
+   "lng": -365.29,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 228.1,
+   "lng": -365.29,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 220.52,
+   "lng": -361.98,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 229.93,
+   "lng": -361.98,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 229.92,
+   "lng": -359.6,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 220.48,
+   "lng": -359.59,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 220.52,
+   "lng": -357.18,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 229.93,
+   "lng": -357.18,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 220.52,
+   "lng": -355.19,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 229.93,
+   "lng": -355.16,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 244.09,
+   "lng": -346.65,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 245.29,
+   "lng": -345.46,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 228.89,
+   "lng": -345.43,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 232.23,
+   "lng": -342.06,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 245.25,
+   "lng": -331.71,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 228.99,
+   "lng": -331.65,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 212.78,
+   "lng": -329.25,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 211.56,
+   "lng": -328.09,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 209.74,
+   "lng": -325.45,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 210.9,
+   "lng": -324.28,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 211.93,
+   "lng": -323.33,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 219.03,
+   "lng": -322.99,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 212.47,
+   "lng": -322.73,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 213.07,
+   "lng": -322.16,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 217.85,
+   "lng": -321.81,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 214,
+   "lng": -321.18,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 215.2,
+   "lng": -319.98,
+   "sub": "jewellery",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": 28.06,
+   "lng": 346.45,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 30.19,
+   "lng": 348.97,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 40.69,
+   "lng": 355.42,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 42.41,
+   "lng": 355.42,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 47.87,
+   "lng": 355.43,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 49.59,
+   "lng": 355.43,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 50.77,
+   "lng": 357.48,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 38.46,
+   "lng": 358.53,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 37.68,
+   "lng": 359.28,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 42.37,
+   "lng": 359.51,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 36.93,
+   "lng": 360.03,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 36.16,
+   "lng": 360.78,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 46.1,
+   "lng": 362.89,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 31.89,
+   "lng": 363.78,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 37.16,
+   "lng": 364.72,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 31.89,
+   "lng": 365.37,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 50.29,
+   "lng": 366.93,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 40.51,
+   "lng": 368.48,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 31.89,
+   "lng": 369.77,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 31.89,
+   "lng": 371.35,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 44.59,
+   "lng": 372.66,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 34.42,
+   "lng": 373.11,
+   "sub": "jewellery",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 45.08,
+   "lng": -276.46,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 53.52,
+   "lng": -275.3,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 52.99,
+   "lng": -275.09,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 49.64,
+   "lng": -274.99,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 49.09,
+   "lng": -274.75,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 45.25,
+   "lng": -274.31,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 45.45,
+   "lng": -272.17,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 40.45,
+   "lng": -271.81,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 42.37,
+   "lng": -271.67,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 42.23,
+   "lng": -271.64,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 42.1,
+   "lng": -271.62,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 489.94,
+   "lng": -269.37,
+   "sub": "medicine",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 55,
+   "lng": -267.41,
+   "sub": "medicine",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 108.68,
+   "lng": 351.6,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 108.35,
+   "lng": 353.23,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 108.35,
+   "lng": 353.36,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 108.37,
+   "lng": 353.5,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 110.75,
+   "lng": 356.6,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 108.6,
+   "lng": 356.61,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 112.91,
+   "lng": 356.62,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 110.86,
+   "lng": 360.47,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 111.04,
+   "lng": 361.03,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 110.85,
+   "lng": 364.38,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 111.02,
+   "lng": 364.92,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 103.03,
+   "lng": 365.72,
+   "sub": "medicine",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": -10.88,
+   "lng": -490.98,
+   "sub": "safe",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 1.33,
+   "lng": -489.75,
+   "sub": "safe",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": -10.4,
+   "lng": -453.09,
+   "sub": "safe",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 90.32,
+   "lng": -401.64,
+   "sub": "safe",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 79.66,
+   "lng": -396.22,
+   "sub": "safe",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 513.08,
+   "lng": -378.83,
+   "sub": "safe",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 206.96,
+   "lng": -364.77,
+   "sub": "safe",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -16.06,
+   "lng": -364.7,
+   "sub": "safe",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": 206.21,
+   "lng": -364.01,
+   "sub": "safe",
+   "b": "Grand Hotel",
+   "found": []
+  },
+  {
+   "lat": -20.17,
+   "lng": -356.65,
+   "sub": "safe",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -13.46,
+   "lng": -356.41,
+   "sub": "safe",
+   "b": "Reef Hotel",
+   "found": []
+  },
+  {
+   "lat": -243.59,
+   "lng": -340.57,
+   "sub": "safe",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": 27.54,
+   "lng": -311.7,
+   "sub": "safe",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 24.54,
+   "lng": -311.37,
+   "sub": "safe",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 547.48,
+   "lng": -309.97,
+   "sub": "safe",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 87.35,
+   "lng": -307.38,
+   "sub": "safe",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 88.12,
+   "lng": -306.62,
+   "sub": "safe",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 467.44,
+   "lng": -300.49,
+   "sub": "safe",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": -17.09,
+   "lng": -291.53,
+   "sub": "safe",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 36.83,
+   "lng": -268.02,
+   "sub": "safe",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 53.29,
+   "lng": -267.36,
+   "sub": "safe",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 543.76,
+   "lng": -264.86,
+   "sub": "safe",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 548.57,
+   "lng": -261.19,
+   "sub": "safe",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 49.06,
+   "lng": -257.18,
+   "sub": "safe",
+   "b": "Electronics Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 482.21,
+   "lng": -254.77,
+   "sub": "safe",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 15.68,
+   "lng": -61.15,
+   "sub": "safe",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 16.79,
+   "lng": -61.14,
+   "sub": "safe",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 14.58,
+   "lng": -50.96,
+   "sub": "safe",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": -150.05,
+   "lng": -24.25,
+   "sub": "safe",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -135.51,
+   "lng": 3.9,
+   "sub": "safe",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": 126,
+   "lng": 233.65,
+   "sub": "safe",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 97.51,
+   "lng": 238.63,
+   "sub": "safe",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 119.47,
+   "lng": 239.15,
+   "sub": "safe",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 119.48,
+   "lng": 240.26,
+   "sub": "safe",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 31.31,
+   "lng": 245.01,
+   "sub": "safe",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": -113.3,
+   "lng": 310.53,
+   "sub": "safe",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -112.22,
+   "lng": 310.53,
+   "sub": "safe",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": 401.43,
+   "lng": 329.42,
+   "sub": "safe",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 400.22,
+   "lng": 329.75,
+   "sub": "safe",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 399.02,
+   "lng": 330.07,
+   "sub": "safe",
+   "b": "Looty Bay Bank",
+   "found": []
+  },
+  {
+   "lat": 105.22,
+   "lng": 347.67,
+   "sub": "safe",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 103.13,
+   "lng": 364.01,
+   "sub": "safe",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": -119.44,
+   "lng": 439.72,
+   "sub": "safe",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -122.44,
+   "lng": 440.05,
+   "sub": "safe",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": 103.06,
+   "lng": 454.26,
+   "sub": "safe",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 263.9,
+   "lng": 514.48,
+   "sub": "safe",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": 275.85,
+   "lng": 515.12,
+   "sub": "safe",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  },
+  {
+   "lat": -36.65,
+   "lng": -482.83,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 5.24,
+   "lng": -481.66,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 7.56,
+   "lng": -481.64,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -97,
+   "lng": -465.67,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 69.14,
+   "lng": -465.52,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 88.43,
+   "lng": -441.21,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -105.78,
+   "lng": -439.68,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 122.81,
+   "lng": -439.56,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 87.11,
+   "lng": -439.3,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -0.98,
+   "lng": -435.66,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -30.57,
+   "lng": -435.43,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 144.15,
+   "lng": -433.97,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -0.84,
+   "lng": -427.04,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -33.4,
+   "lng": -426.83,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -107,
+   "lng": -402.83,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 79.18,
+   "lng": -401.47,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -42.55,
+   "lng": -399.2,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 113.69,
+   "lng": -387.4,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -8.27,
+   "lng": -385.36,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 9.13,
+   "lng": -373.45,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 263.94,
+   "lng": -371.33,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 9.19,
+   "lng": -371.13,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 79.69,
+   "lng": -369.96,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -42.76,
+   "lng": -365.27,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 129.56,
+   "lng": -362.43,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 570.66,
+   "lng": -356.29,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 122.51,
+   "lng": -355.57,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 137.36,
+   "lng": -354.16,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 197.71,
+   "lng": -346.68,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 171.17,
+   "lng": -346.46,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 113.54,
+   "lng": -346.17,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 203.15,
+   "lng": -343.91,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -233.31,
+   "lng": -342.61,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 113.54,
+   "lng": -335.26,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 171.09,
+   "lng": -330.71,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 197.84,
+   "lng": -330.43,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 156.39,
+   "lng": -324.74,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 139.04,
+   "lng": -323.04,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 122.69,
+   "lng": -321.7,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 80.29,
+   "lng": -317.61,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 146.72,
+   "lng": -314.81,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 586.45,
+   "lng": -313.38,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -265.73,
+   "lng": -311.82,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -43.06,
+   "lng": -309.05,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 5.11,
+   "lng": -305.85,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 19.89,
+   "lng": -305.65,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 58.04,
+   "lng": -302.42,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -22.32,
+   "lng": -300.84,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 30.99,
+   "lng": -298.47,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -261.06,
+   "lng": -298.38,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 510.85,
+   "lng": -298.23,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -187.02,
+   "lng": -297.19,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -181.28,
+   "lng": -297.15,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -201.21,
+   "lng": -297.11,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 101.76,
+   "lng": -296.49,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 46.05,
+   "lng": -290.31,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -265.63,
+   "lng": -287.61,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -43.35,
+   "lng": -286.33,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -119.42,
+   "lng": -284.09,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -164.17,
+   "lng": -280.76,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 28.01,
+   "lng": -279.79,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 95.37,
+   "lng": -270.76,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 500.65,
+   "lng": -265.61,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 63.21,
+   "lng": -264.54,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 21.52,
+   "lng": -262.92,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 29.86,
+   "lng": -244.16,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 477.99,
+   "lng": -223.65,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 499.61,
+   "lng": -206.09,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -19.28,
+   "lng": -75.44,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 107.35,
+   "lng": -74.39,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -13.81,
+   "lng": -72.87,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 42.31,
+   "lng": -60.17,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 39.99,
+   "lng": -60.06,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 98.06,
+   "lng": -57.01,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 154.28,
+   "lng": -51.27,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 155.93,
+   "lng": -49.65,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -134.14,
+   "lng": 19.19,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 115.19,
+   "lng": 33.18,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 106.55,
+   "lng": 42.21,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 124.64,
+   "lng": 45.4,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 77.23,
+   "lng": 168.82,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 36.98,
+   "lng": 172.98,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 30.21,
+   "lng": 176.87,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 46.75,
+   "lng": 177.93,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -80.47,
+   "lng": 180.39,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 39.98,
+   "lng": 181.37,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 71.89,
+   "lng": 181.37,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 246.7,
+   "lng": 201.16,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -141.83,
+   "lng": 214.14,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -97.65,
+   "lng": 218.98,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 403.63,
+   "lng": 223.47,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -2.15,
+   "lng": 224.07,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 136.53,
+   "lng": 226.4,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 396.75,
+   "lng": 227.2,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -82.05,
+   "lng": 228.83,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 380.69,
+   "lng": 231.47,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 15.41,
+   "lng": 235,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 362.4,
+   "lng": 236.25,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -120.01,
+   "lng": 236.36,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 91.23,
+   "lng": 237.78,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 403.12,
+   "lng": 239.41,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 349.17,
+   "lng": 239.75,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 336.05,
+   "lng": 243.2,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -126.75,
+   "lng": 248.43,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 178.42,
+   "lng": 251.21,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 407.91,
+   "lng": 257.09,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 46.1,
+   "lng": 257.14,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 46.01,
+   "lng": 259.49,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -22.34,
+   "lng": 260.36,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 8.12,
+   "lng": 260.55,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 2.83,
+   "lng": 264.75,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -14.52,
+   "lng": 264.86,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -108.2,
+   "lng": 268.45,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -92.9,
+   "lng": 268.45,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 412.93,
+   "lng": 276.35,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 462.95,
+   "lng": 294.41,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -183.24,
+   "lng": 299.28,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 408.95,
+   "lng": 302.12,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 18.31,
+   "lng": 303.93,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 33.14,
+   "lng": 304.17,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -170.7,
+   "lng": 304.63,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 117.63,
+   "lng": 306.63,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 346.52,
+   "lng": 310.86,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 119.49,
+   "lng": 316.8,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 119.48,
+   "lng": 319.12,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 137.88,
+   "lng": 327.55,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -174.13,
+   "lng": 329.77,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 139.19,
+   "lng": 334.9,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 161.12,
+   "lng": 335.97,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -170.7,
+   "lng": 336.54,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 32.61,
+   "lng": 336.72,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -179.09,
+   "lng": 339.54,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 78.12,
+   "lng": 341.4,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 139.21,
+   "lng": 344.34,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 13.49,
+   "lng": 349.23,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -2.89,
+   "lng": 356.49,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -139.06,
+   "lng": 379.13,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -138.45,
+   "lng": 381.37,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 380.48,
+   "lng": 406.03,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 178.69,
+   "lng": 409.66,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 114.47,
+   "lng": 412.61,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 105.77,
+   "lng": 412.66,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -33.38,
+   "lng": 415.03,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 44.27,
+   "lng": 415.03,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 13.65,
+   "lng": 429.2,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -14.13,
+   "lng": 430.05,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 432.82,
+   "lng": 432.61,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 130,
+   "lng": 439.92,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 481.22,
+   "lng": 440.77,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 95.41,
+   "lng": 445.23,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -151.71,
+   "lng": 456.36,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -151.61,
+   "lng": 458.68,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -33.38,
+   "lng": 462.91,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 44.28,
+   "lng": 462.91,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -90.11,
+   "lng": 503.58,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 130.9,
+   "lng": 503.82,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -109.44,
+   "lng": 506.13,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 169.94,
+   "lng": 510.71,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 129.69,
+   "lng": 514.87,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 276.44,
+   "lng": 519.18,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 274.2,
+   "lng": 519.78,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 139.46,
+   "lng": 519.82,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 132.69,
+   "lng": 523.26,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 164.6,
+   "lng": 523.26,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -146.9,
+   "lng": 535.25,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -131.74,
+   "lng": 535.25,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 62.84,
+   "lng": 538.28,
+   "sub": "trash",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -1.14,
+   "lng": -467.68,
+   "sub": "weapons",
+   "b": "Strip Club",
+   "found": []
+  },
+  {
+   "lat": 104.55,
+   "lng": -422.02,
+   "sub": "weapons",
+   "b": "Jewelry Store: West",
+   "found": []
+  },
+  {
+   "lat": 100.94,
+   "lng": -411.58,
+   "sub": "weapons",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 79.77,
+   "lng": -399.69,
+   "sub": "weapons",
+   "b": "Convenience Store · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 510.78,
+   "lng": -371.21,
+   "sub": "weapons",
+   "b": "Aristocrat's Mansion",
+   "found": []
+  },
+  {
+   "lat": 499.94,
+   "lng": -365.95,
+   "sub": "weapons",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -241.25,
+   "lng": -340.06,
+   "sub": "weapons",
+   "b": "Ocean Breeze Café",
+   "found": []
+  },
+  {
+   "lat": 487.43,
+   "lng": -322.33,
+   "sub": "weapons",
+   "b": "Cottage No. 5",
+   "found": []
+  },
+  {
+   "lat": 31.57,
+   "lng": -321.8,
+   "sub": "weapons",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 23.74,
+   "lng": -321.16,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.76,
+   "lng": -320.84,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 32.7,
+   "lng": -320.74,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 42.28,
+   "lng": -320.17,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -319.01,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -319.01,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 32.67,
+   "lng": -318.87,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -317.76,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -317.76,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 42.28,
+   "lng": -316.59,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -316.54,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -316.54,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 543.41,
+   "lng": -315.77,
+   "sub": "weapons",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -315.43,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -315.43,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 548.65,
+   "lng": -315.03,
+   "sub": "weapons",
+   "b": "Luxury Cottage",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -314.2,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 23.52,
+   "lng": -314.2,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 32.7,
+   "lng": -314.12,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 42.27,
+   "lng": -312.98,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 32.7,
+   "lng": -312.34,
+   "sub": "weapons",
+   "b": "Gun Shop: West",
+   "found": []
+  },
+  {
+   "lat": 79.38,
+   "lng": -307.7,
+   "sub": "weapons",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": 77.12,
+   "lng": -300.06,
+   "sub": "weapons",
+   "b": "Equipment Store: West",
+   "found": []
+  },
+  {
+   "lat": -16.98,
+   "lng": -287.68,
+   "sub": "weapons",
+   "b": "Seasons Hotel",
+   "found": []
+  },
+  {
+   "lat": 486.4,
+   "lng": -272.93,
+   "sub": "weapons",
+   "b": "Cottage No. 4",
+   "found": []
+  },
+  {
+   "lat": 44.11,
+   "lng": -262.51,
+   "sub": "weapons",
+   "b": "Pharmacy · Sunny Beach",
+   "found": []
+  },
+  {
+   "lat": 536.14,
+   "lng": -244.7,
+   "sub": "weapons",
+   "b": "Cottage No. 3",
+   "found": []
+  },
+  {
+   "lat": 4.33,
+   "lng": -74.08,
+   "sub": "weapons",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": 21.41,
+   "lng": -59.3,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 22.74,
+   "lng": -59.3,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.12,
+   "lng": -59.3,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -58.35,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -58.35,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -57.35,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -57.35,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.33,
+   "lng": -55.97,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -54.57,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -54.57,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 16.9,
+   "lng": -54.24,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 18,
+   "lng": -53.94,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 16.78,
+   "lng": -53.8,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -53.37,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.79,
+   "lng": -53.37,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 23.72,
+   "lng": -53.28,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.35,
+   "lng": -53.22,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 23.45,
+   "lng": -53.14,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 23.31,
+   "lng": -53.08,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 22.46,
+   "lng": -53.02,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 22.93,
+   "lng": -52.96,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 23.36,
+   "lng": -52.93,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 23.66,
+   "lng": -52.93,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.09,
+   "lng": -52.92,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 21.4,
+   "lng": -52.58,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 22.71,
+   "lng": -52.58,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 24.12,
+   "lng": -52.58,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 19.5,
+   "lng": -50.89,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": 11.08,
+   "lng": -50.88,
+   "sub": "weapons",
+   "b": "Police Station",
+   "found": []
+  },
+  {
+   "lat": -135.33,
+   "lng": -10.76,
+   "sub": "weapons",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": -136.44,
+   "lng": -10.36,
+   "sub": "weapons",
+   "b": "Art Gallery",
+   "found": []
+  },
+  {
+   "lat": 257.24,
+   "lng": 204.74,
+   "sub": "weapons",
+   "b": "Electronics Store · Downtown",
+   "found": []
+  },
+  {
+   "lat": 135.65,
+   "lng": 229.54,
+   "sub": "weapons",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 97.51,
+   "lng": 241.78,
+   "sub": "weapons",
+   "b": "Gas Station",
+   "found": []
+  },
+  {
+   "lat": 39.88,
+   "lng": 254.49,
+   "sub": "weapons",
+   "b": "Rusty Burgers Café",
+   "found": []
+  },
+  {
+   "lat": -115.27,
+   "lng": 315.75,
+   "sub": "weapons",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": -119.07,
+   "lng": 316.75,
+   "sub": "weapons",
+   "b": "Equipment Store: East",
+   "found": []
+  },
+  {
+   "lat": 99.1,
+   "lng": 354.44,
+   "sub": "weapons",
+   "b": "Pharmacy · Downtown",
+   "found": []
+  },
+  {
+   "lat": 34.48,
+   "lng": 358.78,
+   "sub": "weapons",
+   "b": "Jewelry Store: East",
+   "found": []
+  },
+  {
+   "lat": 24.55,
+   "lng": 363.62,
+   "sub": "weapons",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -115.41,
+   "lng": 429.63,
+   "sub": "weapons",
+   "b": "",
+   "found": []
+  },
+  {
+   "lat": -123.24,
+   "lng": 430.26,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.22,
+   "lng": 430.58,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -114.28,
+   "lng": 430.68,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -104.7,
+   "lng": 431.25,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 432.41,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 432.41,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -114.31,
+   "lng": 432.55,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 433.66,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 433.66,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -104.7,
+   "lng": 434.83,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 434.89,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 434.89,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 435.99,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 435.99,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 437.22,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -123.46,
+   "lng": 437.22,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -114.28,
+   "lng": 437.3,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -104.71,
+   "lng": 438.44,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": -114.28,
+   "lng": 439.08,
+   "sub": "weapons",
+   "b": "Gun Shop: East",
+   "found": []
+  },
+  {
+   "lat": 106.64,
+   "lng": 450.31,
+   "sub": "weapons",
+   "b": "Convenience Store · Downtown · Center",
+   "found": []
+  },
+  {
+   "lat": 274.02,
+   "lng": 518.07,
+   "sub": "weapons",
+   "b": "Convenience Store · Downtown · North",
+   "found": []
+  }
+ ],
+ "types": {
+  "weapons": [
+   "grenade-launcher-shell",
+   "lm-249-mk2",
+   "sr-reaper-mk1",
+   "sr-reaper-mk2",
+   "sr-reaper-mk3",
+   "ap-scalar-mk1",
+   "ap-scalar-mk2",
+   "ap-scalar-mk3",
+   "tag-12k-mk1",
+   "tag-12k-mk2",
+   "tag-12k-mk3",
+   "drm-14-mk1",
+   "drm-14-mk2",
+   "drm-14-mk3",
+   "vulture-50-mk1",
+   "vulture-50-mk2",
+   "gas-grenade",
+   "rc-5-56-mk1",
+   "rc-5-56-mk2",
+   "rc-5-56-mk3",
+   "pdw90-mk1",
+   "pdw90-mk2",
+   "pdw90-mk3",
+   "jp-7-mk1",
+   "jp-7-mk2",
+   "jp-7-mk3",
+   "ordr-12-mk1",
+   "ordr-12-mk2",
+   "ordr-12-mk3",
+   "star-h-mk1",
+   "star-h-mk2",
+   "star-h-mk3",
+   "lbr-44-mk1",
+   "lbr-44-mk2",
+   "frag-grenade",
+   "kl-545-mk1",
+   "kl-545-mk2",
+   "kl-545-mk3",
+   "smoke-grenade",
+   "flash-grenade",
+   "cb45-mk1",
+   "cb45-mk2",
+   "cb45-mk3",
+   "harris-500-mk1",
+   "harris-500-mk2",
+   "harris-500-mk3",
+   "mc-10-mk1",
+   "mc-10-mk2",
+   "mc-10-mk3",
+   "dp-9-mk1",
+   "dp-9-mk2",
+   "assault-rifle-ammo",
+   "pistol-ammo",
+   "shotgun-ammo",
+   "smg-ammo"
+  ],
+  "medicine": [
+   "microscope",
+   "dental-loupes",
+   "cosmetic-ampule",
+   "blood-pressure-monitor",
+   "glucometer",
+   "vial-with-liquid",
+   "medicinal-ampule",
+   "injector-2",
+   "injector-1",
+   "painkillers-2",
+   "vial-with-illegal-drug",
+   "vial-with-supplements",
+   "thermometer",
+   "vial-with-rare-medicine",
+   "ophthalmoscope",
+   "afak",
+   "painkillers-1",
+   "vial-with-vaccine",
+   "medications"
+  ],
+  "electronics": [
+   "msr-pro-laptop",
+   "action-camera-3-full",
+   "action-camera-2-full",
+   "action-camera-1-full",
+   "beat-head-headphones",
+   "pd-station-laptop",
+   "x-station-vr-console",
+   "tuver-phone",
+   "g-cube-console",
+   "rg-7700-graphics-card",
+   "ds-max-headphones",
+   "sus-vilo-laptop",
+   "hubrid-laptop",
+   "omega-headphones",
+   "ztx-console",
+   "action-camera-3",
+   "p-verse-smartphone",
+   "action-camera-2",
+   "flip-ring-smartphone",
+   "circum-360-camera",
+   "action-camera-1",
+   "hd-x900-graphics-card",
+   "key-ten-do-console",
+   "air-p-laptop",
+   "utab-laptop",
+   "ms-mic-headphones",
+   "x-station-console",
+   "airheads-headphones",
+   "ise-s770-camera",
+   "d-max-smartphone",
+   "eos-900-camera",
+   "g-flow-smartphone",
+   "electronics"
+  ],
+  "jewellery": [
+   "big-egg-53",
+   "wish-ring",
+   "diamond-in-case",
+   "gold-bar",
+   "pride-ring",
+   "amina-earrings",
+   "polex-watch",
+   "penarai-necklace",
+   "topaz-in-case",
+   "ruby-in-case",
+   "amethyst-in-case",
+   "emerald-in-case",
+   "chipardi-earrings",
+   "mekassi-earrings",
+   "nurdan-watch",
+   "penarai-watch",
+   "refier-necklace",
+   "maffi-ring",
+   "guddi-ring",
+   "maffi-necklace",
+   "alon-gia-necklace",
+   "maffi-earrings",
+   "sugi-ring",
+   "sugi-earrings",
+   "pardin-watch",
+   "pegiuet-watch",
+   "amina-ring",
+   "guddi-necklace",
+   "chipardi-necklace",
+   "consteran-watch",
+   "guddi-earrings",
+   "alon-gia-ring",
+   "costume-jewelry"
+  ],
+  "alcohol": [
+   "king-s-reserve-bottle",
+   "golden-jaguar-bottle",
+   "amber-shift-bottle",
+   "velvet-dynasty-bottle",
+   "krystal-authority-bottle",
+   "old-huba-cigars",
+   "rosefield-bottle",
+   "eclipse-bottle",
+   "old-pocket-bottle",
+   "krystal-light-bottle",
+   "severka-bottle",
+   "diamond-breeze-bottle",
+   "omega-bottle",
+   "fine-wine-bottle",
+   "black-pirate-bottle",
+   "happy-forester-bottle",
+   "keke-cigarettes",
+   "lucky-shot-cigarettes",
+   "alcohol"
+  ],
+  "art": [
+   "golden-disc",
+   "harley-wanger-card",
+   "shade-collectible-knife",
+   "platinum-disc",
+   "collectitoy-x-ta",
+   "opaline-magazine",
+   "mask-comic-book",
+   "nightfall-collectible-knife",
+   "stone-maiden-statue",
+   "eason-mckinley-card",
+   "jokers-choice-deck",
+   "painting-3",
+   "kairo-comic-book",
+   "monolith-magazine",
+   "cyber-collectible-knife",
+   "digital-soul-comic-book",
+   "streamline-collectible-knife",
+   "collectitoy-3-figure",
+   "velvet-riot-magazine",
+   "golden-cat-statue",
+   "deity-statue",
+   "collectitoy-4-figure",
+   "bradley-sanderson-card",
+   "bad-habit-deck",
+   "trent-carver-card",
+   "mystic-card-chronicles-deck",
+   "painting-2",
+   "aeron-collectible-knife",
+   "imperial-collectible-knife",
+   "tadashi-comic-book",
+   "versia-magazine",
+   "aurora-mode-magazine",
+   "collectitoy-1-figure",
+   "collectitoy-2-figure",
+   "painting-picture-tube-1",
+   "helgrim-comic-book",
+   "wooden-totem",
+   "copper-pitcher",
+   "wooden-figure",
+   "aces-dominion-deck",
+   "maxwell-rivers-card",
+   "damon-strickland-card",
+   "poker-powerplay-deck",
+   "painting-picture-fake-1",
+   "cheap-antiques",
+   "fragile-figurine"
+  ],
+  "cash_register": [
+   "cash"
+  ],
+  "drugs": [
+   "candy",
+   "harvest-package-3",
+   "harvest-package-2",
+   "powder",
+   "crystalline-powder-3",
+   "harvest-package-1",
+   "chewing-gum",
+   "crystalline-powder-2",
+   "crystalline-powder-1",
+   "vitamin-e",
+   "sugar",
+   "loose-leaves",
+   "brick"
+  ],
+  "gear": [
+   "portable-ew-system",
+   "k9-body-armor",
+   "tactical-gun-cleaning-kit",
+   "high-precision-stove",
+   "collectible-multitool",
+   "modern-tactical-binoculars",
+   "synthetic-gun-grease",
+   "drone-controller",
+   "tactical-carabiner",
+   "refined-gunpowder-kit",
+   "chronograph",
+   "field-stove",
+   "reinforced-carabiner",
+   "powerful-flashlight",
+   "ballistics-computer",
+   "standard-gunpowder-kit",
+   "professional-gun-grease",
+   "ballistic-chronograph",
+   "tactical-binoculars",
+   "thermal-imager",
+   "professional-gun-cleaning-kit",
+   "premium-multitool",
+   "field-ration",
+   "tactical-multitool",
+   "tactical-sensor",
+   "binoculars",
+   "laser-rangefinder",
+   "gyroscope",
+   "modern-compass",
+   "steel-carabiner",
+   "gun-cleaning-kit",
+   "gun-grease",
+   "camping-stove",
+   "basic-gunpowder-kit",
+   "carabiner-set",
+   "weapon-parts"
+  ],
+  "car_parts": [
+   "plush-car-charm",
+   "premium-car-compressor",
+   "premium-car-stereo",
+   "premium-dashcam",
+   "pit-bull-bobblehead",
+   "royal-motors-emblem",
+   "steering-wheel",
+   "car-compressor",
+   "jack",
+   "car-stereo",
+   "dashcam",
+   "car-perfume",
+   "racer-keychain",
+   "cheap-car-stereo",
+   "car-headlight",
+   "affordable-dashcam",
+   "spark-plugs",
+   "dw-04",
+   "air-freshener",
+   "hanging-dice",
+   "car-parts"
+  ]
+ },
+ "zones": [
+  {
+   "text": "Downtown",
+   "lat": 86,
+   "lng": 365
+  },
+  {
+   "text": "Loraine Hills",
+   "lat": 514,
+   "lng": -301
+  },
+  {
+   "text": "Palmside",
+   "lat": -47.8,
+   "lng": -18.5
+  },
+  {
+   "text": "Sunny Beach",
+   "lat": 150,
+   "lng": -367
+  }
+ ]
+}
