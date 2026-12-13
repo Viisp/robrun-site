@@ -205,7 +205,7 @@ def page_guide(i, g):
       </aside>
       <article class="guide-article span-8 start-5">
 {sections}
-        <p class="guide-source">Réponses tirées de la FAQ communautaire de <a class="link" href="https://robrun.info/fr/faq/">robrun.info</a>, réécrites et vérifiées en jeu. Le jeu est en accès anticipé&nbsp;: les chiffres peuvent changer à chaque mise à jour.</p>
+        <p class="guide-source">Le jeu est en accès anticipé&nbsp;: les chiffres peuvent changer à chaque mise à jour.</p>
         <nav class="pager" aria-label="Autres guides">
           <a href="{prev_g["slug"]}.html"><span>Guide précédent</span>{html.escape(prev_g["titre"])}</a>
           <a href="{next_g["slug"]}.html"><span>Guide suivant</span>{html.escape(next_g["titre"])}</a>
