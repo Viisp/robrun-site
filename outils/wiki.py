@@ -437,3 +437,50 @@ def generer(racine, TETE, nav, liens_pied, finaliser):
     (RACINE / "livraisons").mkdir(exist_ok=True)
     (RACINE / "livraisons/index.html").write_text(finaliser(page_livraisons(livr, objets, TETE, nav, liens_pied), "../"), encoding="utf-8")
     return len(objets)
+
+
+# ---------- liens des guides vers le wiki ----------
+LIENS_GUIDES = {
+    "mini-foret": "mini-drill", "mini-forets": "mini-drill", "passe-partout": "master-key", "crochet": "lockpick",
+    "coupe-verre": "glass-cutter", "foret": "drill", "tablette de codes": "code-tablet-1", "tablettes de codes": "code-tablet-1",
+    "outil de piratage usb": "usb-hacking-tool-1", "outils de piratage usb": "usb-hacking-tool-1",
+    "caméra d'action": "action-camera-1", "décodeur": "decoder-1", "décodeurs": "decoder-1",
+    "insigne de sergent": "sergeants-badge", "insignes de sergent": "sergeants-badge", "insigne de lieutenant": "lieutenants-badge",
+    "radio de police": "police-radio-police-radio-1", "preuves": "evidence", "clés de coffres bancaires": "deposit-box-keys-1",
+    "fusible électronique": "electronic-fuse-1", "fiche de cargaison": "cargo-sheet-1", "droit d'expulsion": "eviction-right",
+    "lampe uv": "uv-lamp", "table de culture": "grow-table", "établi de cargaison": "cargo-workbench",
+    "dp-9 mk1": "dp-9-mk1", "cb45 mk1": "cb45-mk1", "kl-545 mk1": "kl-545-mk1", "vulture 50 mk1": "vulture-50-mk1",
+}
+
+
+def lier_guide(s, racine, prefixe="../"):
+    """Premier passage de chaque nom d'objet dans l'article : lien vers sa fiche (texte seul, hors titres et liens)."""
+    existants = {p.stem for p in (racine / "wiki").glob("*.html")}
+    noms = sorted((n for n, sl in LIENS_GUIDES.items() if sl in existants), key=len, reverse=True)
+    if not noms:
+        return s
+    motif = re.compile(r"(?<![\w-])(" + "|".join(re.escape(n) for n in noms) + r")(?![\w-])", re.I)
+    a, b = s.find('<article class="guide-article'), s.find("</article>")
+    if a < 0 or b < 0:
+        return s
+    faits, sortie, bloque = set(), [], 0
+    for morceau in re.split(r"(<[^>]+>)", s[a:b]):
+        if morceau.startswith("<"):
+            t = morceau.lower()
+            if re.match(r"<(a|h1|h2|h3|nav)[\s>]", t):
+                bloque += 1
+            elif re.match(r"</(a|h1|h2|h3|nav)>", t):
+                bloque = max(0, bloque - 1)
+            sortie.append(morceau)
+            continue
+        if bloque:
+            sortie.append(morceau)
+            continue
+        def rempl(m):
+            sl = LIENS_GUIDES[m.group(1).lower()]
+            if sl in faits:
+                return m.group(1)
+            faits.add(sl)
+            return f'<a class="wlink" href="{prefixe}wiki/{sl}.html">{m.group(1)}</a>'
+        sortie.append(motif.sub(rempl, morceau))
+    return s[:a] + "".join(sortie) + s[b:]

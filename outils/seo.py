@@ -1,0 +1,66 @@
+"""Passe finale pour les moteurs de recherche : adresse canonique, image de partage absolue,
+fil d'Ariane en données structurées, sitemap.xml et robots.txt."""
+import datetime
+import html
+import json
+import re
+
+BASE = "https://robrun-exe.fr/"
+
+
+def url_de(racine, f):
+    rel = f.relative_to(racine).as_posix()
+    if rel == "index.html":
+        return BASE
+    if rel.endswith("/index.html"):
+        return BASE + rel[: -len("index.html")]
+    return BASE + rel
+
+
+def ariane(s, url):
+    m = re.search(r'<p class="crumb[^"]*">(.*?)</p>', s, re.S)
+    if not m:
+        return ""
+    items, pos = [], 1
+    for lien in re.finditer(r'<a href="([^"]+)">([^<]+)</a>|/\s*([^/<]+?)\s*(?=/|$)', m.group(1)):
+        nom = (lien.group(2) or lien.group(3) or "").strip()
+        if not nom:
+            continue
+        cible = url if lien.group(3) else re.sub(r"[^/]+/\.\./", "", url.rsplit("/", 1)[0] + "/" + lien.group(1)).replace("/./", "/")
+        cible = re.sub(r"index\.html$", "", cible)
+        items.append({"@type": "ListItem", "position": pos, "name": html.unescape(nom), "item": cible})
+        pos += 1
+    if len(items) < 2:
+        return ""
+    return json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)
+
+
+def passer(racine):
+    pages = [racine / "index.html", racine / "404.html"] + sorted(racine.glob("guides/*.html")) + sorted(racine.glob("wiki/*.html")) \
+        + [racine / "patch-notes/index.html", racine / "livraisons/index.html"]
+    aujourdhui = datetime.date.today().isoformat()
+    plan = []
+    for f in pages:
+        if not f.exists():
+            continue
+        s = f.read_text(encoding="utf-8")
+        url = url_de(racine, f)
+        s = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|\n<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
+        tete = f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
+        if f.name == "index.html" and f.parent == racine:
+            tete += '\n<script type="application/ld+json" data-seo>' + json.dumps({
+                "@context": "https://schema.org", "@type": "WebSite", "name": "RobRun.exe", "url": BASE, "inLanguage": "fr",
+                "description": "Le guide Rob Run en français : guides, objets, livraisons et patch notes."}, ensure_ascii=False) + "</script>"
+        else:
+            ld = ariane(s, url)
+            if ld:
+                tete += f'\n<script type="application/ld+json" data-seo>{ld}</script>'
+        s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + tete, 1)
+        s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?:\.\./)?(?!https?:)([^"]+)"', lambda m: m.group(1) + BASE + m.group(2) + '"', s)
+        f.write_text(s, encoding="utf-8")
+        if f.name != "404.html":
+            plan.append(f"  <url><loc>{url}</loc></url>")
+    (racine / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                        + "\n".join(plan) + "\n</urlset>\n", encoding="utf-8")
+    (racine / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
+    return len(plan)

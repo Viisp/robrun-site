@@ -324,7 +324,8 @@ def finaliser(s, prefixe, slug=None):
 def main():
     (RACINE / "guides").mkdir(exist_ok=True)
     for i, g in enumerate(GUIDES):
-        (RACINE / "guides" / f'{g["slug"]}.html').write_text(finaliser(page_guide(i, g), "../", g["slug"]), encoding="utf-8")
+        import wiki as _w
+        (RACINE / "guides" / f'{g["slug"]}.html').write_text(finaliser(_w.lier_guide(page_guide(i, g), RACINE), "../", g["slug"]), encoding="utf-8")
     liste = notes()
     (RACINE / "patch-notes").mkdir(exist_ok=True)
     (RACINE / "patch-notes/index.html").write_text(finaliser(page_notes(liste), "../", None).replace('<a class="nav__link" href="../patch-notes/"', '<a class="nav__link" aria-current="page" href="../patch-notes/"'), encoding="utf-8")
@@ -341,7 +342,39 @@ def main():
     if liste:
         s = re.sub(r"<!--MAJ-->.*?<!--/MAJ-->", lambda _: f'<!--MAJ--><a class="link" href="patch-notes/">{date_fr(liste[0]["date"])}</a><!--/MAJ-->', s, flags=re.S)
     idx.write_text(finaliser(s, ""), encoding="utf-8")
+    page_404()
+    import seo
+    print(seo.passer(RACINE), "pages dans le sitemap")
     print(f"{len(GUIDES)} guides, index mis à jour")
+
+
+def page_404():
+    """Servie par GitHub Pages à n'importe quelle profondeur : chemins absolus."""
+    corps = f'''{nav("/")}
+
+<main id="top">
+  <div class="wrap notfound">
+    <p class="t-label">Erreur 404</p>
+    <h1>Cette page s'est fait braquer</h1>
+    <p class="t-lead">Elle n'existe pas ou plus. Reprends depuis l'accueil ou cherche un objet.</p>
+    <div class="acts"><a class="btn btn--primary" href="/"><span>Retour à l'accueil</span></a><a class="btn btn--secondary" href="/wiki/"><span>Tous les objets</span></a></div>
+  </div>
+</main>
+
+<footer class="footer footer--dark" id="contact">
+  <div class="wrap">
+{liens_pied("/")}
+  </div>
+</footer>
+<script type="module" src="/assets/system.js"></script>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>
+'''
+    t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre="Page introuvable", desc="Cette page n'existe pas.", img="s-carte")
+    t = t.replace('href="../', 'href="/').replace('content="../', 'content="/').replace('<meta name="description"', '<meta name="robots" content="noindex">' + chr(10) + '<meta name="description"')
+    (RACINE / "404.html").write_text(t + corps, encoding="utf-8")
 
 
 if __name__ == "__main__":
