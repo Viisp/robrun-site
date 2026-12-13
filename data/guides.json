@@ -239,7 +239,15 @@
    },
    {
     "q": "Les ordinateurs",
-    "r": "Ils sont dans des pièces verrouillées. Les pirater remplit un outil de piratage USB, à revendre ou à échanger contre un foret."
+    "r": "Ils sont dans des pièces verrouillées. Chacun remplit ton outil de piratage USB de 1 ou 2 points, et il est plein à 5. Garde deux USB pleins : c'est ce que demande le troc contre le foret de la banque."
+   },
+   {
+    "q": "Les outils à charger",
+    "r": "Ils se remplissent au fil de tes actions et servent surtout au troc. <strong>Clé de coffre</strong> : ouvre les coffres de la banque. <strong>Outil de piratage USB</strong> : les ordinateurs. <strong>Tablette de code</strong> : ouvre des coffres, et plusieurs tablettes pleines s'échangent contre le coupe-verre de la vitrine de la galerie (le nombre a augmenté le 4 novembre, vérifie au troc). <strong>Caméra d'action</strong> : se remplit en commettant des crimes, pour les gros échanges comme le foret. <strong>Fiche de cargaison</strong> : pour livrer le contrebandier. <strong>Flacons de labo</strong> : pour produire au laboratoire."
+   },
+   {
+    "q": "Les outils d'effraction",
+    "r": "Prix indicatifs. <strong>Crochet</strong> (environ 40 $) : portes, conteneurs et coffres de voiture, sans alarme. <strong>Mini-perceuse</strong> (environ 7 200 $) : force vite les coffres, et les coffres percés donnent des décodeurs pour les raids de bases hors ligne. <strong>Passe-partout</strong> (environ 22 000 $) : ouvre les rangements protégés des autres joueurs. <strong>Radio de police</strong> (environ 1 000 $) : montre les patrouilles proches sur la carte."
    },
    {
     "q": "Ouvrir une cargaison",
