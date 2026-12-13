@@ -235,7 +235,7 @@
    },
    {
     "q": "La banque",
-    "r": "Le coffre ne s'ouvre qu'au foret, et toute la ville est prévenue. Une carte d'accès ouvre la réserve d'or. Le foret et la carte de la salle de l'or s'obtiennent par troc : voir le guide Clés et coffres."
+    "r": "Le coffre ne s'ouvre qu'au foret, et toute la ville est prévenue. Une carte d'accès ouvre la réserve d'or. Le foret et la carte de la chambre forte à or s'obtiennent par troc chez Lenny : voir le guide Clés et coffres."
    },
    {
     "q": "Les ordinateurs",
@@ -243,7 +243,7 @@
    },
    {
     "q": "Les outils à charger",
-    "r": "Ils se remplissent au fil de tes actions et servent surtout au troc. <strong>Clé de coffre</strong> : ouvre les coffres de la banque. <strong>Outil de piratage USB</strong> : les ordinateurs. <strong>Tablette de code</strong> : ouvre des coffres, et plusieurs tablettes pleines s'échangent contre le coupe-verre de la vitrine de la galerie (le nombre a augmenté le 4 novembre, vérifie au troc). <strong>Caméra d'action</strong> : se remplit en commettant des crimes, pour les gros échanges comme le foret. <strong>Fiche de cargaison</strong> : pour livrer le contrebandier. <strong>Flacons de labo</strong> : pour produire au laboratoire."
+    "r": "Ils se remplissent au fil de tes actions et servent surtout au troc. <strong>Clé de coffre</strong> : ouvre les coffres de la banque. <strong>Outil de piratage USB</strong> : les ordinateurs. <strong>Tablette de codes</strong> : se revend environ 75 000 $, ou 3 tablettes s'échangent chez Lenny contre le coupe-verre qui sert à voler l'œuvre exposée de la galerie d'art. <strong>Caméra d'action</strong> : se remplit en commettant des crimes, pour les gros échanges comme le foret. <strong>Fiche de cargaison</strong> : pour livrer le contrebandier. <strong>Flacons de labo</strong> : pour produire au laboratoire."
    },
    {
     "q": "Les outils d'effraction",
@@ -327,15 +327,15 @@
    },
    {
     "q": "Les 4 cartes d'accès",
-    "r": "Toutes légendaires, trouvées au hasard. <strong>Grand Hôtel</strong> (Sunny Beach) : l'entrepôt secret, pas la voiture exposée. <strong>Commissariat</strong> : une pièce fermée, repère la bonne porte sur la carte. <strong>Cottage n° 3</strong> (Loraine Hills) : le sous-sol, plein de drogue. <strong>Galerie d'art</strong> : la salle forte du rez-de-chaussée. Chacune cache deux coffres lourds. La pièce exposée de la galerie, elle, demande un coupe-verre."
+    "r": "Toutes légendaires, trouvées au hasard. <strong>Grand Hôtel</strong> (Sunny Beach) : l'entrepôt secret, pas la voiture exposée. <strong>Commissariat</strong> : une pièce fermée, repère la bonne porte sur la carte. <strong>Cottage n° 3</strong> (Loraine Hills) : le sous-sol, plein de drogue. <strong>Galerie d'art</strong> : la salle forte du rez-de-chaussée. Chacune cache deux coffres lourds. L'œuvre exposée de la galerie, elle, demande un coupe-verre : 3 tablettes de codes au troc chez Lenny."
    },
    {
     "q": "L'armurerie du commissariat",
-    "r": "Elle est au sous-sol du commissariat et demande la carte d'identité de l'armurerie, échangée contre 20 preuves à la porte suspecte. Les preuves s'empilent par 10 et valent 4 000 à 6 000 $ pièce au receleur. Ouvrir l'armurerie prévient toute la ville."
+    "r": "Elle est au sous-sol du commissariat et demande une carte d'identité, échangée contre 20 preuves à la porte suspecte du motel de Lenny. Les preuves s'empilent par 10 et valent 4 000 à 6 000 $ pièce au receleur. Ouvrir l'armurerie prévient toute la ville."
    },
    {
     "q": "Préparer la banque",
-    "r": "1. Le coffre extérieur demande le grand foret : troc à la porte suspecte contre 2 outils USB pleins, une caméra d'action épique pleine et 50 000 $. Il est lent, bruyant, et toute la ville est prévenue. 2. La salle de l'or demande sa carte d'identité, échangée contre un jeu de clés de coffres de dépôt complet. 3. Ce jeu se débloque dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûte 100 000 $ vide. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages."
+    "r": "1. La chambre forte demande le foret : troc à la porte suspecte du motel de Lenny contre une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. Il vaut environ 32 800 $. Il est lent, bruyant, et toute la ville est prévenue. 2. La chambre forte à or demande une carte d'identité, échangée à la même porte contre des clés de coffres bancaires pleines (environ 20 000 $ à la revente). 3. Ces clés se débloquent dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûtent 100 000 $ vides. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages."
    },
    {
     "q": "Crochet et passe-partout",
