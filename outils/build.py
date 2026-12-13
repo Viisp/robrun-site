@@ -102,6 +102,7 @@ def nav(p):
             <div class="menu-col span-3">
               <p class="t-label">Pratique</p>
               <a href="{p}carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
+              <a href="{p}batiments/">Bâtiments à braquer<span>Butin, clés, sécurité</span></a>
               <a href="{p}revente/">Calculateur de revente<span>Avec ta notoriété</span></a>
               <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
             </div>
@@ -339,6 +340,8 @@ def finaliser(s, prefixe, slug=None):
     s = re.sub(r"<img [^>]*>", img, s)
     if slug:
         s = s.replace(f'<a href="{prefixe}guides/{slug}.html"', f'<a aria-current="page" href="{prefixe}guides/{slug}.html"')
+    if 'gc.zgo.at/count.js' not in s:
+        s = s.replace('</body>', '<script data-goatcounter="https://viisp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>\n</body>', 1)
     if f'src="{prefixe}assets/site.js' not in s:
         s = s.replace("</body>", f'<script src="{prefixe}assets/site.js" defer></script>' + "\n</body>", 1)
     return s
@@ -356,6 +359,8 @@ def main():
     nb = wiki.generer(RACINE, TETE, nav, liens_pied, finaliser)
     import jeu
     jeu.generer(RACINE, TETE, nav, liens_pied, finaliser)
+    import batiments
+    print(len(batiments.generer(RACINE, TETE, nav, liens_pied, finaliser)), "bâtiments")
     import revente
     print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")
     import carte

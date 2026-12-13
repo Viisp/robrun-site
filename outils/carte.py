@@ -19,7 +19,7 @@ GROUPES = [
         ("buildings", "Bâtiments"), ("conquest", "Conquêtes de clan"), ("event_cargo", "Cargaisons d'événement")]),
 ]
 ACTIFS = {"buildings", "weapons", "jewellery", "safe", "bank_vault", "atm", "buyer"}
-SANS_NOM = {"Cottage": "Villa", "Noble's Mansion": "Manoir du noble"}
+SANS_NOM = {"Cottage": "Villa", "Noble's Mansion": "Manoir du noble", "Elite Cottage": "Villa d'élite"}
 
 
 def _nom(n):
@@ -47,7 +47,7 @@ def donnees(racine):
     for bid in bat_ids:
         b = d["buildings"][bid]
         B.append({
-            "n": _nom(b["name"]), "t": b.get("total", 0),
+            "n": _nom(b["name"]), "t": b.get("total", 0), "s": __import__("batiments").slug(_nom(b["name"])),
             "cam": b.get("security", {}).get("cameras", 0), "al": b.get("security", {}).get("alarms", 0),
             "k": [obj(g["slug"], g["name"]) for g in b.get("gear", [])],
             "f": [obj(i["slug"], i["name"]) for i in b.get("found", [])][:16],

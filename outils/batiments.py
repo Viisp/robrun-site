@@ -1,0 +1,162 @@
+"""Une page par bâtiment à braquer (données MetaForge) et l'index /batiments/."""
+import html
+import json
+import re
+import unicodedata
+
+import wiki
+
+LIGNES = {"Cashbox": "Caisse", "Alcohol Bottles": "Bouteilles d'alcool", "Cash Pile": "Tas de billets",
+          "Substances": "Substances", "Munition": "Munitions", "Spare Parts Rack": "Étagère de pièces",
+          "Grenades": "Grenades", "Powder": "Poudre", "Jewelry": "Bijoux", "Painting": "Tableau",
+          "Figurines": "Figurines", "Electronics Display": "Présentoir d'électronique",
+          "Medicine Cabinet": "Armoire à pharmacie", "Gold Pile": "Tas d'or", "Cash": "Billets",
+          "Fragile Figurine": "Figurine fragile"}
+SPOTS = {"weapons": "Caisses d'armes", "jewellery": "Bijoux", "art": "Œuvres d'art", "electronics": "Électronique",
+         "alcohol": "Alcool", "medicine": "Médicaments", "drugs": "Drogue", "gear": "Équipement",
+         "car_parts": "Pièces auto", "cash_register": "Caisses enregistreuses", "safe": "Coffres-forts",
+         "bank_vault": "Coffres de banque", "deposit_box": "Coffres de dépôt", "container": "Conteneurs"}
+
+
+def nom_fr(n):
+    import carte
+    return carte._nom(n)
+
+
+def slug(s):
+    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
+
+
+def duree(s):
+    if not s:
+        return "—"
+    m, s = divmod(int(s), 60)
+    return f"{m} min {s:02d} s" if m else f"{s} s"
+
+
+def charger(racine):
+    d = json.loads((racine / "data/mf-carte-brut.json").read_text(encoding="utf-8"))
+    objets = {o["slug"]: o for o in json.loads((racine / "data/mf-objets.json").read_text(encoding="utf-8"))["items"]}
+    B = []
+    for i, (bid, b) in enumerate(d["buildings"].items()):
+        n = nom_fr(b["name"])
+        B.append({**b, "i": i, "fr": n, "s": slug(n)})
+    return B, objets
+
+
+def lien_obj(o, objets, extra=""):
+    x = objets.get(o["slug"])
+    nom = html.escape(x["name"] if x else o["name"])
+    t = wiki.tuile(x) if x else ""
+    corps = f'{t}<span class="item__name">{nom}</span>{extra}'
+    return f'<a class="item item--sm" href="../wiki/{o["slug"]}.html">{corps}</a>' if x else f'<span class="item item--sm">{corps}</span>'
+
+
+def page(b, objets, TETE, nav, liens_pied, total):
+    h = b.get("haul") or {}
+    places = sum(s["count"] for s in b.get("spots", []))
+    sec = b.get("security", {})
+    faits = [("Butin garanti estimé", wiki.prix(h.get("total"))), ("Emplacements de butin", str(places)),
+             ("Temps pour tout ouvrir", duree(b.get("openSeconds"))),
+             ("Caméras", str(sec.get("cameras", 0))), ("Alarmes", str(sec.get("alarms", 0)))]
+    dl = "".join(f"<div><dt>{a}</dt><dd>{v}</dd></div>" for a, v in faits)
+    gear = b.get("gear", [])
+    def role(g):
+        if g["role"] == "key":
+            o = g.get("opens") or {}
+            return "ouvre une porte" if "door" in o else "ouvre un coffre" if "safe" in o else "clé"
+        return f"pour {g['spots']} coffre{'s' if g['spots'] > 1 else ''}" if g.get("spots") else "outil"
+    bloc_gear = ""
+    if gear:
+        lis = "".join(f'<li>{lien_obj(g, objets, f"<span class=item__price>{role(g)}</span>")}</li>' for g in gear)
+        bloc_gear = f'<section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s\'achètent ou se débloquent en livraison.</p><ul class="items items--sm">{lis}</ul></section>'
+    else:
+        bloc_gear = '<section class="obj-sec"><h2>À prévoir</h2><p>Aucune clé ni outil particulier : tout s\'ouvre à la main.</p></section>'
+    rows = h.get("rows", [])
+    bloc_butin = ""
+    if rows:
+        tr = "".join(
+            f'<tr><th scope="row">{html.escape(LIGNES.get(r["name"], r["name"]))}</th>'
+            f'<td>{html.escape(objets[r["item"]["slug"]]["name"]) if r["item"]["slug"] in objets else html.escape(r["item"]["name"])}</td>'
+            f'<td class="t-mono">{r["n"]}</td><td class="t-mono">{wiki.prix(r["each"])}</td><td class="t-mono">{round(r["chance"] * 100)} %</td></tr>'
+            for r in rows)
+        alea = f' Plus {h["random"]} emplacement{"s" if h["random"] > 1 else ""} au contenu tiré au hasard, non compté.' if h.get("random") else ""
+        bloc_butin = f'''<section class="obj-sec"><h2>Butin garanti</h2><p>Ce que le bâtiment contient à coup sûr, estimé au prix du receleur.{alea}</p>
+          <div class="table-scroll"><table class="bat-table"><thead><tr><th scope="col">Emplacement</th><th scope="col">Objet</th><th scope="col">Nombre</th><th scope="col">Valeur</th><th scope="col">Chance</th></tr></thead><tbody>{tr}</tbody></table></div></section>'''
+    spots = "".join(f'<li><span>{SPOTS.get(s["type"], s["type"])}</span><span class="t-mono">{s["count"]}</span></li>' for s in sorted(b.get("spots", []), key=lambda s: -s["count"]))
+    bloc_spots = f'<section class="obj-sec"><h2>Les {places} emplacements</h2><ul class="ocarte__list bat-spots">{spots}</ul></section>'
+    found = b.get("found", [])
+    bloc_found = ""
+    if found:
+        lis = "".join(f"<li>{lien_obj(o, objets)}</li>" for o in found)
+        bloc_found = f'<section class="obj-sec"><h2>On y trouve aussi</h2><ul class="items items--sm">{lis}</ul></section>'
+    bloc_carte = f'''<section class="obj-sec"><h2>Sur la carte</h2>
+          <div class="ocarte__map"><div id="carte" data-batiment="{b["i"]}" role="application" aria-label="Carte de Looty Bay : {html.escape(b["fr"])}"></div></div>
+          <p class="t-small"><a class="link" href="../carte/">Ouvrir la carte complète</a></p></section>
+          <link rel="stylesheet" href="../assets/leaflet/leaflet.css"><script src="../assets/leaflet/leaflet.js" defer></script><script src="../assets/carte.js" defer></script>'''
+    corps = f'''{nav("../")}
+
+<main id="top">
+  <div class="guide-head obj-head">
+    <div class="wrap">
+      <p class="crumb t-small"><a href="../index.html">Accueil</a> / <a href="index.html">Bâtiments</a> / {html.escape(b["fr"])}</p>
+      <h1>{html.escape(b["fr"])}</h1>
+      <p class="t-lead">N° {b["rank"]} sur {total} des bâtiments les plus rentables de Looty Bay.</p>
+      <dl class="facts">{dl}</dl>
+    </div>
+  </div>
+  <div class="guide-body">
+    <div class="wrap obj-body">
+      {bloc_gear}
+      {bloc_butin}
+      {bloc_carte}
+      {bloc_spots}
+      {bloc_found}
+      {wiki.credit()}
+    </div>
+  </div>
+</main>
+
+{wiki.pied(liens_pied)}'''
+    desc = f"Braquer {b['fr']} dans Rob Run : butin estimé {wiki.prix(h.get('total'))}, {places} emplacements, clés et outils à prévoir, caméras et alarmes."
+    return wiki.tete(TETE, f"{b['fr']} : braquage Rob Run", desc[:155]) + corps
+
+
+def index(B, TETE, nav, liens_pied):
+    lignes = "".join(
+        f'<tr><td class="t-mono">{b["rank"]}</td><th scope="row"><a class="link" href="{b["s"]}.html">{html.escape(b["fr"])}</a></th>'
+        f'<td class="t-mono">{wiki.prix((b.get("haul") or {}).get("total"))}</td><td class="t-mono">{sum(s["count"] for s in b.get("spots", []))}</td>'
+        f'<td class="t-mono">{b["security"].get("cameras", 0)} / {b["security"].get("alarms", 0)}</td>'
+        f'<td>{"Oui" if any(g["role"] == "key" for g in b.get("gear", [])) else "Non"}</td></tr>'
+        for b in sorted(B, key=lambda b: b["rank"]))
+    corps = f'''{nav("../")}
+
+<main id="top">
+  <header class="guide-head">
+    <div class="wrap">
+      <p class="crumb t-small"><a href="../index.html">Accueil</a> / Bâtiments</p>
+      <h1>Les {len(B)} bâtiments à braquer</h1>
+      <p class="t-lead">Classés du plus rentable au moins rentable : butin garanti, emplacements, sécurité et clés à prévoir.</p>
+    </div>
+  </header>
+  <div class="guide-body">
+    <div class="wrap">
+      <div class="table-scroll"><table class="bat-table bat-index"><thead><tr><th scope="col">N°</th><th scope="col">Bâtiment</th><th scope="col">Butin garanti</th><th scope="col">Emplacements</th><th scope="col">Caméras / alarmes</th><th scope="col">Clé requise</th></tr></thead><tbody>{lignes}</tbody></table></div>
+      {wiki.credit()}
+    </div>
+  </div>
+</main>
+
+{wiki.pied(liens_pied)}'''
+    return wiki.tete(TETE, "Bâtiments à braquer dans Rob Run", f"Les {len(B)} bâtiments de Looty Bay classés par butin : banque, commissariat, hôtels, bijouteries. Clés, outils, caméras et alarmes.") + corps
+
+
+def generer(racine, TETE, nav, liens_pied, finaliser):
+    B, objets = charger(racine)
+    d = racine / "batiments"
+    d.mkdir(exist_ok=True)
+    for b in B:
+        (d / f'{b["s"]}.html').write_text(finaliser(page(b, objets, TETE, nav, liens_pied, len(B)), "../"), encoding="utf-8")
+    (d / "index.html").write_text(finaliser(index(B, TETE, nav, liens_pied), "../"), encoding="utf-8")
+    return B

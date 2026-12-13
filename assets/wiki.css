@@ -318,3 +318,15 @@
 .rv__side button.link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
 .obj__calc { margin-top: var(--s-3); }
 @media (max-width: 600px) { .rv__table th:nth-child(3), .rv__table td:nth-child(3) { display: none; } }
+/* bâtiments */
+.table-scroll { overflow-x: auto; }
+.bat-table { width: 100%; }
+.bat-table thead th { text-align: left; font-weight: 500; color: var(--muted, #9a948c); font-size: 14px; }
+.bat-table td, .bat-table th { padding: 10px 12px 10px 0; }
+.bat-index td:first-child { color: var(--muted, #9a948c); width: 40px; }
+.bat-spots { max-width: 480px; }
+.obj-head .facts { margin-top: var(--s-4); }
+.bat-table { border-collapse: collapse; font-size: 15px; }
+.bat-table tbody th { text-align: left; font-weight: 400; }
+.bat-table td, .bat-table th { border-bottom: 1px solid rgb(255 255 255 / .08); white-space: nowrap; }
+.bat-table td.t-mono { font-variant-numeric: tabular-nums; }

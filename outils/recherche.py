@@ -17,6 +17,12 @@ def generer(racine):
                     ("Tous les objets", "wiki/", "Outil"), ("Patch notes en français", "patch-notes/", "Page"),
                     ("Le jeu en images", "jeu-en-images/", "Page"), ("Carte de Looty Bay", "carte/", "Page"), ("Calculateur de revente", "revente/", "Page"), ("Calendrier des wipes", "index.html#wipes", "Page")]:
         E.append({"k": "p", "t": t, "s": s, "u": u})
+    for f in sorted((racine / "batiments").glob("*.html")):
+        if f.name == "index.html":
+            E.append({"k": "p", "t": "Bâtiments à braquer", "s": "Outil", "u": "batiments/"})
+            continue
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        E.append({"k": "p", "t": propre(h1.group(1)), "s": "Bâtiment à braquer", "u": f"batiments/{f.name}"})
     # guides : chaque question
     for f in sorted((racine / "guides").glob("*.html")):
         s = f.read_text(encoding="utf-8")

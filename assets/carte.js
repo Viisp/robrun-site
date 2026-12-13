@@ -35,6 +35,7 @@
         h += '<p>' + b.cam + ' caméra' + (b.cam > 1 ? 's' : '') + ' · ' + b.al + ' alarme' + (b.al > 1 ? 's' : '') + '</p>';
         if (b.k.length) h += '<p><span>Clés et outils :</span> ' + b.k.map(lienObj).join(', ') + '</p>';
         if (b.f.length) h += '<p><span>On y trouve :</span> ' + b.f.map(lienObj).join(', ') + '</p>';
+        if (b.s) h += '<p><a href="../batiments/' + b.s + '.html">Fiche du bâtiment</a></p>';
       } else {
         h = '<strong>' + esc(p[4] || s.l) + '</strong>';
         if (p[4]) h += '<p>' + esc(s.l) + '</p>';
@@ -52,6 +53,20 @@
       return m;
     });
     D.p.forEach(function (p) { sousInfo[p[2]].n = (sousInfo[p[2]].n || 0) + 1; });
+
+    // carte intégrée à une fiche bâtiment : ses points à lui
+    if (el.dataset.batiment) {
+      var bi = +el.dataset.batiment;
+      var pb = D.p.filter(function (p) { return p[3] === bi; });
+      pb.forEach(function (p) {
+        var s = sousInfo[p[2]], gros = s.l === 'Bâtiments';
+        L.circleMarker([p[0], p[1]], { renderer: rendu, radius: gros ? 7 : 5, weight: gros ? 2 : 1.2, color: '#17130f', fillColor: s.c, fillOpacity: 1 })
+          .bindPopup(function () { return popup(p); }, { maxWidth: 280 }).addTo(map);
+      });
+      map.setMaxBounds(L.latLngBounds(D.p.map(function (p) { return [p[0], p[1]]; })).pad(0.4));
+      if (pb.length) map.fitBounds(L.latLngBounds(pb.map(function (p) { return [p[0], p[1]]; })).pad(0.6), { maxZoom: 2 });
+      return;
+    }
 
     // carte intégrée à une fiche objet : seulement les emplacements de cet objet
     if (el.dataset.objet) {
