@@ -15,11 +15,11 @@
    },
    {
     "q": "Comment redevenir citoyen ?",
-    "r": "Quitte la ville : le mode criminel se désactive. Attention, la police peut fermer les ponts de sortie un moment."
+    "r": "Quitte la ville : le mode criminel se désactive. Retirer ton masque ne suffit pas. Attention, la police peut fermer les ponts de sortie un moment."
    },
    {
     "q": "Qu'est-ce que je perds en mourant ?",
-    "r": "Criminel tué : équipement et sac. Arrêté ou rendu (touche Q) : le sac seulement. Citoyen tué : rien. Tué dans une colonie : équipement et sac. Ta voiture achetée et ses améliorations restent. Arrêté, tu peux proposer un pot-de-vin depuis ton compte en banque pour tout garder."
+    "r": "Criminel tué : équipement et sac. Arrêté ou rendu (touche Q) : le sac seulement. Citoyen tué : rien. Tué dans une colonie : équipement et sac. Policier tué : l'équipement de la police, tes affaires restent. Mort dans le désert : tout ton butin. Ta voiture achetée et ses améliorations restent. Arrêté, tu peux proposer un pot-de-vin depuis ton compte en banque pour tout garder."
    },
    {
     "q": "Pourquoi mon chat est bloqué ?",
@@ -163,7 +163,11 @@
    },
    {
     "q": "Où revendre ?",
-    "r": "Receleur : objets volés, contre du liquide (le prix dépend de ta notoriété). Contrebandier : cargaisons. Centre de vente du district : bonus, réservé aux locataires du district."
+    "r": "Receleur : objets volés, contre du liquide (le prix dépend de ta notoriété). Contrebandier : cargaisons. Centre de vente du district : bonus, réservé aux locataires du district. Au receleur, ramasse ton argent sur le comptoir juste après la vente : sinon on peut te le voler."
+   },
+   {
+    "q": "La notoriété",
+    "r": "Elle monte quand tu enchaînes les braquages pendant un même passage en ville. Plus elle est haute, plus le receleur paie, mais plus tu attires les ennuis. Les joueurs solo partent plus haut : niveau 5 dès le départ en mode mixte, depuis le 10 décembre."
    },
    {
     "q": "La dette de Lenny",
@@ -218,6 +222,10 @@
   "img": "s-bijouterie",
   "questions": [
    {
+    "q": "Par quoi commencer ?",
+    "r": "Par les maisons et les petits commerces. Garde la banque et la galerie d'art pour quand tu as un groupe et l'équipement : ce sont les cibles les plus risquées."
+   },
+   {
     "q": "Braquer sans alarme",
     "r": "Crochète portes et conteneurs, ne casse pas de vitres, pirate le tableau électrique quand il y en a un (il coupe caméras et alarme), casse les caméras avant l'alerte, et tiens le vendeur en joue plutôt que de le tuer."
    },
@@ -254,8 +262,16 @@
     "r": "Sa fiche indique comment l'avoir. Sinon, fouille les coffres et armoires de la carte. Certains objets ne s'obtiennent que par troc."
    },
    {
+    "q": "Prix des premières armes",
+    "r": "Prix de base, vérifie à l'écran d'achat : DP-9 Mk1, 300 $ (chargeur de 14). CB45 Mk1, 3 780 $ (25). KL-545 Mk1, 6 000 $ (30). Vulture 50 Mk1, 50 000 $ (7, mais 36 de dégâts par balle). On en trouve aussi en fouillant la ville, au marché noir de Lenny et sur l'ordinateur de ta base."
+   },
+   {
+    "q": "Débloquer les cargaisons",
+    "r": "Les cargaisons se débloquent dans un arbre de progression : touche <strong>H</strong>, ou le menu latéral dans le désert, au motel de Lenny ou à Looty Bay. Un objet peut aussi demander un niveau de colonie, une peine minimale ou un emplacement de base : le menu l'indique."
+   },
+   {
     "q": "Réparer mon équipement",
-    "r": "Pas possible pour l'instant."
+    "r": "Pas possible pour l'instant : ton équipement s'use à chaque mort. Le studio a annoncé la réparation des armes pour plus tard."
    },
    {
     "q": "Culture et laboratoire",
