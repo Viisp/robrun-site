@@ -91,7 +91,6 @@ def nav(p):
       </div>
       <div class="nav__item"><a class="nav__link" href="{p}wiki/">Objets</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}livraisons/">Livraisons</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}carte/">Carte</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
