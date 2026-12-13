@@ -209,7 +209,7 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
         req = ", ".join(lien(i) for i in n["requires"]) or "aucune"
         deb = ", ".join(lien(i) for i in n["unlocks"])
         bloc_livr = f'''<section class="obj-sec"><h2>Livraison</h2>
-          <p>Se débloque chez Lenny, puis s'achète {prix(n["buy"])} pièce.</p>
+          <p>Se débloque dans l'arbre des livraisons, puis s'achète {prix(n["buy"])} pièce au marché noir, chez toi ou chez Lenny.</p>
           <dl class="facts">{"".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in conds)}<div><dt>Débloquer avant</dt><dd>{req}</dd></div>{f"<div><dt>Débloque ensuite</dt><dd>{deb}</dd></div>" if deb else ""}</dl>
           <p><a class="link" href="../livraisons/#{n["id"]}">Voir dans le planificateur</a></p></section>'''
     proches = [x for x in objets if x["type"] == o["type"] and x["slug"] != o["slug"]][:8]
@@ -367,7 +367,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Livraisons</p>
       <h1>Planificateur de livraisons</h1>
-      <p class="t-lead">L'arbre complet des {len(noeuds)} livraisons de Lenny. Choisis ce que tu veux débloquer : le plan ajoute les étapes d'avant et compte le prix.</p>
+      <p class="t-lead">L'arbre complet des {len(noeuds)} livraisons à débloquer, avant d'acheter au marché noir. Choisis ce que tu veux débloquer : le plan ajoute les étapes d'avant et compte le prix.</p>
       <p class="meta">{nombre(total)}\u00a0$ pour tout rechercher · Données : {CREDIT}</p>
     </div>
   </header>
@@ -411,7 +411,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
 <script type="application/json" id="pl-data">{donnees}</script>
 
 {pied(liens_pied, '<script src="../assets/livraisons.js?v=162237" defer></script>' + chr(10))}'''
-    return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Lenny dans Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.") + corps
+    return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):
