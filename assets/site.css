@@ -73,7 +73,9 @@
 .note__lang { font-size: var(--t-small); color: var(--muted); }
 .note__src { margin-top: var(--s-5); font-size: var(--t-small); }
 @media (max-width: 767px) { .note { grid-template-columns: 1fr; gap: var(--s-3); padding: var(--s-7) 0; } .note__date { grid-auto-flow: column; justify-content: start; gap: var(--s-4); } }
-.dc-pop { position: fixed; right: 24px; bottom: 24px; z-index: 60; width: 340px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 20px 20px 20px; box-shadow: 0 16px 40px rgba(0,0,0,.4); opacity: 0; transform: translateY(8px); transition: opacity .25s ease-out, transform .25s ease-out; }
+.dc-pop-bg { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(10,9,8,.6); opacity: 0; transition: opacity .25s ease-out; }
+.dc-pop-bg.is-on { opacity: 1; }
+.dc-pop { position: relative; width: min(420px, 100%); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px 24px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.5); opacity: 0; transform: translateY(8px) scale(.98); transition: opacity .25s ease-out, transform .25s ease-out; }
 .dc-pop.is-on { opacity: 1; transform: none; }
 .dc-pop__t { font-size: 18px; font-weight: 500; margin: 0 32px 6px 0; }
 .dc-pop__p { font-size: var(--t-small); color: var(--muted); margin: 0 0 16px; }
@@ -81,8 +83,7 @@
 .dc-pop__x { position: absolute; top: 8px; right: 8px; width: 40px; height: 40px; display: grid; place-items: center; border: 0; background: none; color: var(--muted); border-radius: 8px; cursor: pointer; transition: color .15s, background-color .15s; }
 .dc-pop__x:hover { color: var(--ink); background: rgba(243,239,232,.06); }
 .dc-pop__x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 639px) { .dc-pop { left: 12px; right: 12px; bottom: 12px; width: auto; } }
-@media (prefers-reduced-motion: reduce) { .dc-pop { transition: none; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dc-pop, .dc-pop-bg { transition: none; transform: none; } }
 /* seven nav items: drop the secondary ones before they collide with the logo */
 @media (min-width: 1024px) and (max-width: 1499px) {
   .nav__links .nav__item:nth-child(5) { display: none; }

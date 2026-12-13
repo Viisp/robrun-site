@@ -18,9 +18,9 @@
 (function () {
   var KEY = 'robrun-dc-pop', WEEK = 7 * 864e5;
   try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < WEEK) return; } catch (e) {}
-  var shown = false, card;
+  var shown = false, card, bg;
   function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
-  function close() { if (!card) return; card.classList.remove('is-on'); remember(); setTimeout(function () { card.remove(); }, 250); document.removeEventListener('keydown', onKey); }
+  function close() { if (!card) return; card.classList.remove('is-on'); bg.classList.remove('is-on'); remember(); setTimeout(function () { bg.remove(); }, 250); document.removeEventListener('keydown', onKey); }
   function onKey(e) { if (e.key === 'Escape') close(); }
   function show() {
     if (shown) return; shown = true;
@@ -31,11 +31,14 @@
       '<p class="dc-pop__t" id="dc-pop-t">Tu joues seul&nbsp;?</p>' +
       '<p class="dc-pop__p">Sur le Discord, poste ton numéro de serveur et trouve un groupe de 3 en quelques minutes.</p>' +
       '<a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>';
-    document.body.appendChild(card);
+    bg = document.createElement('div'); bg.className = 'dc-pop-bg';
+    bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
+    card.setAttribute('aria-modal', 'true');
+    bg.appendChild(card); document.body.appendChild(bg);
     card.querySelector('.dc-pop__x').addEventListener('click', close);
     card.querySelector('.btn').addEventListener('click', remember);
     document.addEventListener('keydown', onKey);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { card.classList.add('is-on'); }); });
+    requestAnimationFrame(function () { requestAnimationFrame(function () { bg.classList.add('is-on'); card.classList.add('is-on'); card.querySelector('.btn').focus({ preventScroll: true }); }); });
   }
   var timer = setTimeout(show, 12000);
   window.addEventListener('scroll', function onScroll() {

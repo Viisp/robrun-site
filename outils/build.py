@@ -57,11 +57,15 @@ def nav(p):
     """p : préfixe vers la racine ('' ou '../')."""
     liens = "\n".join(
         f'              <a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}<span>{len(g["questions"])} questions</span></a>'
-        for g in GUIDES[:4]
+        for g in GUIDES[:3]
     )
     liens2 = "\n".join(
         f'              <a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}<span>{len(g["questions"])} questions</span></a>'
-        for g in GUIDES[4:]
+        for g in GUIDES[3:6]
+    )
+    liens3 = "\n".join(
+        f'              <a href="{p}guides/{g["slug"]}.html">{html.escape(g["titre"])}<span>{len(g["questions"])} questions</span></a>'
+        for g in GUIDES[6:]
     )
     accueil = "#top" if not p else f"{p}index.html"
     return f'''<header class="nav nav--centre">
@@ -80,6 +84,10 @@ def nav(p):
             <div class="menu-col span-3">
               <p class="t-label">Progresser</p>
 {liens2}
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Aller plus loin</p>
+{liens3}
             </div>
             <a class="menu-card span-3 start-10" href="{p}jeu-en-images/">
               <div class="panel"><img class="frame__img" src="{p}img/jeu/trois-roles-3.webp" alt="" loading="lazy"></div>
@@ -104,6 +112,9 @@ def nav(p):
               <a href="{p}carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
               <a href="{p}batiments/">Bâtiments à braquer<span>Butin, clés, sécurité</span></a>
               <a href="{p}revente/">Calculateur de revente<span>Avec ta notoriété</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Comprendre</p>
               <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
             </div>
             <a class="menu-card span-3 start-10" href="{p}carte/">
@@ -141,7 +152,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
