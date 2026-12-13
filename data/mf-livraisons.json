@@ -1,0 +1,9493 @@
+{
+ "layout": {
+  "up": {
+   "bus": -170,
+   "start": -130
+  },
+  "down": {
+   "bus": 228,
+   "start": 186
+  },
+  "artUp": -43,
+  "artDown": 69,
+  "nodeSize": 100,
+  "busFromNode": 90
+ },
+ "larry": {
+  "x": -30,
+  "name": "Larry",
+  "text": "A Black Market legend. Can bribe anyone and set up Shipments of any goods.",
+  "art": "larry"
+ },
+ "categories": [
+  {
+   "id": "custom_node_documents",
+   "label": "Documents",
+   "x": -1260,
+   "up": true,
+   "art": "documents"
+  },
+  {
+   "id": "custom_node_cars",
+   "label": "Véhicules",
+   "x": -900,
+   "up": false,
+   "art": "cars"
+  },
+  {
+   "id": "custom_node_houses",
+   "label": "Construction",
+   "x": -480,
+   "up": true,
+   "art": "houses"
+  },
+  {
+   "id": "custom_node_ammo",
+   "label": "Armes",
+   "x": 1020,
+   "up": false,
+   "art": "ammo"
+  },
+  {
+   "id": "custom_node_furniture",
+   "label": "Furnishings",
+   "x": 480,
+   "up": true,
+   "art": "furniture"
+  },
+  {
+   "id": "custom_node_gears",
+   "label": "Équipement",
+   "x": 2220,
+   "up": false,
+   "art": "gears"
+  },
+  {
+   "id": "custom_node_farm",
+   "label": "Production",
+   "x": 1680,
+   "up": true,
+   "art": "farm"
+  },
+  {
+   "id": "custom_node_gadjets",
+   "label": "Gadgets",
+   "x": 2760,
+   "up": true,
+   "art": "gadjets"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "fukurou_tensa",
+   "item": "fukurou_tensa",
+   "name": "Fukurou Tensa",
+   "rarity": 2,
+   "category": "custom_node_cars",
+   "requires": [],
+   "unlocks": [
+    "royal_e",
+    "car_engine_cooling_1",
+    "car_ecu_1",
+    "car_steering_rack_1"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 1,
+   "buy": 200000,
+   "isNew": false,
+   "x": -900,
+   "y": 360
+  },
+  {
+   "id": "car_suspension_2",
+   "item": "car_suspension_2",
+   "name": "Disque de course",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_steering_rack_1"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 75,
+   "tier": 2,
+   "buy": 61500,
+   "isNew": false,
+   "x": -1380,
+   "y": 900
+  },
+  {
+   "id": "car_steering_rack_1",
+   "item": "car_steering_rack_1",
+   "name": "Crémaillère de direction",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "fukurou_tensa"
+   ],
+   "unlocks": [
+    "car_steering_rack_2",
+    "car_suspension_2"
+   ],
+   "cost": 100000,
+   "years": 0,
+   "tier": 2,
+   "buy": 68000,
+   "isNew": false,
+   "x": -1260,
+   "y": 720
+  },
+  {
+   "id": "car_steering_rack_2",
+   "item": "car_steering_rack_2",
+   "name": "Crémaillère de direction renforcée",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_steering_rack_1"
+   ],
+   "unlocks": [],
+   "cost": 220000,
+   "years": 0,
+   "tier": 3,
+   "buy": 270000,
+   "isNew": false,
+   "x": -1260,
+   "y": 1080
+  },
+  {
+   "id": "car_ecu_1",
+   "item": "car_ecu_1",
+   "name": "Calculateur moteur",
+   "rarity": 2,
+   "category": "custom_node_cars",
+   "requires": [
+    "fukurou_tensa"
+   ],
+   "unlocks": [
+    "car_ecu_2"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 1,
+   "buy": 14000,
+   "isNew": false,
+   "x": -1140,
+   "y": 540
+  },
+  {
+   "id": "car_ecu_2",
+   "item": "car_ecu_2",
+   "name": "Calculateur moteur amélioré",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_ecu_1"
+   ],
+   "unlocks": [
+    "car_ecu_3"
+   ],
+   "cost": 160000,
+   "years": 0,
+   "tier": 2,
+   "buy": 75000,
+   "isNew": false,
+   "x": -1140,
+   "y": 900
+  },
+  {
+   "id": "car_ecu_3",
+   "item": "car_ecu_3",
+   "name": "Calculateur moteur haute performance",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_ecu_2"
+   ],
+   "unlocks": [],
+   "cost": 260000,
+   "years": 0,
+   "tier": 3,
+   "buy": 330000,
+   "isNew": false,
+   "x": -1140,
+   "y": 1080
+  },
+  {
+   "id": "royal_e",
+   "item": "royal_e",
+   "name": "Royal E",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "fukurou_tensa"
+   ],
+   "unlocks": [
+    "car_turbocharger_1",
+    "longhorn_wild"
+   ],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 1000000,
+   "isNew": false,
+   "x": -900,
+   "y": 720
+  },
+  {
+   "id": "longhorn_wild",
+   "item": "longhorn_wild",
+   "name": "Longhorn Wild",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "royal_e"
+   ],
+   "unlocks": [
+    "buletti_soltempra"
+   ],
+   "cost": 500000,
+   "years": 0,
+   "tier": 3,
+   "buy": 4500000,
+   "isNew": false,
+   "x": -900,
+   "y": 1080
+  },
+  {
+   "id": "buletti_soltempra",
+   "item": "buletti_soltempra",
+   "name": "Buletti Soltempra",
+   "rarity": 6,
+   "category": "custom_node_cars",
+   "requires": [
+    "longhorn_wild"
+   ],
+   "unlocks": [],
+   "cost": 2000000,
+   "years": 0,
+   "tier": 3,
+   "buy": 10000000,
+   "isNew": false,
+   "x": -900,
+   "y": 1260
+  },
+  {
+   "id": "car_turbocharger_1",
+   "item": "car_turbocharger_1",
+   "name": "Kit turbo",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "royal_e"
+   ],
+   "unlocks": [
+    "car_turbocharger_2"
+   ],
+   "cost": 110000,
+   "years": 0,
+   "tier": 2,
+   "buy": 79500,
+   "isNew": false,
+   "x": -780,
+   "y": 900
+  },
+  {
+   "id": "car_turbocharger_2",
+   "item": "car_turbocharger_2",
+   "name": "Kit turbo amélioré",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_turbocharger_1"
+   ],
+   "unlocks": [],
+   "cost": 210000,
+   "years": 0,
+   "tier": 3,
+   "buy": 238000,
+   "isNew": false,
+   "x": -780,
+   "y": 1080
+  },
+  {
+   "id": "car_engine_cooling_1",
+   "item": "car_engine_cooling_1",
+   "name": "Intercooler",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "fukurou_tensa"
+   ],
+   "unlocks": [
+    "car_engine_cooling_2"
+   ],
+   "cost": 120000,
+   "years": 0,
+   "tier": 2,
+   "buy": 72000,
+   "isNew": false,
+   "x": -1020,
+   "y": 900
+  },
+  {
+   "id": "car_engine_cooling_2",
+   "item": "car_engine_cooling_2",
+   "name": "Intercooler amélioré",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_engine_cooling_1"
+   ],
+   "unlocks": [],
+   "cost": 200000,
+   "years": 0,
+   "tier": 3,
+   "buy": 270000,
+   "isNew": false,
+   "x": -1020,
+   "y": 1080
+  },
+  {
+   "id": "longhorn_van",
+   "item": "longhorn_van",
+   "name": "Longhorn Van",
+   "rarity": 2,
+   "category": "custom_node_cars",
+   "requires": [],
+   "unlocks": [
+    "car_inventory_1",
+    "longhorn_titan"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 1,
+   "buy": 180000,
+   "isNew": false,
+   "x": -420,
+   "y": 360
+  },
+  {
+   "id": "longhorn_titan",
+   "item": "longhorn_titan",
+   "name": "Longhorn Titan",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "longhorn_van"
+   ],
+   "unlocks": [
+    "car_police_radio_1",
+    "car_cargo_1",
+    "royal_j"
+   ],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 900000,
+   "isNew": false,
+   "x": -420,
+   "y": 720
+  },
+  {
+   "id": "royal_j",
+   "item": "royal_j",
+   "name": "Royal J",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "longhorn_titan"
+   ],
+   "unlocks": [],
+   "cost": 500000,
+   "years": 0,
+   "tier": 3,
+   "buy": 4000000,
+   "isNew": false,
+   "x": -660,
+   "y": 1080
+  },
+  {
+   "id": "car_police_radio_1",
+   "item": "car_police_radio_1",
+   "name": "Radio de police",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "longhorn_titan"
+   ],
+   "unlocks": [],
+   "cost": 200000,
+   "years": 275,
+   "tier": 3,
+   "buy": 300000,
+   "isNew": false,
+   "x": -420,
+   "y": 1080
+  },
+  {
+   "id": "car_inventory_1",
+   "item": "car_inventory_1",
+   "name": "Sacs de coffre",
+   "rarity": 2,
+   "category": "custom_node_cars",
+   "requires": [
+    "longhorn_van"
+   ],
+   "unlocks": [
+    "car_inventory_2"
+   ],
+   "cost": 20000,
+   "years": 0,
+   "tier": 1,
+   "buy": 1200,
+   "isNew": false,
+   "x": -300,
+   "y": 540
+  },
+  {
+   "id": "car_inventory_2",
+   "item": "car_inventory_2",
+   "name": "Grands sacs de coffre",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_inventory_1"
+   ],
+   "unlocks": [
+    "car_inventory_3"
+   ],
+   "cost": 130000,
+   "years": 0,
+   "tier": 2,
+   "buy": 70500,
+   "isNew": false,
+   "x": -300,
+   "y": 900
+  },
+  {
+   "id": "car_inventory_3",
+   "item": "car_inventory_3",
+   "name": "Sacs de coffre spacieux",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_inventory_2"
+   ],
+   "unlocks": [],
+   "cost": 220000,
+   "years": 0,
+   "tier": 3,
+   "buy": 270000,
+   "isNew": false,
+   "x": -300,
+   "y": 1080
+  },
+  {
+   "id": "car_cargo_1",
+   "item": "car_cargo_1",
+   "name": "Porte-bagages",
+   "rarity": 4,
+   "category": "custom_node_cars",
+   "requires": [
+    "longhorn_titan"
+   ],
+   "unlocks": [
+    "car_cargo_2"
+   ],
+   "cost": 150000,
+   "years": 0,
+   "tier": 2,
+   "buy": 86500,
+   "isNew": false,
+   "x": -540,
+   "y": 900
+  },
+  {
+   "id": "car_cargo_2",
+   "item": "car_cargo_2",
+   "name": "Porte-bagages renforcé",
+   "rarity": 5,
+   "category": "custom_node_cars",
+   "requires": [
+    "car_cargo_1"
+   ],
+   "unlocks": [],
+   "cost": 250000,
+   "years": 0,
+   "tier": 3,
+   "buy": 350000,
+   "isNew": false,
+   "x": -540,
+   "y": 1080
+  },
+  {
+   "id": "romanov_r8",
+   "item": "romanov_r8",
+   "name": "Romanov R8",
+   "rarity": 6,
+   "category": "custom_node_cars",
+   "requires": [],
+   "unlocks": [],
+   "cost": 2000000,
+   "years": 0,
+   "tier": 3,
+   "buy": 10000000,
+   "isNew": false,
+   "x": -1500,
+   "y": 1260
+  },
+  {
+   "id": "action_camera_1_cumulative",
+   "item": "action_camera_1_cumulative",
+   "name": "Caméra d'action",
+   "rarity": 2,
+   "category": "custom_node_gadjets",
+   "requires": [],
+   "unlocks": [
+    "cargo_manifest_2_cumulative",
+    "action_camera_2_cumulative",
+    "tablet_1_cumulative"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": null,
+   "buy": 15000,
+   "isNew": false,
+   "x": 2520,
+   "y": -360
+  },
+  {
+   "id": "tablet_1_cumulative",
+   "item": "tablet_1_cumulative",
+   "name": "Tablette de codes",
+   "rarity": 4,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "action_camera_1_cumulative"
+   ],
+   "unlocks": [
+    "usb_1_cumulative"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 2,
+   "buy": 20000,
+   "isNew": false,
+   "x": 2640,
+   "y": -720
+  },
+  {
+   "id": "usb_1_cumulative",
+   "item": "usb_1_cumulative",
+   "name": "Outil de piratage USB",
+   "rarity": 5,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "tablet_1_cumulative"
+   ],
+   "unlocks": [
+    "deposit_box_1_cumulative"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 50000,
+   "isNew": false,
+   "x": 2640,
+   "y": -900
+  },
+  {
+   "id": "lockpick_1",
+   "item": "lockpick_1",
+   "name": "Crochet",
+   "rarity": 2,
+   "category": "custom_node_gadjets",
+   "requires": [],
+   "unlocks": [
+    "storage_lockpick_1",
+    "mini_drill_1"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": null,
+   "buy": 99,
+   "isNew": false,
+   "x": 2760,
+   "y": -360
+  },
+  {
+   "id": "storage_lockpick_1",
+   "item": "storage_lockpick_1",
+   "name": "Passe-partout",
+   "rarity": 4,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "lockpick_1"
+   ],
+   "unlocks": [],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 55000,
+   "isNew": false,
+   "x": 2760,
+   "y": -540
+  },
+  {
+   "id": "mini_drill_1",
+   "item": "mini_drill_1",
+   "name": "Mini-foret",
+   "rarity": 4,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "lockpick_1"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 2,
+   "buy": 18000,
+   "isNew": false,
+   "x": 2880,
+   "y": -540
+  },
+  {
+   "id": "deposit_box_1_cumulative",
+   "item": "deposit_box_1_cumulative",
+   "name": "Clés de coffres bancaires",
+   "rarity": 5,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "usb_1_cumulative"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 3,
+   "buy": 100000,
+   "isNew": false,
+   "x": 2640,
+   "y": -1080
+  },
+  {
+   "id": "plot_sale_1",
+   "item": "plot_sale_1",
+   "name": "Plot document",
+   "rarity": 2,
+   "category": "custom_node_documents",
+   "requires": [],
+   "unlocks": [
+    "plot_sale_2"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": null,
+   "buy": 100000,
+   "isNew": true,
+   "x": -1260,
+   "y": -360
+  },
+  {
+   "id": "plot_sale_2",
+   "item": "plot_sale_2",
+   "name": "Plot document",
+   "rarity": 4,
+   "category": "custom_node_documents",
+   "requires": [
+    "plot_sale_1"
+   ],
+   "unlocks": [
+    "plot_sale_3"
+   ],
+   "cost": 200000,
+   "years": 0,
+   "tier": 1,
+   "buy": 800000,
+   "isNew": false,
+   "x": -1260,
+   "y": -540
+  },
+  {
+   "id": "plot_sale_3",
+   "item": "plot_sale_3",
+   "name": "Plot document",
+   "rarity": 5,
+   "category": "custom_node_documents",
+   "requires": [
+    "plot_sale_2"
+   ],
+   "unlocks": [],
+   "cost": 1000000,
+   "years": 0,
+   "tier": 2,
+   "buy": 2000000,
+   "isNew": false,
+   "x": -1260,
+   "y": -720
+  },
+  {
+   "id": "settlement_sale_1",
+   "item": "settlement_sale_1",
+   "name": "Titre de la colonie",
+   "rarity": 2,
+   "category": "custom_node_documents",
+   "requires": [],
+   "unlocks": [
+    "settlement_sale_2"
+   ],
+   "cost": 100000,
+   "years": 0,
+   "tier": null,
+   "buy": 200000,
+   "isNew": true,
+   "x": -1380,
+   "y": -360
+  },
+  {
+   "id": "settlement_sale_2",
+   "item": "settlement_sale_2",
+   "name": "Titre de la colonie",
+   "rarity": 4,
+   "category": "custom_node_documents",
+   "requires": [
+    "settlement_sale_1"
+   ],
+   "unlocks": [
+    "settlement_sale_3"
+   ],
+   "cost": 500000,
+   "years": 0,
+   "tier": 1,
+   "buy": 2000000,
+   "isNew": false,
+   "x": -1380,
+   "y": -540
+  },
+  {
+   "id": "settlement_sale_3",
+   "item": "settlement_sale_3",
+   "name": "Titre de la colonie",
+   "rarity": 5,
+   "category": "custom_node_documents",
+   "requires": [
+    "settlement_sale_2"
+   ],
+   "unlocks": [],
+   "cost": 2000000,
+   "years": 0,
+   "tier": 2,
+   "buy": 6000000,
+   "isNew": false,
+   "x": -1380,
+   "y": -720
+  },
+  {
+   "id": "dp9_m1",
+   "item": "dp9_m1",
+   "name": "DP-9 Mk1",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [],
+   "unlocks": [
+    "dp9_m2",
+    "lbr44_m1"
+   ],
+   "cost": 0,
+   "years": 0,
+   "tier": null,
+   "buy": 300,
+   "isNew": false,
+   "x": 300,
+   "y": 360
+  },
+  {
+   "id": "dp9_m2",
+   "item": "dp9_m2",
+   "name": "DP-9 Mk2",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "dp9_m1"
+   ],
+   "unlocks": [],
+   "cost": 25000,
+   "years": 0,
+   "tier": 1,
+   "buy": 300,
+   "isNew": false,
+   "x": 180,
+   "y": 540
+  },
+  {
+   "id": "lbr44_m1",
+   "item": "lbr44_m1",
+   "name": "LBR-44 Mk1",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "dp9_m1"
+   ],
+   "unlocks": [
+    "vulture50_m1",
+    "lbr44_m2"
+   ],
+   "cost": 100000,
+   "years": 0,
+   "tier": 2,
+   "buy": 20000,
+   "isNew": false,
+   "x": 300,
+   "y": 540
+  },
+  {
+   "id": "lbr44_m2",
+   "item": "lbr44_m2",
+   "name": "LBR-44 Mk2",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "lbr44_m1"
+   ],
+   "unlocks": [],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 20000,
+   "isNew": false,
+   "x": 420,
+   "y": 720
+  },
+  {
+   "id": "vulture50_m1",
+   "item": "vulture50_m1",
+   "name": "Vautour 50 Mk1",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "lbr44_m1"
+   ],
+   "unlocks": [
+    "vulture50_m2"
+   ],
+   "cost": 300000,
+   "years": 0,
+   "tier": 3,
+   "buy": 50000,
+   "isNew": false,
+   "x": 300,
+   "y": 720
+  },
+  {
+   "id": "vulture50_m2",
+   "item": "vulture50_m2",
+   "name": "Vautour 50 Mk2",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "vulture50_m1"
+   ],
+   "unlocks": [],
+   "cost": 600000,
+   "years": 0,
+   "tier": 3,
+   "buy": 50000,
+   "isNew": false,
+   "x": 300,
+   "y": 900
+  },
+  {
+   "id": "harris500_m1",
+   "item": "harris500_m1",
+   "name": "Harris 500 Mk1",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [],
+   "unlocks": [
+    "ordr12_m1",
+    "harris500_m2"
+   ],
+   "cost": 15000,
+   "years": 0,
+   "tier": null,
+   "buy": 3500,
+   "isNew": false,
+   "x": 660,
+   "y": 360
+  },
+  {
+   "id": "harris500_m2",
+   "item": "harris500_m2",
+   "name": "Harris 500 Mk2",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "harris500_m1"
+   ],
+   "unlocks": [
+    "harris500_m3"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 1,
+   "buy": 3500,
+   "isNew": false,
+   "x": 780,
+   "y": 540
+  },
+  {
+   "id": "harris500_m3",
+   "item": "harris500_m3",
+   "name": "Harris 500 Mk3",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "harris500_m2"
+   ],
+   "unlocks": [],
+   "cost": 60000,
+   "years": 0,
+   "tier": 2,
+   "buy": 3500,
+   "isNew": false,
+   "x": 780,
+   "y": 720
+  },
+  {
+   "id": "ordr12_m1",
+   "item": "ordr12_m1",
+   "name": "ORDR-12 Mk1",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "harris500_m1"
+   ],
+   "unlocks": [
+    "ordr12_m2",
+    "tag12k_m1"
+   ],
+   "cost": 160000,
+   "years": 0,
+   "tier": 2,
+   "buy": 28000,
+   "isNew": false,
+   "x": 660,
+   "y": 540
+  },
+  {
+   "id": "ordr12_m2",
+   "item": "ordr12_m2",
+   "name": "ORDR-12 Mk2",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "ordr12_m1"
+   ],
+   "unlocks": [
+    "ordr12_m3"
+   ],
+   "cost": 320000,
+   "years": 0,
+   "tier": 2,
+   "buy": 28000,
+   "isNew": false,
+   "x": 540,
+   "y": 720
+  },
+  {
+   "id": "ordr12_m3",
+   "item": "ordr12_m3",
+   "name": "ORDR-12 Mk3",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "ordr12_m2"
+   ],
+   "unlocks": [],
+   "cost": 640000,
+   "years": 0,
+   "tier": 3,
+   "buy": 28000,
+   "isNew": false,
+   "x": 540,
+   "y": 900
+  },
+  {
+   "id": "tag12k_m1",
+   "item": "tag12k_m1",
+   "name": "TAG-12K Mk1",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "ordr12_m1"
+   ],
+   "unlocks": [
+    "tag12k_m2"
+   ],
+   "cost": 400000,
+   "years": 0,
+   "tier": 3,
+   "buy": 110000,
+   "isNew": false,
+   "x": 660,
+   "y": 720
+  },
+  {
+   "id": "tag12k_m2",
+   "item": "tag12k_m2",
+   "name": "TAG-12K Mk2",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "tag12k_m1"
+   ],
+   "unlocks": [
+    "tag12k_m3"
+   ],
+   "cost": 800000,
+   "years": 0,
+   "tier": 3,
+   "buy": 110000,
+   "isNew": false,
+   "x": 660,
+   "y": 900
+  },
+  {
+   "id": "tag12k_m3",
+   "item": "tag12k_m3",
+   "name": "TAG-12K Mk3",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "tag12k_m2"
+   ],
+   "unlocks": [],
+   "cost": 1600000,
+   "years": 0,
+   "tier": 3,
+   "buy": 110000,
+   "isNew": false,
+   "x": 660,
+   "y": 1080
+  },
+  {
+   "id": "mc10_m1",
+   "item": "mc10_m1",
+   "name": "MC-10 Mk1",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [],
+   "unlocks": [
+    "cb45_m1",
+    "mc10_m2",
+    "jp7_m1"
+   ],
+   "cost": 15000,
+   "years": 0,
+   "tier": null,
+   "buy": 3500,
+   "isNew": false,
+   "x": 1020,
+   "y": 360
+  },
+  {
+   "id": "mc10_m2",
+   "item": "mc10_m2",
+   "name": "MC-10 Mk2",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "mc10_m1"
+   ],
+   "unlocks": [
+    "mc10_m3"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 1,
+   "buy": 3500,
+   "isNew": false,
+   "x": 1020,
+   "y": 540
+  },
+  {
+   "id": "mc10_m3",
+   "item": "mc10_m3",
+   "name": "MC-10 Mk3",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "mc10_m2"
+   ],
+   "unlocks": [],
+   "cost": 60000,
+   "years": 0,
+   "tier": 2,
+   "buy": 3500,
+   "isNew": false,
+   "x": 1020,
+   "y": 720
+  },
+  {
+   "id": "jp7_m1",
+   "item": "jp7_m1",
+   "name": "JP-7 Mk1",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "mc10_m1"
+   ],
+   "unlocks": [
+    "apscalar_m1",
+    "jp7_m2"
+   ],
+   "cost": 160000,
+   "years": 0,
+   "tier": 2,
+   "buy": 29000,
+   "isNew": false,
+   "x": 1140,
+   "y": 540
+  },
+  {
+   "id": "jp7_m2",
+   "item": "jp7_m2",
+   "name": "JP-7 Mk2",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "jp7_m1"
+   ],
+   "unlocks": [
+    "jp7_m3"
+   ],
+   "cost": 320000,
+   "years": 0,
+   "tier": 2,
+   "buy": 29000,
+   "isNew": false,
+   "x": 1260,
+   "y": 720
+  },
+  {
+   "id": "jp7_m3",
+   "item": "jp7_m3",
+   "name": "JP-7 Mk3",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "jp7_m2"
+   ],
+   "unlocks": [],
+   "cost": 640000,
+   "years": 0,
+   "tier": 3,
+   "buy": 29000,
+   "isNew": false,
+   "x": 1260,
+   "y": 900
+  },
+  {
+   "id": "apscalar_m1",
+   "item": "apscalar_m1",
+   "name": "AP Scalaire Mk1",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "jp7_m1"
+   ],
+   "unlocks": [
+    "apscalar_m2"
+   ],
+   "cost": 400000,
+   "years": 0,
+   "tier": 3,
+   "buy": 115000,
+   "isNew": false,
+   "x": 1140,
+   "y": 720
+  },
+  {
+   "id": "apscalar_m2",
+   "item": "apscalar_m2",
+   "name": "AP Scalar Mk2",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "apscalar_m1"
+   ],
+   "unlocks": [
+    "apscalar_m3"
+   ],
+   "cost": 800000,
+   "years": 0,
+   "tier": 3,
+   "buy": 115000,
+   "isNew": false,
+   "x": 1140,
+   "y": 900
+  },
+  {
+   "id": "apscalar_m3",
+   "item": "apscalar_m3",
+   "name": "AP Scalar Mk3",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "apscalar_m2"
+   ],
+   "unlocks": [],
+   "cost": 1600000,
+   "years": 0,
+   "tier": 3,
+   "buy": 115000,
+   "isNew": false,
+   "x": 1140,
+   "y": 1080
+  },
+  {
+   "id": "kl545_m1",
+   "item": "kl545_m1",
+   "name": "KL-545 Mk1",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [],
+   "unlocks": [
+    "kl545_m2",
+    "rc556_m1",
+    "starh_m1"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 1,
+   "buy": 6000,
+   "isNew": false,
+   "x": 1500,
+   "y": 360
+  },
+  {
+   "id": "kl545_m2",
+   "item": "kl545_m2",
+   "name": "KL-545 Mk2",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "kl545_m1"
+   ],
+   "unlocks": [
+    "kl545_m3"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 1,
+   "buy": 6000,
+   "isNew": false,
+   "x": 1380,
+   "y": 540
+  },
+  {
+   "id": "kl545_m3",
+   "item": "kl545_m3",
+   "name": "KL-545 Mk3",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "kl545_m2"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 2,
+   "buy": 6000,
+   "isNew": false,
+   "x": 1380,
+   "y": 720
+  },
+  {
+   "id": "rc556_m1",
+   "item": "rc556_m1",
+   "name": "RC 5.56 Mk1",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "kl545_m1"
+   ],
+   "unlocks": [
+    "srreaper_m1",
+    "rc556_m2",
+    "drm14_m1"
+   ],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 32000,
+   "isNew": false,
+   "x": 1500,
+   "y": 540
+  },
+  {
+   "id": "rc556_m2",
+   "item": "rc556_m2",
+   "name": "RC 5.56 Mk2",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "rc556_m1"
+   ],
+   "unlocks": [
+    "rc556_m3"
+   ],
+   "cost": 400000,
+   "years": 0,
+   "tier": 2,
+   "buy": 32000,
+   "isNew": false,
+   "x": 1620,
+   "y": 720
+  },
+  {
+   "id": "rc556_m3",
+   "item": "rc556_m3",
+   "name": "RC 5.56 Mk3",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "rc556_m2"
+   ],
+   "unlocks": [],
+   "cost": 800000,
+   "years": 0,
+   "tier": 3,
+   "buy": 32000,
+   "isNew": false,
+   "x": 1620,
+   "y": 900
+  },
+  {
+   "id": "srreaper_m1",
+   "item": "srreaper_m1",
+   "name": "SR Faucheur Mk1",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "rc556_m1"
+   ],
+   "unlocks": [
+    "srreaper_m2"
+   ],
+   "cost": 400000,
+   "years": 0,
+   "tier": 3,
+   "buy": 120000,
+   "isNew": false,
+   "x": 1500,
+   "y": 720
+  },
+  {
+   "id": "srreaper_m2",
+   "item": "srreaper_m2",
+   "name": "SR Reaper Mk2",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "srreaper_m1"
+   ],
+   "unlocks": [
+    "srreaper_m3"
+   ],
+   "cost": 800000,
+   "years": 0,
+   "tier": 3,
+   "buy": 120000,
+   "isNew": false,
+   "x": 1500,
+   "y": 900
+  },
+  {
+   "id": "srreaper_m3",
+   "item": "srreaper_m3",
+   "name": "SR Reaper Mk3",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "srreaper_m2"
+   ],
+   "unlocks": [],
+   "cost": 1600000,
+   "years": 0,
+   "tier": 3,
+   "buy": 120000,
+   "isNew": false,
+   "x": 1500,
+   "y": 1080
+  },
+  {
+   "id": "backpack_2",
+   "item": "backpack_2",
+   "name": "Sac de sport",
+   "rarity": 2,
+   "category": "custom_node_gears",
+   "requires": [],
+   "unlocks": [
+    "backpack_3"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": null,
+   "buy": 5000,
+   "isNew": false,
+   "x": 2340,
+   "y": 360
+  },
+  {
+   "id": "backpack_3",
+   "item": "backpack_3",
+   "name": "Sac de sport",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "backpack_2"
+   ],
+   "unlocks": [
+    "backpack_4"
+   ],
+   "cost": 35000,
+   "years": 0,
+   "tier": 2,
+   "buy": 15000,
+   "isNew": false,
+   "x": 2340,
+   "y": 720
+  },
+  {
+   "id": "backpack_4",
+   "item": "backpack_4",
+   "name": "Sac de sport",
+   "rarity": 5,
+   "category": "custom_node_gears",
+   "requires": [
+    "backpack_3"
+   ],
+   "unlocks": [],
+   "cost": 150000,
+   "years": 0,
+   "tier": 3,
+   "buy": 40000,
+   "isNew": false,
+   "x": 2340,
+   "y": 1080
+  },
+  {
+   "id": "flash_grenade_1",
+   "item": "flash_grenade_1",
+   "name": "Grenade incapacitante",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "belt_2"
+   ],
+   "unlocks": [
+    "smoke_grenade_1"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 1,
+   "buy": 4000,
+   "isNew": false,
+   "x": 2580,
+   "y": 720
+  },
+  {
+   "id": "smoke_grenade_1",
+   "item": "smoke_grenade_1",
+   "name": "Grenade fumigène",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "flash_grenade_1"
+   ],
+   "unlocks": [
+    "frag_grenade_1"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 5040,
+   "isNew": false,
+   "x": 2580,
+   "y": 900
+  },
+  {
+   "id": "vest1_m1",
+   "item": "vest1_m1",
+   "name": "Gilet pare-balles léger",
+   "rarity": 1,
+   "category": "custom_node_gears",
+   "requires": [],
+   "unlocks": [
+    "armor_plate_1",
+    "vest2_m1"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": null,
+   "buy": 4000,
+   "isNew": false,
+   "x": 2220,
+   "y": 360
+  },
+  {
+   "id": "vest2_m1",
+   "item": "vest2_m1",
+   "name": "Gilet pare-balles moyen",
+   "rarity": 2,
+   "category": "custom_node_gears",
+   "requires": [
+    "vest1_m1"
+   ],
+   "unlocks": [
+    "vest3_m1"
+   ],
+   "cost": 15000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": 2220,
+   "y": 540
+  },
+  {
+   "id": "vest3_m1",
+   "item": "vest3_m1",
+   "name": "Gilet pare-balles d'assaut",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "vest2_m1"
+   ],
+   "unlocks": [
+    "vest4_m1"
+   ],
+   "cost": 250000,
+   "years": 0,
+   "tier": 2,
+   "buy": 70000,
+   "isNew": false,
+   "x": 2220,
+   "y": 720
+  },
+  {
+   "id": "vest4_m1",
+   "item": "vest4_m1",
+   "name": "Gilet pare-balles lourd",
+   "rarity": 5,
+   "category": "custom_node_gears",
+   "requires": [
+    "vest3_m1"
+   ],
+   "unlocks": [],
+   "cost": 500000,
+   "years": 0,
+   "tier": 3,
+   "buy": 140000,
+   "isNew": false,
+   "x": 2220,
+   "y": 1080
+  },
+  {
+   "id": "armor_plate_1",
+   "item": "armor_plate_1",
+   "name": "Plaque d'acier",
+   "rarity": 2,
+   "category": "custom_node_gears",
+   "requires": [
+    "vest1_m1"
+   ],
+   "unlocks": [
+    "armor_plate_2"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": null,
+   "buy": 1000,
+   "isNew": false,
+   "x": 2100,
+   "y": 540
+  },
+  {
+   "id": "armor_plate_2",
+   "item": "armor_plate_2",
+   "name": "Plaque d'acier",
+   "rarity": 5,
+   "category": "custom_node_gears",
+   "requires": [
+    "armor_plate_1"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 225,
+   "tier": 3,
+   "buy": 5000,
+   "isNew": false,
+   "x": 2100,
+   "y": 1080
+  },
+  {
+   "id": "belt_1",
+   "item": "belt_1",
+   "name": "Pochette polyvalente",
+   "rarity": 1,
+   "category": "custom_node_gears",
+   "requires": [],
+   "unlocks": [
+    "belt_2",
+    "painkiller_1"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": null,
+   "buy": 250,
+   "isNew": false,
+   "x": 2460,
+   "y": 360
+  },
+  {
+   "id": "belt_2",
+   "item": "belt_2",
+   "name": "Pochette polyvalente",
+   "rarity": 2,
+   "category": "custom_node_gears",
+   "requires": [
+    "belt_1"
+   ],
+   "unlocks": [
+    "belt_3",
+    "flash_grenade_1"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": 1,
+   "buy": 1200,
+   "isNew": false,
+   "x": 2460,
+   "y": 540
+  },
+  {
+   "id": "belt_3",
+   "item": "belt_3",
+   "name": "Pochette polyvalente",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "belt_2"
+   ],
+   "unlocks": [
+    "belt_4"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 2,
+   "buy": 2700,
+   "isNew": false,
+   "x": 2460,
+   "y": 720
+  },
+  {
+   "id": "belt_4",
+   "item": "belt_4",
+   "name": "Pochette polyvalente",
+   "rarity": 5,
+   "category": "custom_node_gears",
+   "requires": [
+    "belt_3"
+   ],
+   "unlocks": [],
+   "cost": 50000,
+   "years": 0,
+   "tier": 3,
+   "buy": 12000,
+   "isNew": false,
+   "x": 2460,
+   "y": 1080
+  },
+  {
+   "id": "afak_1",
+   "item": "afak_1",
+   "name": "AFAK",
+   "rarity": 2,
+   "category": "custom_node_gears",
+   "requires": [
+    "painkiller_1"
+   ],
+   "unlocks": [],
+   "cost": 5000,
+   "years": 5,
+   "tier": 1,
+   "buy": 500,
+   "isNew": false,
+   "x": 2820,
+   "y": 720
+  },
+  {
+   "id": "painkiller_1",
+   "item": "painkiller_1",
+   "name": "Antidouleurs",
+   "rarity": 2,
+   "category": "custom_node_gears",
+   "requires": [
+    "belt_1"
+   ],
+   "unlocks": [
+    "painkiller_2",
+    "afak_1"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": null,
+   "buy": 500,
+   "isNew": false,
+   "x": 2700,
+   "y": 540
+  },
+  {
+   "id": "painkiller_2",
+   "item": "painkiller_2",
+   "name": "Antidouleurs",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "painkiller_1"
+   ],
+   "unlocks": [
+    "injector_1"
+   ],
+   "cost": 20000,
+   "years": 0,
+   "tier": 2,
+   "buy": 1600,
+   "isNew": false,
+   "x": 2700,
+   "y": 720
+  },
+  {
+   "id": "injector_1",
+   "item": "injector_1",
+   "name": "Injecteur",
+   "rarity": 4,
+   "category": "custom_node_gears",
+   "requires": [
+    "painkiller_2"
+   ],
+   "unlocks": [
+    "injector_2"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 2,
+   "buy": 2000,
+   "isNew": false,
+   "x": 2700,
+   "y": 900
+  },
+  {
+   "id": "injector_2",
+   "item": "injector_2",
+   "name": "Injecteur",
+   "rarity": 5,
+   "category": "custom_node_gears",
+   "requires": [
+    "injector_1"
+   ],
+   "unlocks": [],
+   "cost": 50000,
+   "years": 0,
+   "tier": 3,
+   "buy": 6000,
+   "isNew": false,
+   "x": 2700,
+   "y": 1080
+  },
+  {
+   "id": "home_1",
+   "item": "home_1",
+   "name": "Caravane",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [],
+   "unlocks": [
+    "home_2"
+   ],
+   "cost": 0,
+   "years": 0,
+   "tier": 1,
+   "buy": 10000,
+   "isNew": false,
+   "x": -660,
+   "y": -360
+  },
+  {
+   "id": "home_2",
+   "item": "home_2",
+   "name": "Petite maison",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "home_1"
+   ],
+   "unlocks": [],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 600000,
+   "isNew": false,
+   "x": -660,
+   "y": -720
+  },
+  {
+   "id": "wall_2",
+   "item": "wall_2",
+   "name": "Clôture grillagée",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [],
+   "unlocks": [
+    "wall_3"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": -780,
+   "y": -360
+  },
+  {
+   "id": "wall_3",
+   "item": "wall_3",
+   "name": "Clôture métallique",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "wall_2"
+   ],
+   "unlocks": [
+    "wall_4"
+   ],
+   "cost": 100000,
+   "years": 0,
+   "tier": 2,
+   "buy": 50000,
+   "isNew": false,
+   "x": -780,
+   "y": -720
+  },
+  {
+   "id": "wall_4",
+   "item": "wall_4",
+   "name": "Clôture en béton",
+   "rarity": 5,
+   "category": "custom_node_houses",
+   "requires": [
+    "wall_3"
+   ],
+   "unlocks": [],
+   "cost": 200000,
+   "years": 0,
+   "tier": 3,
+   "buy": 500000,
+   "isNew": false,
+   "x": -780,
+   "y": -1080
+  },
+  {
+   "id": "defense_module_1",
+   "item": "defense_module_1",
+   "name": "Fusible électronique",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [],
+   "unlocks": [
+    "location_alarm_1",
+    "personal_alarm_1",
+    "defense_module_2"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": 1,
+   "buy": 20000,
+   "isNew": false,
+   "x": -300,
+   "y": -360
+  },
+  {
+   "id": "defense_module_2",
+   "item": "defense_module_2",
+   "name": "Fusible électronique",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "defense_module_1"
+   ],
+   "unlocks": [
+    "defense_module_3"
+   ],
+   "cost": 150000,
+   "years": 0,
+   "tier": 2,
+   "buy": 100000,
+   "isNew": false,
+   "x": -300,
+   "y": -720
+  },
+  {
+   "id": "defense_module_3",
+   "item": "defense_module_3",
+   "name": "Fusible électronique",
+   "rarity": 5,
+   "category": "custom_node_houses",
+   "requires": [
+    "defense_module_2"
+   ],
+   "unlocks": [],
+   "cost": 500000,
+   "years": 0,
+   "tier": 3,
+   "buy": 250000,
+   "isNew": false,
+   "x": -300,
+   "y": -1080
+  },
+  {
+   "id": "clan_alarm_1",
+   "item": "clan_alarm_1",
+   "name": "Système d'alarme",
+   "rarity": 5,
+   "category": "custom_node_houses",
+   "requires": [
+    "personal_alarm_1"
+   ],
+   "unlocks": [],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 200000,
+   "isNew": false,
+   "x": -180,
+   "y": -720
+  },
+  {
+   "id": "location_alarm_1",
+   "item": "location_alarm_1",
+   "name": "Système d'alarme",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [
+    "defense_module_1"
+   ],
+   "unlocks": [],
+   "cost": 15000,
+   "years": 105,
+   "tier": 1,
+   "buy": 30000,
+   "isNew": false,
+   "x": -60,
+   "y": -540
+  },
+  {
+   "id": "personal_alarm_1",
+   "item": "personal_alarm_1",
+   "name": "Système d'alarme",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "defense_module_1"
+   ],
+   "unlocks": [
+    "clan_alarm_1"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 2,
+   "buy": 60000,
+   "isNew": false,
+   "x": -180,
+   "y": -540
+  },
+  {
+   "id": "money_workbench_speedup_1",
+   "item": "money_workbench_speedup_1",
+   "name": "Compteuse de billets",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [
+    "money_workbench_speedup_2"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": 1,
+   "buy": 30000,
+   "isNew": false,
+   "x": 360,
+   "y": -360
+  },
+  {
+   "id": "money_workbench_speedup_2",
+   "item": "money_workbench_speedup_2",
+   "name": "Compteuse de billets",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "money_workbench_speedup_1"
+   ],
+   "unlocks": [
+    "money_workbench_speedup_3"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 65000,
+   "isNew": false,
+   "x": 360,
+   "y": -720
+  },
+  {
+   "id": "money_workbench_speedup_3",
+   "item": "money_workbench_speedup_3",
+   "name": "Compteuse de billets",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "money_workbench_speedup_2"
+   ],
+   "unlocks": [],
+   "cost": 150000,
+   "years": 0,
+   "tier": 3,
+   "buy": 150000,
+   "isNew": false,
+   "x": 360,
+   "y": -1080
+  },
+  {
+   "id": "collection_upgrade_1",
+   "item": "collection_upgrade_1",
+   "name": "Collection supplémentaire",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "collection_table"
+   ],
+   "unlocks": [
+    "collection_upgrade_2"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 1,
+   "buy": 34000,
+   "isNew": false,
+   "x": 1320,
+   "y": -540
+  },
+  {
+   "id": "collection_upgrade_2",
+   "item": "collection_upgrade_2",
+   "name": "Collection spéciale",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "collection_upgrade_1"
+   ],
+   "unlocks": [
+    "collection_upgrade_3"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 100000,
+   "isNew": false,
+   "x": 1320,
+   "y": -720
+  },
+  {
+   "id": "collection_upgrade_3",
+   "item": "collection_upgrade_3",
+   "name": "Collection unique",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "collection_upgrade_2"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 3,
+   "buy": 250000,
+   "isNew": false,
+   "x": 1320,
+   "y": -1080
+  },
+  {
+   "id": "cargo_workbench_1",
+   "item": "cargo_workbench_1",
+   "name": "Établi de cargaison",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [
+    "cargo_workbench_toolbox_1"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": 720,
+   "y": -360
+  },
+  {
+   "id": "cargo_workbench_slot_1",
+   "item": "cargo_workbench_slot_1",
+   "name": "Étau d'établi",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_workbench_circular_saw_1"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 3,
+   "buy": 250000,
+   "isNew": false,
+   "x": 720,
+   "y": -1080
+  },
+  {
+   "id": "cargo_workbench_toolbox_1",
+   "item": "cargo_workbench_toolbox_1",
+   "name": "Outils de serrurerie",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_workbench_1"
+   ],
+   "unlocks": [
+    "cargo_workbench_circular_saw_1"
+   ],
+   "cost": 20000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": 720,
+   "y": -540
+  },
+  {
+   "id": "cargo_workbench_circular_saw_1",
+   "item": "cargo_workbench_circular_saw_1",
+   "name": "Scie à cargaison",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_workbench_toolbox_1"
+   ],
+   "unlocks": [
+    "cargo_workbench_slot_1"
+   ],
+   "cost": 45000,
+   "years": 0,
+   "tier": 2,
+   "buy": 41000,
+   "isNew": false,
+   "x": 720,
+   "y": -720
+  },
+  {
+   "id": "cargo_exchange_workbench_1",
+   "item": "cargo_exchange_workbench_1",
+   "name": "Établi de contrebande",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [
+    "cargo_exchange_workbench_additional_slot_upgrade",
+    "cargo_exchange_workbench_speedup_upgrade_1"
+   ],
+   "cost": 20000,
+   "years": 0,
+   "tier": 1,
+   "buy": 20000,
+   "isNew": false,
+   "x": 480,
+   "y": -360
+  },
+  {
+   "id": "cargo_exchange_workbench_additional_slot_upgrade",
+   "item": "cargo_exchange_workbench_additional_slot_upgrade",
+   "name": "Caisse à outils",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_exchange_workbench_1"
+   ],
+   "unlocks": [
+    "cargo_exchange_workbench_additional_double_slot_upgrade"
+   ],
+   "cost": 150000,
+   "years": 0,
+   "tier": 2,
+   "buy": 200000,
+   "isNew": false,
+   "x": 480,
+   "y": -720
+  },
+  {
+   "id": "cargo_exchange_workbench_additional_double_slot_upgrade",
+   "item": "cargo_exchange_workbench_additional_double_slot_upgrade",
+   "name": "Caisse à outils",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_exchange_workbench_additional_slot_upgrade"
+   ],
+   "unlocks": [],
+   "cost": 300000,
+   "years": 0,
+   "tier": 3,
+   "buy": 400000,
+   "isNew": false,
+   "x": 480,
+   "y": -1080
+  },
+  {
+   "id": "cargo_exchange_workbench_speedup_upgrade_1",
+   "item": "cargo_exchange_workbench_speedup_upgrade_1",
+   "name": "Imprimante d'étiquettes",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_exchange_workbench_1"
+   ],
+   "unlocks": [
+    "cargo_exchange_workbench_speedup_upgrade_2"
+   ],
+   "cost": 15000,
+   "years": 0,
+   "tier": 1,
+   "buy": 30000,
+   "isNew": false,
+   "x": 600,
+   "y": -540
+  },
+  {
+   "id": "cargo_exchange_workbench_speedup_upgrade_2",
+   "item": "cargo_exchange_workbench_speedup_upgrade_2",
+   "name": "Imprimante d'étiquettes",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "cargo_exchange_workbench_speedup_upgrade_1"
+   ],
+   "unlocks": [],
+   "cost": 75000,
+   "years": 0,
+   "tier": 3,
+   "buy": 150000,
+   "isNew": false,
+   "x": 600,
+   "y": -1080
+  },
+  {
+   "id": "first_aid_cabinet_1",
+   "item": "first_aid_cabinet_1",
+   "name": "Armoire de premiers secours",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [],
+   "cost": 5000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": 240,
+   "y": -360
+  },
+  {
+   "id": "storage_4",
+   "item": "storage_4",
+   "name": "Petite table de chevet",
+   "rarity": 1,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [
+    "storage_1",
+    "storage_5"
+   ],
+   "cost": 15000,
+   "years": 0,
+   "tier": 1,
+   "buy": 4000,
+   "isNew": false,
+   "x": 960,
+   "y": -360
+  },
+  {
+   "id": "storage_1",
+   "item": "storage_1",
+   "name": "Petit coffre-fort",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "storage_4"
+   ],
+   "unlocks": [
+    "storage_2"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 1,
+   "buy": 32000,
+   "isNew": false,
+   "x": 840,
+   "y": -540
+  },
+  {
+   "id": "storage_2",
+   "item": "storage_2",
+   "name": "Coffre-fort moyen",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "storage_1"
+   ],
+   "unlocks": [
+    "storage_3"
+   ],
+   "cost": 100000,
+   "years": 0,
+   "tier": 2,
+   "buy": 68000,
+   "isNew": false,
+   "x": 840,
+   "y": -720
+  },
+  {
+   "id": "storage_3",
+   "item": "storage_3",
+   "name": "Grand coffre-fort",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "storage_2"
+   ],
+   "unlocks": [],
+   "cost": 150000,
+   "years": 0,
+   "tier": 3,
+   "buy": 127000,
+   "isNew": false,
+   "x": 840,
+   "y": -1080
+  },
+  {
+   "id": "storage_5",
+   "item": "storage_5",
+   "name": "Table de chevet moyenne",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "storage_4"
+   ],
+   "unlocks": [
+    "storage_6"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 2,
+   "buy": 29200,
+   "isNew": false,
+   "x": 960,
+   "y": -720
+  },
+  {
+   "id": "storage_6",
+   "item": "storage_6",
+   "name": "Grande table de chevet",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "storage_5"
+   ],
+   "unlocks": [],
+   "cost": 50000,
+   "years": 0,
+   "tier": 3,
+   "buy": 45400,
+   "isNew": false,
+   "x": 960,
+   "y": -1080
+  },
+  {
+   "id": "shelving_1",
+   "item": "shelving_1",
+   "name": "Petit rayonnage",
+   "rarity": 1,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [
+    "shelving_2",
+    "shelving_4"
+   ],
+   "cost": 12000,
+   "years": 0,
+   "tier": 1,
+   "buy": 3500,
+   "isNew": false,
+   "x": 1080,
+   "y": -360
+  },
+  {
+   "id": "shelving_2",
+   "item": "shelving_2",
+   "name": "Rayonnage moyen",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "shelving_1"
+   ],
+   "unlocks": [
+    "shelving_3"
+   ],
+   "cost": 25000,
+   "years": 0,
+   "tier": 2,
+   "buy": 26500,
+   "isNew": false,
+   "x": 1080,
+   "y": -720
+  },
+  {
+   "id": "shelving_3",
+   "item": "shelving_3",
+   "name": "Grand rayonnage",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "shelving_2"
+   ],
+   "unlocks": [],
+   "cost": 45000,
+   "years": 0,
+   "tier": 3,
+   "buy": 46500,
+   "isNew": false,
+   "x": 1080,
+   "y": -1080
+  },
+  {
+   "id": "shelving_4",
+   "item": "shelving_4",
+   "name": "Petite armoire grillagée",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [
+    "shelving_1"
+   ],
+   "unlocks": [
+    "shelving_5"
+   ],
+   "cost": 40000,
+   "years": 30,
+   "tier": 1,
+   "buy": 30300,
+   "isNew": false,
+   "x": 1200,
+   "y": -540
+  },
+  {
+   "id": "shelving_5",
+   "item": "shelving_5",
+   "name": "Armoire grillagée moyenne",
+   "rarity": 4,
+   "category": "custom_node_furniture",
+   "requires": [
+    "shelving_4"
+   ],
+   "unlocks": [
+    "shelving_6"
+   ],
+   "cost": 90000,
+   "years": 140,
+   "tier": 2,
+   "buy": 70000,
+   "isNew": false,
+   "x": 1200,
+   "y": -720
+  },
+  {
+   "id": "shelving_6",
+   "item": "shelving_6",
+   "name": "Grande armoire grillagée",
+   "rarity": 5,
+   "category": "custom_node_furniture",
+   "requires": [
+    "shelving_5"
+   ],
+   "unlocks": [],
+   "cost": 130000,
+   "years": 500,
+   "tier": 3,
+   "buy": 132000,
+   "isNew": false,
+   "x": 1200,
+   "y": -1080
+  },
+  {
+   "id": "car_lift_1",
+   "item": "car_lift_1",
+   "name": "Pont élévateur automobile",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [],
+   "unlocks": [
+    "workshop_building_1",
+    "car_garage_1"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": 1,
+   "buy": 10000,
+   "isNew": false,
+   "x": -480,
+   "y": -360
+  },
+  {
+   "id": "car_garage_1",
+   "item": "car_garage_1",
+   "name": "Garage automobile",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [
+    "car_lift_1"
+   ],
+   "unlocks": [
+    "car_garage_2"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": 1,
+   "buy": 25000,
+   "isNew": false,
+   "x": -540,
+   "y": -540
+  },
+  {
+   "id": "car_garage_2",
+   "item": "car_garage_2",
+   "name": "Grand garage automobile",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "car_garage_1"
+   ],
+   "unlocks": [
+    "helicopter_garage_1"
+   ],
+   "cost": 40000,
+   "years": 0,
+   "tier": 2,
+   "buy": 70000,
+   "isNew": false,
+   "x": -540,
+   "y": -720
+  },
+  {
+   "id": "helicopter_garage_1",
+   "item": "helicopter_garage_1",
+   "name": "Hélisurface",
+   "rarity": 5,
+   "category": "custom_node_houses",
+   "requires": [
+    "car_garage_2"
+   ],
+   "unlocks": [],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 500000,
+   "isNew": false,
+   "x": -540,
+   "y": -1080
+  },
+  {
+   "id": "workshop_building_1",
+   "item": "workshop_building_1",
+   "name": "Atelier",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "car_lift_1"
+   ],
+   "unlocks": [
+    "storage_building_1"
+   ],
+   "cost": 125000,
+   "years": 0,
+   "tier": 1,
+   "buy": 75000,
+   "isNew": false,
+   "x": -420,
+   "y": -540
+  },
+  {
+   "id": "storage_building_1",
+   "item": "storage_building_1",
+   "name": "Entrepôt",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "workshop_building_1"
+   ],
+   "unlocks": [],
+   "cost": 130000,
+   "years": 0,
+   "tier": 1,
+   "buy": 100000,
+   "isNew": false,
+   "x": -420,
+   "y": -720
+  },
+  {
+   "id": "cargo_manifest_2_cumulative",
+   "item": "cargo_manifest_2_cumulative",
+   "name": "Fiche de cargaison",
+   "rarity": 4,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "action_camera_1_cumulative"
+   ],
+   "unlocks": [],
+   "cost": 50000,
+   "years": 410,
+   "tier": 2,
+   "buy": 30000,
+   "isNew": false,
+   "x": 2400,
+   "y": -720
+  },
+  {
+   "id": "narco_farm_1",
+   "item": "narco_farm_1",
+   "name": "Salle de culture",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [],
+   "unlocks": [
+    "cargo_charge_workbench_garden_bed"
+   ],
+   "cost": 150000,
+   "years": 0,
+   "tier": 1,
+   "buy": 100000,
+   "isNew": false,
+   "x": 1560,
+   "y": -360
+  },
+  {
+   "id": "cargo_charge_workbench_garden_bed",
+   "item": "cargo_charge_workbench_garden_bed",
+   "name": "Table de culture",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "narco_farm_1"
+   ],
+   "unlocks": [
+    "fan_1"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 1,
+   "buy": 40000,
+   "isNew": false,
+   "x": 1560,
+   "y": -540
+  },
+  {
+   "id": "fan_1",
+   "item": "fan_1",
+   "name": "Ventilateur",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_charge_workbench_garden_bed"
+   ],
+   "unlocks": [
+    "water_pump_2"
+   ],
+   "cost": 100000,
+   "years": 0,
+   "tier": 1,
+   "buy": 25000,
+   "isNew": false,
+   "x": 1560,
+   "y": -720
+  },
+  {
+   "id": "water_pump_2",
+   "item": "water_pump_2",
+   "name": "Pompe à eau",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [
+    "fan_1"
+   ],
+   "unlocks": [
+    "uv_lamp_3"
+   ],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 70000,
+   "isNew": false,
+   "x": 1560,
+   "y": -900
+  },
+  {
+   "id": "uv_lamp_3",
+   "item": "uv_lamp_3",
+   "name": "Lampe UV",
+   "rarity": 5,
+   "category": "custom_node_farm",
+   "requires": [
+    "water_pump_2"
+   ],
+   "unlocks": [],
+   "cost": 500000,
+   "years": 0,
+   "tier": 3,
+   "buy": 250000,
+   "isNew": false,
+   "x": 1560,
+   "y": -1080
+  },
+  {
+   "id": "meth_lab_1",
+   "item": "meth_lab_1",
+   "name": "Laboratoire de chimie",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [],
+   "unlocks": [
+    "cargo_workbench_lab_table_1",
+    "cargo_production_workbench_1"
+   ],
+   "cost": 160000,
+   "years": 0,
+   "tier": 1,
+   "buy": 110000,
+   "isNew": false,
+   "x": 1680,
+   "y": -360
+  },
+  {
+   "id": "cargo_workbench_lab_table_1",
+   "item": "cargo_workbench_lab_table_1",
+   "name": "Table de laboratoire",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "meth_lab_1"
+   ],
+   "unlocks": [
+    "cargo_open_workbench_upgrade_additional_slot_2"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": 1680,
+   "y": -540
+  },
+  {
+   "id": "cargo_open_workbench_upgrade_additional_slot_2",
+   "item": "cargo_open_workbench_upgrade_additional_slot_2",
+   "name": "Balances de laboratoire",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_workbench_lab_table_1"
+   ],
+   "unlocks": [],
+   "cost": 15000,
+   "years": 335,
+   "tier": 2,
+   "buy": 15000,
+   "isNew": false,
+   "x": 1680,
+   "y": -900
+  },
+  {
+   "id": "cargo_production_workbench_1",
+   "item": "cargo_production_workbench_1",
+   "name": "Réacteur chimique",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "meth_lab_1"
+   ],
+   "unlocks": [
+    "cargo_production_workbench_2",
+    "cargo_production_workbench_upgrade_engine_1",
+    "cargo_charge_workbench_lab_freezer_1"
+   ],
+   "cost": 20000,
+   "years": 0,
+   "tier": 1,
+   "buy": 40000,
+   "isNew": false,
+   "x": 1800,
+   "y": -540
+  },
+  {
+   "id": "cargo_production_workbench_2",
+   "item": "cargo_production_workbench_2",
+   "name": "Réacteur chimique",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_production_workbench_1"
+   ],
+   "unlocks": [
+    "cargo_production_workbench_3"
+   ],
+   "cost": 150000,
+   "years": 0,
+   "tier": 2,
+   "buy": 300000,
+   "isNew": false,
+   "x": 1800,
+   "y": -900
+  },
+  {
+   "id": "cargo_production_workbench_3",
+   "item": "cargo_production_workbench_3",
+   "name": "Réacteur chimique",
+   "rarity": 5,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_production_workbench_2"
+   ],
+   "unlocks": [],
+   "cost": 350000,
+   "years": 0,
+   "tier": 3,
+   "buy": 700000,
+   "isNew": false,
+   "x": 1800,
+   "y": -1080
+  },
+  {
+   "id": "cargo_production_workbench_upgrade_engine_1",
+   "item": "cargo_production_workbench_upgrade_engine_1",
+   "name": "Moteur industriel",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_production_workbench_1"
+   ],
+   "unlocks": [
+    "cargo_production_workbench_upgrade_thermometer_1"
+   ],
+   "cost": 10000,
+   "years": 0,
+   "tier": 1,
+   "buy": 20000,
+   "isNew": false,
+   "x": 1920,
+   "y": -720
+  },
+  {
+   "id": "cargo_production_workbench_upgrade_thermometer_1",
+   "item": "cargo_production_workbench_upgrade_thermometer_1",
+   "name": "Thermomètre industriel",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_production_workbench_upgrade_engine_1"
+   ],
+   "unlocks": [
+    "CargoProductionWorkbenchUpgradeConverter1"
+   ],
+   "cost": 50000,
+   "years": 0,
+   "tier": 2,
+   "buy": 120000,
+   "isNew": false,
+   "x": 1920,
+   "y": -900
+  },
+  {
+   "id": "CargoProductionWorkbenchUpgradeConverter1",
+   "item": "cargo_production_workbench_upgrade_converter_1",
+   "name": "Convertisseur chimique",
+   "rarity": 5,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_production_workbench_upgrade_thermometer_1"
+   ],
+   "unlocks": [],
+   "cost": 150000,
+   "years": 0,
+   "tier": 3,
+   "buy": 300000,
+   "isNew": false,
+   "x": 1920,
+   "y": -1080
+  },
+  {
+   "id": "cargo_charge_workbench_lab_freezer_1",
+   "item": "cargo_charge_workbench_lab_freezer_1",
+   "name": "Congélateur industriel",
+   "rarity": 2,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_production_workbench_1"
+   ],
+   "unlocks": [
+    "cargo_charge_workbench_lab_freezer_2",
+    "cargo_charge_workbench_upgrade_evaporator_1"
+   ],
+   "cost": 15000,
+   "years": 0,
+   "tier": 1,
+   "buy": 20000,
+   "isNew": false,
+   "x": 2040,
+   "y": -720
+  },
+  {
+   "id": "cargo_charge_workbench_lab_freezer_2",
+   "item": "cargo_charge_workbench_lab_freezer_2",
+   "name": "Congélateur industriel",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_charge_workbench_lab_freezer_1"
+   ],
+   "unlocks": [
+    "cargo_charge_workbench_lab_freezer_3"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 2,
+   "buy": 90000,
+   "isNew": false,
+   "x": 2040,
+   "y": -900
+  },
+  {
+   "id": "cargo_charge_workbench_lab_freezer_3",
+   "item": "cargo_charge_workbench_lab_freezer_3",
+   "name": "Congélateur industriel",
+   "rarity": 5,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_charge_workbench_lab_freezer_2"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 3,
+   "buy": 250000,
+   "isNew": false,
+   "x": 2040,
+   "y": -1080
+  },
+  {
+   "id": "cargo_charge_workbench_upgrade_evaporator_1",
+   "item": "cargo_charge_workbench_upgrade_evaporator_1",
+   "name": "Évaporateur amélioré",
+   "rarity": 4,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_charge_workbench_lab_freezer_1"
+   ],
+   "unlocks": [
+    "cargo_charge_workbench_upgrade_refrigerant_1"
+   ],
+   "cost": 40000,
+   "years": 0,
+   "tier": 2,
+   "buy": 100000,
+   "isNew": false,
+   "x": 2160,
+   "y": -900
+  },
+  {
+   "id": "cargo_charge_workbench_upgrade_refrigerant_1",
+   "item": "cargo_charge_workbench_upgrade_refrigerant_1",
+   "name": "Réfrigérant de qualité",
+   "rarity": 5,
+   "category": "custom_node_farm",
+   "requires": [
+    "cargo_charge_workbench_upgrade_evaporator_1"
+   ],
+   "unlocks": [],
+   "cost": 100000,
+   "years": 0,
+   "tier": 3,
+   "buy": 250000,
+   "isNew": false,
+   "x": 2160,
+   "y": -1080
+  },
+  {
+   "id": "action_camera_2_cumulative",
+   "item": "action_camera_2_cumulative",
+   "name": "Caméra d'action",
+   "rarity": 4,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "action_camera_1_cumulative"
+   ],
+   "unlocks": [
+    "action_camera_3_cumulative"
+   ],
+   "cost": 35000,
+   "years": 0,
+   "tier": 2,
+   "buy": 30000,
+   "isNew": false,
+   "x": 2520,
+   "y": -720
+  },
+  {
+   "id": "action_camera_3_cumulative",
+   "item": "action_camera_3_cumulative",
+   "name": "Caméra d'action",
+   "rarity": 5,
+   "category": "custom_node_gadjets",
+   "requires": [
+    "action_camera_2_cumulative"
+   ],
+   "unlocks": [],
+   "cost": 80000,
+   "years": 0,
+   "tier": 3,
+   "buy": 50000,
+   "isNew": false,
+   "x": 2520,
+   "y": -1080
+  },
+  {
+   "id": "collection_table",
+   "item": "collection_table",
+   "name": "Table de collections",
+   "rarity": 2,
+   "category": "custom_node_furniture",
+   "requires": [],
+   "unlocks": [
+    "collection_upgrade_1"
+   ],
+   "cost": 5000,
+   "years": 0,
+   "tier": 1,
+   "buy": 15000,
+   "isNew": false,
+   "x": 1320,
+   "y": -360
+  },
+  {
+   "id": "frag_grenade_1",
+   "item": "frag_grenade_1",
+   "name": "Grenade à fragmentation",
+   "rarity": 5,
+   "category": "custom_node_gears",
+   "requires": [
+    "smoke_grenade_1"
+   ],
+   "unlocks": [],
+   "cost": 75000,
+   "years": 0,
+   "tier": 2,
+   "buy": 14960,
+   "isNew": false,
+   "x": 2580,
+   "y": 1080
+  },
+  {
+   "id": "cb45_m1",
+   "item": "cb45_m1",
+   "name": "CB45 Mk1",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "mc10_m1"
+   ],
+   "unlocks": [
+    "cb45_m2"
+   ],
+   "cost": 15000,
+   "years": 15,
+   "tier": 1,
+   "buy": 3780,
+   "isNew": false,
+   "x": 900,
+   "y": 540
+  },
+  {
+   "id": "cb45_m2",
+   "item": "cb45_m2",
+   "name": "CB45 Mk2",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "cb45_m1"
+   ],
+   "unlocks": [
+    "cb45_m3"
+   ],
+   "cost": 30000,
+   "years": 25,
+   "tier": 1,
+   "buy": 3780,
+   "isNew": false,
+   "x": 900,
+   "y": 720
+  },
+  {
+   "id": "cb45_m3",
+   "item": "cb45_m3",
+   "name": "CB45 Mk3",
+   "rarity": 2,
+   "category": "custom_node_ammo",
+   "requires": [
+    "cb45_m2"
+   ],
+   "unlocks": [],
+   "cost": 60000,
+   "years": 35,
+   "tier": 2,
+   "buy": 3780,
+   "isNew": false,
+   "x": 900,
+   "y": 900
+  },
+  {
+   "id": "starh_m1",
+   "item": "starh_m1",
+   "name": "STAR-H Mk1",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "kl545_m1"
+   ],
+   "unlocks": [
+    "starh_m2"
+   ],
+   "cost": 100000,
+   "years": 180,
+   "tier": 2,
+   "buy": 27500,
+   "isNew": false,
+   "x": 1860,
+   "y": 540
+  },
+  {
+   "id": "starh_m2",
+   "item": "starh_m2",
+   "name": "STAR-H Mk2",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "starh_m1"
+   ],
+   "unlocks": [
+    "starh_m3"
+   ],
+   "cost": 200000,
+   "years": 190,
+   "tier": 2,
+   "buy": 27500,
+   "isNew": false,
+   "x": 1860,
+   "y": 720
+  },
+  {
+   "id": "starh_m3",
+   "item": "starh_m3",
+   "name": "STAR-H Mk3",
+   "rarity": 4,
+   "category": "custom_node_ammo",
+   "requires": [
+    "starh_m2"
+   ],
+   "unlocks": [],
+   "cost": 400000,
+   "years": 200,
+   "tier": 3,
+   "buy": 27500,
+   "isNew": false,
+   "x": 1860,
+   "y": 900
+  },
+  {
+   "id": "drm14_m1",
+   "item": "drm14_m1",
+   "name": "DRM-14 Mk1",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "rc556_m1"
+   ],
+   "unlocks": [
+    "drm14_m2"
+   ],
+   "cost": 200000,
+   "years": 950,
+   "tier": 3,
+   "buy": 103500,
+   "isNew": false,
+   "x": 1740,
+   "y": 720
+  },
+  {
+   "id": "drm14_m2",
+   "item": "drm14_m2",
+   "name": "DRM-14 Mk2",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "drm14_m1"
+   ],
+   "unlocks": [
+    "drm14_m3"
+   ],
+   "cost": 400000,
+   "years": 975,
+   "tier": 3,
+   "buy": 103500,
+   "isNew": false,
+   "x": 1740,
+   "y": 900
+  },
+  {
+   "id": "drm14_m3",
+   "item": "drm14_m3",
+   "name": "DRM-14 Mk3",
+   "rarity": 5,
+   "category": "custom_node_ammo",
+   "requires": [
+    "drm14_m2"
+   ],
+   "unlocks": [],
+   "cost": 800000,
+   "years": 1000,
+   "tier": 3,
+   "buy": 103500,
+   "isNew": false,
+   "x": 1740,
+   "y": 1080
+  },
+  {
+   "id": "police_radio_1",
+   "item": "police_radio_1",
+   "name": "Radio de police",
+   "rarity": 4,
+   "category": "custom_node_gadjets",
+   "requires": [],
+   "unlocks": [],
+   "cost": 25000,
+   "years": 60,
+   "tier": 2,
+   "buy": 10000,
+   "isNew": false,
+   "x": 3000,
+   "y": -360
+  },
+  {
+   "id": "police_badge_1",
+   "item": "police_badge_1",
+   "name": "Insigne de sergent",
+   "rarity": 2,
+   "category": "custom_node_documents",
+   "requires": [],
+   "unlocks": [
+    "police_badge_2"
+   ],
+   "cost": 30000,
+   "years": 0,
+   "tier": 1,
+   "buy": 8000,
+   "isNew": false,
+   "x": -1140,
+   "y": -360
+  },
+  {
+   "id": "police_badge_2",
+   "item": "police_badge_2",
+   "name": "Insigne de lieutenant",
+   "rarity": 4,
+   "category": "custom_node_documents",
+   "requires": [
+    "police_badge_1"
+   ],
+   "unlocks": [
+    "police_badge_3"
+   ],
+   "cost": 200000,
+   "years": 0,
+   "tier": 2,
+   "buy": 40000,
+   "isNew": false,
+   "x": -1140,
+   "y": -720
+  },
+  {
+   "id": "police_badge_3",
+   "item": "police_badge_3",
+   "name": "Insigne de capitaine",
+   "rarity": 5,
+   "category": "custom_node_documents",
+   "requires": [
+    "police_badge_2"
+   ],
+   "unlocks": [],
+   "cost": 500000,
+   "years": 0,
+   "tier": 3,
+   "buy": 100000,
+   "isNew": false,
+   "x": -1140,
+   "y": -1080
+  }
+ ],
+ "items": {
+  "fukurou_tensa": {
+   "id": "fukurou_tensa",
+   "slug": "fukurou-tensa",
+   "name": "Fukurou Tensa",
+   "icon": "fukurou_tensa",
+   "rarity": 2
+  },
+  "car_suspension_2": {
+   "id": "car_suspension_2",
+   "slug": "racing-rotor",
+   "name": "Disque de course",
+   "icon": "car_suspension_2",
+   "rarity": 4
+  },
+  "car_steering_rack_1": {
+   "id": "car_steering_rack_1",
+   "slug": "steering-rack",
+   "name": "Crémaillère de direction",
+   "icon": "car_steering_rack_1",
+   "rarity": 4
+  },
+  "car_steering_rack_2": {
+   "id": "car_steering_rack_2",
+   "slug": "reinforced-steering-rack",
+   "name": "Crémaillère de direction renforcée",
+   "icon": "car_steering_rack_2",
+   "rarity": 5
+  },
+  "car_ecu_1": {
+   "id": "car_ecu_1",
+   "slug": "ecu",
+   "name": "Calculateur moteur",
+   "icon": "car_ecu_1",
+   "rarity": 2
+  },
+  "car_ecu_2": {
+   "id": "car_ecu_2",
+   "slug": "improved-ecu",
+   "name": "Calculateur moteur amélioré",
+   "icon": "car_ecu_2",
+   "rarity": 4
+  },
+  "car_ecu_3": {
+   "id": "car_ecu_3",
+   "slug": "high-performance-ecu",
+   "name": "Calculateur moteur haute performance",
+   "icon": "car_ecu_3",
+   "rarity": 5
+  },
+  "royal_e": {
+   "id": "royal_e",
+   "slug": "royal-e",
+   "name": "Royal E",
+   "icon": "royal_e",
+   "rarity": 4
+  },
+  "longhorn_wild": {
+   "id": "longhorn_wild",
+   "slug": "longhorn-wild",
+   "name": "Longhorn Wild",
+   "icon": "longhorn_wild",
+   "rarity": 5
+  },
+  "buletti_soltempra": {
+   "id": "buletti_soltempra",
+   "slug": "buletti-soltempra",
+   "name": "Buletti Soltempra",
+   "icon": "buletti_soltempra",
+   "rarity": 6
+  },
+  "car_turbocharger_1": {
+   "id": "car_turbocharger_1",
+   "slug": "turbo-kit",
+   "name": "Kit turbo",
+   "icon": "car_turbocharger_1",
+   "rarity": 4
+  },
+  "car_turbocharger_2": {
+   "id": "car_turbocharger_2",
+   "slug": "improved-turbo-kit",
+   "name": "Kit turbo amélioré",
+   "icon": "car_turbocharger_2",
+   "rarity": 5
+  },
+  "car_engine_cooling_1": {
+   "id": "car_engine_cooling_1",
+   "slug": "intercooler",
+   "name": "Intercooler",
+   "icon": "car_engine_cooling_1",
+   "rarity": 4
+  },
+  "car_engine_cooling_2": {
+   "id": "car_engine_cooling_2",
+   "slug": "improved-intercooler",
+   "name": "Intercooler amélioré",
+   "icon": "car_engine_cooling_2",
+   "rarity": 5
+  },
+  "longhorn_van": {
+   "id": "longhorn_van",
+   "slug": "longhorn-van",
+   "name": "Longhorn Van",
+   "icon": "longhorn_van",
+   "rarity": 2
+  },
+  "longhorn_titan": {
+   "id": "longhorn_titan",
+   "slug": "longhorn-titan",
+   "name": "Longhorn Titan",
+   "icon": "longhorn_titan",
+   "rarity": 4
+  },
+  "royal_j": {
+   "id": "royal_j",
+   "slug": "royal-j",
+   "name": "Royal J",
+   "icon": "royal_j",
+   "rarity": 5
+  },
+  "car_police_radio_1": {
+   "id": "car_police_radio_1",
+   "slug": "police-radio-car-police-radio-1",
+   "name": "Radio de police",
+   "icon": "car_police_radio_1",
+   "rarity": 5
+  },
+  "car_inventory_1": {
+   "id": "car_inventory_1",
+   "slug": "trunk-bags",
+   "name": "Sacs de coffre",
+   "icon": "car_inventory_1",
+   "rarity": 2
+  },
+  "car_inventory_2": {
+   "id": "car_inventory_2",
+   "slug": "large-trunk-bags",
+   "name": "Grands sacs de coffre",
+   "icon": "car_inventory_2",
+   "rarity": 4
+  },
+  "car_inventory_3": {
+   "id": "car_inventory_3",
+   "slug": "spacious-trunk-bags",
+   "name": "Sacs de coffre spacieux",
+   "icon": "car_inventory_3",
+   "rarity": 5
+  },
+  "car_cargo_1": {
+   "id": "car_cargo_1",
+   "slug": "cargo-rack",
+   "name": "Porte-bagages",
+   "icon": "car_cargo_1",
+   "rarity": 4
+  },
+  "car_cargo_2": {
+   "id": "car_cargo_2",
+   "slug": "reinforced-cargo-rack",
+   "name": "Porte-bagages renforcé",
+   "icon": "car_cargo_2",
+   "rarity": 5
+  },
+  "romanov_r8": {
+   "id": "romanov_r8",
+   "slug": "romanov-r8",
+   "name": "Romanov R8",
+   "icon": "romanov_r8",
+   "rarity": 6
+  },
+  "action_camera_1_cumulative": {
+   "id": "action_camera_1_cumulative",
+   "slug": "action-camera-1",
+   "name": "Caméra d'action",
+   "icon": "action_camera_1_cumulative",
+   "rarity": 2
+  },
+  "tablet_1_cumulative": {
+   "id": "tablet_1_cumulative",
+   "slug": "code-tablet-1",
+   "name": "Tablette de codes",
+   "icon": "tablet_1_cumulative",
+   "rarity": 4
+  },
+  "usb_1_cumulative": {
+   "id": "usb_1_cumulative",
+   "slug": "usb-hacking-tool-1",
+   "name": "Outil de piratage USB",
+   "icon": "usb_1_cumulative",
+   "rarity": 5
+  },
+  "lockpick_1": {
+   "id": "lockpick_1",
+   "slug": "lockpick",
+   "name": "Crochet",
+   "icon": "lockpick_1",
+   "rarity": 2
+  },
+  "storage_lockpick_1": {
+   "id": "storage_lockpick_1",
+   "slug": "master-key",
+   "name": "Passe-partout",
+   "icon": "storage_lockpick_1",
+   "rarity": 4
+  },
+  "mini_drill_1": {
+   "id": "mini_drill_1",
+   "slug": "mini-drill",
+   "name": "Mini-foret",
+   "icon": "mini_drill_1",
+   "rarity": 4
+  },
+  "deposit_box_1_cumulative": {
+   "id": "deposit_box_1_cumulative",
+   "slug": "deposit-box-keys-1",
+   "name": "Clés de coffres bancaires",
+   "icon": "deposit_box_1_cumulative",
+   "rarity": 5
+  },
+  "plot_sale_1": {
+   "id": "plot_sale_1",
+   "slug": "land-plot-title-1",
+   "name": "Titre de parcelle de terrain",
+   "icon": "plot_sale_1",
+   "rarity": 2
+  },
+  "plot_sale_2": {
+   "id": "plot_sale_2",
+   "slug": "land-plot-title-2",
+   "name": "Titre de parcelle de terrain",
+   "icon": "plot_sale_2",
+   "rarity": 4
+  },
+  "plot_sale_3": {
+   "id": "plot_sale_3",
+   "slug": "land-plot-title-3",
+   "name": "Titre de parcelle de terrain",
+   "icon": "plot_sale_3",
+   "rarity": 5
+  },
+  "settlement_sale_1": {
+   "id": "settlement_sale_1",
+   "slug": "settlement-title-1",
+   "name": "Titre de la colonie",
+   "icon": "settlement_sale_1",
+   "rarity": 2
+  },
+  "settlement_sale_2": {
+   "id": "settlement_sale_2",
+   "slug": "settlement-title-2",
+   "name": "Titre de la colonie",
+   "icon": "settlement_sale_2",
+   "rarity": 4
+  },
+  "settlement_sale_3": {
+   "id": "settlement_sale_3",
+   "slug": "settlement-title-3",
+   "name": "Titre de la colonie",
+   "icon": "settlement_sale_3",
+   "rarity": 5
+  },
+  "dp9_m1": {
+   "id": "dp9_m1",
+   "slug": "dp-9-mk1",
+   "name": "DP-9 Mk1",
+   "icon": "dp9_m1",
+   "rarity": 2
+  },
+  "dp9_m2": {
+   "id": "dp9_m2",
+   "slug": "dp-9-mk2",
+   "name": "DP-9 Mk2",
+   "icon": "dp9_m2",
+   "rarity": 2
+  },
+  "lbr44_m1": {
+   "id": "lbr44_m1",
+   "slug": "lbr-44-mk1",
+   "name": "LBR-44 Mk1",
+   "icon": "lbr44_m1",
+   "rarity": 4
+  },
+  "lbr44_m2": {
+   "id": "lbr44_m2",
+   "slug": "lbr-44-mk2",
+   "name": "LBR-44 Mk2",
+   "icon": "lbr44_m2",
+   "rarity": 4
+  },
+  "vulture50_m1": {
+   "id": "vulture50_m1",
+   "slug": "vulture-50-mk1",
+   "name": "Vautour 50 Mk1",
+   "icon": "vulture50_m1",
+   "rarity": 5
+  },
+  "vulture50_m2": {
+   "id": "vulture50_m2",
+   "slug": "vulture-50-mk2",
+   "name": "Vautour 50 Mk2",
+   "icon": "vulture50_m2",
+   "rarity": 5
+  },
+  "harris500_m1": {
+   "id": "harris500_m1",
+   "slug": "harris-500-mk1",
+   "name": "Harris 500 Mk1",
+   "icon": "harris500_m1",
+   "rarity": 2
+  },
+  "harris500_m2": {
+   "id": "harris500_m2",
+   "slug": "harris-500-mk2",
+   "name": "Harris 500 Mk2",
+   "icon": "harris500_m2",
+   "rarity": 2
+  },
+  "harris500_m3": {
+   "id": "harris500_m3",
+   "slug": "harris-500-mk3",
+   "name": "Harris 500 Mk3",
+   "icon": "harris500_m3",
+   "rarity": 2
+  },
+  "ordr12_m1": {
+   "id": "ordr12_m1",
+   "slug": "ordr-12-mk1",
+   "name": "ORDR-12 Mk1",
+   "icon": "ordr12_m1",
+   "rarity": 4
+  },
+  "ordr12_m2": {
+   "id": "ordr12_m2",
+   "slug": "ordr-12-mk2",
+   "name": "ORDR-12 Mk2",
+   "icon": "ordr12_m2",
+   "rarity": 4
+  },
+  "ordr12_m3": {
+   "id": "ordr12_m3",
+   "slug": "ordr-12-mk3",
+   "name": "ORDR-12 Mk3",
+   "icon": "ordr12_m3",
+   "rarity": 4
+  },
+  "tag12k_m1": {
+   "id": "tag12k_m1",
+   "slug": "tag-12k-mk1",
+   "name": "TAG-12K Mk1",
+   "icon": "tag12k_m1",
+   "rarity": 5
+  },
+  "tag12k_m2": {
+   "id": "tag12k_m2",
+   "slug": "tag-12k-mk2",
+   "name": "TAG-12K Mk2",
+   "icon": "tag12k_m2",
+   "rarity": 5
+  },
+  "tag12k_m3": {
+   "id": "tag12k_m3",
+   "slug": "tag-12k-mk3",
+   "name": "TAG-12K Mk3",
+   "icon": "tag12k_m3",
+   "rarity": 5
+  },
+  "mc10_m1": {
+   "id": "mc10_m1",
+   "slug": "mc-10-mk1",
+   "name": "MC-10 Mk1",
+   "icon": "mc10_m1",
+   "rarity": 2
+  },
+  "mc10_m2": {
+   "id": "mc10_m2",
+   "slug": "mc-10-mk2",
+   "name": "MC-10 Mk2",
+   "icon": "mc10_m2",
+   "rarity": 2
+  },
+  "mc10_m3": {
+   "id": "mc10_m3",
+   "slug": "mc-10-mk3",
+   "name": "MC-10 Mk3",
+   "icon": "mc10_m3",
+   "rarity": 2
+  },
+  "jp7_m1": {
+   "id": "jp7_m1",
+   "slug": "jp-7-mk1",
+   "name": "JP-7 Mk1",
+   "icon": "jp7_m1",
+   "rarity": 4
+  },
+  "jp7_m2": {
+   "id": "jp7_m2",
+   "slug": "jp-7-mk2",
+   "name": "JP-7 Mk2",
+   "icon": "jp7_m2",
+   "rarity": 4
+  },
+  "jp7_m3": {
+   "id": "jp7_m3",
+   "slug": "jp-7-mk3",
+   "name": "JP-7 Mk3",
+   "icon": "jp7_m3",
+   "rarity": 4
+  },
+  "apscalar_m1": {
+   "id": "apscalar_m1",
+   "slug": "ap-scalar-mk1",
+   "name": "AP Scalaire Mk1",
+   "icon": "apscalar_m1",
+   "rarity": 5
+  },
+  "apscalar_m2": {
+   "id": "apscalar_m2",
+   "slug": "ap-scalar-mk2",
+   "name": "AP Scalar Mk2",
+   "icon": "apscalar_m2",
+   "rarity": 5
+  },
+  "apscalar_m3": {
+   "id": "apscalar_m3",
+   "slug": "ap-scalar-mk3",
+   "name": "AP Scalar Mk3",
+   "icon": "apscalar_m3",
+   "rarity": 5
+  },
+  "kl545_m1": {
+   "id": "kl545_m1",
+   "slug": "kl-545-mk1",
+   "name": "KL-545 Mk1",
+   "icon": "kl545_m1",
+   "rarity": 2
+  },
+  "kl545_m2": {
+   "id": "kl545_m2",
+   "slug": "kl-545-mk2",
+   "name": "KL-545 Mk2",
+   "icon": "kl545_m2",
+   "rarity": 2
+  },
+  "kl545_m3": {
+   "id": "kl545_m3",
+   "slug": "kl-545-mk3",
+   "name": "KL-545 Mk3",
+   "icon": "kl545_m3",
+   "rarity": 2
+  },
+  "rc556_m1": {
+   "id": "rc556_m1",
+   "slug": "rc-5-56-mk1",
+   "name": "RC 5.56 Mk1",
+   "icon": "rc556_m1",
+   "rarity": 4
+  },
+  "rc556_m2": {
+   "id": "rc556_m2",
+   "slug": "rc-5-56-mk2",
+   "name": "RC 5.56 Mk2",
+   "icon": "rc556_m2",
+   "rarity": 4
+  },
+  "rc556_m3": {
+   "id": "rc556_m3",
+   "slug": "rc-5-56-mk3",
+   "name": "RC 5.56 Mk3",
+   "icon": "rc556_m3",
+   "rarity": 4
+  },
+  "srreaper_m1": {
+   "id": "srreaper_m1",
+   "slug": "sr-reaper-mk1",
+   "name": "SR Faucheur Mk1",
+   "icon": "srreaper_m1",
+   "rarity": 5
+  },
+  "srreaper_m2": {
+   "id": "srreaper_m2",
+   "slug": "sr-reaper-mk2",
+   "name": "SR Reaper Mk2",
+   "icon": "srreaper_m2",
+   "rarity": 5
+  },
+  "srreaper_m3": {
+   "id": "srreaper_m3",
+   "slug": "sr-reaper-mk3",
+   "name": "SR Reaper Mk3",
+   "icon": "srreaper_m3",
+   "rarity": 5
+  },
+  "backpack_2": {
+   "id": "backpack_2",
+   "slug": "sports-bag-2",
+   "name": "Sac de sport",
+   "icon": "backpack_2",
+   "rarity": 2
+  },
+  "backpack_3": {
+   "id": "backpack_3",
+   "slug": "sports-bag-3",
+   "name": "Sac de sport",
+   "icon": "backpack_3",
+   "rarity": 4
+  },
+  "backpack_4": {
+   "id": "backpack_4",
+   "slug": "sports-bag-4",
+   "name": "Sac de sport",
+   "icon": "backpack_4",
+   "rarity": 5
+  },
+  "flash_grenade_1": {
+   "id": "flash_grenade_1",
+   "slug": "flash-grenade",
+   "name": "Grenade incapacitante",
+   "icon": "flash_grenade_1",
+   "rarity": 4
+  },
+  "smoke_grenade_1": {
+   "id": "smoke_grenade_1",
+   "slug": "smoke-grenade",
+   "name": "Grenade fumigène",
+   "icon": "smoke_grenade_1",
+   "rarity": 4
+  },
+  "vest1_m1": {
+   "id": "vest1_m1",
+   "slug": "light-body-armor",
+   "name": "Gilet pare-balles léger",
+   "icon": "vest1_m1",
+   "rarity": 1
+  },
+  "vest2_m1": {
+   "id": "vest2_m1",
+   "slug": "medium-body-armor",
+   "name": "Gilet pare-balles moyen",
+   "icon": "vest2_m1",
+   "rarity": 2
+  },
+  "vest3_m1": {
+   "id": "vest3_m1",
+   "slug": "assault-body-armor",
+   "name": "Gilet pare-balles d'assaut",
+   "icon": "vest3_m1",
+   "rarity": 4
+  },
+  "vest4_m1": {
+   "id": "vest4_m1",
+   "slug": "heavy-body-armor",
+   "name": "Gilet pare-balles lourd",
+   "icon": "vest4_m1",
+   "rarity": 5
+  },
+  "armor_plate_1": {
+   "id": "armor_plate_1",
+   "slug": "steel-plate-1",
+   "name": "Plaque d'acier",
+   "icon": "armor_plate_1",
+   "rarity": 2
+  },
+  "armor_plate_2": {
+   "id": "armor_plate_2",
+   "slug": "steel-plate-2",
+   "name": "Plaque d'acier",
+   "icon": "armor_plate_2",
+   "rarity": 5
+  },
+  "belt_1": {
+   "id": "belt_1",
+   "slug": "versatile-pouch-1",
+   "name": "Pochette polyvalente",
+   "icon": "belt_1",
+   "rarity": 1
+  },
+  "belt_2": {
+   "id": "belt_2",
+   "slug": "versatile-pouch-2",
+   "name": "Pochette polyvalente",
+   "icon": "belt_2",
+   "rarity": 2
+  },
+  "belt_3": {
+   "id": "belt_3",
+   "slug": "versatile-pouch-3",
+   "name": "Pochette polyvalente",
+   "icon": "belt_3",
+   "rarity": 4
+  },
+  "belt_4": {
+   "id": "belt_4",
+   "slug": "versatile-pouch-4",
+   "name": "Pochette polyvalente",
+   "icon": "belt_4",
+   "rarity": 5
+  },
+  "afak_1": {
+   "id": "afak_1",
+   "slug": "afak",
+   "name": "AFAK",
+   "icon": "afak_1",
+   "rarity": 2
+  },
+  "painkiller_1": {
+   "id": "painkiller_1",
+   "slug": "painkillers-1",
+   "name": "Antidouleurs",
+   "icon": "painkiller_1",
+   "rarity": 2
+  },
+  "painkiller_2": {
+   "id": "painkiller_2",
+   "slug": "painkillers-2",
+   "name": "Antidouleurs",
+   "icon": "painkiller_2",
+   "rarity": 4
+  },
+  "injector_1": {
+   "id": "injector_1",
+   "slug": "injector-1",
+   "name": "Injecteur",
+   "icon": "injector_1",
+   "rarity": 4
+  },
+  "injector_2": {
+   "id": "injector_2",
+   "slug": "injector-2",
+   "name": "Injecteur",
+   "icon": "injector_2",
+   "rarity": 5
+  },
+  "home_1": {
+   "id": "home_1",
+   "slug": "trailer",
+   "name": "Caravane",
+   "icon": "home_1",
+   "rarity": 2
+  },
+  "home_2": {
+   "id": "home_2",
+   "slug": "small-house",
+   "name": "Petite maison",
+   "icon": "home_2",
+   "rarity": 4
+  },
+  "wall_2": {
+   "id": "wall_2",
+   "slug": "mesh-fence",
+   "name": "Clôture grillagée",
+   "icon": "wall_2",
+   "rarity": 2
+  },
+  "wall_3": {
+   "id": "wall_3",
+   "slug": "metal-fence",
+   "name": "Clôture métallique",
+   "icon": "wall_3",
+   "rarity": 4
+  },
+  "wall_4": {
+   "id": "wall_4",
+   "slug": "concrete-fence",
+   "name": "Clôture en béton",
+   "icon": "wall_4",
+   "rarity": 5
+  },
+  "defense_module_1": {
+   "id": "defense_module_1",
+   "slug": "electronic-fuse-1",
+   "name": "Fusible électronique",
+   "icon": "defense_module_1",
+   "rarity": 2
+  },
+  "defense_module_2": {
+   "id": "defense_module_2",
+   "slug": "electronic-fuse-2",
+   "name": "Fusible électronique",
+   "icon": "defense_module_2",
+   "rarity": 4
+  },
+  "defense_module_3": {
+   "id": "defense_module_3",
+   "slug": "electronic-fuse-3",
+   "name": "Fusible électronique",
+   "icon": "defense_module_3",
+   "rarity": 5
+  },
+  "clan_alarm_1": {
+   "id": "clan_alarm_1",
+   "slug": "alarm-system-clan-alarm-1",
+   "name": "Système d'alarme",
+   "icon": "clan_alarm_1",
+   "rarity": 5
+  },
+  "location_alarm_1": {
+   "id": "location_alarm_1",
+   "slug": "alarm-system-location-alarm-1",
+   "name": "Système d'alarme",
+   "icon": "location_alarm_1",
+   "rarity": 2
+  },
+  "personal_alarm_1": {
+   "id": "personal_alarm_1",
+   "slug": "alarm-system-personal-alarm-1",
+   "name": "Système d'alarme",
+   "icon": "personal_alarm_1",
+   "rarity": 4
+  },
+  "money_workbench_speedup_1": {
+   "id": "money_workbench_speedup_1",
+   "slug": "banknote-counter-1",
+   "name": "Compteuse de billets",
+   "icon": "money_workbench_speedup_1",
+   "rarity": 2
+  },
+  "money_workbench_speedup_2": {
+   "id": "money_workbench_speedup_2",
+   "slug": "banknote-counter-2",
+   "name": "Compteuse de billets",
+   "icon": "money_workbench_speedup_2",
+   "rarity": 4
+  },
+  "money_workbench_speedup_3": {
+   "id": "money_workbench_speedup_3",
+   "slug": "banknote-counter-3",
+   "name": "Compteuse de billets",
+   "icon": "money_workbench_speedup_3",
+   "rarity": 5
+  },
+  "collection_upgrade_1": {
+   "id": "collection_upgrade_1",
+   "slug": "additional-collection",
+   "name": "Collection supplémentaire",
+   "icon": "collection_upgrade_1",
+   "rarity": 2
+  },
+  "collection_upgrade_2": {
+   "id": "collection_upgrade_2",
+   "slug": "special-collection",
+   "name": "Collection spéciale",
+   "icon": "collection_upgrade_2",
+   "rarity": 4
+  },
+  "collection_upgrade_3": {
+   "id": "collection_upgrade_3",
+   "slug": "unique-collection",
+   "name": "Collection unique",
+   "icon": "collection_upgrade_3",
+   "rarity": 5
+  },
+  "cargo_workbench_1": {
+   "id": "cargo_workbench_1",
+   "slug": "cargo-workbench",
+   "name": "Établi de cargaison",
+   "icon": "cargo_workbench_1",
+   "rarity": 2
+  },
+  "cargo_workbench_slot_1": {
+   "id": "cargo_workbench_slot_1",
+   "slug": "bench-vise",
+   "name": "Étau d'établi",
+   "icon": "cargo_workbench_slot_1",
+   "rarity": 5
+  },
+  "cargo_workbench_toolbox_1": {
+   "id": "cargo_workbench_toolbox_1",
+   "slug": "locksmith-tools",
+   "name": "Outils de serrurerie",
+   "icon": "cargo_workbench_toolbox_1",
+   "rarity": 2
+  },
+  "cargo_workbench_circular_saw_1": {
+   "id": "cargo_workbench_circular_saw_1",
+   "slug": "cargo-saw",
+   "name": "Scie à cargaison",
+   "icon": "cargo_workbench_circular_saw_1",
+   "rarity": 4
+  },
+  "cargo_exchange_workbench_1": {
+   "id": "cargo_exchange_workbench_1",
+   "slug": "contraband-workbench",
+   "name": "Établi de contrebande",
+   "icon": "cargo_exchange_workbench_1",
+   "rarity": 2
+  },
+  "cargo_exchange_workbench_additional_slot_upgrade": {
+   "id": "cargo_exchange_workbench_additional_slot_upgrade",
+   "slug": "tool-box-cargo_exchange_workbench_additional_slot_upgrade",
+   "name": "Caisse à outils",
+   "icon": "cargo_exchange_workbench_additional_slot_upgrade",
+   "rarity": 4
+  },
+  "cargo_exchange_workbench_additional_double_slot_upgrade": {
+   "id": "cargo_exchange_workbench_additional_double_slot_upgrade",
+   "slug": "tool-box-cargo_exchange_workbench_additional_double_slot_upgrade",
+   "name": "Caisse à outils",
+   "icon": "cargo_exchange_workbench_additional_double_slot_upgrade",
+   "rarity": 5
+  },
+  "cargo_exchange_workbench_speedup_upgrade_1": {
+   "id": "cargo_exchange_workbench_speedup_upgrade_1",
+   "slug": "label-printer-1",
+   "name": "Imprimante d'étiquettes",
+   "icon": "cargo_exchange_workbench_speedup_upgrade_1",
+   "rarity": 2
+  },
+  "cargo_exchange_workbench_speedup_upgrade_2": {
+   "id": "cargo_exchange_workbench_speedup_upgrade_2",
+   "slug": "label-printer-2",
+   "name": "Imprimante d'étiquettes",
+   "icon": "cargo_exchange_workbench_speedup_upgrade_2",
+   "rarity": 5
+  },
+  "first_aid_cabinet_1": {
+   "id": "first_aid_cabinet_1",
+   "slug": "first-aid-cabinet",
+   "name": "Armoire de premiers secours",
+   "icon": "first_aid_cabinet_1",
+   "rarity": 2
+  },
+  "storage_4": {
+   "id": "storage_4",
+   "slug": "small-nightstand",
+   "name": "Petite table de chevet",
+   "icon": "storage_4",
+   "rarity": 1
+  },
+  "storage_1": {
+   "id": "storage_1",
+   "slug": "small-safe",
+   "name": "Petit coffre-fort",
+   "icon": "storage_1",
+   "rarity": 2
+  },
+  "storage_2": {
+   "id": "storage_2",
+   "slug": "medium-safe",
+   "name": "Coffre-fort moyen",
+   "icon": "storage_2",
+   "rarity": 4
+  },
+  "storage_3": {
+   "id": "storage_3",
+   "slug": "large-safe",
+   "name": "Grand coffre-fort",
+   "icon": "storage_3",
+   "rarity": 5
+  },
+  "storage_5": {
+   "id": "storage_5",
+   "slug": "medium-nightstand",
+   "name": "Table de chevet moyenne",
+   "icon": "storage_5",
+   "rarity": 2
+  },
+  "storage_6": {
+   "id": "storage_6",
+   "slug": "large-nightstand",
+   "name": "Grande table de chevet",
+   "icon": "storage_6",
+   "rarity": 4
+  },
+  "shelving_1": {
+   "id": "shelving_1",
+   "slug": "small-rack",
+   "name": "Petit rayonnage",
+   "icon": "shelving_1",
+   "rarity": 1
+  },
+  "shelving_2": {
+   "id": "shelving_2",
+   "slug": "medium-rack",
+   "name": "Rayonnage moyen",
+   "icon": "shelving_2",
+   "rarity": 2
+  },
+  "shelving_3": {
+   "id": "shelving_3",
+   "slug": "large-rack",
+   "name": "Grand rayonnage",
+   "icon": "shelving_3",
+   "rarity": 4
+  },
+  "shelving_4": {
+   "id": "shelving_4",
+   "slug": "small-security-cabinet",
+   "name": "Petite armoire grillagée",
+   "icon": "shelving_4",
+   "rarity": 2
+  },
+  "shelving_5": {
+   "id": "shelving_5",
+   "slug": "medium-security-cabinet",
+   "name": "Armoire grillagée moyenne",
+   "icon": "shelving_5",
+   "rarity": 4
+  },
+  "shelving_6": {
+   "id": "shelving_6",
+   "slug": "large-security-cabinet",
+   "name": "Grande armoire grillagée",
+   "icon": "shelving_6",
+   "rarity": 5
+  },
+  "car_lift_1": {
+   "id": "car_lift_1",
+   "slug": "car-lift",
+   "name": "Pont élévateur automobile",
+   "icon": "car_lift_1",
+   "rarity": 2
+  },
+  "car_garage_1": {
+   "id": "car_garage_1",
+   "slug": "car-garage",
+   "name": "Garage automobile",
+   "icon": "car_garage_1",
+   "rarity": 2
+  },
+  "car_garage_2": {
+   "id": "car_garage_2",
+   "slug": "large-car-garage",
+   "name": "Grand garage automobile",
+   "icon": "car_garage_2",
+   "rarity": 4
+  },
+  "helicopter_garage_1": {
+   "id": "helicopter_garage_1",
+   "slug": "helipad",
+   "name": "Hélisurface",
+   "icon": "helicopter_garage_1",
+   "rarity": 5
+  },
+  "workshop_building_1": {
+   "id": "workshop_building_1",
+   "slug": "workshop",
+   "name": "Atelier",
+   "icon": "workshop_building_1",
+   "rarity": 4
+  },
+  "storage_building_1": {
+   "id": "storage_building_1",
+   "slug": "warehouse",
+   "name": "Entrepôt",
+   "icon": "storage_building_1",
+   "rarity": 4
+  },
+  "cargo_manifest_2_cumulative": {
+   "id": "cargo_manifest_2_cumulative",
+   "slug": "cargo-sheet-2",
+   "name": "Fiche de cargaison",
+   "icon": "cargo_manifest_2_cumulative",
+   "rarity": 4
+  },
+  "narco_farm_1": {
+   "id": "narco_farm_1",
+   "slug": "grow-room",
+   "name": "Salle de culture",
+   "icon": "narco_farm_1",
+   "rarity": 4
+  },
+  "cargo_charge_workbench_garden_bed": {
+   "id": "cargo_charge_workbench_garden_bed",
+   "slug": "grow-table",
+   "name": "Table de culture",
+   "icon": "cargo_charge_workbench_garden_bed",
+   "rarity": 2
+  },
+  "fan_1": {
+   "id": "fan_1",
+   "slug": "fan",
+   "name": "Ventilateur",
+   "icon": "fan_1",
+   "rarity": 2
+  },
+  "water_pump_2": {
+   "id": "water_pump_2",
+   "slug": "water-pump",
+   "name": "Pompe à eau",
+   "icon": "water_pump_2",
+   "rarity": 4
+  },
+  "uv_lamp_3": {
+   "id": "uv_lamp_3",
+   "slug": "uv-lamp",
+   "name": "Lampe UV",
+   "icon": "uv_lamp_3",
+   "rarity": 5
+  },
+  "meth_lab_1": {
+   "id": "meth_lab_1",
+   "slug": "chemical-laboratory",
+   "name": "Laboratoire de chimie",
+   "icon": "meth_lab_1",
+   "rarity": 4
+  },
+  "cargo_workbench_lab_table_1": {
+   "id": "cargo_workbench_lab_table_1",
+   "slug": "lab-table",
+   "name": "Table de laboratoire",
+   "icon": "cargo_workbench_lab_table_1",
+   "rarity": 2
+  },
+  "cargo_open_workbench_upgrade_additional_slot_2": {
+   "id": "cargo_open_workbench_upgrade_additional_slot_2",
+   "slug": "laboratory-scales",
+   "name": "Balances de laboratoire",
+   "icon": "cargo_open_workbench_upgrade_additional_slot_2",
+   "rarity": 2
+  },
+  "cargo_production_workbench_1": {
+   "id": "cargo_production_workbench_1",
+   "slug": "chemical-reactor-1",
+   "name": "Réacteur chimique",
+   "icon": "cargo_production_workbench_1",
+   "rarity": 2
+  },
+  "cargo_production_workbench_2": {
+   "id": "cargo_production_workbench_2",
+   "slug": "chemical-reactor-2",
+   "name": "Réacteur chimique",
+   "icon": "cargo_production_workbench_2",
+   "rarity": 4
+  },
+  "cargo_production_workbench_3": {
+   "id": "cargo_production_workbench_3",
+   "slug": "chemical-reactor-3",
+   "name": "Réacteur chimique",
+   "icon": "cargo_production_workbench_3",
+   "rarity": 5
+  },
+  "cargo_production_workbench_upgrade_engine_1": {
+   "id": "cargo_production_workbench_upgrade_engine_1",
+   "slug": "industrial-engine",
+   "name": "Moteur industriel",
+   "icon": "cargo_production_workbench_upgrade_engine_1",
+   "rarity": 2
+  },
+  "cargo_production_workbench_upgrade_thermometer_1": {
+   "id": "cargo_production_workbench_upgrade_thermometer_1",
+   "slug": "industrial-thermometer",
+   "name": "Thermomètre industriel",
+   "icon": "cargo_production_workbench_upgrade_thermometer_1",
+   "rarity": 4
+  },
+  "cargo_production_workbench_upgrade_converter_1": {
+   "id": "cargo_production_workbench_upgrade_converter_1",
+   "slug": "chemical-converter",
+   "name": "Convertisseur chimique",
+   "icon": "cargo_production_workbench_upgrade_converter_1",
+   "rarity": 5
+  },
+  "cargo_charge_workbench_lab_freezer_1": {
+   "id": "cargo_charge_workbench_lab_freezer_1",
+   "slug": "industrial-freezer-1",
+   "name": "Congélateur industriel",
+   "icon": "cargo_charge_workbench_lab_freezer_1",
+   "rarity": 2
+  },
+  "cargo_charge_workbench_lab_freezer_2": {
+   "id": "cargo_charge_workbench_lab_freezer_2",
+   "slug": "industrial-freezer-2",
+   "name": "Congélateur industriel",
+   "icon": "cargo_charge_workbench_lab_freezer_2",
+   "rarity": 4
+  },
+  "cargo_charge_workbench_lab_freezer_3": {
+   "id": "cargo_charge_workbench_lab_freezer_3",
+   "slug": "industrial-freezer-3",
+   "name": "Congélateur industriel",
+   "icon": "cargo_charge_workbench_lab_freezer_3",
+   "rarity": 5
+  },
+  "cargo_charge_workbench_upgrade_evaporator_1": {
+   "id": "cargo_charge_workbench_upgrade_evaporator_1",
+   "slug": "improved-evaporator",
+   "name": "Évaporateur amélioré",
+   "icon": "cargo_charge_workbench_upgrade_evaporator_1",
+   "rarity": 4
+  },
+  "cargo_charge_workbench_upgrade_refrigerant_1": {
+   "id": "cargo_charge_workbench_upgrade_refrigerant_1",
+   "slug": "quality-refrigerant",
+   "name": "Réfrigérant de qualité",
+   "icon": "cargo_charge_workbench_upgrade_refrigerant_1",
+   "rarity": 5
+  },
+  "action_camera_2_cumulative": {
+   "id": "action_camera_2_cumulative",
+   "slug": "action-camera-2",
+   "name": "Caméra d'action",
+   "icon": "action_camera_2_cumulative",
+   "rarity": 4
+  },
+  "action_camera_3_cumulative": {
+   "id": "action_camera_3_cumulative",
+   "slug": "action-camera-3",
+   "name": "Caméra d'action",
+   "icon": "action_camera_3_cumulative",
+   "rarity": 5
+  },
+  "collection_table": {
+   "id": "collection_table",
+   "slug": "collection-table",
+   "name": "Table de collections",
+   "icon": "collection_table",
+   "rarity": 2
+  },
+  "frag_grenade_1": {
+   "id": "frag_grenade_1",
+   "slug": "frag-grenade",
+   "name": "Grenade à fragmentation",
+   "icon": "frag_grenade_1",
+   "rarity": 5
+  },
+  "cb45_m1": {
+   "id": "cb45_m1",
+   "slug": "cb45-mk1",
+   "name": "CB45 Mk1",
+   "icon": "cb45_m1",
+   "rarity": 2
+  },
+  "cb45_m2": {
+   "id": "cb45_m2",
+   "slug": "cb45-mk2",
+   "name": "CB45 Mk2",
+   "icon": "cb45_m2",
+   "rarity": 2
+  },
+  "cb45_m3": {
+   "id": "cb45_m3",
+   "slug": "cb45-mk3",
+   "name": "CB45 Mk3",
+   "icon": "cb45_m3",
+   "rarity": 2
+  },
+  "starh_m1": {
+   "id": "starh_m1",
+   "slug": "star-h-mk1",
+   "name": "STAR-H Mk1",
+   "icon": "starh_m1",
+   "rarity": 4
+  },
+  "starh_m2": {
+   "id": "starh_m2",
+   "slug": "star-h-mk2",
+   "name": "STAR-H Mk2",
+   "icon": "starh_m2",
+   "rarity": 4
+  },
+  "starh_m3": {
+   "id": "starh_m3",
+   "slug": "star-h-mk3",
+   "name": "STAR-H Mk3",
+   "icon": "starh_m3",
+   "rarity": 4
+  },
+  "drm14_m1": {
+   "id": "drm14_m1",
+   "slug": "drm-14-mk1",
+   "name": "DRM-14 Mk1",
+   "icon": "drm14_m1",
+   "rarity": 5
+  },
+  "drm14_m2": {
+   "id": "drm14_m2",
+   "slug": "drm-14-mk2",
+   "name": "DRM-14 Mk2",
+   "icon": "drm14_m2",
+   "rarity": 5
+  },
+  "drm14_m3": {
+   "id": "drm14_m3",
+   "slug": "drm-14-mk3",
+   "name": "DRM-14 Mk3",
+   "icon": "drm14_m3",
+   "rarity": 5
+  },
+  "police_radio_1": {
+   "id": "police_radio_1",
+   "slug": "police-radio-police-radio-1",
+   "name": "Radio de police",
+   "icon": "police_radio_1",
+   "rarity": 4
+  },
+  "police_badge_1": {
+   "id": "police_badge_1",
+   "slug": "sergeants-badge",
+   "name": "Insigne de sergent",
+   "icon": "police_badge_1",
+   "rarity": 2
+  },
+  "police_badge_2": {
+   "id": "police_badge_2",
+   "slug": "lieutenants-badge",
+   "name": "Insigne de lieutenant",
+   "icon": "police_badge_2",
+   "rarity": 4
+  },
+  "police_badge_3": {
+   "id": "police_badge_3",
+   "slug": "captains-badge",
+   "name": "Insigne de capitaine",
+   "icon": "police_badge_3",
+   "rarity": 5
+  }
+ },
+ "tips": {
+  "fukurou_tensa": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une voiture abordable pour un usage quotidien."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "30"
+    ],
+    [
+     "Acceleration",
+     "40"
+    ],
+    [
+     "Handling",
+     "30"
+    ],
+    [
+     "Inventory rows",
+     "2"
+    ],
+    [
+     "Row upgrade slots",
+     "1"
+    ],
+    [
+     "Cargo slots",
+     "1"
+    ],
+    [
+     "Cargo upgrade slots",
+     "1"
+    ]
+   ]
+  },
+  "car_suspension_2": {
+   "type": "Car Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Améliore considérablement la stabilité et l'adhérence des pneus. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Handling"
+    ]
+   ]
+  },
+  "car_steering_rack_1": {
+   "type": "Car Upgrade",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Améliore la maniabilité et le contrôle. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Handling"
+    ]
+   ]
+  },
+  "car_steering_rack_2": {
+   "type": "Car Upgrade",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Améliore considérablement la maniabilité et le contrôle. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Handling"
+    ]
+   ]
+  },
+  "car_ecu_1": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Améliore les performances. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Top speed"
+    ]
+   ]
+  },
+  "car_ecu_2": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Augmente considérablement les performances du moteur. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Top speed"
+    ]
+   ]
+  },
+  "car_ecu_3": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Augmente au maximum les performances du moteur. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à votre mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Top speed"
+    ]
+   ]
+  },
+  "royal_e": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une berline confortable avec un coffre extra-large."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "62"
+    ],
+    [
+     "Acceleration",
+     "70"
+    ],
+    [
+     "Handling",
+     "50"
+    ],
+    [
+     "Inventory rows",
+     "3"
+    ],
+    [
+     "Row upgrade slots",
+     "1"
+    ],
+    [
+     "Cargo slots",
+     "2"
+    ],
+    [
+     "Cargo upgrade slots",
+     "1"
+    ]
+   ]
+  },
+  "longhorn_wild": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une voiture puissante à l'accélération rapide."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "75"
+    ],
+    [
+     "Acceleration",
+     "90"
+    ],
+    [
+     "Handling",
+     "20"
+    ],
+    [
+     "Inventory rows",
+     "3"
+    ],
+    [
+     "Row upgrade slots",
+     "1"
+    ],
+    [
+     "Cargo slots",
+     "1"
+    ],
+    [
+     "Cargo upgrade slots",
+     "1"
+    ]
+   ]
+  },
+  "buletti_soltempra": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vitesse maximale. Prestige maximal."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "90"
+    ],
+    [
+     "Acceleration",
+     "95"
+    ],
+    [
+     "Handling",
+     "40"
+    ],
+    [
+     "Inventory rows",
+     "2"
+    ],
+    [
+     "Row upgrade slots",
+     "1"
+    ],
+    [
+     "Cargo slots",
+     "0"
+    ],
+    [
+     "Cargo upgrade slots",
+     "0"
+    ]
+   ]
+  },
+  "car_turbocharger_1": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Augmente la puissance du moteur. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Acceleration"
+    ]
+   ]
+  },
+  "car_turbocharger_2": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Augmente considérablement la puissance du moteur. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Acceleration"
+    ]
+   ]
+  },
+  "car_engine_cooling_1": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Assure de meilleures performances du moteur sous forte charge. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Acceleration"
+    ]
+   ]
+  },
+  "car_engine_cooling_2": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Améliore considérablement les performances du moteur sous forte charge. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Affects",
+     "Acceleration"
+    ]
+   ]
+  },
+  "longhorn_van": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un fourgon spacieux pour transporter votre butin."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "30"
+    ],
+    [
+     "Acceleration",
+     "20"
+    ],
+    [
+     "Handling",
+     "30"
+    ],
+    [
+     "Inventory rows",
+     "8"
+    ],
+    [
+     "Row upgrade slots",
+     "2"
+    ],
+    [
+     "Cargo slots",
+     "6"
+    ],
+    [
+     "Cargo upgrade slots",
+     "3"
+    ]
+   ]
+  },
+  "longhorn_titan": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un SUV puissant et spacieux."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "55"
+    ],
+    [
+     "Acceleration",
+     "45"
+    ],
+    [
+     "Handling",
+     "60"
+    ],
+    [
+     "Inventory rows",
+     "6"
+    ],
+    [
+     "Row upgrade slots",
+     "2"
+    ],
+    [
+     "Cargo slots",
+     "6"
+    ],
+    [
+     "Cargo upgrade slots",
+     "1"
+    ]
+   ]
+  },
+  "royal_j": {
+   "type": "Car",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un crossover polyvalent pour des déplacements confortables en ville comme en dehors."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "65"
+    ],
+    [
+     "Acceleration",
+     "85"
+    ],
+    [
+     "Handling",
+     "60"
+    ],
+    [
+     "Inventory rows",
+     "6"
+    ],
+    [
+     "Row upgrade slots",
+     "3"
+    ],
+    [
+     "Cargo slots",
+     "4"
+    ],
+    [
+     "Cargo upgrade slots",
+     "2"
+    ]
+   ]
+  },
+  "car_police_radio_1": {
+   "type": "Car Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Permet de suivre les voitures de patrouille à proximité et le journal des rencontres à Looty Bay. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": []
+  },
+  "car_inventory_1": {
+   "type": "Car Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Augmentent la capacité du coffre. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Extra trunk rows",
+     "1"
+    ]
+   ]
+  },
+  "car_inventory_2": {
+   "type": "Car Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Augmentent considérablement la capacité du coffre. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Extra trunk rows",
+     "2"
+    ]
+   ]
+  },
+  "car_inventory_3": {
+   "type": "Car Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Augmentent au maximum la capacité du coffre. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à votre mort."
+    }
+   ],
+   "stats": [
+    [
+     "Extra trunk rows",
+     "3"
+    ]
+   ]
+  },
+  "car_cargo_1": {
+   "type": "Car Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Augmente la capacité de chargement. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Extra cargo slots",
+     "1"
+    ]
+   ]
+  },
+  "car_cargo_2": {
+   "type": "Car Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Augmente considérablement la capacité de chargement. La modification installée "
+    },
+    {
+     "t": "ne sera pas déposée",
+     "hl": true
+    },
+    {
+     "t": " à la mort."
+    }
+   ],
+   "stats": [
+    [
+     "Extra cargo slots",
+     "2"
+    ]
+   ]
+  },
+  "romanov_r8": {
+   "type": "Helicopter",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un hélicoptère polyvalent pour les vols privés et professionnels. Nécessite une "
+    },
+    {
+     "t": "hélisurface",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Top speed",
+     "75"
+    ],
+    [
+     "Handling",
+     "30"
+    ],
+    [
+     "Top speed (config)",
+     "35"
+    ],
+    [
+     "Climb speed",
+     "35"
+    ],
+    [
+     "Descent speed",
+     "15"
+    ],
+    [
+     "Mass",
+     "780"
+    ],
+    [
+     "Ceiling (soft / hard)",
+     "175 / 210"
+    ]
+   ]
+  },
+  "action_camera_1_cumulative": {
+   "type": "Electronics",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Filled by performing certain "
+    },
+    {
+     "t": "criminal activities",
+     "hl": true
+    },
+    {
+     "t": ". When full, can be "
+    },
+    {
+     "t": "sold for a good price",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "40"
+    ]
+   ]
+  },
+  "tablet_1_cumulative": {
+   "type": "Tool",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Se remplit en "
+    },
+    {
+     "t": "forçant des coffres-forts",
+     "hl": true
+    },
+    {
+     "t": " à Looty Bay. Une fois pleine, peut être "
+    },
+    {
+     "t": "troquée",
+     "hl": true
+    },
+    {
+     "t": " ou vendue à bon prix."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "4"
+    ]
+   ]
+  },
+  "usb_1_cumulative": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Se remplit en "
+    },
+    {
+     "t": "piratant des ordinateurs",
+     "hl": true
+    },
+    {
+     "t": " dans des pièces verrouillées. Une fois plein, peut être "
+    },
+    {
+     "t": "troqué",
+     "hl": true
+    },
+    {
+     "t": " ou vendu à bon prix."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "5"
+    ]
+   ]
+  },
+  "lockpick_1": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Vous permet de déverrouiller des portes et des conteneurs "
+    },
+    {
+     "t": "sans déclencher l'alarme",
+     "hl": true
+    },
+    {
+     "t": ", ainsi que de forcer le "
+    },
+    {
+     "t": "coffre",
+     "hl": true
+    },
+    {
+     "t": " d'un véhicule qui ne vous appartient pas."
+    }
+   ],
+   "stats": []
+  },
+  "storage_lockpick_1": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Une clé permettant d'accéder aux "
+    },
+    {
+     "t": "entrepôts protégés",
+     "hl": true
+    },
+    {
+     "t": " des autres joueurs."
+    }
+   ],
+   "stats": []
+  },
+  "mini_drill_1": {
+   "type": "Tool",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Compact et précis. Crochète rapidement les "
+    },
+    {
+     "t": "serrures de coffres-forts",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "deposit_box_1_cumulative": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Se remplissent en "
+    },
+    {
+     "t": "forçant des coffres bancaires",
+     "hl": true
+    },
+    {
+     "t": ". Une fois pleins, peuvent être "
+    },
+    {
+     "t": "troquées",
+     "hl": true
+    },
+    {
+     "t": " contre une carte d'identité de la "
+    },
+    {
+     "t": "chambre forte à or",
+     "hl": true
+    },
+    {
+     "t": " ou vendues à bon prix."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "60"
+    ]
+   ]
+  },
+  "plot_sale_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vous permet de louer une "
+    },
+    {
+     "t": "parcelle de terrain",
+     "hl": true
+    },
+    {
+     "t": " dans une colonie d'un "
+    },
+    {
+     "t": "district de niveau 1",
+     "hl": true
+    },
+    {
+     "t": ", et déverrouille l'accès à de nouveaux objets.\n\nVous ne pouvez louer une parcelle que dans une colonie ayant un propriétaire."
+    }
+   ],
+   "stats": []
+  },
+  "plot_sale_2": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vous permet de louer une "
+    },
+    {
+     "t": "parcelle de terrain",
+     "hl": true
+    },
+    {
+     "t": " dans une colonie d'un "
+    },
+    {
+     "t": "district de niveau 2",
+     "hl": true
+    },
+    {
+     "t": ", et déverrouille l'accès à de nouveaux objets.\n\nVous ne pouvez louer une parcelle que dans une colonie ayant un propriétaire."
+    }
+   ],
+   "stats": []
+  },
+  "plot_sale_3": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vous permet de louer une "
+    },
+    {
+     "t": "parcelle de terrain",
+     "hl": true
+    },
+    {
+     "t": " dans une colonie d'un "
+    },
+    {
+     "t": "district de niveau 3",
+     "hl": true
+    },
+    {
+     "t": ", et déverrouille l'accès à de nouveaux objets.\n\nVous ne pouvez louer une parcelle que dans une colonie ayant un propriétaire."
+    }
+   ],
+   "stats": []
+  },
+  "settlement_sale_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vous permet d'acheter une "
+    },
+    {
+     "t": "colonie",
+     "hl": true
+    },
+    {
+     "t": " dans un "
+    },
+    {
+     "t": "district de niveau 1",
+     "hl": true
+    },
+    {
+     "t": ".\n\nLe propriétaire d'une colonie peut y obtenir "
+    },
+    {
+     "t": "gratuitement",
+     "hl": true
+    },
+    {
+     "t": " une parcelle de terrain, proposer des parcelles en location à d'autres joueurs et collecter des taxes lors de leurs transactions financières."
+    }
+   ],
+   "stats": []
+  },
+  "settlement_sale_2": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vous permet d'acheter une "
+    },
+    {
+     "t": "colonie",
+     "hl": true
+    },
+    {
+     "t": " dans un "
+    },
+    {
+     "t": "district de niveau 2",
+     "hl": true
+    },
+    {
+     "t": ".\n\nLe propriétaire d'une colonie peut y obtenir "
+    },
+    {
+     "t": "gratuitement",
+     "hl": true
+    },
+    {
+     "t": " une parcelle de terrain, proposer des parcelles en location à d'autres joueurs et collecter des taxes lors de leurs transactions financières."
+    }
+   ],
+   "stats": []
+  },
+  "settlement_sale_3": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Vous permet d'acheter une "
+    },
+    {
+     "t": "colonie",
+     "hl": true
+    },
+    {
+     "t": " dans un "
+    },
+    {
+     "t": "district de niveau 3",
+     "hl": true
+    },
+    {
+     "t": ".\n\nLe propriétaire d'une colonie peut y obtenir "
+    },
+    {
+     "t": "gratuitement",
+     "hl": true
+    },
+    {
+     "t": " une parcelle de terrain, proposer des parcelles en location à d'autres joueurs et collecter des taxes lors de leurs transactions financières."
+    }
+   ],
+   "stats": []
+  },
+  "dp9_m1": {
+   "type": "Pistol",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un pistolet semi-automatique polyvalent."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "18"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "333 rounds/min"
+    ],
+    [
+     "Magazine",
+     "14 rounds"
+    ],
+    [
+     "Full damage range",
+     "20"
+    ],
+    [
+     "Reload",
+     "2.2 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Drawbest",
+     "0.25 s"
+    ]
+   ]
+  },
+  "dp9_m2": {
+   "type": "Pistol",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un pistolet semi-automatique polyvalent."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "18"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "333 rounds/min"
+    ],
+    [
+     "Magazine",
+     "14 rounds"
+    ],
+    [
+     "Full damage range",
+     "20"
+    ],
+    [
+     "Reload",
+     "2.2 s"
+    ],
+    [
+     "Aimingbest",
+     "0.15 s"
+    ],
+    [
+     "Drawbest",
+     "0.25 s"
+    ]
+   ]
+  },
+  "lbr44_m1": {
+   "type": "Pistol",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un puissant revolver à six coups."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "34"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "200 rounds/min"
+    ],
+    [
+     "Magazine",
+     "6 rounds"
+    ],
+    [
+     "Full damage range",
+     "35"
+    ],
+    [
+     "Reload",
+     "2.5 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "lbr44_m2": {
+   "type": "Pistol",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un puissant revolver à six coups."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "34"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "200 rounds/min"
+    ],
+    [
+     "Magazine",
+     "6 rounds"
+    ],
+    [
+     "Full damage range",
+     "35"
+    ],
+    [
+     "Reload",
+     "2.5 s"
+    ],
+    [
+     "Aimingbest",
+     "0.15 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "vulture50_m1": {
+   "type": "Pistol",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un pistolet semi-automatique emblématique."
+    }
+   ],
+   "stats": [
+    [
+     "Damagebest",
+     "36"
+    ],
+    [
+     "Headshotbest",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "7 rounds"
+    ],
+    [
+     "Full damage range",
+     "40"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Drawbest",
+     "0.25 s"
+    ]
+   ]
+  },
+  "vulture50_m2": {
+   "type": "Pistol",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un pistolet semi-automatique emblématique."
+    }
+   ],
+   "stats": [
+    [
+     "Damagebest",
+     "36"
+    ],
+    [
+     "Headshotbest",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "7 rounds"
+    ],
+    [
+     "Full damage range",
+     "40"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aimingbest",
+     "0.15 s"
+    ],
+    [
+     "Drawbest",
+     "0.25 s"
+    ]
+   ]
+  },
+  "harris500_m1": {
+   "type": "Shotgun",
+   "size": "4 × 1",
+   "description": [
+    {
+     "t": "Un fusil à pompe classique et fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "120 rounds/min"
+    ],
+    [
+     "Magazine",
+     "5 rounds"
+    ],
+    [
+     "Full damage range",
+     "7"
+    ],
+    [
+     "Reloadbest",
+     "0.35 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "harris500_m2": {
+   "type": "Shotgun",
+   "size": "4 × 1",
+   "description": [
+    {
+     "t": "Un fusil à pompe classique et fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "120 rounds/min"
+    ],
+    [
+     "Magazine",
+     "5 rounds"
+    ],
+    [
+     "Full damage range",
+     "7"
+    ],
+    [
+     "Reloadbest",
+     "0.35 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "harris500_m3": {
+   "type": "Shotgun",
+   "size": "4 × 1",
+   "description": [
+    {
+     "t": "Un fusil à pompe classique et fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "120 rounds/min"
+    ],
+    [
+     "Magazine",
+     "7 rounds"
+    ],
+    [
+     "Full damage range",
+     "9"
+    ],
+    [
+     "Reloadbest",
+     "0.35 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "ordr12_m1": {
+   "type": "Shotgun",
+   "size": "4 × 1",
+   "description": [
+    {
+     "t": "Un fusil à pompe à tir rapide."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "171 rounds/min"
+    ],
+    [
+     "Magazine",
+     "6 rounds"
+    ],
+    [
+     "Full damage range",
+     "7"
+    ],
+    [
+     "Reloadbest",
+     "0.35 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "ordr12_m2": {
+   "type": "Shotgun",
+   "size": "4 × 1",
+   "description": [
+    {
+     "t": "Un fusil à pompe à tir rapide."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "171 rounds/min"
+    ],
+    [
+     "Magazine",
+     "6 rounds"
+    ],
+    [
+     "Full damage range",
+     "7"
+    ],
+    [
+     "Reloadbest",
+     "0.35 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "ordr12_m3": {
+   "type": "Shotgun",
+   "size": "4 × 1",
+   "description": [
+    {
+     "t": "Un fusil à pompe à tir rapide."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "171 rounds/min"
+    ],
+    [
+     "Magazine",
+     "8 rounds"
+    ],
+    [
+     "Full damage range",
+     "9"
+    ],
+    [
+     "Reloadbest",
+     "0.35 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "tag12k_m1": {
+   "type": "Shotgun",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil de chasse automatique à chargeur."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "5 rounds"
+    ],
+    [
+     "Full damage range",
+     "8"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.5 s"
+    ]
+   ]
+  },
+  "tag12k_m2": {
+   "type": "Shotgun",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil de chasse automatique à chargeur."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "5 rounds"
+    ],
+    [
+     "Full damage range",
+     "8"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "tag12k_m3": {
+   "type": "Shotgun",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil de chasse automatique à chargeur."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "9"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "8 rounds"
+    ],
+    [
+     "Full damage range",
+     "10"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "mc10_m1": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur pour le combat rapproché."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "12"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "667 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage range",
+     "25"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "mc10_m2": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur pour le combat rapproché."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "12"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "667 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage range",
+     "25"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "mc10_m3": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur pour le combat rapproché."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "12"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "667 rounds/min"
+    ],
+    [
+     "Magazine",
+     "40 rounds"
+    ],
+    [
+     "Full damage range",
+     "29"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "jp7_m1": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur légendaire."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "750 rounds/min"
+    ],
+    [
+     "Magazine",
+     "25 rounds"
+    ],
+    [
+     "Full damage range",
+     "27"
+    ],
+    [
+     "Reload",
+     "2.2 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "jp7_m2": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur légendaire."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "750 rounds/min"
+    ],
+    [
+     "Magazine",
+     "25 rounds"
+    ],
+    [
+     "Full damage range",
+     "27"
+    ],
+    [
+     "Reload",
+     "2.2 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "jp7_m3": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur légendaire."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "750 rounds/min"
+    ],
+    [
+     "Magazine",
+     "40 rounds"
+    ],
+    [
+     "Full damage range",
+     "31"
+    ],
+    [
+     "Reload",
+     "2.2 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "apscalar_m1": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur moderne aux performances améliorées."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "14"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of firebest",
+     "1,000 rounds/min"
+    ],
+    [
+     "Magazine",
+     "25 rounds"
+    ],
+    [
+     "Full damage range",
+     "30"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "apscalar_m2": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur moderne aux performances améliorées."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "14"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of firebest",
+     "1,000 rounds/min"
+    ],
+    [
+     "Magazine",
+     "25 rounds"
+    ],
+    [
+     "Full damage range",
+     "30"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "apscalar_m3": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur moderne aux performances améliorées."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "14"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of firebest",
+     "1,000 rounds/min"
+    ],
+    [
+     "Magazine",
+     "45 rounds"
+    ],
+    [
+     "Full damage range",
+     "34"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "kl545_m1": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil d'assaut fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "600 rounds/min"
+    ],
+    [
+     "Magazine",
+     "30 rounds"
+    ],
+    [
+     "Full damage range",
+     "45"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.3 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "kl545_m2": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil d'assaut fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "600 rounds/min"
+    ],
+    [
+     "Magazine",
+     "30 rounds"
+    ],
+    [
+     "Full damage range",
+     "45"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "kl545_m3": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil d'assaut fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "600 rounds/min"
+    ],
+    [
+     "Magazine",
+     "45 rounds"
+    ],
+    [
+     "Full damage range",
+     "50"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "rc556_m1": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil d'assaut classique."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "16"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "667 rounds/min"
+    ],
+    [
+     "Magazine",
+     "30 rounds"
+    ],
+    [
+     "Full damage range",
+     "55"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.3 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "rc556_m2": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil d'assaut classique."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "16"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "667 rounds/min"
+    ],
+    [
+     "Magazine",
+     "30 rounds"
+    ],
+    [
+     "Full damage range",
+     "55"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "rc556_m3": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil d'assaut classique."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "16"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "667 rounds/min"
+    ],
+    [
+     "Magazine",
+     "50 rounds"
+    ],
+    [
+     "Full damage range",
+     "60"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "srreaper_m1": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil militaire exotique."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "17"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "750 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage range",
+     "65"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.3 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "srreaper_m2": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil militaire exotique."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "17"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "750 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage range",
+     "65"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "srreaper_m3": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil militaire exotique."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "17"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "750 rounds/min"
+    ],
+    [
+     "Magazine",
+     "40 rounds"
+    ],
+    [
+     "Full damage range",
+     "70"
+    ],
+    [
+     "Reload",
+     "2.3 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "backpack_2": {
+   "type": "Bag",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Il peut contenir beaucoup d'objets utiles."
+    }
+   ],
+   "stats": [
+    [
+     "Inventory rows",
+     "2"
+    ]
+   ]
+  },
+  "backpack_3": {
+   "type": "Bag",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Il peut contenir beaucoup d'objets utiles."
+    }
+   ],
+   "stats": [
+    [
+     "Inventory rows",
+     "4"
+    ]
+   ]
+  },
+  "backpack_4": {
+   "type": "Bag",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Il peut contenir beaucoup d'objets utiles."
+    }
+   ],
+   "stats": [
+    [
+     "Inventory rows",
+     "6"
+    ]
+   ]
+  },
+  "flash_grenade_1": {
+   "type": "Grenade",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Une grenade qui "
+    },
+    {
+     "t": "aveugle",
+     "hl": true
+    },
+    {
+     "t": " temporairement les ennemis."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "1 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "0.45 s"
+    ],
+    [
+     "After use",
+     "0.6 s"
+    ],
+    [
+     "Fuse timer",
+     "2 s"
+    ]
+   ]
+  },
+  "smoke_grenade_1": {
+   "type": "Grenade",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Une grenade qui crée un "
+    },
+    {
+     "t": "écran de fumée",
+     "hl": true
+    },
+    {
+     "t": " lors de la détonation."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "1 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "0.45 s"
+    ],
+    [
+     "After use",
+     "0.6 s"
+    ],
+    [
+     "Fuse timer",
+     "2 s"
+    ]
+   ]
+  },
+  "vest1_m1": {
+   "type": "Armor",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Gilet pare-balles léger standard."
+    }
+   ],
+   "stats": [
+    [
+     "Armor segments",
+     "1"
+    ],
+    [
+     "Block rate",
+     "0"
+    ],
+    [
+     "Segments",
+     "1"
+    ]
+   ]
+  },
+  "vest2_m1": {
+   "type": "Armor",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Gilet pare-balles moyen standard."
+    }
+   ],
+   "stats": [
+    [
+     "Armor segments",
+     "2"
+    ],
+    [
+     "Block rate",
+     "0"
+    ],
+    [
+     "Segments",
+     "2"
+    ]
+   ]
+  },
+  "vest3_m1": {
+   "type": "Armor",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Gilet pare-balles d'assaut standard."
+    }
+   ],
+   "stats": [
+    [
+     "Armor segments",
+     "3"
+    ],
+    [
+     "Block rate",
+     "0"
+    ],
+    [
+     "Segments",
+     "3"
+    ]
+   ]
+  },
+  "vest4_m1": {
+   "type": "Armor",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Gilet pare-balles lourd standard."
+    }
+   ],
+   "stats": [
+    [
+     "Armor segments",
+     "4"
+    ],
+    [
+     "Block rate",
+     "0"
+    ],
+    [
+     "Segments",
+     "4"
+    ]
+   ]
+  },
+  "armor_plate_1": {
+   "type": "Armor",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Restaure l'intégrité du gilet pare-balles."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "0 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "1.3 s"
+    ],
+    [
+     "After use",
+     "0.3 s"
+    ],
+    [
+     "Usable on the move",
+     "Yes"
+    ],
+    [
+     "Interrupted by jumping",
+     "No"
+    ],
+    [
+     "Armor segments",
+     "1"
+    ]
+   ]
+  },
+  "armor_plate_2": {
+   "type": "Armor",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Restaure l'intégrité du gilet pare-balles."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "0 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "1.6 s"
+    ],
+    [
+     "After use",
+     "0.3 s"
+    ],
+    [
+     "Usable on the move",
+     "Yes"
+    ],
+    [
+     "Interrupted by jumping",
+     "No"
+    ],
+    [
+     "Armor segments",
+     "2"
+    ]
+   ]
+  },
+  "belt_1": {
+   "type": "Bag",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Pour un accès rapide aux objets"
+    }
+   ],
+   "stats": [
+    [
+     "Pockets",
+     "1"
+    ]
+   ]
+  },
+  "belt_2": {
+   "type": "Bag",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Pour un accès rapide aux objets"
+    }
+   ],
+   "stats": [
+    [
+     "Pockets",
+     "2"
+    ]
+   ]
+  },
+  "belt_3": {
+   "type": "Bag",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Pour un accès rapide aux objets"
+    }
+   ],
+   "stats": [
+    [
+     "Pockets",
+     "3"
+    ]
+   ]
+  },
+  "belt_4": {
+   "type": "Bag",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Pour un accès rapide aux objets"
+    }
+   ],
+   "stats": [
+    [
+     "Pockets",
+     "4"
+    ]
+   ]
+  },
+  "afak_1": {
+   "type": "Medicine",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Une trousse de premiers secours tactique personnelle."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "8 s"
+    ],
+    [
+     "Draw",
+     "0.3 s"
+    ],
+    [
+     "Use",
+     "9 s"
+    ],
+    [
+     "After use",
+     "0.7 s"
+    ],
+    [
+     "Usable on the move",
+     "No"
+    ],
+    [
+     "Interrupted by jumping",
+     "Yes"
+    ],
+    [
+     "Healing amount",
+     "100"
+    ]
+   ]
+  },
+  "painkiller_1": {
+   "type": "Medicine",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Un médicament puissant à effet immédiat."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "3 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "1.8 s"
+    ],
+    [
+     "After use",
+     "0.6 s"
+    ],
+    [
+     "Usable on the move",
+     "Yes"
+    ],
+    [
+     "Interrupted by jumping",
+     "No"
+    ],
+    [
+     "Healing amount",
+     "25"
+    ]
+   ]
+  },
+  "painkiller_2": {
+   "type": "Medicine",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Un médicament puissant à effet immédiat."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "3 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "1.8 s"
+    ],
+    [
+     "After use",
+     "0.6 s"
+    ],
+    [
+     "Usable on the move",
+     "Yes"
+    ],
+    [
+     "Interrupted by jumping",
+     "No"
+    ],
+    [
+     "Healing amount",
+     "40"
+    ]
+   ]
+  },
+  "injector_1": {
+   "type": "Medicine",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Un médicament combiné pour une "
+    },
+    {
+     "t": "récupération rapide de la santé",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "4 s"
+    ],
+    [
+     "Draw",
+     "0.4 s"
+    ],
+    [
+     "Use",
+     "0.9 s"
+    ],
+    [
+     "After use",
+     "0.5 s"
+    ],
+    [
+     "Usable on the move",
+     "Yes"
+    ],
+    [
+     "Interrupted by jumping",
+     "No"
+    ],
+    [
+     "Effect period",
+     "1 s"
+    ],
+    [
+     "Effect ticks",
+     "5"
+    ]
+   ]
+  },
+  "injector_2": {
+   "type": "Medicine",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Un médicament combiné pour une "
+    },
+    {
+     "t": "récupération rapide de la santé",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "4 s"
+    ],
+    [
+     "Draw",
+     "0.4 s"
+    ],
+    [
+     "Use",
+     "0.9 s"
+    ],
+    [
+     "After use",
+     "0.5 s"
+    ],
+    [
+     "Usable on the move",
+     "Yes"
+    ],
+    [
+     "Interrupted by jumping",
+     "No"
+    ],
+    [
+     "Effect period",
+     "1 s"
+    ],
+    [
+     "Effect ticks",
+     "5"
+    ]
+   ]
+  },
+  "home_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une caravane basique pour un hébergement temporaire."
+    }
+   ],
+   "stats": [
+    [
+     "Dirty cash limit",
+     "5,000,000"
+    ],
+    [
+     "Laundering speedup slots",
+     "1"
+    ]
+   ]
+  },
+  "home_2": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une maison modeste ordinaire avec une protection de base."
+    }
+   ],
+   "stats": [
+    [
+     "Dirty cash limit",
+     "50,000,000"
+    ],
+    [
+     "Laundering speedup slots",
+     "3"
+    ]
+   ]
+  },
+  "wall_2": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une clôture bon marché en grillage de chantier."
+    }
+   ],
+   "stats": []
+  },
+  "wall_3": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une clôture standard en tôles métalliques."
+    }
+   ],
+   "stats": []
+  },
+  "wall_4": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une clôture solide en béton et en pierre."
+    }
+   ],
+   "stats": []
+  },
+  "defense_module_1": {
+   "type": "Security & Raids",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Augmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de "
+    },
+    {
+     "t": "système de sécurité",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Defense points",
+     "1"
+    ]
+   ]
+  },
+  "defense_module_2": {
+   "type": "Security & Raids",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Augmente le niveau de défense de la structure lorsqu'il est installé dans un emplacement de "
+    },
+    {
+     "t": "système de sécurité",
+     "hl": true
+    },
+    {
+     "t": ". Peut être "
+    },
+    {
+     "t": "troqué",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Defense points",
+     "3"
+    ]
+   ]
+  },
+  "defense_module_3": {
+   "type": "Security & Raids",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Augmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de "
+    },
+    {
+     "t": "système de sécurité",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Defense points",
+     "5"
+    ]
+   ]
+  },
+  "clan_alarm_1": {
+   "type": "Security & Raids",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Peut être installé dans l'emplacement "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " de la structure et avertit le propriétaire ainsi que "
+    },
+    {
+     "t": "son clan tout entier",
+     "hl": true
+    },
+    {
+     "t": " lorsqu'un cambriolage commence."
+    }
+   ],
+   "stats": []
+  },
+  "location_alarm_1": {
+   "type": "Security & Raids",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Peut être installé dans l'emplacement "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " de la structure et avertit "
+    },
+    {
+     "t": "tous les joueurs présents sur le lieu",
+     "hl": true
+    },
+    {
+     "t": " lorsqu'un cambriolage commence."
+    }
+   ],
+   "stats": []
+  },
+  "personal_alarm_1": {
+   "type": "Security & Raids",
+   "size": "1 × 2",
+   "description": [
+    {
+     "t": "Peut être installé dans l'emplacement "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " de la structure et avertit le "
+    },
+    {
+     "t": "propriétaire",
+     "hl": true
+    },
+    {
+     "t": " lorsqu'un cambriolage commence."
+    }
+   ],
+   "stats": []
+  },
+  "money_workbench_speedup_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une machine à compter les billets. Peut être placée sur le "
+    },
+    {
+     "t": "bureau de blanchiment",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "money_workbench_speedup_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une machine à compter les billets. Peut être placée sur le "
+    },
+    {
+     "t": "bureau de blanchiment",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "money_workbench_speedup_3": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une machine à compter les billets. Peut être placée sur le "
+    },
+    {
+     "t": "bureau de blanchiment",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "collection_upgrade_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un document contenant une liste d'objets supplémentaires pour la "
+    },
+    {
+     "t": "table de collections",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "collection_upgrade_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un document contenant une liste d'objets spéciaux pour la "
+    },
+    {
+     "t": "table de collections",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "collection_upgrade_3": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Un dossier contenant une liste d'objets uniques pour la "
+    },
+    {
+     "t": "table de collections",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_workbench_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un établi équipé d'outils pour ouvrir les cargaisons."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "2"
+    ]
+   ]
+  },
+  "cargo_workbench_slot_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un étau mécanique fixe permettant d'augmenter le nombre d'emplacements de l'"
+    },
+    {
+     "t": "établi de cargaison",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_workbench_toolbox_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un kit comprenant tout le nécessaire pour ouvrir des cargaisons. Il accélérera légèrement votre travail. Ce kit peut être utilisé pour améliorer un "
+    },
+    {
+     "t": "établi de cargaison",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+20%"
+    ]
+   ]
+  },
+  "cargo_workbench_circular_saw_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une scie circulaire pour accélérer l'ouverture des cargaisons. Cet outil peut être utilisé pour améliorer un "
+    },
+    {
+     "t": "établi de cargaison",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+20%"
+    ]
+   ]
+  },
+  "cargo_exchange_workbench_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Permet de remballer une "
+    },
+    {
+     "t": "cargaison de contrebande",
+     "hl": true
+    },
+    {
+     "t": " provenant de "
+    },
+    {
+     "t": "Looty Bay, du motel de Lenny",
+     "hl": true
+    },
+    {
+     "t": ", ou du "
+    },
+    {
+     "t": "centre de distribution",
+     "hl": true
+    },
+    {
+     "t": " pour en faire une cargaison plus chère à la revente."
+    }
+   ],
+   "stats": [
+    [
+     "Base slots",
+     "1"
+    ],
+    [
+     "Speedup slots",
+     "2"
+    ],
+    [
+     "Extra space slots",
+     "1"
+    ]
+   ]
+  },
+  "cargo_exchange_workbench_additional_slot_upgrade": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un étau permettant d'augmenter le nombre d'emplacements de l'"
+    },
+    {
+     "t": "établi de contrebande",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Extra cargo slots",
+     "1"
+    ]
+   ]
+  },
+  "cargo_exchange_workbench_additional_double_slot_upgrade": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un étau permettant d'augmenter le nombre d'emplacements de l'"
+    },
+    {
+     "t": "établi de contrebande",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Extra cargo slots",
+     "2"
+    ]
+   ]
+  },
+  "cargo_exchange_workbench_speedup_upgrade_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Peut être placée sur un "
+    },
+    {
+     "t": "établi de contrebande",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+15%"
+    ]
+   ]
+  },
+  "cargo_exchange_workbench_speedup_upgrade_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Peut être placée sur un "
+    },
+    {
+     "t": "établi de contrebande",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+25%"
+    ]
+   ]
+  },
+  "first_aid_cabinet_1": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une armoire de premiers secours murale qui vous permet de vous "
+    },
+    {
+     "t": "soigner",
+     "hl": true
+    },
+    {
+     "t": " et de "
+    },
+    {
+     "t": "réapparaître",
+     "hl": true
+    },
+    {
+     "t": " à côté d'elle."
+    }
+   ],
+   "stats": []
+  },
+  "storage_4": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un petit meuble pour ranger des objets."
+    }
+   ],
+   "stats": [
+    [
+     "Capacity",
+     "6 × 9 cells"
+    ],
+    [
+     "Hacking without a key",
+     "Yes"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "storage_1": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un petit coffre-fort pour ranger des objets. Un "
+    },
+    {
+     "t": "passe-partout",
+     "hl": true
+    },
+    {
+     "t": " est nécessaire pour le déverrouiller."
+    }
+   ],
+   "stats": [
+    [
+     "Capacity",
+     "6 × 9 cells"
+    ],
+    [
+     "Hacking without a key",
+     "No"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "storage_2": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un coffre-fort moyen pour ranger des objets. Un "
+    },
+    {
+     "t": "passe-partout",
+     "hl": true
+    },
+    {
+     "t": " est nécessaire pour le déverrouiller."
+    }
+   ],
+   "stats": [
+    [
+     "Capacity",
+     "6 × 18 cells"
+    ],
+    [
+     "Hacking without a key",
+     "No"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "storage_3": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un grand coffre-fort pour ranger des objets. Un "
+    },
+    {
+     "t": "passe-partout",
+     "hl": true
+    },
+    {
+     "t": " est nécessaire pour le déverrouiller."
+    }
+   ],
+   "stats": [
+    [
+     "Capacity",
+     "6 × 27 cells"
+    ],
+    [
+     "Hacking without a key",
+     "No"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "storage_5": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un meuble de taille moyenne pour ranger des objets."
+    }
+   ],
+   "stats": [
+    [
+     "Capacity",
+     "6 × 18 cells"
+    ],
+    [
+     "Hacking without a key",
+     "Yes"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "storage_6": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un grand meuble pour ranger des objets."
+    }
+   ],
+   "stats": [
+    [
+     "Capacity",
+     "6 × 27 cells"
+    ],
+    [
+     "Hacking without a key",
+     "Yes"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "shelving_1": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une petite étagère pour le stockage de marchandises."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "6"
+    ],
+    [
+     "Protected",
+     "No"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "shelving_2": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une étagère moyenne pour le stockage de marchandises."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "9"
+    ],
+    [
+     "Protected",
+     "No"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "shelving_3": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une grande étagère pour le stockage de marchandises."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "12"
+    ],
+    [
+     "Protected",
+     "No"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "shelving_4": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un petit rayonnage pour stocker des cargaisons. Une "
+    },
+    {
+     "t": "clé passe-partout",
+     "hl": true
+    },
+    {
+     "t": " est nécessaire pour le déverrouiller."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "6"
+    ],
+    [
+     "Protected",
+     "Yes"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "shelving_5": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un rayonnage moyen pour stocker des cargaisons. Une "
+    },
+    {
+     "t": "clé passe-partout",
+     "hl": true
+    },
+    {
+     "t": " est nécessaire pour le déverrouiller."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "9"
+    ],
+    [
+     "Protected",
+     "Yes"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "shelving_6": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un grand rayonnage pour stocker des cargaisons. Une "
+    },
+    {
+     "t": "clé passe-partout",
+     "hl": true
+    },
+    {
+     "t": " est nécessaire pour le déverrouiller."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "12"
+    ],
+    [
+     "Protected",
+     "Yes"
+    ],
+    [
+     "Hacking time",
+     "1 s"
+    ]
+   ]
+  },
+  "car_lift_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un pont élévateur extérieur pour véhicules. Permet de moderniser facilement le "
+    },
+    {
+     "t": "soubassement",
+     "hl": true
+    },
+    {
+     "t": " d'un véhicule."
+    }
+   ],
+   "stats": []
+  },
+  "car_garage_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un petit garage avec une "
+    },
+    {
+     "t": "place de parking",
+     "hl": true
+    },
+    {
+     "t": ". Des "
+    },
+    {
+     "t": "objets de stockage",
+     "hl": true
+    },
+    {
+     "t": " supplémentaires peuvent être placés ici."
+    }
+   ],
+   "stats": []
+  },
+  "car_garage_2": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un grand garage avec "
+    },
+    {
+     "t": "deux places de parking",
+     "hl": true
+    },
+    {
+     "t": ". Des "
+    },
+    {
+     "t": "objets de stockage",
+     "hl": true
+    },
+    {
+     "t": " supplémentaires peuvent être placés ici."
+    }
+   ],
+   "stats": []
+  },
+  "helicopter_garage_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une plateforme d'atterrissage pour "
+    },
+    {
+     "t": "hélicoptère",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "workshop_building_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une dépendance pouvant accueillir un grand nombre d'"
+    },
+    {
+     "t": "établis",
+     "hl": true
+    },
+    {
+     "t": " supplémentaires."
+    }
+   ],
+   "stats": []
+  },
+  "storage_building_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une dépendance pouvant accueillir un grand nombre d'"
+    },
+    {
+     "t": "objets de stockage",
+     "hl": true
+    },
+    {
+     "t": " supplémentaires."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_manifest_2_cumulative": {
+   "type": "Cargo Sheet",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Se remplit à chaque "
+    },
+    {
+     "t": "livraison de cargaison",
+     "hl": true
+    },
+    {
+     "t": " au contrebandier. Une fois pleine, peut être "
+    },
+    {
+     "t": "vendue à bon prix",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "12"
+    ]
+   ]
+  },
+  "narco_farm_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une petite ferme cachée des regards indiscrets."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_charge_workbench_garden_bed": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une table de culture renforcée pour faire pousser de grandes plantes."
+    }
+   ],
+   "stats": [
+    [
+     "Cargo slots",
+     "6"
+    ],
+    [
+     "Tick period",
+     "36 s"
+    ],
+    [
+     "Collecting the result",
+     "5 s"
+    ]
+   ]
+  },
+  "fan_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un dispositif de circulation de l'air dans une pièce. Peut être placé sur une "
+    },
+    {
+     "t": "table de culture",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+12%"
+    ]
+   ]
+  },
+  "water_pump_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un dispositif d'alimentation et de circulation de l'eau. Peut être placé sur une "
+    },
+    {
+     "t": "table de culture",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+14%"
+    ]
+   ]
+  },
+  "uv_lamp_3": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une source de lumière qui accélère la croissance des plantes. Peut être placée sur une "
+    },
+    {
+     "t": "table de culture",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+24%"
+    ]
+   ]
+  },
+  "meth_lab_1": {
+   "type": "Structure",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un garage réaménagé pour la synthèse de substances chimiques. Convient au traitement des bidons de réactif."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_workbench_lab_table_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un établi équipé pour traiter et broyer les cristaux finis en petits morceaux."
+    }
+   ],
+   "stats": [
+    [
+     "Slots",
+     "2"
+    ]
+   ]
+  },
+  "cargo_open_workbench_upgrade_additional_slot_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Garantit un dosage précis des matières premières et prépare les cristaux à leur broyage et à leur emballage ultérieurs. S'installe sur un "
+    },
+    {
+     "t": "établi de laboratoire",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_production_workbench_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un réacteur industriel pour transformer des réactifs en un liquide concentré en vue d'une cristallisation ultérieure."
+    }
+   ],
+   "stats": [
+    [
+     "Cycle length",
+     "900 s"
+    ],
+    [
+     "Cycles",
+     "4"
+    ]
+   ]
+  },
+  "cargo_production_workbench_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un réacteur industriel pour transformer des réactifs en un liquide concentré en vue d'une cristallisation ultérieure. Permet d'accroître encore plus la production."
+    }
+   ],
+   "stats": [
+    [
+     "Cycle length",
+     "530 s"
+    ],
+    [
+     "Cycles",
+     "6"
+    ]
+   ]
+  },
+  "cargo_production_workbench_3": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un réacteur industriel pour transformer des réactifs en un liquide concentré en vue d'une cristallisation ultérieure. Fournit une vitesse et un volume de production max."
+    }
+   ],
+   "stats": [
+    [
+     "Cycle length",
+     "337 s"
+    ],
+    [
+     "Cycles",
+     "8"
+    ]
+   ]
+  },
+  "cargo_production_workbench_upgrade_engine_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un moteur industriel pour un "
+    },
+    {
+     "t": "réacteur chimique",
+     "hl": true
+    },
+    {
+     "t": ". Augmente légèrement les chances d'obtenir des cristaux de meilleure qualité."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_production_workbench_upgrade_thermometer_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un capteur de haute précision pour le "
+    },
+    {
+     "t": "réacteur chimique",
+     "hl": true
+    },
+    {
+     "t": ". Augmente considérablement les chances d'obtenir des cristaux de meilleure qualité."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_production_workbench_upgrade_converter_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un convertisseur chimique pour le "
+    },
+    {
+     "t": "réacteur chimique",
+     "hl": true
+    },
+    {
+     "t": ". Augmente considérablement les chances d'obtenir des cristaux de meilleure qualité."
+    }
+   ],
+   "stats": []
+  },
+  "cargo_charge_workbench_lab_freezer_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un congélateur à surgélation spécialisé, conçu pour transformer un liquide en structure cristalline solide."
+    }
+   ],
+   "stats": [
+    [
+     "Cargo slots",
+     "4"
+    ],
+    [
+     "Tick period",
+     "360 s"
+    ],
+    [
+     "Collecting the result",
+     "5 s"
+    ]
+   ]
+  },
+  "cargo_charge_workbench_lab_freezer_2": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un congélateur à surgélation spécialisé, conçu pour transformer un liquide en structure cristalline solide."
+    }
+   ],
+   "stats": [
+    [
+     "Cargo slots",
+     "6"
+    ],
+    [
+     "Tick period",
+     "360 s"
+    ],
+    [
+     "Collecting the result",
+     "5 s"
+    ]
+   ]
+  },
+  "cargo_charge_workbench_lab_freezer_3": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Un congélateur à surgélation spécialisé, conçu pour transformer un liquide en structure cristalline solide."
+    }
+   ],
+   "stats": [
+    [
+     "Cargo slots",
+     "8"
+    ],
+    [
+     "Tick period",
+     "360 s"
+    ],
+    [
+     "Collecting the result",
+     "5 s"
+    ]
+   ]
+  },
+  "cargo_charge_workbench_upgrade_evaporator_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Accélère le traitement des substances et optimise le refroidissement, améliorant les performances globales du système. S'installe dans un "
+    },
+    {
+     "t": "congélateur industriel",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+11,7%"
+    ]
+   ]
+  },
+  "cargo_charge_workbench_upgrade_refrigerant_1": {
+   "type": "Workbench Upgrade",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Une substance à haute conductivité thermique. Accélère le refroidissement et aide à maintenir des températures extrêmement basses. S'installe dans un "
+    },
+    {
+     "t": "congélateur industriel",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Speedup",
+     "+13%"
+    ]
+   ]
+  },
+  "action_camera_2_cumulative": {
+   "type": "Electronics",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Filled by performing certain "
+    },
+    {
+     "t": "criminal activities",
+     "hl": true
+    },
+    {
+     "t": ". When full, can be "
+    },
+    {
+     "t": "bartered",
+     "hl": true
+    },
+    {
+     "t": " or sold for a good price."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "70"
+    ]
+   ]
+  },
+  "action_camera_3_cumulative": {
+   "type": "Electronics",
+   "size": "2 × 1",
+   "description": [
+    {
+     "t": "Filled by performing certain "
+    },
+    {
+     "t": "criminal activities",
+     "hl": true
+    },
+    {
+     "t": ". When full, can be "
+    },
+    {
+     "t": "sold for a good price",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": [
+    [
+     "Points needed to fill",
+     "100"
+    ]
+   ]
+  },
+  "collection_table": {
+   "type": "Furniture",
+   "size": "2 × 2",
+   "description": [
+    {
+     "t": "Lorsque vous emballez une collection, vous recevez une cargaison qui peut être vendue au contrebandier."
+    }
+   ],
+   "stats": []
+  },
+  "frag_grenade_1": {
+   "type": "Grenade",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Une grenade qui inflige des "
+    },
+    {
+     "t": "dégâts importants",
+     "hl": true
+    },
+    {
+     "t": " dans son rayon d'explosion."
+    }
+   ],
+   "stats": [
+    [
+     "Reuse delay",
+     "1 s"
+    ],
+    [
+     "Draw",
+     "0.25 s"
+    ],
+    [
+     "Use",
+     "0.45 s"
+    ],
+    [
+     "After use",
+     "0.6 s"
+    ],
+    [
+     "Fuse timer",
+     "3 s"
+    ],
+    [
+     "Max damage",
+     "300"
+    ]
+   ]
+  },
+  "cb45_m1": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur polyvalent et fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "14"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "545 rounds/min"
+    ],
+    [
+     "Magazine",
+     "25 rounds"
+    ],
+    [
+     "Full damage range",
+     "34"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "cb45_m2": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur polyvalent et fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "14"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "545 rounds/min"
+    ],
+    [
+     "Magazine",
+     "25 rounds"
+    ],
+    [
+     "Full damage range",
+     "34"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "cb45_m3": {
+   "type": "SMG",
+   "size": "3 × 2",
+   "description": [
+    {
+     "t": "Un pistolet-mitrailleur polyvalent et fiable."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "14"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "545 rounds/min"
+    ],
+    [
+     "Magazine",
+     "40 rounds"
+    ],
+    [
+     "Full damage range",
+     "40"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.2 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "starh_m1": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un puissant fusil d'assaut."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "21"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "500 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage range",
+     "50"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.3 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "starh_m2": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un puissant fusil d'assaut."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "21"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "500 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage range",
+     "50"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "starh_m3": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un puissant fusil d'assaut."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "21"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "500 rounds/min"
+    ],
+    [
+     "Magazine",
+     "40 rounds"
+    ],
+    [
+     "Full damage range",
+     "55"
+    ],
+    [
+     "Reload",
+     "2.4 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "drm14_m1": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil à longue portée."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "34"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "10 rounds"
+    ],
+    [
+     "Full damage range",
+     "95"
+    ],
+    [
+     "Reload",
+     "2.5 s"
+    ],
+    [
+     "Aiming",
+     "0.3 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "drm14_m2": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil à longue portée."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "34"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "10 rounds"
+    ],
+    [
+     "Full damage range",
+     "95"
+    ],
+    [
+     "Reload",
+     "2.5 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "drm14_m3": {
+   "type": "Assault Rifle",
+   "size": "4 × 2",
+   "description": [
+    {
+     "t": "Un fusil à longue portée."
+    }
+   ],
+   "stats": [
+    [
+     "Damage",
+     "34"
+    ],
+    [
+     "Headshot",
+     "×1.5"
+    ],
+    [
+     "Rate of fire",
+     "240 rounds/min"
+    ],
+    [
+     "Magazine",
+     "20 rounds"
+    ],
+    [
+     "Full damage rangebest",
+     "100"
+    ],
+    [
+     "Reload",
+     "2.5 s"
+    ],
+    [
+     "Aiming",
+     "0.25 s"
+    ],
+    [
+     "Draw",
+     "0.35 s"
+    ]
+   ]
+  },
+  "police_radio_1": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Affiche l'emplacement des patrouilles les plus proches sur la carte ainsi que le journal des rencontres á Looty Bay."
+    }
+   ],
+   "stats": []
+  },
+  "police_badge_1": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Permet de choisir une fois l'équipement du sergent pendant le service de police. Peut être "
+    },
+    {
+     "t": "troqué",
+     "hl": true
+    },
+    {
+     "t": "."
+    }
+   ],
+   "stats": []
+  },
+  "police_badge_2": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Permet de choisir une fois l'équipement du lieutenant pendant le service de police."
+    }
+   ],
+   "stats": []
+  },
+  "police_badge_3": {
+   "type": "Tool",
+   "size": "1 × 1",
+   "description": [
+    {
+     "t": "Permet de choisir une fois l'équipement du capitaine pendant le service de police."
+    }
+   ],
+   "stats": []
+  }
+ }
+}

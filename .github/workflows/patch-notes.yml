@@ -1,4 +1,4 @@
-name: Patch notes
+name: Patch notes et wiki
 
 on:
   schedule:
@@ -18,12 +18,18 @@ jobs:
           python-version: "3.12"
       - run: pip install pillow
       - run: python outils/patchnotes.py && python outils/build.py
+      - name: Objets et livraisons depuis MetaForge (une fois par jour)
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 */6 * * *'
+        run: |
+          if [ "$(date -u +%H)" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python outils/metaforge.py && python outils/build.py
+          fi
       - name: Publier si une nouvelle mise à jour est sortie
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -A
-            git commit -m "Patch notes : nouvelle mise à jour de Rob Run"
+            git commit -m "Mise à jour automatique : patch notes ou wiki"
             git push
           fi

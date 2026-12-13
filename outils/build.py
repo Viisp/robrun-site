@@ -89,9 +89,10 @@ def nav(p):
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}wiki/">Objets</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}livraisons/">Livraisons</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}index.html#faq">FAQ</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
     </nav>
     <div class="nav__actions">
@@ -116,13 +117,13 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}index.html#jeu">Le jeu</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RobRun.exe</span>
         <div class="socials"><a href="{DISCORD}" aria-label="Discord">{svg(DC_SVG, "Discord")}</a><a href="{X}" aria-label="X">{svg(X_SVG, "X")}</a></div>
-        <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Données à jour au {MAJ}.</span>
+        <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Objets, armes et livraisons : <a href="https://metaforge.app/rob-run">MetaForge</a>. Données à jour au {MAJ}.</span>
       </div>
     </div>'''
 
@@ -327,6 +328,12 @@ def main():
     liste = notes()
     (RACINE / "patch-notes").mkdir(exist_ok=True)
     (RACINE / "patch-notes/index.html").write_text(finaliser(page_notes(liste), "../", None).replace('<a class="nav__link" href="../patch-notes/"', '<a class="nav__link" aria-current="page" href="../patch-notes/"'), encoding="utf-8")
+    import wiki
+    nb = wiki.generer(RACINE, TETE, nav, liens_pied, finaliser)
+    for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):
+        f = RACINE / page / "index.html"
+        f.write_text(f.read_text(encoding="utf-8").replace(f'<a class="nav__link" href="{lien}"', f'<a class="nav__link" aria-current="page" href="{lien}"'), encoding="utf-8")
+    print(nb, "fiches d'objets")
     idx = RACINE / "index.html"
     s = idx.read_text(encoding="utf-8")
     s = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda _: "<!--NAV-->\n" + nav("") + "\n<!--/NAV-->", s, flags=re.S)
