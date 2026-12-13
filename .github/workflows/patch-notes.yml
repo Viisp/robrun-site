@@ -24,6 +24,10 @@ jobs:
           if [ "$(date -u +%H)" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python outils/metaforge.py && python outils/build.py
           fi
+      - name: Poster les nouvelles patch notes sur Discord
+        env:
+          DISCORD_PATCHNOTES_WEBHOOK: ${{ secrets.DISCORD_PATCHNOTES_WEBHOOK }}
+        run: python outils/discord_notes.py
       - name: Publier si une nouvelle mise à jour est sortie
         run: |
           if [ -n "$(git status --porcelain)" ]; then
