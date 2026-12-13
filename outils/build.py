@@ -116,7 +116,7 @@ def liens_pied(p):
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
         <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}index.html#jeu">Le jeu</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li><li><a href="https://robrun.info/fr/faq/">FAQ de robrun.info</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RobRun.exe</span>
