@@ -16,7 +16,7 @@
 
 // Discord invitation: a small card that shows once, after a few seconds of reading, never over the first look
 (function () {
-  var KEY = 'robrun-dc-pop', WEEK = 7 * 864e5;
+  var KEY = 'robrun-dc-pop', WEEK = 864e5;
   try { if (Date.now() - Number(localStorage.getItem(KEY) || 0) < WEEK) return; } catch (e) {}
   var shown = false, card, bg;
   function remember() { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} }
