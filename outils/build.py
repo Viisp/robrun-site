@@ -81,10 +81,10 @@ def nav(p):
               <p class="t-label">Progresser</p>
 {liens2}
             </div>
-            <a class="menu-card span-3 start-10" href="{p}guides/wipes-serveurs.html">
-              <div class="panel"><img class="frame__img" src="{p}img/nouveau-serveur.jpg" alt="{ALTS['nouveau-serveur']}" loading="lazy"></div>
-              <span class="t-card">Un serveur neuf chaque jour</span>
-              <span class="t-small muted">Vers 18 h, heure de Paris</span>
+            <a class="menu-card span-3 start-10" href="{p}jeu-en-images/">
+              <div class="panel"><img class="frame__img" src="{p}img/jeu/trois-roles-3.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Le jeu en images</span>
+              <span class="t-small muted">Toutes les règles, fiche par fiche</span>
             </a>
           </div>
         </div>
@@ -96,6 +96,7 @@ def nav(p):
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
     </nav>
     <div class="nav__actions">
+      <button class="nav__search" type="button" data-search aria-label="Rechercher sur le site" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="nav__search-l">Rechercher</span><kbd>/</kbd></button>
       <a class="nav__link nav__x" href="{X}" aria-label="RobRun.exe sur X">{svg(X_SVG, "X")}</a>
       <a class="btn btn--primary" href="{DISCORD}"><span>Rejoindre<span class="nav-long"> le Discord</span></span></a>
     </div>
@@ -117,7 +118,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -316,7 +317,7 @@ def finaliser(s, prefixe, slug=None):
     s = re.sub(r"<img [^>]*>", img, s)
     if slug:
         s = s.replace(f'<a href="{prefixe}guides/{slug}.html"', f'<a aria-current="page" href="{prefixe}guides/{slug}.html"')
-    if f'src="{prefixe}assets/site.js"' not in s:
+    if f'src="{prefixe}assets/site.js' not in s:
         s = s.replace("</body>", f'<script src="{prefixe}assets/site.js" defer></script>' + "\n</body>", 1)
     return s
 
@@ -331,6 +332,10 @@ def main():
     (RACINE / "patch-notes/index.html").write_text(finaliser(page_notes(liste), "../", None).replace('<a class="nav__link" href="../patch-notes/"', '<a class="nav__link" aria-current="page" href="../patch-notes/"'), encoding="utf-8")
     import wiki
     nb = wiki.generer(RACINE, TETE, nav, liens_pied, finaliser)
+    import jeu
+    jeu.generer(RACINE, TETE, nav, liens_pied, finaliser)
+    import recherche
+    print(recherche.generer(RACINE), "entrées dans la recherche")
     for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):
         f = RACINE / page / "index.html"
         f.write_text(f.read_text(encoding="utf-8").replace(f'<a class="nav__link" href="{lien}"', f'<a class="nav__link" aria-current="page" href="{lien}"'), encoding="utf-8")

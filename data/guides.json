@@ -1,354 +1,354 @@
 [
- {
-  "slug": "premiers-pas",
-  "titre": "Premiers pas",
-  "intro": "Le motel de Lenny, le choix du rôle, la mort et la ville : ta première soirée sans mauvaise surprise.",
-  "img": "s-poursuite",
-  "questions": [
-   {
-    "q": "Par où commencer ?",
-    "r": "Tu démarres au motel de Lenny : son ordinateur vend l'équipement de base contre du liquide. Ensuite, direction Looty Bay : mets un masque, vole un objet de valeur, sors de la ville vivant et revends au receleur. Mets de côté pour ta première parcelle."
-   },
-   {
-    "q": "Citoyen, criminel ou policier ?",
-    "r": "Le rôle se choisit à Looty Bay, à chaque entrée en ville. <strong>Citoyen</strong> : pas d'armes, soins gratuits, rien de perdu en mourant. <strong>Criminel</strong> : masqué, peut braquer, tout le monde lui tire dessus. <strong>Policier</strong> : équipement et voiture gratuits, ne peut tuer que les criminels. Dans un groupe, tout le monde prend le même rôle."
-   },
-   {
-    "q": "Comment redevenir citoyen ?",
-    "r": "Quitte la ville : le mode criminel se désactive. Retirer ton masque ne suffit pas. Attention, la police peut fermer les ponts de sortie un moment."
-   },
-   {
-    "q": "Qu'est-ce que je perds en mourant ?",
-    "r": "Criminel tué : équipement et sac. Arrêté ou rendu (touche Q) : le sac seulement. Citoyen tué : rien. Tué dans une colonie : équipement et sac. Policier tué : l'équipement de la police, tes affaires restent. Mort dans le désert : tout ton butin. Ta voiture achetée et ses améliorations restent. Arrêté, tu peux proposer un pot-de-vin depuis ton compte en banque pour tout garder."
-   },
-   {
-    "q": "Pourquoi mon chat est bloqué ?",
-    "r": "« Communication limitée » saute dès que tu as au moins 3 ans de peine, une parcelle ou une colonie. En attendant : chat de groupe et de clan, et vocal partout sauf au motel de Lenny et en prison. Depuis le 4 décembre, le vocal est coupé quand ton personnage est caché."
-   },
-   {
-    "q": "Combien de temps en ville ?",
-    "r": "40 minutes par passage, flics comme criminels. À la fin, les fédéraux arrivent : un criminel encore en ville perd son équipement et ses objets."
-   },
-   {
-    "q": "Je peux quitter le jeu n'importe où ?",
-    "r": "Ton personnage reste vulnérable un moment après la fermeture. Exception : un criminel qui quitte en ville meurt et perd tout. Sors de la ville d'abord."
-   }
-  ]
- },
- {
-  "slug": "wipes-serveurs",
-  "titre": "Wipes et serveurs",
-  "intro": "Quand ton serveur repart de zéro, ce que tu gardes et comment passer sur un serveur neuf.",
-  "img": "s-carte",
-  "questions": [
-   {
-    "q": "Quand a lieu le wipe ?",
-    "r": "7 jours après l'ouverture de chaque serveur, chacun de son côté : il n'y a pas de wipe commun. Dans le jeu, il s'appelle la descente des fédéraux (Federal Raid). Les développeurs peuvent changer cette durée."
-   },
-   {
-    "q": "Qu'est-ce que je perds, qu'est-ce que je garde ?",
-    "r": "Perdu : liquide et compte en banque, objets et cargaisons, voitures, parcelle, base et productions en cours, tout ce que tu as débloqué sur ce serveur. Gardé : ta peine de prison, donc ton autorité et tes tatouages, les skins achetés, les B-coins, le premium, ton pseudo et tes réglages."
-   },
-   {
-    "q": "Je dois me rendre avant le wipe ?",
-    "r": "Non : parcelle, base, armes et liquide sont convertis automatiquement en peine de prison, donc en autorité, même si tu n'es pas connecté. Tu peux aussi te rendre plus tôt depuis la carte globale."
-   },
-   {
-    "q": "C'est quoi l'autorité ?",
-    "r": "Le seul niveau du jeu : elle est égale à ta peine de prison. Elle débloque l'artisanat et les tatouages, et ne disparaît jamais au wipe."
-   },
-   {
-    "q": "Combien de peine je gagne au wipe ?",
-    "r": "Tes biens sont convertis en années de peine. Depuis le 4 décembre, un même serveur ne peut te rapporter que 40 ans au total, et tu ne peux pas gagner plus de 40 ans par jour."
-   },
-   {
-    "q": "Comment préparer le wipe ?",
-    "r": "1. Regarde dans le menu quand arrive la descente des fédéraux. 2. Ne lance pas de longue construction ou recherche juste avant : elle serait perdue. 3. Choisis avec ton groupe le prochain serveur et l'État où vous repartez, pour rester ensemble."
-   },
-   {
-    "q": "Quand ouvrent les nouveaux serveurs ?",
-    "r": "Tous les jours, vers 18 h (heure de Paris, 19 h l'été) en Europe et 20 h (heure de New York) sur l'Est des États-Unis. D'autres s'ouvrent quand les serveurs se remplissent."
-   },
-   {
-    "q": "Comment voir mon numéro de serveur ?",
-    "r": "Appuie sur <strong>Échap</strong> : il est en haut du menu, à côté de « SERVER »."
-   },
-   {
-    "q": "Comment changer de serveur ?",
-    "r": "Seulement par la prison : carte globale, prison, « Se rendre aux fédéraux », puis évade-toi et choisis le nouvel État. Tu perds tout ce que tu avais sur l'ancien serveur, tu quittes ton clan et les récompenses non réclamées du courrier. Mieux vaut changer tôt. Changer de région passe aussi par la prison."
-   },
-   {
-    "q": "Pourquoi certains serveurs ont des conditions ?",
-    "r": "Depuis le 1er décembre, certains serveurs demandent 500 ans de peine ou 17,99 $ d'achats en jeu, avec TPM 2.0 et Secure Boot activés. Ça freine les comptes créés en masse. Leurs joueurs ne croisent pas ceux des serveurs normaux."
-   }
-  ]
- },
- {
-  "slug": "groupe-clan",
-  "titre": "Groupe et clan",
-  "intro": "Jouer à 3 en groupe ou à 100 en clan, inviter un ami et les guerres de commerces.",
-  "img": "colonie-abri",
-  "questions": [
-   {
-    "q": "Combien en groupe ?",
-    "r": "3 joueurs maximum. Pour être plus, crée ou rejoins un clan : jusqu'à 100 membres, tous sur le même serveur."
-   },
-   {
-    "q": "Je n'arrive pas à inviter mon pote",
-    "r": "Vérifie qu'il est sur le même serveur. Les invitations ne marchent que depuis la carte globale ou une colonie, et pas avec un joueur en conflit avec ton clan. Pour entrer quelque part ensemble, tout le groupe doit être sur la carte globale."
-   },
-   {
-    "q": "Créer ou changer de clan ?",
-    "r": "Créer un clan coûte 5 000 pièces du compte. Après avoir quitté un clan, il faut attendre 8 heures pour en rejoindre ou en créer un autre."
-   },
-   {
-    "q": "Les guerres de commerces",
-    "r": "Un clan revendique un commerce ; à la réunion, les anciens retiennent les deux clans qui proposent le plus, et seuls eux s'affrontent. Les combats ont lieu de 20 h à 6 h. Tous les rangs participent sauf les recrues."
-   }
-  ]
- },
- {
-  "slug": "parcelle-maison",
-  "titre": "Parcelle et maison",
-  "intro": "De ton premier titre de parcelle à la colonie : prix, location, défense et expulsion.",
-  "img": "s-maison",
-  "questions": [
-   {
-    "q": "Avoir sa première parcelle",
-    "r": "1. Recherche puis achète un titre de parcelle à l'ordinateur de commerce (niveau 1 : 50 000 $ de recherche, 100 000 $ d'achat). 2. Va dans une colonie qui a un propriétaire. 3. Ouvre sa carte pour voir les emplacements libres. 4. Signe au panneau de location. 5. Place ta maison avec le plan de parcelle."
-   },
-   {
-    "q": "Prix des titres (recherche / achat)",
-    "r": "Parcelle : niv. 1 50 k$ / 100 k$, niv. 2 200 k$ / 800 k$, niv. 3 1 M$ / 2 M$. Colonie : niv. 1 100 k$ / 200 k$, niv. 2 500 k$ / 2 M$, niv. 3 2 M$ / 6 M$. La recherche peut varier selon le serveur."
-   },
-   {
-    "q": "Parcelle ou colonie ?",
-    "r": "Le titre de parcelle sert à louer un terrain. Le titre de colonie sert à l'acheter : le propriétaire y vit gratuitement, loue les parcelles et touche un pourcentage du blanchiment et des achats de ses habitants. Tu peux avoir une parcelle et jusqu'à 5 colonies."
-   },
-   {
-    "q": "Mon titre est « non possédé »",
-    "r": "Il faut l'avoir acheté (la recherche ne suffit pas), le bon type de titre, et le même niveau que le district."
-   },
-   {
-    "q": "Déménager",
-    "r": "Loue une autre parcelle dans la colonie voulue : toute ta base suit et l'ancienne est libérée. Impossible pendant un verrou de raid. Il n'y a pas de bouton pour abandonner une parcelle ou une colonie."
-   },
-   {
-    "q": "Donner accès à ma maison",
-    "r": "Tu ne peux pas inviter un joueur précis : seuls les membres de ton groupe entrent chez toi, et ils ont accès à tout. Un ami hors de ton groupe qui veut habiter à côté loue sa propre parcelle dans la même colonie."
-   },
-   {
-    "q": "Collecter l'impôt de ma colonie",
-    "r": "Au PNJ de la camionnette des collecteurs, au centre de la colonie. Pas de police en colonie : on peut te tuer et te voler l'argent. Rien ne s'accumule tant que l'impôt précédent n'est pas collecté."
-   },
-   {
-    "q": "Raids et cambriolages",
-    "r": "Les constructions se piratent avec des décodeurs (trouvés en fouillant, les épiques aussi par troc), le coffre d'un autre avec un passe-partout. Les fusibles électroniques renforcent ta défense et ne sont pas détruits au piratage. L'argent en banque ne se vole pas."
-   },
-   {
-    "q": "Expulser un joueur",
-    "r": "Il faut un droit d'expulsion, posé sur le plan de parcelle une fois toute la sécurité piratée : le joueur perd sa parcelle et ses biens, tu en récupères une partie, voiture comprise. Le droit d'expulsion est retiré du troc depuis le 17 novembre."
-   }
-  ]
- },
- {
-  "slug": "argent-revente",
-  "titre": "Argent et revente",
-  "intro": "Revendre le butin, blanchir son liquide et garder son argent à l'abri sur un compte.",
-  "img": "s-casino",
-  "questions": [
-   {
-    "q": "Mettre mon argent en banque",
-    "r": "1. Ouvre un compte à la banque de Looty Bay. 2. Aie ta maison. 3. Charge ton liquide dans le bureau de blanchiment : l'argent propre arrive sur ton compte, même hors ligne. Sans maison, Lenny blanchit contre commission. Personne ne peut voler ton compte, mais l'argent retiré redevient du liquide."
-   },
-   {
-    "q": "Où revendre ?",
-    "r": "Receleur : objets volés, contre du liquide (le prix dépend de ta notoriété). Contrebandier : cargaisons. Centre de vente du district : bonus, réservé aux locataires du district. Au receleur, ramasse ton argent sur le comptoir juste après la vente : sinon on peut te le voler."
-   },
-   {
-    "q": "La notoriété",
-    "r": "Elle monte quand tu enchaînes les braquages pendant un même passage en ville. Plus elle est haute, plus le receleur paie, mais plus tu attires les ennuis. Les joueurs solo partent plus haut : niveau 5 dès le départ en mode mixte, depuis le 10 décembre."
-   },
-   {
-    "q": "La dette de Lenny",
-    "r": "1 000 000 $. La rembourser donne un skin de personnage permanent et 10 ans de peine."
-   },
-   {
-    "q": "Le casino",
-    "r": "Aucune tactique gagnante. À la roulette du motel, plus le pari est précis, plus il rapporte."
-   },
-   {
-    "q": "Échanger avec d'autres joueurs",
-    "r": "Il n'y a aucun système sécurisé : c'est à tes risques. Les prix varient selon les serveurs."
-   },
-   {
-    "q": "Mes achats après un wipe ?",
-    "r": "Skins, B-coins et premium restent, même après un changement de serveur. Pour les codes promo, rien de confirmé."
-   }
-  ]
- },
- {
-  "slug": "police-prison",
-  "titre": "Police et prison",
-  "intro": "Porter l'insigne, prendre une peine et la transformer en autorité.",
-  "img": "s-prison",
-  "questions": [
-   {
-    "q": "Devenir policier",
-    "r": "Parle à l'agent du commissariat de Looty Bay : équipement et voiture gratuits, tes affaires te sont rendues après. Sans insigne, équipement de base seulement. Les insignes de sergent, lieutenant et capitaine servent une fois et donnent un meilleur équipement. Un insigne de sergent vaut environ 800 $, et 15 insignes de sergent s'échangent chez Lenny contre un insigne de lieutenant."
-   },
-   {
-    "q": "Combien gagne un flic ?",
-    "r": "Les gains s'accumulent pendant le service et se récupèrent à la fin auprès de l'officier des biens confisqués, surtout en marchandises. Ils sont plafonnés et bien plus faibles que ceux des braqueurs."
-   },
-   {
-    "q": "Comment on prend une peine ?",
-    "r": "Une arrestation par un policier ne donne pas de peine. Ce sont les fédéraux qui la donnent en confisquant tes biens : 1 an, plus 1 an par tranche de 500 000 $, au maximum 40 ans sur un même serveur."
-   },
-   {
-    "q": "Pourquoi se rendre ?",
-    "r": "Tes biens confisqués deviennent de la peine, donc de l'autorité, qui débloque l'artisanat, les tatouages et des objets de Lenny, et reste après le wipe."
-   },
-   {
-    "q": "« Arrivée des fédéraux » ?",
-    "r": "Le minuteur à droite de l'écran : à zéro, les fédéraux prennent tout. Pour ton personnage, c'est un wipe complet."
-   }
-  ]
- },
- {
-  "slug": "braquages",
-  "titre": "Braquages",
-  "intro": "Braquer un commerce sans alarme, les cargaisons, la banque et les ordinateurs.",
-  "img": "s-bijouterie",
-  "questions": [
-   {
-    "q": "Par quoi commencer ?",
-    "r": "Par les maisons et les petits commerces. Garde la banque et la galerie d'art pour quand tu as un groupe et l'équipement : ce sont les cibles les plus risquées."
-   },
-   {
-    "q": "Braquer sans alarme",
-    "r": "Crochète portes et conteneurs, ne casse pas de vitres, pirate le tableau électrique quand il y en a un (il coupe caméras et alarme), casse les caméras avant l'alerte, et tiens le vendeur en joue plutôt que de le tuer."
-   },
-   {
-    "q": "Événements « Cargaison précieuse » et « Tuyau »",
-    "r": "Réservés aux criminels, annoncés 3 minutes avant et marqués sur la carte. Ils durent 10 minutes et le premier arrivé rafle tout : la cargaison dans le coffre d'une voiture, ou le gros lot de liquide d'un distributeur."
-   },
-   {
-    "q": "La banque",
-    "r": "Le coffre ne s'ouvre qu'au foret, et toute la ville est prévenue. Une carte d'accès ouvre la réserve d'or. Le foret et la carte de la chambre forte à or s'obtiennent par troc chez Lenny : voir le guide Clés et coffres."
-   },
-   {
-    "q": "Les ordinateurs",
-    "r": "Ils sont dans des pièces verrouillées. Chacun remplit ton outil de piratage USB de 1 ou 2 points, et il est plein à 5. Garde deux USB pleins : c'est ce que demande le troc contre le foret de la banque."
-   },
-   {
-    "q": "Les outils à charger",
-    "r": "Ils se remplissent au fil de tes actions et servent surtout au troc. <strong>Clé de coffre</strong> : ouvre les coffres de la banque. <strong>Outil de piratage USB</strong> : les ordinateurs. <strong>Tablette de codes</strong> : se revend environ 75 000 $, ou 3 tablettes s'échangent chez Lenny contre le coupe-verre qui sert à voler l'œuvre exposée de la galerie d'art. <strong>Caméra d'action</strong> : se remplit en commettant des crimes, pour les gros échanges comme le foret. <strong>Fiche de cargaison</strong> : pour livrer le contrebandier. <strong>Flacons de labo</strong> : pour produire au laboratoire."
-   },
-   {
-    "q": "Les outils d'effraction",
-    "r": "<strong>Crochet</strong> : portes, conteneurs et coffres de voiture, sans alarme (recherche 5 000 $, puis 99 $ pièce). <strong>Mini-foret</strong> : les serrures des coffres-forts, et les coffres forcés donnent des décodeurs pour les raids de bases (recherche 100 000 $, puis 18 000 $ pièce). <strong>Passe-partout</strong> : les entrepôts protégés dans la base d'un autre joueur (recherche 50 000 $, puis 55 000 $ pièce). <strong>Radio de police</strong> : les patrouilles proches sur la carte (environ 1 000 $). Le mini-foret et le passe-partout demandent d'avoir débloqué le crochet et d'habiter une colonie de niveau 2 ou plus. Le détail est dans le guide Clés et coffres."
-   },
-   {
-    "q": "Ouvrir une cargaison",
-    "r": "À l'établi de cargaison de ta parcelle, ou revends-la telle quelle au contrebandier."
-   },
-   {
-    "q": "Voler une voiture",
-    "r": "Impossible en piratant : une voiture ne change de main qu'avec la maison, lors d'un raid complet avec droit d'expulsion. Son coffre, lui, se force à tout moment."
-   }
-  ]
- },
- {
-  "slug": "objets-vehicules",
-  "titre": "Objets, production et véhicules",
-  "intro": "Trouver un objet, cultiver, cuisiner au labo et avoir sa propre voiture.",
-  "img": "s-labo",
-  "questions": [
-   {
-    "q": "Trouver un objet",
-    "r": "Sa fiche indique comment l'avoir. Sinon, fouille les coffres et armoires de la carte. Certains objets ne s'obtiennent que par troc."
-   },
-   {
-    "q": "Prix des premières armes",
-    "r": "Prix de base, vérifie à l'écran d'achat : DP-9 Mk1, 300 $ (chargeur de 14). CB45 Mk1, 3 780 $ (25). KL-545 Mk1, 6 000 $ (30). Vulture 50 Mk1, 50 000 $ (7, mais 36 de dégâts par balle). On en trouve aussi en fouillant la ville, au marché noir de Lenny et sur l'ordinateur de ta base."
-   },
-   {
-    "q": "Débloquer les cargaisons",
-    "r": "Les cargaisons se débloquent dans un arbre de progression : touche <strong>H</strong>, ou le menu latéral dans le désert, au motel de Lenny ou à Looty Bay. Un objet peut aussi demander un niveau de colonie, une peine minimale ou un emplacement de base : le menu l'indique."
-   },
-   {
-    "q": "Réparer mon équipement",
-    "r": "Pas possible pour l'instant : ton équipement s'use à chaque mort. Le studio a annoncé la réparation des armes pour plus tard."
-   },
-   {
-    "q": "Culture et laboratoire",
-    "r": "Table de culture : plantes rares à revendre au receleur, améliorée par ventilateur, pompe et lampe UV. Laboratoire : réacteur, congélateur puis paillasse. La fumée trahit un labo actif, et interrompre la cuisson fait perdre le réactif."
-   },
-   {
-    "q": "Ma voiture n'apparaît pas",
-    "r": "Sans maison, tu ne peux que louer au parcmètre. Avec une maison, mets la clé dans l'armoire à clés : la voiture apparaît au garage. Avoir ta propre voiture annule la location et vide le coffre au sol."
-   },
-   {
-    "q": "Acheter une voiture",
-    "r": "D'abord une maison. Les voitures se recherchent et s'achètent à l'ordinateur de commerce ; les plus chères demandent un district de niveau supérieur. Pas de nitro, et la peinture passe uniquement par les skins."
-   }
-  ]
- },
- {
-  "slug": "cles-coffres",
-  "titre": "Clés et coffres",
-  "intro": "Les 33 clés et cartes de Looty Bay, ce qu'elles ouvrent, et comment préparer le coffre de la banque.",
-  "img": "braquage-burgers",
-  "questions": [
-   {
-    "q": "Comment marche une clé ?",
-    "r": "Sa description nomme le bâtiment, et ta carte marque la serrure. Seul un criminel masqué peut s'en servir. Si tu meurs avant de quitter la ville, tu la perds avec le reste de ton sac. Il y en a 33 en tout : 14 clés de coffre, 13 clés de pièce, 4 cartes d'accès et 2 cartes d'identité."
-   },
-   {
-    "q": "Où trouver les clés ?",
-    "r": "Aucune ne s'achète. Les clés et les cartes d'accès se trouvent au hasard en fouillant armoires, coffres et étagères. Les 2 cartes d'identité s'obtiennent par troc à la porte suspecte du motel de Lenny. Une clé dont tu n'as pas besoin se revend : au niveau 1 de notoriété, le receleur paie 10 % de sa valeur, soit 500 $ pour une clé de coffre."
-   },
-   {
-    "q": "Les 14 clés de coffre",
-    "r": "Chacune ouvre un petit coffre, qui contient parfois une clé de pièce ou une carte d'accès. <strong>Sunny Beach</strong> : hôtels Seasons et Reef, pharmacie, supérette, magasin d'électronique, café Ocean Breeze (cuisine, sur la jetée), strip-club (coffre mural à l'étage). <strong>Downtown</strong> : supérettes nord-est et centre, pharmacie, Rusty Burgers, station-service (près de la caisse). <strong>Loraine Hills</strong> : manoir et cottage n° 4."
-   },
-   {
-    "q": "Les 13 clés de pièce",
-    "r": "Elles ouvrent une pièce fermée, souvent avec des coffres lourds et un ordinateur. <strong>Sunny Beach</strong> : armurerie ouest, magasin d'équipement ouest, pharmacie, supérette, une chambre de l'hôtel Reef, salle VIP du strip-club (légendaire). <strong>Downtown</strong> : armurerie est, magasin d'équipement est, pharmacie, supérette nord-est, les deux pièces cachées de la station-service (la droite est légendaire). <strong>Loraine Hills</strong> : cottage n° 5. Au receleur, elles valent de 2 100 $ à 5 820 $ au niveau 1 de notoriété."
-   },
-   {
-    "q": "Ouvrir les coffres lourds",
-    "r": "Une clé ouvre la porte, pas les coffres lourds derrière. Il faut un mini-foret par coffre, environ 60 secondes chacun. Il se débloque après le crochet, pour 100 000 $, si tu habites une colonie de niveau 2 ou plus, à ta base ou au motel de Lenny. Il coûte ensuite 18 000 $ pièce. Pirate aussi l'ordinateur de la pièce : 1 ou 2 points pour ton outil USB."
-   },
-   {
-    "q": "La station-service de Downtown",
-    "r": "Le seul bâtiment avec une clé de coffre et deux clés de pièce. Les deux pièces cachées sont côte à côte au sous-sol, en bas de l'escalier. Gauche : armoires, un coffre, de la drogue, gilet, armes et un ordinateur. Droite (clé légendaire) : deux coffres lourds, une caisse à outils, du liquide, des pièces auto et un ordinateur. Prévois deux mini-forets."
-   },
-   {
-    "q": "Les 4 cartes d'accès",
-    "r": "Toutes légendaires, trouvées au hasard. <strong>Grand Hôtel</strong> (Sunny Beach) : l'entrepôt secret, pas la voiture exposée. <strong>Commissariat</strong> : une pièce fermée, repère la bonne porte sur la carte. <strong>Cottage n° 3</strong> (Loraine Hills) : le sous-sol, plein de drogue. <strong>Galerie d'art</strong> : la salle forte du rez-de-chaussée. Chacune cache deux coffres lourds. L'œuvre exposée de la galerie, elle, demande un coupe-verre : 3 tablettes de codes au troc chez Lenny."
-   },
-   {
-    "q": "L'armurerie du commissariat",
-    "r": "Elle est au sous-sol du commissariat et demande une carte d'identité, échangée contre 20 preuves à la porte suspecte du motel de Lenny. Les preuves s'empilent par 10 et valent 4 000 à 6 000 $ pièce au receleur. Ouvrir l'armurerie prévient toute la ville."
-   },
-   {
-    "q": "Préparer la banque",
-    "r": "1. La chambre forte demande le foret : troc à la porte suspecte du motel de Lenny contre une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. Il vaut environ 32 800 $. Il est lent, bruyant, et toute la ville est prévenue. 2. La chambre forte à or demande une carte d'identité, échangée à la même porte contre des clés de coffres bancaires pleines (environ 20 000 $ à la revente). 3. Ces clés se débloquent dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûtent 100 000 $ vides. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages."
-   },
-   {
-    "q": "Les trocs de la porte suspecte",
-    "r": "La porte suspecte du motel de Lenny échange des objets contre d'autres, introuvables ailleurs. <strong>Foret</strong> : une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. <strong>Carte de la chambre forte à or</strong> : des clés de coffres bancaires pleines. <strong>Carte de l'armurerie</strong> : 20 preuves. <strong>Coupe-verre</strong> : 3 tablettes de codes. <strong>Décodeur épique</strong> : 3 décodeurs normaux et 10 000 $, ou une caméra d'action épique pleine. <strong>Fusible électronique doré</strong> : un fusible épique et 250 000 $. <strong>Insigne de lieutenant</strong> : 15 insignes de sergent."
-   },
-   {
-    "q": "Crochet et passe-partout",
-    "r": "Aucun des deux n'ouvre les 33 serrures des clés. <strong>Crochet</strong> : portes et conteneurs ordinaires sans alarme, et les coffres de voiture. Il se recherche pour 5 000 $, puis coûte 99 $ pièce. <strong>Passe-partout</strong> : les entrepôts protégés dans la base d'un autre joueur, une fois entré (l'entrée demande un décodeur). Il se débloque après le crochet (50 000 $, colonie de niveau 2 ou plus), puis coûte 55 000 $ pièce."
-   },
-   {
-    "q": "Mes clés au wipe ?",
-    "r": "Les fédéraux saisissent tout : clés, forets et butin non vendu. Garde de quoi finir un braquage avant la fin du serveur, et vends les clés que tu n'utiliseras pas."
-   }
-  ]
- }
+  {
+    "slug": "premiers-pas",
+    "titre": "Premiers pas",
+    "intro": "Le motel de Lenny, le choix du rôle, la mort et la ville : ta première soirée sans mauvaise surprise.",
+    "img": "s-poursuite",
+    "questions": [
+      {
+        "q": "Par où commencer ?",
+        "r": "Tu démarres au motel de Lenny : son ordinateur vend l'équipement de base contre du liquide. Ensuite, direction Looty Bay : mets un masque, vole un objet de valeur, sors de la ville vivant et revends au receleur. Mets de côté pour ta première parcelle."
+      },
+      {
+        "q": "Citoyen, criminel ou policier ?",
+        "r": "Le rôle se choisit à Looty Bay, à chaque entrée en ville. <strong>Citoyen</strong> : pas d'armes, soins gratuits, rien de perdu en mourant. <strong>Criminel</strong> : masqué, peut braquer, tout le monde lui tire dessus. <strong>Policier</strong> : équipement et voiture gratuits, ne peut tuer que les criminels. Dans un groupe, tout le monde prend le même rôle."
+      },
+      {
+        "q": "Comment redevenir citoyen ?",
+        "r": "Quitte la ville : le mode criminel se désactive. Retirer ton masque ne suffit pas. Attention, la police peut fermer les ponts de sortie un moment."
+      },
+      {
+        "q": "Qu'est-ce que je perds en mourant ?",
+        "r": "Criminel tué : équipement et sac. Arrêté ou rendu (touche Q) : le sac seulement. Citoyen tué : rien. Tué dans une colonie : équipement et sac. Policier tué : l'équipement de la police, tes affaires restent. Mort dans le désert : tout ton butin. Ta voiture achetée et ses améliorations restent. Arrêté, tu peux proposer un pot-de-vin depuis ton compte en banque pour tout garder."
+      },
+      {
+        "q": "Pourquoi mon chat est bloqué ?",
+        "r": "« Communication limitée » saute dès que tu as au moins 3 ans de peine, une parcelle ou une colonie. En attendant : chat de groupe et de clan, et vocal partout sauf au motel de Lenny et en prison. Depuis le 4 décembre, le vocal est coupé quand ton personnage est caché."
+      },
+      {
+        "q": "Combien de temps en ville ?",
+        "r": "40 minutes par passage, flics comme criminels. À la fin, les fédéraux arrivent : un criminel encore en ville perd son équipement et ses objets."
+      },
+      {
+        "q": "Je peux quitter le jeu n'importe où ?",
+        "r": "Ton personnage reste vulnérable un moment après la fermeture. Exception : un criminel qui quitte en ville meurt et perd tout. Sors de la ville d'abord."
+      }
+    ]
+  },
+  {
+    "slug": "wipes-serveurs",
+    "titre": "Wipes et serveurs",
+    "intro": "Quand ton serveur repart de zéro, ce que tu gardes et comment passer sur un serveur neuf.",
+    "img": "s-carte",
+    "questions": [
+      {
+        "q": "Quand a lieu le wipe ?",
+        "r": "7 jours après l'ouverture de chaque serveur, chacun de son côté : il n'y a pas de wipe commun. Dans le jeu, il s'appelle la descente des fédéraux (Federal Raid). Les développeurs peuvent changer cette durée."
+      },
+      {
+        "q": "Qu'est-ce que je perds, qu'est-ce que je garde ?",
+        "r": "Perdu : liquide et compte en banque, objets et cargaisons, voitures, parcelle, base et productions en cours, tout ce que tu as débloqué sur ce serveur. Gardé : ta peine de prison, donc ton autorité et tes tatouages, les skins achetés, les B-coins, le premium, ton pseudo et tes réglages."
+      },
+      {
+        "q": "Je dois me rendre avant le wipe ?",
+        "r": "Non : parcelle, base, armes et liquide sont convertis automatiquement en peine de prison, donc en autorité, même si tu n'es pas connecté. Tu peux aussi te rendre plus tôt depuis la carte globale."
+      },
+      {
+        "q": "C'est quoi l'autorité ?",
+        "r": "Le seul niveau du jeu : elle est égale à ta peine de prison. Elle débloque l'artisanat et les tatouages, et ne disparaît jamais au wipe."
+      },
+      {
+        "q": "Combien de peine je gagne au wipe ?",
+        "r": "Tes biens sont convertis en années de peine. Depuis le 4 décembre, un même serveur ne peut te rapporter que 40 ans au total, et tu ne peux pas gagner plus de 40 ans par jour."
+      },
+      {
+        "q": "Comment préparer le wipe ?",
+        "r": "1. Regarde dans le menu quand arrive la descente des fédéraux. 2. Ne lance pas de longue construction ou recherche juste avant : elle serait perdue. 3. Choisis avec ton groupe le prochain serveur et l'État où vous repartez, pour rester ensemble."
+      },
+      {
+        "q": "Quand ouvrent les nouveaux serveurs ?",
+        "r": "Tous les jours, vers 18 h (heure de Paris, 19 h l'été) en Europe et 20 h (heure de New York) sur l'Est des États-Unis. D'autres s'ouvrent quand les serveurs se remplissent."
+      },
+      {
+        "q": "Comment voir mon numéro de serveur ?",
+        "r": "Appuie sur <strong>Échap</strong> : il est en haut du menu, à côté de « SERVER »."
+      },
+      {
+        "q": "Comment changer de serveur ?",
+        "r": "Seulement par la prison : carte globale, prison, « Se rendre aux fédéraux », puis évade-toi et choisis le nouvel État. Tu perds tout ce que tu avais sur l'ancien serveur, tu quittes ton clan et les récompenses non réclamées du courrier. Mieux vaut changer tôt. Changer de région passe aussi par la prison."
+      },
+      {
+        "q": "Pourquoi certains serveurs ont des conditions ?",
+        "r": "Depuis le 1er décembre, certains serveurs demandent 500 ans de peine ou 17,99 $ d'achats en jeu, avec TPM 2.0 et Secure Boot activés. Ça freine les comptes créés en masse. Leurs joueurs ne croisent pas ceux des serveurs normaux."
+      }
+    ]
+  },
+  {
+    "slug": "groupe-clan",
+    "titre": "Groupe et clan",
+    "intro": "Jouer à 3 en groupe ou à 100 en clan, inviter un ami et les guerres de commerces.",
+    "img": "colonie-abri",
+    "questions": [
+      {
+        "q": "Combien en groupe ?",
+        "r": "3 joueurs maximum. Pour être plus, crée ou rejoins un clan : jusqu'à 100 membres, tous sur le même serveur."
+      },
+      {
+        "q": "Je n'arrive pas à inviter mon pote",
+        "r": "Vérifie qu'il est sur le même serveur. Les invitations ne marchent que depuis la carte globale ou une colonie, et pas avec un joueur en conflit avec ton clan. Pour entrer quelque part ensemble, tout le groupe doit être sur la carte globale."
+      },
+      {
+        "q": "Créer ou changer de clan ?",
+        "r": "Créer un clan coûte 5 000 pièces du compte. Après avoir quitté un clan, il faut attendre 8 heures pour en rejoindre ou en créer un autre."
+      },
+      {
+        "q": "Les guerres de commerces",
+        "r": "Un clan revendique un commerce ; à la réunion, les anciens retiennent les deux clans qui proposent le plus, et seuls eux s'affrontent. Les combats ont lieu de 20 h à 6 h. Tous les rangs participent sauf les recrues."
+      }
+    ]
+  },
+  {
+    "slug": "parcelle-maison",
+    "titre": "Parcelle et maison",
+    "intro": "De ton premier titre de parcelle à la colonie : prix, location, défense et expulsion.",
+    "img": "s-maison",
+    "questions": [
+      {
+        "q": "Avoir sa première parcelle",
+        "r": "1. Recherche puis achète un titre de parcelle à l'ordinateur de commerce (niveau 1 : 50 000 $ de recherche, 100 000 $ d'achat). 2. Va dans une colonie qui a un propriétaire. 3. Ouvre sa carte pour voir les emplacements libres. 4. Signe au panneau de location. 5. Place ta maison avec le plan de parcelle."
+      },
+      {
+        "q": "Prix des titres (recherche / achat)",
+        "r": "Parcelle : niv. 1 50 k$ / 100 k$, niv. 2 200 k$ / 800 k$, niv. 3 1 M$ / 2 M$. Colonie : niv. 1 100 k$ / 200 k$, niv. 2 500 k$ / 2 M$, niv. 3 2 M$ / 6 M$. La recherche peut varier selon le serveur."
+      },
+      {
+        "q": "Parcelle ou colonie ?",
+        "r": "Le titre de parcelle sert à louer un terrain. Le titre de colonie sert à l'acheter : le propriétaire y vit gratuitement, loue les parcelles et touche un pourcentage du blanchiment et des achats de ses habitants. Tu peux avoir une parcelle et jusqu'à 5 colonies."
+      },
+      {
+        "q": "Mon titre est « non possédé »",
+        "r": "Il faut l'avoir acheté (la recherche ne suffit pas), le bon type de titre, et le même niveau que le district."
+      },
+      {
+        "q": "Déménager",
+        "r": "Loue une autre parcelle dans la colonie voulue : toute ta base suit et l'ancienne est libérée. Impossible pendant un verrou de raid. Il n'y a pas de bouton pour abandonner une parcelle ou une colonie."
+      },
+      {
+        "q": "Donner accès à ma maison",
+        "r": "Tu ne peux pas inviter un joueur précis : seuls les membres de ton groupe entrent chez toi, et ils ont accès à tout. Un ami hors de ton groupe qui veut habiter à côté loue sa propre parcelle dans la même colonie."
+      },
+      {
+        "q": "Collecter l'impôt de ma colonie",
+        "r": "Au PNJ de la camionnette des collecteurs, au centre de la colonie. Pas de police en colonie : on peut te tuer et te voler l'argent. Rien ne s'accumule tant que l'impôt précédent n'est pas collecté."
+      },
+      {
+        "q": "Raids et cambriolages",
+        "r": "Les constructions se piratent avec des décodeurs (trouvés en fouillant, les épiques aussi par troc), le coffre d'un autre avec un passe-partout. Les fusibles électroniques renforcent ta défense et ne sont pas détruits au piratage. L'argent en banque ne se vole pas."
+      },
+      {
+        "q": "Expulser un joueur",
+        "r": "Il faut un droit d'expulsion, posé sur le plan de parcelle une fois toute la sécurité piratée : le joueur perd sa parcelle et ses biens, tu en récupères une partie, voiture comprise. Le droit d'expulsion est retiré du troc depuis le 17 novembre."
+      }
+    ]
+  },
+  {
+    "slug": "argent-revente",
+    "titre": "Argent et revente",
+    "intro": "Revendre le butin, blanchir son liquide et garder son argent à l'abri sur un compte.",
+    "img": "s-casino",
+    "questions": [
+      {
+        "q": "Mettre mon argent en banque",
+        "r": "1. Ouvre un compte à la banque de Looty Bay. 2. Aie ta maison. 3. Charge ton liquide dans le bureau de blanchiment : l'argent propre arrive sur ton compte, même hors ligne. Sans maison, Lenny blanchit contre commission. Personne ne peut voler ton compte, mais l'argent retiré redevient du liquide."
+      },
+      {
+        "q": "Où revendre ?",
+        "r": "Receleur : objets volés, contre du liquide (le prix dépend de ta notoriété). Contrebandier : cargaisons. Centre de vente du district : bonus, réservé aux locataires du district. Au receleur, ramasse ton argent sur le comptoir juste après la vente : sinon on peut te le voler."
+      },
+      {
+        "q": "La notoriété",
+        "r": "Elle monte quand tu enchaînes les braquages pendant un même passage en ville. Plus elle est haute, plus le receleur paie, mais plus tu attires les ennuis. Les joueurs solo partent plus haut : niveau 5 dès le départ en mode mixte, depuis le 10 décembre. Le bonus de vente affiché en jeu : rien au niveau 1, +10 % au niveau 2, +20 % au niveau 3, +35 % au niveau 4, +50 % au niveau 5, et c'est le niveau atteint après la vente qui compte. Elle augmente aussi tes chances de trouver du butin en plus en fouillant, et le prix des cargaisons chez le contrebandier."
+      },
+      {
+        "q": "La dette de Lenny",
+        "r": "1 000 000 $. La rembourser donne un skin de personnage permanent et 10 ans de peine."
+      },
+      {
+        "q": "Le casino",
+        "r": "Aucune tactique gagnante. À la roulette du motel, plus le pari est précis, plus il rapporte."
+      },
+      {
+        "q": "Échanger avec d'autres joueurs",
+        "r": "Il n'y a aucun système sécurisé : c'est à tes risques. Les prix varient selon les serveurs."
+      },
+      {
+        "q": "Mes achats après un wipe ?",
+        "r": "Skins, B-coins et premium restent, même après un changement de serveur. Pour les codes promo, rien de confirmé."
+      }
+    ]
+  },
+  {
+    "slug": "police-prison",
+    "titre": "Police et prison",
+    "intro": "Porter l'insigne, prendre une peine et la transformer en autorité.",
+    "img": "s-prison",
+    "questions": [
+      {
+        "q": "Devenir policier",
+        "r": "Parle à l'agent du commissariat de Looty Bay : équipement et voiture gratuits, tes affaires te sont rendues après. Sans insigne, équipement de base seulement. Les insignes de sergent, lieutenant et capitaine servent une fois et donnent un meilleur équipement. Un insigne de sergent vaut environ 800 $, et 15 insignes de sergent s'échangent chez Lenny contre un insigne de lieutenant."
+      },
+      {
+        "q": "Combien gagne un flic ?",
+        "r": "Les gains s'accumulent pendant le service et se récupèrent à la fin auprès de l'officier des biens confisqués, surtout en marchandises. Ils sont plafonnés et bien plus faibles que ceux des braqueurs."
+      },
+      {
+        "q": "Comment on prend une peine ?",
+        "r": "Une arrestation par un policier ne donne pas de peine. Ce sont les fédéraux qui la donnent en confisquant tes biens : 1 an, plus 1 an par tranche de 500 000 $, au maximum 40 ans sur un même serveur."
+      },
+      {
+        "q": "Pourquoi se rendre ?",
+        "r": "Tes biens confisqués deviennent de la peine, donc de l'autorité, qui débloque l'artisanat, les tatouages et des objets de Lenny, et reste après le wipe."
+      },
+      {
+        "q": "« Arrivée des fédéraux » ?",
+        "r": "Le minuteur à droite de l'écran : à zéro, les fédéraux prennent tout. Pour ton personnage, c'est un wipe complet."
+      }
+    ]
+  },
+  {
+    "slug": "braquages",
+    "titre": "Braquages",
+    "intro": "Braquer un commerce sans alarme, les cargaisons, la banque et les ordinateurs.",
+    "img": "s-bijouterie",
+    "questions": [
+      {
+        "q": "Par quoi commencer ?",
+        "r": "Par les maisons et les petits commerces. Garde la banque et la galerie d'art pour quand tu as un groupe et l'équipement : ce sont les cibles les plus risquées."
+      },
+      {
+        "q": "Braquer sans alarme",
+        "r": "Crochète portes et conteneurs, ne casse pas de vitres, pirate le tableau électrique quand il y en a un (il coupe caméras et alarme), casse les caméras avant l'alerte, et tiens le vendeur en joue plutôt que de le tuer."
+      },
+      {
+        "q": "Événements « Cargaison précieuse » et « Tuyau »",
+        "r": "Réservés aux criminels, annoncés 3 minutes avant et marqués sur la carte. Ils durent 10 minutes et le premier arrivé rafle tout : la cargaison dans le coffre d'une voiture, ou le gros lot de liquide d'un distributeur."
+      },
+      {
+        "q": "La banque",
+        "r": "Le coffre ne s'ouvre qu'au foret, et toute la ville est prévenue. Une carte d'accès ouvre la réserve d'or. Le foret et la carte de la chambre forte à or s'obtiennent par troc chez Lenny : voir le guide Clés et coffres."
+      },
+      {
+        "q": "Les ordinateurs",
+        "r": "Ils sont dans des pièces verrouillées. Chacun remplit ton outil de piratage USB de 1 ou 2 points, et il est plein à 5. Garde deux USB pleins : c'est ce que demande le troc contre le foret de la banque."
+      },
+      {
+        "q": "Les outils à charger",
+        "r": "Ils se remplissent au fil de tes actions et servent surtout au troc. <strong>Clé de coffre</strong> : ouvre les coffres de la banque. <strong>Outil de piratage USB</strong> : les ordinateurs. <strong>Tablette de codes</strong> : se revend environ 75 000 $, ou 3 tablettes s'échangent chez Lenny contre le coupe-verre qui sert à voler l'œuvre exposée de la galerie d'art. <strong>Caméra d'action</strong> : se remplit en commettant des crimes, pour les gros échanges comme le foret. <strong>Fiche de cargaison</strong> : pour livrer le contrebandier. <strong>Flacons de labo</strong> : pour produire au laboratoire."
+      },
+      {
+        "q": "Les outils d'effraction",
+        "r": "<strong>Crochet</strong> : portes, conteneurs et coffres de voiture, sans alarme (recherche 5 000 $, puis 99 $ pièce). <strong>Mini-foret</strong> : les serrures des coffres-forts, et les coffres forcés donnent des décodeurs pour les raids de bases (recherche 100 000 $, puis 18 000 $ pièce). <strong>Passe-partout</strong> : les entrepôts protégés dans la base d'un autre joueur (recherche 50 000 $, puis 55 000 $ pièce). <strong>Radio de police</strong> : les patrouilles proches sur la carte (environ 1 000 $). Le mini-foret et le passe-partout demandent d'avoir débloqué le crochet et d'habiter une colonie de niveau 2 ou plus. Le détail est dans le guide Clés et coffres."
+      },
+      {
+        "q": "Ouvrir une cargaison",
+        "r": "À l'établi de cargaison de ta parcelle, ou revends-la telle quelle au contrebandier."
+      },
+      {
+        "q": "Voler une voiture",
+        "r": "Impossible en piratant : une voiture ne change de main qu'avec la maison, lors d'un raid complet avec droit d'expulsion. Son coffre, lui, se force à tout moment."
+      }
+    ]
+  },
+  {
+    "slug": "objets-vehicules",
+    "titre": "Objets, production et véhicules",
+    "intro": "Trouver un objet, cultiver, cuisiner au labo et avoir sa propre voiture.",
+    "img": "s-labo",
+    "questions": [
+      {
+        "q": "Trouver un objet",
+        "r": "Sa fiche indique comment l'avoir. Sinon, fouille les coffres et armoires de la carte. Certains objets ne s'obtiennent que par troc."
+      },
+      {
+        "q": "Prix des premières armes",
+        "r": "Prix de base, vérifie à l'écran d'achat : DP-9 Mk1, 300 $ (chargeur de 14). CB45 Mk1, 3 780 $ (25). KL-545 Mk1, 6 000 $ (30). Vulture 50 Mk1, 50 000 $ (7, mais 36 de dégâts par balle). On en trouve aussi en fouillant la ville, au marché noir de Lenny et sur l'ordinateur de ta base."
+      },
+      {
+        "q": "Débloquer les cargaisons",
+        "r": "Les cargaisons se débloquent dans un arbre de progression : touche <strong>H</strong>, ou le menu latéral dans le désert, au motel de Lenny ou à Looty Bay. Un objet peut aussi demander un niveau de colonie, une peine minimale ou un emplacement de base : le menu l'indique."
+      },
+      {
+        "q": "Réparer mon équipement",
+        "r": "Pas possible pour l'instant : ton équipement s'use à chaque mort. Le studio a annoncé la réparation des armes pour plus tard."
+      },
+      {
+        "q": "Culture et laboratoire",
+        "r": "Table de culture : plantes rares à revendre au receleur, améliorée par ventilateur, pompe et lampe UV. Laboratoire : réacteur, congélateur puis paillasse. La fumée trahit un labo actif, et interrompre la cuisson fait perdre le réactif."
+      },
+      {
+        "q": "Ma voiture n'apparaît pas",
+        "r": "Sans maison, tu ne peux que louer au parcmètre. Avec une maison, mets la clé dans l'armoire à clés : la voiture apparaît au garage. Avoir ta propre voiture annule la location et vide le coffre au sol."
+      },
+      {
+        "q": "Acheter une voiture",
+        "r": "D'abord une maison. Les voitures se recherchent et s'achètent à l'ordinateur de commerce ; les plus chères demandent un district de niveau supérieur. Pas de nitro, et la peinture passe uniquement par les skins."
+      }
+    ]
+  },
+  {
+    "slug": "cles-coffres",
+    "titre": "Clés et coffres",
+    "intro": "Les 33 clés et cartes de Looty Bay, ce qu'elles ouvrent, et comment préparer le coffre de la banque.",
+    "img": "braquage-burgers",
+    "questions": [
+      {
+        "q": "Comment marche une clé ?",
+        "r": "Sa description nomme le bâtiment, et ta carte marque la serrure. Seul un criminel masqué peut s'en servir. Si tu meurs avant de quitter la ville, tu la perds avec le reste de ton sac. Il y en a 33 en tout : 14 clés de coffre, 13 clés de pièce, 4 cartes d'accès et 2 cartes d'identité."
+      },
+      {
+        "q": "Où trouver les clés ?",
+        "r": "Aucune ne s'achète. Les clés et les cartes d'accès se trouvent au hasard en fouillant armoires, coffres et étagères. Les 2 cartes d'identité s'obtiennent par troc à la porte suspecte du motel de Lenny. Une clé dont tu n'as pas besoin se revend : au niveau 1 de notoriété, le receleur paie 10 % de sa valeur, soit 500 $ pour une clé de coffre."
+      },
+      {
+        "q": "Les 14 clés de coffre",
+        "r": "Chacune ouvre un petit coffre, qui contient parfois une clé de pièce ou une carte d'accès. <strong>Sunny Beach</strong> : hôtels Seasons et Reef, pharmacie, supérette, magasin d'électronique, café Ocean Breeze (cuisine, sur la jetée), strip-club (coffre mural à l'étage). <strong>Downtown</strong> : supérettes nord-est et centre, pharmacie, Rusty Burgers, station-service (près de la caisse). <strong>Loraine Hills</strong> : manoir et cottage n° 4."
+      },
+      {
+        "q": "Les 13 clés de pièce",
+        "r": "Elles ouvrent une pièce fermée, souvent avec des coffres lourds et un ordinateur. <strong>Sunny Beach</strong> : armurerie ouest, magasin d'équipement ouest, pharmacie, supérette, une chambre de l'hôtel Reef, salle VIP du strip-club (légendaire). <strong>Downtown</strong> : armurerie est, magasin d'équipement est, pharmacie, supérette nord-est, les deux pièces cachées de la station-service (la droite est légendaire). <strong>Loraine Hills</strong> : cottage n° 5. Au receleur, elles valent de 2 100 $ à 5 820 $ au niveau 1 de notoriété."
+      },
+      {
+        "q": "Ouvrir les coffres lourds",
+        "r": "Une clé ouvre la porte, pas les coffres lourds derrière. Il faut un mini-foret par coffre, environ 60 secondes chacun. Il se débloque après le crochet, pour 100 000 $, si tu habites une colonie de niveau 2 ou plus, à ta base ou au motel de Lenny. Il coûte ensuite 18 000 $ pièce. Pirate aussi l'ordinateur de la pièce : 1 ou 2 points pour ton outil USB."
+      },
+      {
+        "q": "La station-service de Downtown",
+        "r": "Le seul bâtiment avec une clé de coffre et deux clés de pièce. Les deux pièces cachées sont côte à côte au sous-sol, en bas de l'escalier. Gauche : armoires, un coffre, de la drogue, gilet, armes et un ordinateur. Droite (clé légendaire) : deux coffres lourds, une caisse à outils, du liquide, des pièces auto et un ordinateur. Prévois deux mini-forets."
+      },
+      {
+        "q": "Les 4 cartes d'accès",
+        "r": "Toutes légendaires, trouvées au hasard. <strong>Grand Hôtel</strong> (Sunny Beach) : l'entrepôt secret, pas la voiture exposée. <strong>Commissariat</strong> : une pièce fermée, repère la bonne porte sur la carte. <strong>Cottage n° 3</strong> (Loraine Hills) : le sous-sol, plein de drogue. <strong>Galerie d'art</strong> : la salle forte du rez-de-chaussée. Chacune cache deux coffres lourds. L'œuvre exposée de la galerie, elle, demande un coupe-verre : 3 tablettes de codes au troc chez Lenny."
+      },
+      {
+        "q": "L'armurerie du commissariat",
+        "r": "Elle est au sous-sol du commissariat et demande une carte d'identité, échangée contre 20 preuves à la porte suspecte du motel de Lenny. Les preuves s'empilent par 10 et valent 4 000 à 6 000 $ pièce au receleur. Ouvrir l'armurerie prévient toute la ville."
+      },
+      {
+        "q": "Préparer la banque",
+        "r": "1. La chambre forte demande le foret : troc à la porte suspecte du motel de Lenny contre une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. Il vaut environ 32 800 $. Il est lent, bruyant, et toute la ville est prévenue. 2. La chambre forte à or demande une carte d'identité, échangée à la même porte contre des clés de coffres bancaires pleines (environ 20 000 $ à la revente). 3. Ces clés se débloquent dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûtent 100 000 $ vides. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages."
+      },
+      {
+        "q": "Les trocs de la porte suspecte",
+        "r": "La porte suspecte du motel de Lenny échange des objets contre d'autres, introuvables ailleurs. <strong>Foret</strong> : une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. <strong>Carte de la chambre forte à or</strong> : des clés de coffres bancaires pleines. <strong>Carte de l'armurerie</strong> : 20 preuves. <strong>Coupe-verre</strong> : 3 tablettes de codes. <strong>Décodeur épique</strong> : 3 décodeurs normaux et 10 000 $, ou une caméra d'action épique pleine. <strong>Fusible électronique doré</strong> : un fusible épique et 250 000 $. <strong>Insigne de lieutenant</strong> : 15 insignes de sergent."
+      },
+      {
+        "q": "Crochet et passe-partout",
+        "r": "Aucun des deux n'ouvre les 33 serrures des clés. <strong>Crochet</strong> : portes et conteneurs ordinaires sans alarme, et les coffres de voiture. Il se recherche pour 5 000 $, puis coûte 99 $ pièce. <strong>Passe-partout</strong> : les entrepôts protégés dans la base d'un autre joueur, une fois entré (l'entrée demande un décodeur). Il se débloque après le crochet (50 000 $, colonie de niveau 2 ou plus), puis coûte 55 000 $ pièce."
+      },
+      {
+        "q": "Mes clés au wipe ?",
+        "r": "Les fédéraux saisissent tout : clés, forets et butin non vendu. Garde de quoi finir un braquage avant la fin du serveur, et vends les clés que tu n'utiliseras pas."
+      }
+    ]
+  }
 ]

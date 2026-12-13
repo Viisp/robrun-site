@@ -1,6 +1,7 @@
 """Passe finale pour les moteurs de recherche : adresse canonique, image de partage absolue,
 fil d'Ariane en données structurées, sitemap.xml et robots.txt."""
 import datetime
+import hashlib
 import html
 import json
 import re
@@ -37,8 +38,9 @@ def ariane(s, url):
 
 def passer(racine):
     pages = [racine / "index.html", racine / "404.html"] + sorted(racine.glob("guides/*.html")) + sorted(racine.glob("wiki/*.html")) \
-        + [racine / "patch-notes/index.html", racine / "livraisons/index.html"]
+        + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html"]
     aujourdhui = datetime.date.today().isoformat()
+    vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "site.js")}
     plan = []
     for f in pages:
         if not f.exists():
@@ -57,6 +59,8 @@ def passer(racine):
                 tete += f'\n<script type="application/ld+json" data-seo>{ld}</script>'
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + tete, 1)
         s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?:\.\./)?(?!https?:)([^"]+)"', lambda m: m.group(1) + BASE + m.group(2) + '"', s)
+        for n, v in vers.items():
+            s = re.sub(r'(assets/' + re.escape(n) + r')(\?v=[0-9a-f]+)?"', lambda m, v=v: m.group(1) + '?v=' + v + '"', s)
         f.write_text(s, encoding="utf-8")
         if f.name != "404.html":
             plan.append(f"  <url><loc>{url}</loc></url>")

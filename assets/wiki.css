@@ -218,3 +218,20 @@
 /* filters wrap instead of being cut; a single scrolling row only on phones */
 .wiki-tools .chips { flex-wrap: wrap; overflow: visible; }
 @media (max-width: 639px) { .wiki-tools .chips { flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: 16px; } }
+
+/* ---------- le jeu en images ---------- */
+.jsec { padding-top: var(--s-8); scroll-margin-top: 150px; }
+.jsec > h2 { margin-bottom: var(--s-4); }
+.jcards { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 860px) { .jcards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.jcard { border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; background: var(--surface, transparent); display: flex; flex-direction: column; scroll-margin-top: 170px; }
+.jcard:target { border-color: var(--accent); }
+.jcard__imgs { display: grid; gap: 2px; grid-template-columns: 1fr 1fr; background: var(--line); }
+.jcard__imgs img { width: 100%; height: auto; aspect-ratio: 386 / 249; object-fit: cover; display: block; }
+.jcard__imgs--3 img:first-child { grid-column: 1 / -1; }
+.jcard__txt { padding: var(--s-4) var(--s-5) var(--s-5); display: grid; gap: var(--s-2); align-content: start; }
+.jcard__txt h3 { font-size: var(--t-card, 20px); font-weight: 500; }
+.jcard__txt p { color: var(--muted); line-height: 1.6; }
+.jcard__more { color: var(--accent); font-size: var(--t-small); justify-self: start; }
+.jcard__more:hover { text-decoration: underline; }
+.wiki-tools a.chip { text-decoration: none; }
