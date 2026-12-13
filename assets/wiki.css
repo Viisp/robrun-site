@@ -215,3 +215,6 @@
 @media (prefers-reduced-motion: reduce) { .bar__t i { transition: none; } }
 .planner { grid-template-columns: minmax(0, 1fr); }
 .pl-bar, .planner__view, .pl-plan { min-width: 0; }
+/* filters wrap instead of being cut; a single scrolling row only on phones */
+.wiki-tools .chips { flex-wrap: wrap; overflow: visible; }
+@media (max-width: 639px) { .wiki-tools .chips { flex-wrap: nowrap; overflow-x: auto; scroll-padding-inline: 16px; } }

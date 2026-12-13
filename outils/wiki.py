@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=162066">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=162237">')
 
 
 def pied(liens_pied, scripts=""):
@@ -178,7 +178,7 @@ def page_liste(objets, TETE, nav, liens_pied):
   </div>
 </main>
 
-{pied(liens_pied, '<script src="../assets/wiki.js?v=162066" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/wiki.js?v=162237" defer></script>' + chr(10))}'''
     return tete(TETE, "Objets de Rob Run : prix, stats et livraisons", "Les 482 objets de Rob Run en français : prix au receleur, stats, rareté et livraison qui les débloque.") + corps
 
 
@@ -324,7 +324,7 @@ def page_armes(objets, armes, TETE, nav, liens_pied):
   </div>
 </main>
 
-{pied(liens_pied, '<script src="../assets/wiki.js?v=162066" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/wiki.js?v=162237" defer></script>' + chr(10))}'''
     return tete(TETE, "Armes de Rob Run : dégâts, cadence et prix", "Toutes les armes de Rob Run comparées : dégâts, cadence, chargeur, portée, rechargement et prix.") + corps
 
 
@@ -410,7 +410,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
 </main>
 <script type="application/json" id="pl-data">{donnees}</script>
 
-{pied(liens_pied, '<script src="../assets/livraisons.js?v=162066" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/livraisons.js?v=162237" defer></script>' + chr(10))}'''
     return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Larry dans Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.") + corps
 
 
