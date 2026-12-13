@@ -85,7 +85,7 @@
 @media (prefers-reduced-motion: reduce) { .dc-pop { transition: none; transform: none; } }
 /* seven nav items: drop the secondary ones before they collide with the logo */
 @media (min-width: 1024px) and (max-width: 1499px) {
-  .nav__links .nav__item:nth-child(5), .nav__links .nav__item:nth-child(6) { display: none; }
+  .nav__links .nav__item:nth-child(5) { display: none; }
   .nav__x { display: none; }
 }
 .guide-article a.wlink { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s; }

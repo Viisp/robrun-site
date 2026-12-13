@@ -89,8 +89,30 @@ def nav(p):
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="{p}wiki/">Objets</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}livraisons/">Livraisons</a></div>
+      <div class="nav__item">
+        <a class="nav__link" href="{p}wiki/">Outils <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Le jeu en données</p>
+              <a href="{p}wiki/">Objets<span>482 fiches</span></a>
+              <a href="{p}wiki/armes.html">Armes<span>Dégâts, cadence, prix</span></a>
+              <a href="{p}livraisons/">Livraisons<span>Le planificateur</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Pratique</p>
+              <a href="{p}carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
+              <a href="{p}revente/">Calculateur de revente<span>Avec ta notoriété</span></a>
+              <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="{p}carte/">
+              <div class="panel"><img class="frame__img" src="{p}img/carte/looty-bay.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Carte de Looty Bay</span>
+              <span class="t-small muted">Où trouver chaque objet</span>
+            </a>
+          </div>
+        </div>
+      </div>
       <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
