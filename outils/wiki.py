@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=162066">')
 
 
 def pied(liens_pied, scripts=""):
@@ -178,7 +178,7 @@ def page_liste(objets, TETE, nav, liens_pied):
   </div>
 </main>
 
-{pied(liens_pied, '<script src="../assets/wiki.js" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/wiki.js?v=162066" defer></script>' + chr(10))}'''
     return tete(TETE, "Objets de Rob Run : prix, stats et livraisons", "Les 482 objets de Rob Run en français : prix au receleur, stats, rareté et livraison qui les débloque.") + corps
 
 
@@ -254,22 +254,49 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
 
 def page_armes(objets, armes, TETE, nav, liens_pied):
     par_slug = {o["slug"]: o for o in objets}
-    lignes = []
-    for a in armes["weapons"]:
+    W = armes["weapons"]
+    def stats(a):
         o = par_slug.get(a["slug"], {})
-        cad = round(60000 / a["cooldownMs"]) if a["cooldownMs"] else 0
-        deg = a["damage"] * (a.get("pellets") or 1)
-        cells = [
-            (a["name"], f'<a class="wpn" href="{a["slug"]}.html">{tuile({"icon": a["icon"], "rarity": a["rarity"]})}<span>{html.escape(a["name"])}</span></a>'),
-            (TYPES.get(a["type"], a["type"]), html.escape(TYPES.get(a["type"], a["type"]))),
-            (deg, f'{deg}{f" <small>({a["pellets"]}×{a["damage"]})</small>" if (a.get("pellets") or 1) > 1 else ""}'),
-            (cad, nombre(cad)), (a["magazine"], str(a["magazine"])), (a["fullRange"], str(a["fullRange"])),
-            (a["reloadMs"], valeur(f'{a["reloadMs"] / 1000:g} s')), (o.get("buy") or 0, prix(o.get("buy"))),
-            (o.get("sell") or 0, prix(o.get("sell"))),
-        ]
-        lignes.append("<tr>" + "".join(f'<td data-v="{html.escape(str(v))}">{h}</td>' for v, h in cells) + "</tr>")
-    entetes = ["Arme", "Type", "Dégâts", "Cadence", "Chargeur", "Portée", "Rechargement", "Achat", "Revente"]
-    th = "".join(f'<th scope="col"><button type="button" data-col="{i}">{t}</button></th>' for i, t in enumerate(entetes))
+        return {"deg": a["damage"] * (a.get("pellets") or 1), "cad": round(60000 / a["cooldownMs"]) if a["cooldownMs"] else 0,
+                "char": a["magazine"], "port": a["fullRange"], "rech": a["reloadMs"] / 1000, "achat": o.get("buy") or 0, "rev": o.get("sell") or 0}
+    S = {a["id"]: stats(a) for a in W}
+    mx = {k: max(s[k] for s in S.values()) for k in ("deg", "cad", "char", "port", "rech")}
+    familles = {}
+    for a in W:
+        familles.setdefault(a["family"], []).append(a)
+    ORD_T = ["Assault Rifle", "Submachine Gun", "Shotgun", "Pistol"]
+    types_fr = {t: TYPES.get(t, t) for t in ORD_T}
+    def barre(lbl, v, k, txt, aide=""):
+        pc = max(4, round(100 * v / mx[k])) if mx[k] else 0
+        return f'<div class="bar"><span class="bar__l">{lbl}{aide}</span><span class="bar__t"><i style="width:{pc}%"></i></span><span class="bar__v">{txt}</span></div>'
+    cartes = []
+    for fam, vs in sorted(familles.items(), key=lambda kv: (ORD_T.index(kv[1][0]["type"]) if kv[1][0]["type"] in ORD_T else 9, S[kv[1][0]["id"]]["achat"])):
+        vs = sorted(vs, key=lambda a: a["name"])
+        t = vs[0]["type"]
+        nom = re.sub(r"\s*Mk\s*\d+$", "", vs[0]["name"])
+        onglets = "".join(f'<button type="button" role="tab" aria-selected="{str(i == 0).lower()}" data-v="{i}">{html.escape(a["name"][len(nom):].strip() or a["name"])}</button>' for i, a in enumerate(vs)) if len(vs) > 1 else ""
+        panneaux = []
+        for i, a in enumerate(vs):
+            s = S[a["id"]]
+            pel = (a.get("pellets") or 1)
+            deg_txt = f'{s["deg"]}' + (f' <small>{pel}×{a["damage"]}</small>' if pel > 1 else "")
+            panneaux.append(f'''<div class="wcard__p" data-p="{i}"{"" if i == 0 else " hidden"}>
+            {barre("Dégâts", s["deg"], "deg", deg_txt)}
+            {barre("Cadence", s["cad"], "cad", nombre(s["cad"]))}
+            {barre("Chargeur", s["char"], "char", str(s["char"]))}
+            {barre("Portée", s["port"], "port", f'{s["port"]} m')}
+            {barre("Rechargement", s["rech"], "rech", valeur(f'{s["rech"]:g} s'))}
+            <p class="wcard__prix"><span>Achat <b>{prix(s["achat"])}</b></span><span>Revente <b>{prix(s["rev"])}</b></span><a class="link" href="{a["slug"]}.html">Fiche</a></p>
+          </div>''')
+        s0 = S[vs[0]["id"]]
+        cartes.append(f'''<article class="wcard" data-type="{t}" data-deg="{s0["deg"]}" data-cad="{s0["cad"]}" data-achat="{s0["achat"]}" data-port="{s0["port"]}">
+          <div class="wcard__head">{tuile({"icon": vs[-1]["icon"], "rarity": vs[-1]["rarity"]})}<div><h2>{html.escape(nom)}</h2><p>{html.escape(types_fr.get(t, t))}{f" · {len(vs)} versions" if len(vs) > 1 else ""}</p></div></div>
+          {f'<div class="wcard__tabs" role="tablist" aria-label="Versions de {html.escape(nom)}">{onglets}</div>' if onglets else ""}
+          {"".join(panneaux)}
+        </article>''')
+    puces = '<button class="chip" type="button" data-t="" aria-pressed="true">Toutes</button>' + "".join(
+        f'<button class="chip" type="button" data-t="{t}" aria-pressed="false">{types_fr[t]}</button>' for t in ORD_T)
+    tri = '<label class="sort">Trier par <select id="w-tri"><option value="">Type</option><option value="deg">Dégâts</option><option value="cad">Cadence</option><option value="port">Portée</option><option value="achat">Prix</option></select></label>'
     gilets = "".join(f"<tr><td>{html.escape(n)}</td><td>{g['capacity']}</td><td>{int(g['resist'] * 100)}\u00a0%</td></tr>" for g, n in zip(
         armes["armor"], ["Gilet léger", "Gilet moyen", "Gilet d'assaut", "Gilet lourd", "Gilet « Bastion »"]))
     corps = f'''{nav("../")}
@@ -279,15 +306,16 @@ def page_armes(objets, armes, TETE, nav, liens_pied):
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / <a href="index.html">Objets</a> / Armes</p>
       <h1>Comparer les armes de Rob Run</h1>
-      <p class="t-lead">Les {len(armes["weapons"])} armes et leurs versions Mk1 à Mk3. Clique sur un titre de colonne pour trier.</p>
-      <p class="meta">Dégâts par tir, cadence en coups par minute, portée à pleins dégâts en mètres · Données : {CREDIT}</p>
+      <p class="t-lead">{len(familles)} armes et leurs {len(W)} versions. Choisis une version pour voir ses stats.</p>
+      <p class="meta">Dégâts par tir, cadence en coups par minute, portée à pleins dégâts · Données : {CREDIT}</p>
     </div>
   </header>
   <div class="guide-body">
     <div class="wrap">
-      <div class="table-wrap"><table class="wtable" id="wtable"><thead><tr>{th}</tr></thead><tbody>
-{chr(10).join(lignes)}
-      </tbody></table></div>
+      <div class="wiki-tools wiki-tools--row"><div class="chips" role="group" aria-label="Type d'arme">{puces}</div>{tri}</div>
+      <div class="wcards" id="wcards">
+{chr(10).join(cartes)}
+      </div>
       <section class="obj-sec"><h2>Gilets pare-balles</h2>
         <div class="table-wrap"><table class="wtable wtable--small"><thead><tr><th scope="col">Gilet</th><th scope="col">Protection</th><th scope="col">Résistance</th></tr></thead><tbody>{gilets}</tbody></table></div>
       </section>
@@ -296,7 +324,7 @@ def page_armes(objets, armes, TETE, nav, liens_pied):
   </div>
 </main>
 
-{pied(liens_pied, '<script src="../assets/wiki.js" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/wiki.js?v=162066" defer></script>' + chr(10))}'''
     return tete(TETE, "Armes de Rob Run : dégâts, cadence et prix", "Toutes les armes de Rob Run comparées : dégâts, cadence, chargeur, portée, rechargement et prix.") + corps
 
 
@@ -314,12 +342,18 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
             "deb": n["unlocks"], "cout": n["cost"], "achat": n["buy"], "niv": n["tier"], "ans": n["years"],
             "neuf": n["isNew"], "x": n["x"], "y": n["y"], "ic": it.get("icon", n["item"]),
             "slug": slug_par_icone.get(it.get("icon", n["item"])) or it.get("slug"),
-            "type": TYPES.get(tip.get("type"), tip.get("type") or ""),
+            "type": TYPES.get(tip.get("type"), tip.get("type") or ""), "taille": (tip.get("size") or "").replace(" × ", "×"),
             "desc": "".join(f'<strong>{html.escape(x["t"])}</strong>' if x.get("hl") else html.escape(x["t"]) for x in tip.get("description", [])),
         })
     total = sum(n["cout"] for n in noeuds)
     donnees = json.dumps({"cats": cats, "noeuds": noeuds, "larry": livr["larry"]["x"]}, ensure_ascii=False).replace("</", "<\\/")
-    boutons = "".join(f'<button class="chip" type="button" data-go="{c["id"]}">{html.escape(c["nom"])}</button>' for c in cats)
+    def icone_cat(c):
+        r = [n for n in noeuds if n["cat"] == c["id"] and not n["req"]]
+        return (r or [n for n in noeuds if n["cat"] == c["id"]])[0]["ic"]
+    boutons = "".join(
+        f'<button type="button" role="tab" aria-selected="false" data-go="{c["id"]}"><img src="../img/objets/{icone_cat(c)}.webp" width="96" height="96" alt="">'
+        f'<span>{html.escape(c["nom"])}</span><small>{sum(1 for n in noeuds if n["cat"] == c["id"])}</small></button>' for c in cats)
+    boutons += '<button type="button" role="tab" aria-selected="false" data-go=""><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>Tout l&#39;arbre</span><small>' + str(len(noeuds)) + '</small></button>'
     liste = []
     for c in cats:
         lis = "".join(
@@ -338,30 +372,33 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
     </div>
   </header>
   <section class="planner" aria-label="Arbre des livraisons">
-    <div class="planner__side">
-      <label class="search"><span class="sr-only">Chercher une livraison</span>
+    <div class="pl-bar">
+      <div class="pl-tabs" role="tablist" aria-label="Catégories">{boutons}</div>
+      <label class="search pl-search"><span class="sr-only">Chercher une livraison</span>
         <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-        <input type="search" id="pl-q" placeholder="Chercher une livraison" autocomplete="off"></label>
-      <div class="chips chips--wrap">{boutons}</div>
-      <div class="pl-card" id="pl-detail"><p class="muted t-small">Clique sur une case de l'arbre pour voir son prix et ce qu'il faut débloquer avant.</p></div>
-      <div class="pl-card pl-plan">
-        <div class="pl-plan__head"><h2>Mon plan</h2><button class="link-btn" type="button" id="pl-clear" hidden>Vider</button></div>
-        <dl class="pl-sum">
-          <div><dt>Recherche</dt><dd id="pl-cout">0\u00a0$</dd></div>
-          <div><dt>Livraisons</dt><dd id="pl-nb">0</dd></div>
-          <div><dt>Colonie</dt><dd id="pl-niv">—</dd></div>
-          <div><dt>Peine</dt><dd id="pl-ans">0 an</dd></div>
-        </dl>
-        <ul class="pl-list" id="pl-list"></ul>
-      </div>
+        <input type="search" id="pl-q" placeholder="Chercher une livraison" autocomplete="off" list="pl-noms"></label>
+      <datalist id="pl-noms">{"".join(f'<option value="{html.escape(n["nom"])}">' for n in noeuds)}</datalist>
     </div>
     <div class="planner__view" id="pl-view" tabindex="0" aria-label="Arbre : glisse pour te déplacer, molette ou boutons pour zoomer">
       <div class="planner__canvas" id="pl-canvas"></div>
+      <aside class="pl-detail" id="pl-detail" hidden aria-live="polite"></aside>
       <div class="planner__zoom">
         <button type="button" id="pl-plus" aria-label="Zoomer">+</button>
         <button type="button" id="pl-moins" aria-label="Dézoomer">−</button>
-        <button type="button" id="pl-tout" aria-label="Voir tout l'arbre"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        <button type="button" id="pl-tout" aria-label="Recadrer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
       </div>
+      <p class="pl-hint">Clique sur une case pour voir son prix. Glisse pour te déplacer.</p>
+    </div>
+    <div class="pl-plan">
+      <div class="pl-plan__sum">
+        <span class="pl-plan__t">Mon plan</span>
+        <span>Recherche <b id="pl-cout">0 $</b></span>
+        <span>Livraisons <b id="pl-nb">0</b></span>
+        <span>Colonie <b id="pl-niv">—</b></span>
+        <span>Peine <b id="pl-ans">0 an</b></span>
+        <button class="link-btn" type="button" id="pl-clear" hidden>Vider</button>
+      </div>
+      <ul class="pl-list" id="pl-list"><li class="muted">Ajoute des livraisons depuis leur fiche : les étapes d'avant sont comptées toutes seules.</li></ul>
     </div>
   </section>
   <div class="guide-body">
@@ -373,7 +410,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
 </main>
 <script type="application/json" id="pl-data">{donnees}</script>
 
-{pied(liens_pied, '<script src="../assets/livraisons.js" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/livraisons.js?v=162066" defer></script>' + chr(10))}'''
     return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Larry dans Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.") + corps
 
 

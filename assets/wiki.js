@@ -51,3 +51,27 @@
     }));
   }
 })();
+
+// cartes d'armes : versions, filtre par type, tri
+(() => {
+  const boite = document.getElementById('wcards');
+  if (!boite) return;
+  boite.addEventListener('click', (e) => {
+    const b = e.target.closest('.wcard__tabs button');
+    if (!b) return;
+    const c = b.closest('.wcard');
+    c.querySelectorAll('.wcard__tabs button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
+    c.querySelectorAll('.wcard__p').forEach((p) => { p.hidden = p.dataset.p !== b.dataset.v; });
+  });
+  const cartes = [...boite.children];
+  const puces = [...document.querySelectorAll('.chip[data-t]')];
+  puces.forEach((p) => p.addEventListener('click', () => {
+    puces.forEach((x) => x.setAttribute('aria-pressed', String(x === p)));
+    cartes.forEach((c) => { c.hidden = !!p.dataset.t && c.dataset.type !== p.dataset.t; });
+  }));
+  document.getElementById('w-tri').addEventListener('change', (e) => {
+    const k = e.target.value;
+    const l = k ? [...cartes].sort((a, b) => b.dataset[k] - a.dataset[k]) : cartes;
+    l.forEach((c) => boite.appendChild(c));
+  });
+})();
