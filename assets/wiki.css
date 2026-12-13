@@ -291,3 +291,30 @@
 .carte-side::-webkit-scrollbar-thumb { background: rgb(255 255 255 / .18); border-radius: 3px; }
 .carte-side::-webkit-scrollbar-thumb:hover { background: rgb(255 255 255 / .3); }
 .carte-side::-webkit-scrollbar-button { display: none; height: 0; }
+/* calculateur de revente */
+.rv { display: grid; gap: var(--s-6); }
+@media (min-width: 960px) { .rv { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } .rv__side { position: sticky; top: 96px; } }
+.rv__table { width: 100%; border-collapse: collapse; margin-top: var(--s-4); }
+.rv__table th { text-align: left; font-weight: 500; color: var(--muted, #9a948c); font-size: 14px; padding: 8px 8px 8px 0; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.rv__table td { padding: 8px 8px 8px 0; border-bottom: 1px solid rgb(255 255 255 / .08); vertical-align: middle; }
+.rv__table td.t-mono { white-space: nowrap; }
+.rv__obj { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+.rv__obj:hover { color: #E0A526; }
+.rv__obj .tile { width: 40px; height: 40px; flex: none; }
+.rv__obj .tile img { width: 100%; height: 100%; object-fit: contain; }
+.rv__q { width: 72px; height: 36px; padding: 0 8px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .12); background: rgb(255 255 255 / .04); color: inherit; font: inherit; }
+.rv__x { width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgb(255 255 255 / .1); background: none; color: var(--muted, #9a948c); cursor: pointer; font-size: 18px; line-height: 1; }
+.rv__x:hover { color: #f2ede4; border-color: rgb(255 255 255 / .25); }
+.rv__vide { color: var(--muted, #9a948c); margin-top: var(--s-4); }
+.rv__side { border: 1px solid rgb(255 255 255 / .08); border-radius: 14px; padding: var(--s-5); }
+.rv__side h2 { font-size: 20px; margin: 0 0 var(--s-3); }
+.rv__niv { display: flex; flex-wrap: wrap; gap: 8px; }
+.rv__niv .chip span { margin-left: 6px; color: var(--muted, #9a948c); }
+.rv__niv .chip[aria-pressed="true"] span { color: inherit; }
+.rv__tot { margin: var(--s-4) 0 var(--s-3); }
+.rv__tot div { display: flex; justify-content: space-between; gap: var(--s-3); padding: 8px 0; border-bottom: 1px solid rgb(255 255 255 / .08); }
+.rv__tot dd { margin: 0; font-variant-numeric: tabular-nums; }
+.rv__total dt { font-weight: 500; } .rv__total dd { font-size: 24px; font-weight: 500; color: #E0A526; }
+.rv__side button.link { background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.obj__calc { margin-top: var(--s-3); }
+@media (max-width: 600px) { .rv__table th:nth-child(3), .rv__table td:nth-child(3) { display: none; } }

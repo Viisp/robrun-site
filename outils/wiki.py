@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172500">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172600">')
 
 
 def pied(liens_pied, scripts=""):
@@ -299,6 +299,7 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
           <h1>{html.escape(o["name"])}</h1>
           <p class="t-lead obj__desc">{description(o)}</p>
           <dl class="facts">{dl}</dl>
+          {f'<p class="t-small obj__calc"><a class="link" href="../revente/?objet={o["slug"]}">Calculer la revente avec ta notoriété</a></p>' if o["sell"] else ""}
         </div>
       </div>
     </div>

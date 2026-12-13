@@ -118,7 +118,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -334,6 +334,8 @@ def main():
     nb = wiki.generer(RACINE, TETE, nav, liens_pied, finaliser)
     import jeu
     jeu.generer(RACINE, TETE, nav, liens_pied, finaliser)
+    import revente
+    print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")
     import carte
     print(carte.generer(RACINE, TETE, nav, liens_pied, finaliser), "points sur la carte")
     for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):

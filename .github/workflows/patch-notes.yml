@@ -28,6 +28,11 @@ jobs:
         env:
           DISCORD_PATCHNOTES_WEBHOOK: ${{ secrets.DISCORD_PATCHNOTES_WEBHOOK }}
         run: python outils/discord_notes.py
+      - name: Objet du jour sur Discord (vers 13 h, heure de Paris)
+        env:
+          DISCORD_OBJET_WEBHOOK: ${{ secrets.DISCORD_OBJET_WEBHOOK }}
+        run: |
+          case "$(date -u +%H)" in 12|13) python outils/discord_objet.py ;; esac
       - name: Publier si une nouvelle mise à jour est sortie
         run: |
           if [ -n "$(git status --porcelain)" ]; then
