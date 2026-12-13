@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../assets/icons/icon.css">
 <link rel="stylesheet" href="../assets/palette.css">
 <link rel="stylesheet" href="../assets/site.css?v=67e9baae">
-<link rel="stylesheet" href="../assets/wiki.css?v=172800">
+<link rel="stylesheet" href="../assets/wiki.css?v=173000">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -114,16 +114,41 @@
   </div>
   <div class="guide-body">
     <div class="wrap obj-body">
-      <section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s'achètent ou se débloquent en livraison.</p><ul class="items items--sm"><li><a class="item item--sm" href="../wiki/room-key-3.html"><span class="tile tile--r4"><img src="../img/objets/room_key_3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Clé de chambre</span><span class=item__price>ouvre une porte</span></a></li><li><a class="item item--sm" href="../wiki/mini-drill.html"><span class="tile tile--r4"><img src="../img/objets/mini_drill_1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Mini-foret</span><span class=item__price>pour 2 coffres</span></a></li></ul></section>
-      <section class="obj-sec"><h2>Butin garanti</h2><p>Ce que le bâtiment contient à coup sûr, estimé au prix du receleur. Plus 10 emplacements au contenu tiré au hasard, non compté.</p>
-          <div class="table-scroll"><table class="bat-table"><thead><tr><th scope="col">Emplacement</th><th scope="col">Objet</th><th scope="col">Nombre</th><th scope="col">Valeur</th><th scope="col">Chance</th></tr></thead><tbody><tr><th scope="row">Caisse</th><td>Argent liquide</td><td class="t-mono">1</td><td class="t-mono">2 250 $</td><td class="t-mono">100 %</td></tr><tr><th scope="row">Munitions</th><td>Pièces d&#x27;arme</td><td class="t-mono">5</td><td class="t-mono">225 $</td><td class="t-mono">100 %</td></tr></tbody></table></div></section>
-      <section class="obj-sec"><h2>Sur la carte</h2>
+      <div class="btabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-prep" aria-controls="p-prep" aria-selected="true">Préparer</button>
+        <button type="button" role="tab" id="t-butin" aria-controls="p-butin" aria-selected="false" tabindex="-1">Butin</button>
+        <button type="button" role="tab" id="t-obj" aria-controls="p-obj" aria-selected="false" tabindex="-1">Objets</button>
+      </div>
+      <div class="btab" role="tabpanel" id="p-prep" aria-labelledby="t-prep"><section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s'achètent ou se débloquent en livraison.</p><ul class="items items--sm"><li><a class="item item--sm" href="../wiki/room-key-3.html"><span class="tile tile--r4"><img src="../img/objets/room_key_3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Clé de chambre</span><span class=item__price>ouvre une porte</span></a></li><li><a class="item item--sm" href="../wiki/mini-drill.html"><span class="tile tile--r4"><img src="../img/objets/mini_drill_1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Mini-foret</span><span class=item__price>pour 2 coffres</span></a></li></ul></section><section class="obj-sec"><h2>Sur la carte</h2>
           <div class="ocarte__map"><div id="carte" data-batiment="21" role="application" aria-label="Carte de Looty Bay : Armurerie est"></div></div>
           <p class="t-small"><a class="link" href="../carte/">Ouvrir la carte complète</a></p></section>
-          <link rel="stylesheet" href="../assets/leaflet/leaflet.css"><script src="../assets/leaflet/leaflet.js" defer></script><script src="../assets/carte.js?v=f8aa6222" defer></script>
-      <section class="obj-sec"><h2>Les 26 emplacements</h2><ul class="ocarte__list bat-spots"><li><span>Caisses d'armes</span><span class="t-mono">19</span></li><li><span>Conteneurs</span><span class="t-mono">4</span></li><li><span>Coffres-forts</span><span class="t-mono">2</span></li><li><span>Caisses enregistreuses</span><span class="t-mono">1</span></li></ul></section>
-      <section class="obj-sec"><h2>On y trouve aussi</h2><ul class="items items--sm"><li><a class="item item--sm" href="../wiki/drone-controller.html"><span class="tile tile--r5"><img src="../img/objets/weapon_trinket_3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Télécommande de drone</span></a></li><li><a class="item item--sm" href="../wiki/rc-5-56-mk3.html"><span class="tile tile--r4"><img src="../img/objets/rc556_m3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">RC 5.56 Mk3</span></a></li><li><a class="item item--sm" href="../wiki/professional-gun-cleaning-kit.html"><span class="tile tile--r4"><img src="../img/objets/weapon_cleaning_2.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Kit professionnel de nettoyage d&#x27;armes</span></a></li><li><a class="item item--sm" href="../wiki/assault-rifle-ammo.html"><span class="tile tile--r1"><img src="../img/objets/rifle_ammo_1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Munitions de fusil d&#x27;assaut</span></a></li></ul></section>
+          <link rel="stylesheet" href="../assets/leaflet/leaflet.css"><script src="../assets/leaflet/leaflet.js" defer></script><script src="../assets/carte.js?v=f8aa6222" defer></script></div>
+      <div class="btab" role="tabpanel" id="p-butin" aria-labelledby="t-butin" hidden><section class="obj-sec"><h2>Butin garanti</h2><p>Ce que le bâtiment contient à coup sûr, estimé au prix du receleur. Plus 10 emplacements au contenu tiré au hasard, non compté.</p>
+          <div class="table-scroll"><table class="bat-table"><thead><tr><th scope="col">Emplacement</th><th scope="col">Objet</th><th scope="col">Nombre</th><th scope="col">Valeur</th><th scope="col">Chance</th></tr></thead><tbody><tr><th scope="row">Caisse</th><td>Argent liquide</td><td class="t-mono">1</td><td class="t-mono">2 250 $</td><td class="t-mono">100 %</td></tr><tr><th scope="row">Munitions</th><td>Pièces d&#x27;arme</td><td class="t-mono">5</td><td class="t-mono">225 $</td><td class="t-mono">100 %</td></tr></tbody></table></div></section><section class="obj-sec"><h2>Les 26 endroits à fouiller</h2><p>Ce que tu peux ouvrir ou fouiller dans le bâtiment, par type. Leur contenu est tiré au hasard à chaque passage, sauf le butin garanti au-dessus.</p><ul class="ocarte__list bat-spots"><li><span>Caisses d'armes</span><span class="t-mono">19</span></li><li><span>Conteneurs</span><span class="t-mono">4</span></li><li><span>Coffres-forts</span><span class="t-mono">2</span></li><li><span>Caisses enregistreuses</span><span class="t-mono">1</span></li></ul></section></div>
+      <div class="btab" role="tabpanel" id="p-obj" aria-labelledby="t-obj" hidden><section class="obj-sec"><h2>On y trouve aussi</h2><ul class="items items--sm"><li><a class="item item--sm" href="../wiki/drone-controller.html"><span class="tile tile--r5"><img src="../img/objets/weapon_trinket_3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Télécommande de drone</span></a></li><li><a class="item item--sm" href="../wiki/rc-5-56-mk3.html"><span class="tile tile--r4"><img src="../img/objets/rc556_m3.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">RC 5.56 Mk3</span></a></li><li><a class="item item--sm" href="../wiki/professional-gun-cleaning-kit.html"><span class="tile tile--r4"><img src="../img/objets/weapon_cleaning_2.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Kit professionnel de nettoyage d&#x27;armes</span></a></li><li><a class="item item--sm" href="../wiki/assault-rifle-ammo.html"><span class="tile tile--r1"><img src="../img/objets/rifle_ammo_1.webp" width="96" height="96" alt="" loading="lazy" decoding="async"></span><span class="item__name">Munitions de fusil d&#x27;assaut</span></a></li></ul></section></div>
       <p class="wiki-credit">Données et icônes : <a class="link" href="https://metaforge.app/rob-run">MetaForge</a></p>
+      <script>
+      (function () {
+        var tabs = [].slice.call(document.querySelectorAll('.btabs [role=tab]'));
+        function ouvrir(t) {
+          tabs.forEach(function (x) {
+            var on = x === t;
+            x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+            document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+          });
+          history.replaceState(null, '', '#' + t.id.slice(2));
+        }
+        tabs.forEach(function (t, i) {
+          t.addEventListener('click', function () { ouvrir(t); });
+          t.addEventListener('keydown', function (e) {
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); ouvrir(n); }
+          });
+        });
+        var h = document.getElementById('t-' + location.hash.slice(1));
+        if (h) ouvrir(h);
+      })();
+      </script>
     </div>
   </div>
 </main>

@@ -330,3 +330,17 @@
 .bat-table tbody th { text-align: left; font-weight: 400; }
 .bat-table td, .bat-table th { border-bottom: 1px solid rgb(255 255 255 / .08); white-space: nowrap; }
 .bat-table td.t-mono { font-variant-numeric: tabular-nums; }
+/* onglets des pages bâtiments */
+.btabs { display: flex; gap: 4px; border-bottom: 1px solid rgb(255 255 255 / .08); margin-bottom: var(--s-5); }
+.btabs button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 12px 16px; font: inherit; font-weight: 500; color: var(--muted, #9a948c); cursor: pointer; min-height: 44px; }
+.btabs button:hover { color: #f2ede4; }
+.btabs button[aria-selected="true"] { color: #f2ede4; border-bottom-color: #E0A526; }
+.btabs button:focus-visible { outline: 2px solid #E0A526; outline-offset: -2px; border-radius: 6px; }
+.btab > .obj-sec:first-child { margin-top: 0; }
+/* pagination */
+.pager { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: var(--s-5) 0; }
+.pager button { min-width: 44px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid rgb(255 255 255 / .1); background: none; color: #f2ede4; font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; }
+.pager button:hover:not(:disabled) { border-color: rgb(255 255 255 / .3); }
+.pager button[aria-current="page"] { background: #E0A526; border-color: #E0A526; color: #17130f; font-weight: 500; }
+.pager button:disabled { opacity: .35; cursor: default; }
+.bat-index td.t-mono { font-family: inherit; }

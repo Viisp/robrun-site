@@ -85,7 +85,9 @@ def page(b, objets, TETE, nav, liens_pied, total):
         bloc_butin = f'''<section class="obj-sec"><h2>Butin garanti</h2><p>Ce que le bâtiment contient à coup sûr, estimé au prix du receleur.{alea}</p>
           <div class="table-scroll"><table class="bat-table"><thead><tr><th scope="col">Emplacement</th><th scope="col">Objet</th><th scope="col">Nombre</th><th scope="col">Valeur</th><th scope="col">Chance</th></tr></thead><tbody>{tr}</tbody></table></div></section>'''
     spots = "".join(f'<li><span>{SPOTS.get(s["type"], s["type"])}</span><span class="t-mono">{s["count"]}</span></li>' for s in sorted(b.get("spots", []), key=lambda s: -s["count"]))
-    bloc_spots = f'<section class="obj-sec"><h2>Les {places} emplacements</h2><ul class="ocarte__list bat-spots">{spots}</ul></section>'
+    bloc_spots = (f'<section class="obj-sec"><h2>Les {places} endroits à fouiller</h2>'
+                  f'<p>Ce que tu peux ouvrir ou fouiller dans le bâtiment, par type. Leur contenu est tiré au hasard à chaque passage, '
+                  f'sauf le butin garanti au-dessus.</p><ul class="ocarte__list bat-spots">{spots}</ul></section>')
     found = b.get("found", [])
     bloc_found = ""
     if found:
@@ -108,12 +110,37 @@ def page(b, objets, TETE, nav, liens_pied, total):
   </div>
   <div class="guide-body">
     <div class="wrap obj-body">
-      {bloc_gear}
-      {bloc_butin}
-      {bloc_carte}
-      {bloc_spots}
-      {bloc_found}
+      <div class="btabs" role="tablist" aria-label="Sections">
+        <button type="button" role="tab" id="t-prep" aria-controls="p-prep" aria-selected="true">Préparer</button>
+        <button type="button" role="tab" id="t-butin" aria-controls="p-butin" aria-selected="false" tabindex="-1">Butin</button>
+        {'<button type="button" role="tab" id="t-obj" aria-controls="p-obj" aria-selected="false" tabindex="-1">Objets</button>' if bloc_found else ''}
+      </div>
+      <div class="btab" role="tabpanel" id="p-prep" aria-labelledby="t-prep">{bloc_gear}{bloc_carte}</div>
+      <div class="btab" role="tabpanel" id="p-butin" aria-labelledby="t-butin" hidden>{bloc_butin}{bloc_spots}</div>
+      {f'<div class="btab" role="tabpanel" id="p-obj" aria-labelledby="t-obj" hidden>{bloc_found}</div>' if bloc_found else ''}
       {wiki.credit()}
+      <script>
+      (function () {{
+        var tabs = [].slice.call(document.querySelectorAll('.btabs [role=tab]'));
+        function ouvrir(t) {{
+          tabs.forEach(function (x) {{
+            var on = x === t;
+            x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+            document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+          }});
+          history.replaceState(null, '', '#' + t.id.slice(2));
+        }}
+        tabs.forEach(function (t, i) {{
+          t.addEventListener('click', function () {{ ouvrir(t); }});
+          t.addEventListener('keydown', function (e) {{
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (d) {{ var n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); ouvrir(n); }}
+          }});
+        }});
+        var h = document.getElementById('t-' + location.hash.slice(1));
+        if (h) ouvrir(h);
+      }})();
+      </script>
     </div>
   </div>
 </main>
@@ -142,8 +169,29 @@ def index(B, TETE, nav, liens_pied):
   </header>
   <div class="guide-body">
     <div class="wrap">
-      <div class="table-scroll"><table class="bat-table bat-index"><thead><tr><th scope="col">N°</th><th scope="col">Bâtiment</th><th scope="col">Butin garanti</th><th scope="col">Emplacements</th><th scope="col">Caméras / alarmes</th><th scope="col">Clé requise</th></tr></thead><tbody>{lignes}</tbody></table></div>
+      <div class="table-scroll"><table class="bat-table bat-index"><thead><tr><th scope="col">N°</th><th scope="col">Bâtiment</th><th scope="col">Butin garanti</th><th scope="col">Endroits à fouiller</th><th scope="col">Caméras / alarmes</th><th scope="col">Clé requise</th></tr></thead><tbody>{lignes}</tbody></table></div>
+      <nav class="pager" aria-label="Pages de la liste" hidden></nav>
       {wiki.credit()}
+      <script>
+      (function () {{
+        var PAR = 10, rows = [].slice.call(document.querySelectorAll('.bat-index tbody tr')), nav = document.querySelector('.pager');
+        var n = Math.ceil(rows.length / PAR), cur = 1;
+        if (n < 2) return;
+        function aller(k, scroll) {{
+          cur = k;
+          rows.forEach(function (r, i) {{ r.hidden = Math.floor(i / PAR) + 1 !== k; }});
+          var h = '<button type="button" data-p="' + (k - 1) + '"' + (k === 1 ? ' disabled' : '') + ' aria-label="Page précédente">←</button>';
+          for (var i = 1; i <= n; i++) h += '<button type="button" data-p="' + i + '"' + (i === k ? ' aria-current="page"' : '') + '>' + i + '</button>';
+          h += '<button type="button" data-p="' + (k + 1) + '"' + (k === n ? ' disabled' : '') + ' aria-label="Page suivante">→</button>';
+          nav.innerHTML = h; nav.hidden = false;
+          history.replaceState(null, '', k > 1 ? '#page-' + k : location.pathname);
+          if (scroll) document.querySelector('.bat-index').scrollIntoView({{ block: 'start', behavior: 'smooth' }});
+        }}
+        nav.addEventListener('click', function (e) {{ var b = e.target.closest('button[data-p]'); if (b && !b.disabled) aller(+b.getAttribute('data-p'), true); }});
+        var m = location.hash.match(/page-([0-9]+)/);
+        aller(m ? Math.min(n, Math.max(1, +m[1])) : 1, false);
+      }})();
+      </script>
     </div>
   </div>
 </main>
