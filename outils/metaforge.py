@@ -46,6 +46,7 @@ def icone(nom, dossier="items"):
 def carte():
     """Points de la carte de Looty Bay (butin, bâtiments) et image de fond assemblée une fois."""
     d = json.loads(lire(f"{API}/map/looty-bay"))
+    ecrire_si_change(RACINE / "data/mf-carte-brut.json", d)
     points = []
     for m in d["markers"]:
         rr = m.get("robrun") or {}

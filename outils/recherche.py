@@ -15,7 +15,7 @@ def generer(racine):
     # pages
     for t, u, s in [("Planificateur de livraisons", "livraisons/", "Outil"), ("Comparer les armes", "wiki/armes.html", "Outil"),
                     ("Tous les objets", "wiki/", "Outil"), ("Patch notes en français", "patch-notes/", "Page"),
-                    ("Le jeu en images", "jeu-en-images/", "Page"), ("Calendrier des wipes", "index.html#wipes", "Page")]:
+                    ("Le jeu en images", "jeu-en-images/", "Page"), ("Carte de Looty Bay", "carte/", "Page"), ("Calendrier des wipes", "index.html#wipes", "Page")]:
         E.append({"k": "p", "t": t, "s": s, "u": u})
     # guides : chaque question
     for f in sorted((racine / "guides").glob("*.html")):

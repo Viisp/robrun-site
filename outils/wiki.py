@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172000">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172300">')
 
 
 def pied(liens_pied, scripts=""):
@@ -249,7 +249,7 @@ def bloc_carte(o, prefixe="../"):
           <p>{texte} Les emplacements peuvent être vides : le butin est tiré au hasard.</p>
           <div class="ocarte"><figure class="ocarte__map"><img src="{prefixe}img/carte/looty-bay.webp" width="930" height="740" alt="Carte de Looty Bay avec les emplacements de {html.escape(o["name"])}" loading="lazy">{points}</figure>
           <ul class="ocarte__list">{lis}</ul></div>
-          <p class="t-small"><a class="link" href="https://metaforge.app/rob-run/map/looty-bay">Carte interactive sur MetaForge</a></p></section>'''
+          <p class="t-small"><a class="link" href="{prefixe}carte/?objet={o["slug"]}">Voir sur la carte interactive</a></p></section>'''
 
 
 def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
