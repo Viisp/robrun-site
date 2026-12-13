@@ -188,7 +188,7 @@ def tweet_objet(o, n):
     desc = html.unescape(re.sub(r"<[^>]+>", "", wiki.description(o)))
     t = f"Objet du jour : {o['name']}\n\n{desc}\n\nRevente au receleur : {wiki.prix(o['sell'])}"
     if n:
-        t += f"\nRecherche chez Larry : {wiki.prix(n['cost'])}"
+        t += f"\nRecherche chez Lenny : {wiki.prix(n['cost'])}"
     t = t.replace("\u00a0", " ")
     return t + f"\n\n{SITE}wiki/{o['slug']}.html"
 
