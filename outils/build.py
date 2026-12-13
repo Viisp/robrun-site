@@ -334,8 +334,6 @@ def main():
     nb = wiki.generer(RACINE, TETE, nav, liens_pied, finaliser)
     import jeu
     jeu.generer(RACINE, TETE, nav, liens_pied, finaliser)
-    import recherche
-    print(recherche.generer(RACINE), "entrées dans la recherche")
     for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):
         f = RACINE / page / "index.html"
         f.write_text(f.read_text(encoding="utf-8").replace(f'<a class="nav__link" href="{lien}"', f'<a class="nav__link" aria-current="page" href="{lien}"'), encoding="utf-8")
@@ -348,6 +346,8 @@ def main():
         s = re.sub(r"<!--MAJ-->.*?<!--/MAJ-->", lambda _: f'<!--MAJ--><a class="link" href="patch-notes/">{date_fr(liste[0]["date"])}</a><!--/MAJ-->', s, flags=re.S)
     idx.write_text(finaliser(s, ""), encoding="utf-8")
     page_404()
+    import recherche
+    print(recherche.generer(RACINE), "entrées dans la recherche")
     import seo
     print(seo.passer(RACINE), "pages dans le sitemap")
     print(f"{len(GUIDES)} guides, index mis à jour")
