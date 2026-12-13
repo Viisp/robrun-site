@@ -90,6 +90,7 @@ def nav(p):
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#faq">FAQ</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
     </nav>
@@ -115,7 +116,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}index.html#jeu">Le jeu</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}index.html#jeu">Le jeu</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}index.html#wipes">Calendrier des wipes</a></li><li><a href="https://zap-hosting.com/fr/tools/rob-run/wipe-timer">Minuteur des wipes</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -228,6 +229,70 @@ def page_guide(i, g):
     return TETE.format(titre=html.escape(g["titre"]), desc=html.escape(desc), img=g["img"]) + corps
 
 
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def date_fr(ts):
+    import datetime
+    d = datetime.datetime.fromtimestamp(ts, datetime.timezone.utc)
+    return f"{d.day} {MOIS[d.month - 1]} {d.year}"
+
+
+def notes():
+    brut = RACINE / "data/patchnotes.json"
+    if not brut.exists():
+        return []
+    fr = json.loads((RACINE / "data/patchnotes-fr.json").read_text(encoding="utf-8"))
+    sortie = []
+    for n in json.loads(brut.read_text(encoding="utf-8")):
+        t = fr.get(n["gid"])
+        sortie.append({**n, "titre": t["titre"] if t else n["titre"], "html": t["html"] if t else n["html"], "fr": bool(t)})
+    return sortie
+
+
+def page_notes(liste):
+    articles = "\n".join(f'''        <article class="note" id="maj-{n["gid"]}">
+          <div class="note__date"><time datetime="{__import__("datetime").datetime.fromtimestamp(n["date"], __import__("datetime").timezone.utc).date()}">{date_fr(n["date"])}</time>{"" if i else '<span class="note__new">Dernière</span>'}</div>
+          <div class="note__body">
+            <h2>{html.escape(n["titre"])}</h2>
+            {"" if n["fr"] else '<p class="note__lang">Texte original en anglais, traduction à venir.</p>'}
+            {n["html"]}
+            <p class="note__src"><a class="link" href="{html.escape(n["url"])}">Annonce officielle sur Steam</a></p>
+          </div>
+        </article>''' for i, n in enumerate(liste))
+    desc = "Les mises à jour officielles de Rob Run, traduites en français et ajoutées chaque jour."
+    corps = f'''{nav("../")}
+
+<main id="top">
+  <header class="guide-head notes-head">
+    <div class="wrap">
+      <p class="crumb t-small"><a href="../index.html">Accueil</a> / Patch notes</p>
+      <h1>Patch notes de Rob Run</h1>
+      <p class="t-lead">Les mises à jour officielles du studio Kefir, traduites en français. La page se met à jour toute seule chaque jour.</p>
+      <p class="meta">{len(liste)} mises à jour · dernière le {date_fr(liste[0]["date"]) if liste else "—"} · <a class="link" href="https://x.com/ROBRUNGame">@ROBRUNGame sur X</a></p>
+    </div>
+  </header>
+  <div class="guide-body">
+    <div class="wrap notes">
+{articles}
+    </div>
+  </div>
+</main>
+
+<footer class="footer footer--dark" id="contact">
+  <div class="wrap">
+{liens_pied("../")}
+  </div>
+</footer>
+<script type="module" src="../assets/system.js"></script>
+<script type="module" src="../assets/motion/motion.js"></script>
+</body>
+</html>
+'''
+    tete = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre="Patch notes de Rob Run en français", desc=desc, img="s-carte")
+    return tete + corps
+
+
 def finaliser(s, prefixe, slug=None):
     """Images en WebP avec leurs dimensions (pas de saut de mise en page), guide en cours marqué."""
     from PIL import Image
@@ -259,10 +324,15 @@ def main():
     (RACINE / "guides").mkdir(exist_ok=True)
     for i, g in enumerate(GUIDES):
         (RACINE / "guides" / f'{g["slug"]}.html').write_text(finaliser(page_guide(i, g), "../", g["slug"]), encoding="utf-8")
+    liste = notes()
+    (RACINE / "patch-notes").mkdir(exist_ok=True)
+    (RACINE / "patch-notes/index.html").write_text(finaliser(page_notes(liste), "../", None).replace('<a class="nav__link" href="../patch-notes/"', '<a class="nav__link" aria-current="page" href="../patch-notes/"'), encoding="utf-8")
     idx = RACINE / "index.html"
     s = idx.read_text(encoding="utf-8")
     s = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda _: "<!--NAV-->\n" + nav("") + "\n<!--/NAV-->", s, flags=re.S)
     s = re.sub(r"<!--FOOT-->.*?<!--/FOOT-->", lambda _: "<!--FOOT-->\n" + liens_pied("") + "\n    <!--/FOOT-->", s, flags=re.S)
+    if liste:
+        s = re.sub(r"<!--MAJ-->.*?<!--/MAJ-->", lambda _: f'<!--MAJ--><a class="link" href="patch-notes/">{date_fr(liste[0]["date"])}</a><!--/MAJ-->', s, flags=re.S)
     idx.write_text(finaliser(s, ""), encoding="utf-8")
     print(f"{len(GUIDES)} guides, index mis à jour")
 
