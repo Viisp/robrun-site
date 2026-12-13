@@ -53,6 +53,21 @@
     });
     D.p.forEach(function (p) { sousInfo[p[2]].n = (sousInfo[p[2]].n || 0) + 1; });
 
+    // carte intégrée à une fiche objet : seulement les emplacements de cet objet
+    if (el.dataset.objet) {
+      var k = D.o.findIndex(function (o) { return o[0] === el.dataset.objet; });
+      var sk = Object.keys(D.t).filter(function (x) { return D.t[x].indexOf(k) >= 0; }).map(Number);
+      var ps = k < 0 ? [] : D.p.filter(function (p) { return sk.indexOf(p[2]) >= 0 || p[5].indexOf(k) >= 0; });
+      ps.forEach(function (p) {
+        L.circleMarker([p[0], p[1]], { renderer: rendu, radius: 6, weight: 2, color: '#17130f', fillColor: '#E0A526', fillOpacity: 1 })
+          .bindPopup(function () { return popup(p); }, { maxWidth: 280 }).addTo(map);
+      });
+      var tout = L.latLngBounds(D.p.map(function (p) { return [p[0], p[1]]; })).pad(0.08);
+      map.setMaxBounds(tout.pad(0.3));
+      map.fitBounds(ps.length ? L.latLngBounds(ps.map(function (p) { return [p[0], p[1]]; })).pad(0.2) : tout, { maxZoom: 2.5 });
+      return;
+    }
+
     // filtres
     var zone = document.getElementById('c-filtres');
     zone.innerHTML = D.g.map(function (g) {

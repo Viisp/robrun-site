@@ -146,3 +146,5 @@ html.srch-on { overflow: hidden; }
 .home-tool small { display: block; overflow-wrap: anywhere; }
 main > section#guides { height: auto; min-height: 0; }
 main > section#guides > .wrap { height: auto; }
+@media (min-width: 1024px) and (max-width: 1199px) { .nav__links .nav__item:nth-child(5) { display: none; } }
+@media (min-width: 1024px) { .nav:not(.is-open) .nav__links .nav__item:nth-child(7) { display: none; } }

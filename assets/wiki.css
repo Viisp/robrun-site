@@ -282,3 +282,5 @@
 .carte-filtres summary { cursor: pointer; font-weight: 500; min-height: 40px; display: flex; align-items: center; }
 @media (min-width: 960px) { .carte-filtres summary { display: none; } }
 @media (max-width: 959px) { .carte-map #carte { height: 70vh; } .carte-filtres[open] summary { margin-bottom: var(--s-2); } }
+.ocarte__map #carte { height: 420px; background: #5aa9b1; }
+@media (max-width: 859px) { .ocarte__map #carte { height: 340px; } }

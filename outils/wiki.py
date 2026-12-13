@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172300">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=172400">')
 
 
 def pied(liens_pied, scripts=""):
@@ -242,14 +242,14 @@ def bloc_carte(o, prefixe="../"):
     lis = "".join(f"<li><span>{html.escape(n)}</span><span class=\"t-mono\">{k}</span></li>" for n, k in tri[:10])
     if len(tri) > 10:
         lis += f"<li><span>{len(tri) - 10} autres endroits</span><span></span></li>"
-    points = "".join('<i style="left:{}%;top:{}%"></i>'.format(*_xy(p)) for p in pts)
     sources = ", ".join(SOUS.get(k, k) for k in sorted(cats))
     texte = f"Il apparaît dans les {sources} : {len(pts)} emplacements à Looty Bay." if cats else f"On le trouve à {len(pts)} endroit{'s' if len(pts) > 1 else ''} de Looty Bay."
     return f'''<section class="obj-sec"><h2>Où le trouver</h2>
           <p>{texte} Les emplacements peuvent être vides : le butin est tiré au hasard.</p>
-          <div class="ocarte"><figure class="ocarte__map"><img src="{prefixe}img/carte/looty-bay.webp" width="930" height="740" alt="Carte de Looty Bay avec les emplacements de {html.escape(o["name"])}" loading="lazy">{points}</figure>
+          <div class="ocarte"><div class="ocarte__map"><div id="carte" data-objet="{o["slug"]}" role="application" aria-label="Carte de Looty Bay avec les emplacements de {html.escape(o["name"])}"></div></div>
           <ul class="ocarte__list">{lis}</ul></div>
-          <p class="t-small"><a class="link" href="{prefixe}carte/?objet={o["slug"]}">Voir sur la carte interactive</a></p></section>'''
+          <p class="t-small"><a class="link" href="{prefixe}carte/?objet={o["slug"]}">Ouvrir en grand avec tous les filtres</a></p></section>
+          <link rel="stylesheet" href="{prefixe}assets/leaflet/leaflet.css"><script src="{prefixe}assets/leaflet/leaflet.js" defer></script><script src="{prefixe}assets/carte.js" defer></script>'''
 
 
 def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
