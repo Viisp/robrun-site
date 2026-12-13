@@ -235,3 +235,7 @@
 .jcard__more { color: var(--accent); font-size: var(--t-small); justify-self: start; }
 .jcard__more:hover { text-decoration: underline; }
 .wiki-tools a.chip { text-decoration: none; }
+/* the source captures are about 390 px wide: never upscale them, show them side by side */
+.jcard__imgs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.jcard__imgs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.jcard__imgs--3 img:first-child { grid-column: auto; }

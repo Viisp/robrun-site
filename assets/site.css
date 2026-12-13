@@ -84,7 +84,7 @@
 @media (max-width: 639px) { .dc-pop { left: 12px; right: 12px; bottom: 12px; width: auto; } }
 @media (prefers-reduced-motion: reduce) { .dc-pop { transition: none; transform: none; } }
 /* seven nav items: drop the secondary ones before they collide with the logo */
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 1024px) and (max-width: 1499px) {
   .nav__links .nav__item:nth-child(5), .nav__links .nav__item:nth-child(6) { display: none; }
   .nav__x { display: none; }
 }
@@ -139,3 +139,10 @@ html.srch-on { overflow: hidden; }
 /* search button: icon only, the nav has no room for a label */
 .nav__search-l, .nav__search kbd { display: none; }
 .nav__search { width: 40px; justify-content: center; padding: 0; flex: none; }
+/* home tools: four in one row on wide screens, two by two below; the guides section grows to fit them */
+@media (min-width: 768px) { .home-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .home-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.home-tool { min-width: 0; }
+.home-tool small { display: block; overflow-wrap: anywhere; }
+main > section#guides { height: auto; min-height: 0; }
+main > section#guides > .wrap { height: auto; }
