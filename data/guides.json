@@ -247,7 +247,7 @@
    },
    {
     "q": "Les outils d'effraction",
-    "r": "<strong>Crochet</strong> : portes, conteneurs et coffres de voiture, sans alarme (99 $ au marché noir). <strong>Mini-perceuse</strong> : les coffres lourds, et les coffres percés donnent des décodeurs pour les raids de bases (18 000 $). <strong>Passe-partout</strong> : les rangements protégés dans la base d'un autre joueur (55 000 $). <strong>Radio de police</strong> : les patrouilles proches sur la carte (environ 1 000 $). Les prix bougent avec les mises à jour, et le détail est dans le guide Clés et coffres."
+    "r": "<strong>Crochet</strong> : portes, conteneurs et coffres de voiture, sans alarme (recherche 5 000 $, puis 99 $ pièce). <strong>Mini-foret</strong> : les serrures des coffres-forts, et les coffres forcés donnent des décodeurs pour les raids de bases (recherche 100 000 $, puis 18 000 $ pièce). <strong>Passe-partout</strong> : les entrepôts protégés dans la base d'un autre joueur (recherche 50 000 $, puis 55 000 $ pièce). <strong>Radio de police</strong> : les patrouilles proches sur la carte (environ 1 000 $). Le mini-foret et le passe-partout demandent un marchand de niveau II et le crochet débloqué. Le détail est dans le guide Clés et coffres."
    },
    {
     "q": "Ouvrir une cargaison",
@@ -319,11 +319,11 @@
    },
    {
     "q": "Ouvrir les coffres lourds",
-    "r": "Une clé ouvre la porte, pas les coffres lourds derrière. Il faut une mini-perceuse par coffre, environ 60 secondes chacun. Elle se débloque dans les cargaisons après le crochet (100 000 $, colonie de niveau 2), puis coûte 18 000 $ pièce. Pirate aussi l'ordinateur de la pièce : 1 ou 2 points pour ton outil USB."
+    "r": "Une clé ouvre la porte, pas les coffres lourds derrière. Il faut un mini-foret par coffre, environ 60 secondes chacun. Il se recherche après le crochet (100 000 $, marchand de niveau II), puis coûte 18 000 $ pièce. Pirate aussi l'ordinateur de la pièce : 1 ou 2 points pour ton outil USB."
    },
    {
     "q": "La station-service de Downtown",
-    "r": "Le seul bâtiment avec une clé de coffre et deux clés de pièce. Les deux pièces cachées sont côte à côte au sous-sol, en bas de l'escalier. Gauche : armoires, un coffre, de la drogue, gilet, armes et un ordinateur. Droite (clé légendaire) : deux coffres lourds, une caisse à outils, du liquide, des pièces auto et un ordinateur. Prévois deux mini-perceuses."
+    "r": "Le seul bâtiment avec une clé de coffre et deux clés de pièce. Les deux pièces cachées sont côte à côte au sous-sol, en bas de l'escalier. Gauche : armoires, un coffre, de la drogue, gilet, armes et un ordinateur. Droite (clé légendaire) : deux coffres lourds, une caisse à outils, du liquide, des pièces auto et un ordinateur. Prévois deux mini-forets."
    },
    {
     "q": "Les 4 cartes d'accès",
@@ -339,7 +339,7 @@
    },
    {
     "q": "Crochet et passe-partout",
-    "r": "Aucun des deux n'ouvre les 33 serrures des clés. <strong>Crochet</strong> : portes et conteneurs ordinaires sans alarme, et les coffres de voiture. Il se débloque dans les cargaisons pour 5 000 $ ou s'achète 99 $ au marché noir. <strong>Passe-partout</strong> : les coffres et armoires de sécurité dans la base d'un autre joueur, une fois entré (l'entrée demande un décodeur). Il se débloque après le crochet (50 000 $, colonie de niveau 2) puis coûte 55 000 $ pièce."
+    "r": "Aucun des deux n'ouvre les 33 serrures des clés. <strong>Crochet</strong> : portes et conteneurs ordinaires sans alarme, et les coffres de voiture. Il se recherche pour 5 000 $, puis coûte 99 $ pièce. <strong>Passe-partout</strong> : les entrepôts protégés dans la base d'un autre joueur, une fois entré (l'entrée demande un décodeur). Il se recherche après le crochet (50 000 $, marchand de niveau II), puis coûte 55 000 $ pièce."
    },
    {
     "q": "Mes clés au wipe ?",
