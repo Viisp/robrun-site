@@ -195,7 +195,7 @@
   "questions": [
    {
     "q": "Devenir policier",
-    "r": "Parle à l'agent du commissariat de Looty Bay : équipement et voiture gratuits, tes affaires te sont rendues après. Sans insigne, équipement de base seulement. Les insignes de sergent, lieutenant et capitaine servent une fois et donnent un meilleur équipement."
+    "r": "Parle à l'agent du commissariat de Looty Bay : équipement et voiture gratuits, tes affaires te sont rendues après. Sans insigne, équipement de base seulement. Les insignes de sergent, lieutenant et capitaine servent une fois et donnent un meilleur équipement. Un insigne de sergent vaut environ 800 $, et 15 insignes de sergent s'échangent chez Lenny contre un insigne de lieutenant."
    },
    {
     "q": "Combien gagne un flic ?",
@@ -336,6 +336,10 @@
    {
     "q": "Préparer la banque",
     "r": "1. La chambre forte demande le foret : troc à la porte suspecte du motel de Lenny contre une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. Il vaut environ 32 800 $. Il est lent, bruyant, et toute la ville est prévenue. 2. La chambre forte à or demande une carte d'identité, échangée à la même porte contre des clés de coffres bancaires pleines (environ 20 000 $ à la revente). 3. Ces clés se débloquent dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûtent 100 000 $ vides. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages."
+   },
+   {
+    "q": "Les trocs de la porte suspecte",
+    "r": "La porte suspecte du motel de Lenny échange des objets contre d'autres, introuvables ailleurs. <strong>Foret</strong> : une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. <strong>Carte de la chambre forte à or</strong> : des clés de coffres bancaires pleines. <strong>Carte de l'armurerie</strong> : 20 preuves. <strong>Coupe-verre</strong> : 3 tablettes de codes. <strong>Décodeur épique</strong> : 3 décodeurs normaux et 10 000 $, ou une caméra d'action épique pleine. <strong>Fusible électronique doré</strong> : un fusible épique et 250 000 $. <strong>Insigne de lieutenant</strong> : 15 insignes de sergent."
    },
    {
     "q": "Crochet et passe-partout",
