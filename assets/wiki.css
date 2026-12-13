@@ -348,3 +348,4 @@
 a.bat-obj:hover { color: #E0A526; }
 .bat-ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 6px; background-color: #1d1a17; border-bottom: 2px solid var(--rc, rgb(255 255 255 / .15)); }
 .bat-ic img { width: 28px; height: 28px; object-fit: contain; }
+.leaflet-container { isolation: isolate; z-index: 0; }
