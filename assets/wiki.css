@@ -344,3 +344,7 @@
 .pager button[aria-current="page"] { background: #E0A526; border-color: #E0A526; color: #17130f; font-weight: 500; }
 .pager button:disabled { opacity: .35; cursor: default; }
 .bat-index td.t-mono { font-family: inherit; }
+.bat-obj { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+a.bat-obj:hover { color: #E0A526; }
+.bat-ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 6px; background-color: #1d1a17; border-bottom: 2px solid var(--rc, rgb(255 255 255 / .15)); }
+.bat-ic img { width: 28px; height: 28px; object-fit: contain; }

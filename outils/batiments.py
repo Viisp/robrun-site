@@ -45,6 +45,15 @@ def charger(racine):
     return B, objets
 
 
+def cellule(it, objets):
+    """Nom de l'objet avec sa petite icône, relié à sa fiche quand elle existe."""
+    o = objets.get(it["slug"])
+    icone = (o or {}).get("icon") or it.get("icon")
+    nom = html.escape(o["name"] if o else it["name"])
+    img = f'<span class="bat-ic tile--r{(o or it).get("rarity") or 1}"><img src="../img/objets/{icone}.webp" width="28" height="28" alt="" loading="lazy"></span>' if icone else ""
+    return f'<a class="bat-obj" href="../wiki/{it["slug"]}.html">{img}{nom}</a>' if o else f'<span class="bat-obj">{img}{nom}</span>'
+
+
 def lien_obj(o, objets, extra=""):
     x = objets.get(o["slug"])
     nom = html.escape(x["name"] if x else o["name"])
@@ -78,7 +87,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
     if rows:
         tr = "".join(
             f'<tr><th scope="row">{html.escape(LIGNES.get(r["name"], r["name"]))}</th>'
-            f'<td>{html.escape(objets[r["item"]["slug"]]["name"]) if r["item"]["slug"] in objets else html.escape(r["item"]["name"])}</td>'
+            f'<td>{cellule(r["item"], objets)}</td>'
             f'<td class="t-mono">{r["n"]}</td><td class="t-mono">{wiki.prix(r["each"])}</td><td class="t-mono">{round(r["chance"] * 100)} %</td></tr>'
             for r in rows)
         alea = f' Plus {h["random"]} emplacement{"s" if h["random"] > 1 else ""} au contenu tiré au hasard, non compté.' if h.get("random") else ""
