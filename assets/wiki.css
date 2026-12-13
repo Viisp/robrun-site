@@ -239,3 +239,5 @@
 .jcard__imgs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .jcard__imgs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .jcard__imgs--3 img:first-child { grid-column: auto; }
+.jcard__imgs--1 { grid-template-columns: minmax(0, 1fr); }
+.jcard__imgs--1 img { max-height: 249px; object-fit: cover; }

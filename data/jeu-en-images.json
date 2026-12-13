@@ -115,14 +115,20 @@
     "slug": "bonus-vente-objets",
     "titre": "Mieux vendre au receleur",
     "texte": "Ta notoriété augmente le prix que le receleur te donne pour tes objets, jusqu'au double.",
-    "n": 3
+    "n": 3,
+    "imgs": [
+     3
+    ]
    },
    {
     "src": 12,
     "slug": "bonus-vente-cargaison",
     "titre": "Mieux vendre une cargaison",
     "texte": "Même chose au fourgon du contrebandier : ta notoriété peut doubler la valeur d'une cargaison.",
-    "n": 3
+    "n": 3,
+    "imgs": [
+     3
+    ]
    },
    {
     "src": 19,

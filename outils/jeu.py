@@ -19,10 +19,10 @@ def charger(racine):
 def carte(c):
     imgs = "".join(
         f'<img src="../img/jeu/{c["slug"]}-{j}.webp?v=2" width="772" height="498" alt="" loading="lazy" decoding="async">'
-        for j in range(1, c.get("n", 3) + 1))
+        for j in c.get("imgs") or range(1, c.get("n", 3) + 1))
     lien = f'<a class="jcard__more" href="../{c["lien"]}">En savoir plus</a>' if c.get("lien") else ""
     return f'''<article class="jcard" id="{c["slug"]}">
-          <div class="jcard__imgs jcard__imgs--{c.get("n", 3)}">{imgs}</div>
+          <div class="jcard__imgs jcard__imgs--{len(c.get("imgs") or range(c.get("n", 3)))}">{imgs}</div>
           <div class="jcard__txt"><h3>{html.escape(c["titre"])}</h3><p>{html.escape(c["texte"])}</p>{lien}</div>
         </article>'''
 
