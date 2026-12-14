@@ -43,9 +43,24 @@ def icone(nom, dossier="items"):
         return 0
 
 
+# Corrections vues en jeu par Tom (14/12/2026). Cottage No. 3 : pas de chambre forte ni de Foret,
+# la porte du fond s'ouvre à la main (billets) et les deux coffres se font au mini-foret.
+CORRECTIONS = {"Cottage No. 3": {"sans_outils": {"drill"}, "sans_emplacements": {"bank_vault"}}}
+
+
+def corriger(d):
+    for b in d.get("buildings", {}).values():
+        c = CORRECTIONS.get(b.get("name"))
+        if not c:
+            continue
+        b["gear"] = [g for g in b.get("gear", []) if g.get("slug") not in c["sans_outils"]]
+        b["spots"] = [x for x in b.get("spots", []) if x.get("type") not in c["sans_emplacements"]]
+
+
 def carte():
     """Points de la carte de Looty Bay (butin, bâtiments) et image de fond assemblée une fois."""
     d = json.loads(lire(f"{API}/map/looty-bay"))
+    corriger(d)
     ecrire_si_change(RACINE / "data/mf-carte-brut.json", d)
     points = []
     for m in d["markers"]:
