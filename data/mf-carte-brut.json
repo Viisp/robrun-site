@@ -31888,6 +31888,17 @@
    },
    "gear": [
     {
+     "id": "vip_key_3",
+     "slug": "keycard-3",
+     "name": "Keycard",
+     "icon": "vip_key_3",
+     "rarity": 5,
+     "role": "key",
+     "opens": {
+      "door": 1
+     }
+    },
+    {
      "id": "mini_drill_1",
      "slug": "mini-drill",
      "name": "Mini Drill",
