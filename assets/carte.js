@@ -30,7 +30,6 @@
         h = '<strong>' + esc(b.n) + '</strong>';
         var l = [];
         if (b.t) l.push(b.t + ' emplacements de butin');
-        if (b.h) l.push('butin estimé ' + prix(b.h));
         if (l.length) h += '<p>' + l.join(' · ') + '</p>';
         h += '<p>' + b.cam + ' caméra' + (b.cam > 1 ? 's' : '') + ' · ' + b.al + ' alarme' + (b.al > 1 ? 's' : '') + '</p>';
         if (b.k.length) h += '<p><span>Clés et outils :</span> ' + b.k.map(lienObj).join(', ') + '</p>';

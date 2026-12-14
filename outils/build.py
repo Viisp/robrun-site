@@ -110,7 +110,7 @@ def nav(p):
             <div class="menu-col span-3">
               <p class="t-label">Braquer</p>
               <a href="{p}carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
-              <a href="{p}batiments/">Bâtiments à braquer<span>Butin, clés, sécurité</span></a>
+              <a href="{p}batiments/">Bâtiments à braquer<span>Clés, sécurité, endroits à fouiller</span></a>
               <a href="{p}planificateur/">Planificateur de braquage<span>Ta session, ton sac</span></a>
             </div>
             <div class="menu-col span-3">

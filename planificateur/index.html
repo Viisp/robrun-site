@@ -7,10 +7,10 @@
 <script type="application/ld+json" data-seo>{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://robrun-exe.fr/"}, {"@type": "ListItem", "position": 2, "name": "Planificateur de braquage", "item": "https://robrun-exe.fr/planificateur/"}]}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Planificateur de braquage Rob Run | RobRun.exe</title>
-<meta name="description" content="Prépare ta session de braquages dans Rob Run : butin garanti, temps, caméras, alarmes, clés et outils à emporter pour chaque bâtiment de Looty Bay.">
+<meta name="description" content="Prépare ta session de braquages dans Rob Run : temps, caméras, alarmes, clés et outils à emporter pour chaque bâtiment de Looty Bay.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Planificateur de braquage Rob Run">
-<meta property="og:description" content="Prépare ta session de braquages dans Rob Run : butin garanti, temps, caméras, alarmes, clés et outils à emporter pour chaque bâtiment de Looty Bay.">
+<meta property="og:description" content="Prépare ta session de braquages dans Rob Run : temps, caméras, alarmes, clés et outils à emporter pour chaque bâtiment de Looty Bay.">
 <meta property="og:image" content="https://robrun-exe.fr/img/s-carte.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@RobRun_exe">
@@ -79,7 +79,7 @@
             <div class="menu-col span-3">
               <p class="t-label">Braquer</p>
               <a href="../carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
-              <a href="../batiments/">Bâtiments à braquer<span>Butin, clés, sécurité</span></a>
+              <a href="../batiments/">Bâtiments à braquer<span>Clés, sécurité, endroits à fouiller</span></a>
               <a href="../planificateur/">Planificateur de braquage<span>Ta session, ton sac</span></a>
             </div>
             <div class="menu-col span-3">
@@ -116,7 +116,7 @@
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Planificateur de braquage</p>
       <h1>Planificateur de braquage</h1>
-      <p class="t-lead">Coche les bâtiments que tu veux faire dans ta session : tu vois le butin garanti, le temps, la sécurité et tout ce qu'il faut emporter.</p>
+      <p class="t-lead">Coche les bâtiments que tu veux faire dans ta session : tu vois le temps, la sécurité et tout ce qu'il faut emporter.</p>
     </div>
   </header>
   <div class="guide-body">
@@ -124,8 +124,7 @@
       <section class="rv__main">
         <div class="pb-tri" role="group" aria-label="Trier">
           <span class="t-small muted">Trier par</span>
-          <button type="button" class="chip" data-tri="h" aria-pressed="true">Butin</button>
-          <button type="button" class="chip" data-tri="t" aria-pressed="false">Temps</button>
+          <button type="button" class="chip" data-tri="t" aria-pressed="true">Temps</button>
           <button type="button" class="chip" data-tri="c" aria-pressed="false">Sécurité</button>
         </div>
         <ul class="pb-liste" id="pb-liste" aria-label="Les 28 bâtiments"></ul>
@@ -135,7 +134,6 @@
         <p id="pb-vide" class="rv__vide">Coche au moins un bâtiment.</p>
         <div id="pb-plan" hidden>
           <dl class="rv__tot">
-            <div class="rv__total"><dt>Butin garanti</dt><dd id="pb-h"></dd></div>
             <div><dt>Temps pour tout ouvrir</dt><dd id="pb-t"></dd></div>
             <div><dt>Caméras / alarmes</dt><dd id="pb-s"></dd></div>
           </dl>

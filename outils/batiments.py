@@ -69,7 +69,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
     h = b.get("haul") or {}
     places = sum(s["count"] for s in b.get("spots", []))
     sec = b.get("security", {})
-    faits = [("Butin garanti estimé", wiki.prix(h.get("total"))), ("Emplacements de butin", str(places)),
+    faits = [("Emplacements de butin", str(places)),
              ("Temps pour tout ouvrir", duree(b.get("openSeconds"))),
              ("Caméras", str(sec.get("cameras", 0))), ("Alarmes", str(sec.get("alarms", 0)))]
     dl = "".join(f"<div><dt>{a}</dt><dd>{v}</dd></div>" for a, v in faits)
@@ -112,7 +112,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / <a href="index.html">Bâtiments</a> / {html.escape(b["fr"])}</p>
       <h1>{html.escape(b["fr"])}</h1>
-      <p class="t-lead">N° {b["rank"]} sur {total} des bâtiments les plus rentables de Looty Bay.</p>
+      <p class="t-lead">Un des {total} bâtiments à braquer de Looty Bay. Le butin est tiré au hasard à chaque partie.</p>
       <dl class="facts">{dl}</dl>
     </div>
   </div>
@@ -120,11 +120,9 @@ def page(b, objets, TETE, nav, liens_pied, total):
     <div class="wrap obj-body">
       <div class="btabs" role="tablist" aria-label="Sections">
         <button type="button" role="tab" id="t-prep" aria-controls="p-prep" aria-selected="true">Préparer</button>
-        <button type="button" role="tab" id="t-butin" aria-controls="p-butin" aria-selected="false" tabindex="-1">Butin</button>
         {'<button type="button" role="tab" id="t-obj" aria-controls="p-obj" aria-selected="false" tabindex="-1">Objets</button>' if bloc_found else ''}
       </div>
       <div class="btab" role="tabpanel" id="p-prep" aria-labelledby="t-prep">{bloc_gear}{bloc_carte}</div>
-      <div class="btab" role="tabpanel" id="p-butin" aria-labelledby="t-butin" hidden>{bloc_butin}</div>
       {f'<div class="btab" role="tabpanel" id="p-obj" aria-labelledby="t-obj" hidden>{bloc_found}</div>' if bloc_found else ''}
       {wiki.credit()}
       <script>
@@ -154,17 +152,17 @@ def page(b, objets, TETE, nav, liens_pied, total):
 </main>
 
 {wiki.pied(liens_pied)}'''
-    desc = f"Braquer {b['fr']} dans Rob Run : butin estimé {wiki.prix(h.get('total'))}, {places} emplacements, clés et outils à prévoir, caméras et alarmes."
+    desc = f"Braquer {b['fr']} dans Rob Run : {places} emplacements de butin, clés et outils à prévoir, caméras et alarmes."
     return wiki.tete(TETE, f"{b['fr']} : braquage Rob Run", desc[:155]) + corps
 
 
 def index(B, TETE, nav, liens_pied):
     lignes = "".join(
-        f'<tr><td class="t-mono">{b["rank"]}</td><th scope="row"><a class="link" href="{b["s"]}.html">{html.escape(b["fr"])}</a></th>'
-        f'<td class="t-mono">{wiki.prix((b.get("haul") or {}).get("total"))}</td><td class="t-mono">{sum(s["count"] for s in b.get("spots", []))}</td>'
+        f'<tr><th scope="row"><a class="link" href="{b["s"]}.html">{html.escape(b["fr"])}</a></th>'
+        f'<td class="t-mono">{sum(s["count"] for s in b.get("spots", []))}</td>'
         f'<td class="t-mono">{b["security"].get("cameras", 0)} / {b["security"].get("alarms", 0)}</td>'
         f'<td>{"Oui" if any(g["role"] == "key" for g in b.get("gear", [])) else "Non"}</td></tr>'
-        for b in sorted(B, key=lambda b: b["rank"]))
+        for b in sorted(B, key=lambda b: -sum(s["count"] for s in b.get("spots", []))))
     corps = f'''{nav("../")}
 
 <main id="top">
@@ -172,12 +170,12 @@ def index(B, TETE, nav, liens_pied):
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Bâtiments</p>
       <h1>Les {len(B)} bâtiments à braquer</h1>
-      <p class="t-lead">Classés du plus rentable au moins rentable : butin garanti, emplacements, sécurité et clés à prévoir.</p>
+      <p class="t-lead">Classés du plus grand nombre d'endroits à fouiller au plus petit. Le butin est tiré au hasard à chaque partie.</p>
     </div>
   </header>
   <div class="guide-body">
     <div class="wrap">
-      <div class="table-scroll"><table class="bat-table bat-index"><thead><tr><th scope="col">N°</th><th scope="col">Bâtiment</th><th scope="col">Butin garanti</th><th scope="col">Endroits à fouiller</th><th scope="col">Caméras / alarmes</th><th scope="col">Clé requise</th></tr></thead><tbody>{lignes}</tbody></table></div>
+      <div class="table-scroll"><table class="bat-table bat-index"><thead><tr><th scope="col">Bâtiment</th><th scope="col">Endroits à fouiller</th><th scope="col">Caméras / alarmes</th><th scope="col">Clé requise</th></tr></thead><tbody>{lignes}</tbody></table></div>
       <nav class="pager" aria-label="Pages de la liste" hidden></nav>
       {wiki.credit()}
       <script>
@@ -205,7 +203,7 @@ def index(B, TETE, nav, liens_pied):
 </main>
 
 {wiki.pied(liens_pied)}'''
-    return wiki.tete(TETE, "Bâtiments à braquer dans Rob Run", f"Les {len(B)} bâtiments de Looty Bay classés par butin : banque, commissariat, hôtels, bijouteries. Clés, outils, caméras et alarmes.") + corps
+    return wiki.tete(TETE, "Bâtiments à braquer dans Rob Run", f"Les {len(B)} bâtiments de Looty Bay avec leurs endroits à fouiller : banque, commissariat, hôtels, bijouteries. Clés, outils, caméras et alarmes.") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):
