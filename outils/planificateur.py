@@ -54,14 +54,14 @@ def page(TETE, nav, liens_pied, n):
         <p id="pb-vide" class="rv__vide">Coche au moins un bâtiment.</p>
         <div id="pb-plan" hidden>
           <dl class="rv__tot">
-            <div><dt>Butin garanti</dt><dd id="pb-h"></dd></div>
+            <div class="rv__total"><dt>Butin garanti</dt><dd id="pb-h"></dd></div>
             <div><dt>Temps pour tout ouvrir</dt><dd id="pb-t"></dd></div>
             <div><dt>Caméras / alarmes</dt><dd id="pb-s"></dd></div>
           </dl>
           <h3>À emporter</h3>
           <ul class="pb-sac" id="pb-sac"></ul>
           <p class="t-small muted">Les clés se trouvent au hasard en fouillant. Les outils s'achètent au marché noir une fois débloqués en livraison.</p>
-          <button type="button" class="btn btn--ghost pb-raz" id="pb-raz">Tout décocher</button>
+          <button type="button" class="pb-raz" id="pb-raz">Tout décocher</button>
         </div>
       </aside>
     </div>
