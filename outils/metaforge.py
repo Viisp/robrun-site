@@ -43,10 +43,10 @@ def icone(nom, dossier="items"):
         return 0
 
 
-# Corrections vues en jeu par Tom (14/12/2026). Cottage No. 3 : pas de chambre forte ni de Foret,
-# la porte du fond s'ouvre à la main (billets) et les deux coffres se font au mini-foret.
+# Corrections vues en jeu par Tom (14/12/2026). Cottage No. 3 : la chambre forte (billets) s'ouvre comme une porte,
+# sans Foret ; les deux coffres se font au mini-foret.
 # La carte d'accès en or (keycard-3, « pièce verrouillée d'un cottage de Loraine Hills ») est la clé du cottage.
-CORRECTIONS = {"Cottage No. 3": {"sans_outils": {"drill"}, "sans_emplacements": {"bank_vault"},
+CORRECTIONS = {"Cottage No. 3": {"sans_outils": {"drill"}, "sans_emplacements": set(),
                                  "cles": [{"id": "vip_key_3", "slug": "keycard-3", "name": "Keycard", "icon": "vip_key_3",
                                            "rarity": 5, "role": "key", "opens": {"door": 1}}]}}
 
