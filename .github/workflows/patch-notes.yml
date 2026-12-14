@@ -2,7 +2,7 @@ name: Patch notes et wiki
 
 on:
   schedule:
-    - cron: "15 */6 * * *"
+    - cron: "15 */3 * * *"
   workflow_dispatch:
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
       - run: pip install pillow
       - run: python outils/patchnotes.py && python outils/build.py
       - name: Objets et livraisons depuis MetaForge (une fois par jour)
-        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 */6 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '15 */3 * * *'
         run: |
           if [ "$(date -u +%H)" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python outils/metaforge.py && python outils/build.py
@@ -32,7 +32,7 @@ jobs:
         env:
           DISCORD_OBJET_WEBHOOK: ${{ secrets.DISCORD_OBJET_WEBHOOK }}
         run: |
-          case "$(date -u +%H)" in 12|13) python outils/discord_objet.py ;; esac
+          if [ "$(date -u +%H)" -ge 10 ]; then python outils/discord_objet.py; fi
       - name: Publier si une nouvelle mise à jour est sortie
         run: |
           if [ -n "$(git status --porcelain)" ]; then
