@@ -38,7 +38,7 @@ def ariane(s, url):
 
 def passer(racine):
     pages = [racine / "index.html", racine / "404.html"] + sorted(racine.glob("guides/*.html")) + sorted(racine.glob("wiki/*.html")) + sorted(racine.glob("batiments/*.html")) \
-        + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html"]
+        + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html", racine / "planificateur/index.html", racine / "debuter/index.html"]
     aujourdhui = datetime.date.today().isoformat()
     vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "site.js", "carte.js", "revente.js")}
     plan = []

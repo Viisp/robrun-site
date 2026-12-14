@@ -79,7 +79,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
     bloc_gear = ""
     if gear:
         lis = "".join(f'<li>{lien_obj(g, objets, f"<span class=item__price>{role(g)}</span>")}</li>' for g in gear)
-        bloc_gear = f'<section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s\'achètent ou se débloquent en livraison.</p><ul class="items items--sm">{lis}</ul></section>'
+        bloc_gear = f'<section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s\'achètent ou se débloquent en livraison.</p><ul class="items items--sm">{lis}</ul><p class="t-small"><a class="link" href="../planificateur/?batiment={b["s"]}">L\'ajouter à ton plan de braquage</a></p></section>'
     else:
         bloc_gear = '<section class="obj-sec"><h2>À prévoir</h2><p>Aucune clé ni outil particulier : tout s\'ouvre à la main.</p></section>'
     rows = h.get("rows", [])
