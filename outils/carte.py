@@ -19,7 +19,7 @@ GROUPES = [
         ("buildings", "Bâtiments"), ("conquest", "Conquêtes de clan"), ("event_cargo", "Cargaisons d'événement")]),
 ]
 ACTIFS = {"buildings", "weapons", "jewellery", "safe", "bank_vault", "atm", "buyer"}
-SANS_NOM = {"Cottage": "Villa", "Noble's Mansion": "Manoir du noble", "Elite Cottage": "Villa d'élite"}
+SANS_NOM = {"Cottage": "Cottage", "Noble's Mansion": "Manoir du noble", "Elite Cottage": "Cottage d'élite"}
 
 
 def _nom(n):

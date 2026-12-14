@@ -46,6 +46,8 @@ def passer(racine):
         if not f.exists():
             continue
         s = f.read_text(encoding="utf-8")
+        if 'http-equiv="refresh"' in s:  # ancienne adresse redirigée
+            continue
         url = url_de(racine, f)
         s = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|\n<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
         tete = f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'

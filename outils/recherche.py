@@ -22,6 +22,8 @@ def generer(racine):
             E.append({"k": "p", "t": "Bâtiments à braquer", "s": "Outil", "u": "batiments/"})
             continue
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", f.read_text(encoding="utf-8"), re.S)
+        if not h1:  # page de redirection
+            continue
         E.append({"k": "p", "t": propre(h1.group(1)), "s": "Bâtiment à braquer", "u": f"batiments/{f.name}"})
     # guides : chaque question
     for f in sorted((racine / "guides").glob("*.html")):

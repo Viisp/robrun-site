@@ -18,6 +18,9 @@ SPOTS = {"weapons": "Caisses d'armes", "jewellery": "Bijoux", "art": "Œuvres d'
          "bank_vault": "Coffres de banque", "deposit_box": "Coffres de dépôt", "container": "Conteneurs"}
 
 
+ANCIENS = {"villa-n-3": "cottage-n-3", "villa-n-4": "cottage-n-4", "villa-n-5": "cottage-n-5", "villa-d-elite": "cottage-d-elite"}
+
+
 def nom_fr(n):
     import carte
     return carte._nom(n)
@@ -212,4 +215,7 @@ def generer(racine, TETE, nav, liens_pied, finaliser):
     for b in B:
         (d / f'{b["s"]}.html').write_text(finaliser(page(b, objets, TETE, nav, liens_pied, len(B)), "../"), encoding="utf-8")
     (d / "index.html").write_text(finaliser(index(B, TETE, nav, liens_pied), "../"), encoding="utf-8")
+    # anciennes adresses (« Villa » au lieu de « Cottage », le nom du jeu en français) : redirection
+    for vieux, neuf in ANCIENS.items():
+        (d / f"{vieux}.html").write_text(f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="robots" content="noindex"><link rel="canonical" href="https://robrun-exe.fr/batiments/{neuf}.html"><meta http-equiv="refresh" content="0; url={neuf}.html"><title>Page déplacée</title></head><body><a href="{neuf}.html">Page déplacée</a></body></html>', encoding="utf-8")
     return B

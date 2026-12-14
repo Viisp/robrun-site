@@ -194,7 +194,7 @@ SOUS = {"weapons": "caisses d'armes", "medicine": "armoires à pharmacie", "elec
 BAT = [("Looty Bay Bank", "Banque de Looty Bay"), ("Art Gallery", "Galerie d'art"), ("Police Station", "Commissariat"),
        ("Gas Station", "Station-service"), ("Convenience Store", "Supérette"), ("Electronics Store", "Magasin d'électronique"),
        ("Equipment Store", "Magasin d'équipement"), ("Gun Shop", "Armurerie"), ("Jewelry Store", "Bijouterie"),
-       ("Pharmacy", "Pharmacie"), ("Luxury Cottage", "Villa de luxe"), ("Cottage No.", "Villa n°"),
+       ("Pharmacy", "Pharmacie"), ("Luxury Cottage", "Cottage de luxe"), ("Cottage No.", "Cottage n°"),
        ("Aristocrat's Mansion", "Manoir de l'aristocrate"), ("Strip Club", "Club de strip-tease"),
        (": East", " est"), (": West", " ouest"), ("Downtown", "centre-ville"), (" · Center", " centre"),
        (" · North", " nord"), ("Café", "café")]
