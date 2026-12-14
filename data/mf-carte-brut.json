@@ -31296,15 +31296,6 @@
      "rarity": 4,
      "role": "tool",
      "spots": 3
-    },
-    {
-     "id": "drill_1",
-     "slug": "drill",
-     "name": "Drill",
-     "icon": "drill_1",
-     "rarity": 5,
-     "role": "tool",
-     "spots": 2
     }
    ],
    "haul": {
@@ -31516,15 +31507,6 @@
      "spots": 2
     },
     {
-     "id": "drill_1",
-     "slug": "drill",
-     "name": "Drill",
-     "icon": "drill_1",
-     "rarity": 5,
-     "role": "tool",
-     "spots": 1
-    },
-    {
      "id": "auto_flipper_1",
      "slug": "jammer",
      "name": "Jammer",
@@ -31719,15 +31701,6 @@
      "rarity": 4,
      "role": "tool",
      "spots": 2
-    },
-    {
-     "id": "drill_1",
-     "slug": "drill",
-     "name": "Drill",
-     "icon": "drill_1",
-     "rarity": 5,
-     "role": "tool",
-     "spots": 1
     }
    ],
    "haul": {
@@ -32063,15 +32036,6 @@
      "rarity": 4,
      "role": "tool",
      "spots": 3
-    },
-    {
-     "id": "drill_1",
-     "slug": "drill",
-     "name": "Drill",
-     "icon": "drill_1",
-     "rarity": 5,
-     "role": "tool",
-     "spots": 1
     }
    ],
    "haul": {

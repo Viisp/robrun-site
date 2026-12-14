@@ -51,8 +51,14 @@ CORRECTIONS = {"Cottage No. 3": {"sans_outils": {"drill"}, "sans_emplacements": 
                                            "rarity": 5, "role": "key", "opens": {"door": 1}}]}}
 
 
+# Le Foret (grand foret en or) ne sert qu'à la banque (Tom, 14/12/2026) : retiré partout ailleurs.
+FORET_SEULEMENT = "Looty Bay Bank"
+
+
 def corriger(d):
     for b in d.get("buildings", {}).values():
+        if b.get("name") != FORET_SEULEMENT:
+            b["gear"] = [g for g in b.get("gear", []) if g.get("slug") != "drill"]
         c = CORRECTIONS.get(b.get("name"))
         if not c:
             continue
