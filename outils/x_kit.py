@@ -190,7 +190,15 @@ def tweet_objet(o, n):
     if n:
         t += f"\nDéblocage (livraisons) : {wiki.prix(n['cost'])}\nPuis achat au marché noir : {wiki.prix(n['buy'])}"
     t = t.replace("\u00a0", " ")
-    return t + f"\n\n{SITE}wiki/{o['slug']}.html"
+    lien = f"\n\n{SITE}wiki/{o['slug']}.html"
+    trop = len(t) + 2 + 23 - 280  # X compte un lien pour 23 caract\u00e8res
+    if trop > 0:  # description raccourcie \u00e0 la derni\u00e8re phrase (ou au dernier mot) qui tient
+        d = desc.replace("\u00a0", " ")
+        garde = d[:max(0, len(d) - trop - 1)]
+        fins = [m.end(1) for m in re.finditer(r"([.!?])(\s|$)", garde)]
+        coupe = garde[:fins[-1]] if fins else garde.rsplit(" ", 1)[0] + "\u2026"
+        t = t.replace(d, coupe, 1)
+    return t + lien
 
 
 def objets(nb=10):
@@ -205,10 +213,35 @@ def objets(nb=10):
         print("objet :", o["name"])
 
 
+def cartes_du_jour(nb=45):
+    """Cartes « Objet du jour » des nb prochains jours dans x/ (publié), pour le tweet que poste le bot.
+    Même objet que le bot et Discord : bot_flux / discord_objet.candidats()[jour % n]. À relancer avant la fin."""
+    import datetime
+    import discord_objet
+    _, _, livr = wiki.charger()
+    L = discord_objet.candidats()
+    d = RACINE / "x"
+    d.mkdir(exist_ok=True)
+    auj = datetime.date.today()
+    for vieux in d.glob("objet-*.jpg"):
+        if vieux.stem[6:] < auj.isoformat():
+            vieux.unlink()
+    for k in range(nb):
+        jour = auj + datetime.timedelta(days=k)
+        chemin = d / f"objet-{jour.isoformat()}.jpg"
+        if not chemin.exists():
+            o = L[jour.toordinal() % len(L)]
+            carte_objet(o, livr, chemin)
+            Image.open(chemin).save(chemin, quality=82, optimize=True)
+    print(nb, "cartes jusqu'au", (auj + datetime.timedelta(days=nb - 1)).isoformat())
+
+
 if __name__ == "__main__":
     wiki.RACINE = RACINE
     quoi = sys.argv[1] if len(sys.argv) > 1 else "notes"
     if quoi == "objets":
         objets(int(sys.argv[2]) if len(sys.argv) > 2 else 10)
+    elif quoi == "jours":
+        cartes_du_jour(int(sys.argv[2]) if len(sys.argv) > 2 else 45)
     else:
         notes()
