@@ -24,15 +24,8 @@ jobs:
           if [ "$(date -u +%H)" = "06" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             python outils/metaforge.py && python outils/build.py
           fi
-      - name: Poster les nouvelles patch notes sur Discord
-        env:
-          DISCORD_PATCHNOTES_WEBHOOK: ${{ secrets.DISCORD_PATCHNOTES_WEBHOOK }}
-        run: python outils/discord_notes.py
-      - name: Objet du jour sur Discord (vers 13 h, heure de Paris)
-        env:
-          DISCORD_OBJET_WEBHOOK: ${{ secrets.DISCORD_OBJET_WEBHOOK }}
-        run: |
-          if [ "$(date -u +%H)" -ge 10 ]; then python outils/discord_objet.py; fi
+      # Patch notes et objet du jour sont postés sur Discord par le bot RobRun.exe
+      # (il lit data/bot-patchnotes.json et data/bot-objets.json produits par build.py).
       - name: Publier si une nouvelle mise à jour est sortie
         run: |
           if [ -n "$(git status --porcelain)" ]; then
