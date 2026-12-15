@@ -29,8 +29,8 @@ def texte(h, limite=700):
     return t
 
 
-def envoyer(url, note):
-    corps = {
+def corps_note(note):
+    return {
         "username": "RobRun.exe",
         "allowed_mentions": {"parse": []},
         "embeds": [{
@@ -44,6 +44,10 @@ def envoyer(url, note):
             "timestamp": __import__("datetime").datetime.fromtimestamp(note["date"], __import__("datetime").timezone.utc).isoformat(),
         }],
     }
+
+
+def envoyer(url, note):
+    corps = corps_note(note)
     req = urllib.request.Request(url, data=json.dumps(corps).encode(), method="POST",
                                  headers={"Content-Type": "application/json", "User-Agent": "RobRunExeFanSite/1.0"})
     urllib.request.urlopen(req, timeout=20).read()

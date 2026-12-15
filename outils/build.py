@@ -397,6 +397,8 @@ def main():
     page_404()
     import recherche
     print(recherche.generer(RACINE), "entrées dans la recherche")
+    import bot_flux
+    bot_flux.generer()  # objet du jour et patch notes pour le bot Discord
     import seo
     print(seo.passer(RACINE), "pages dans le sitemap")
     print(f"{len(GUIDES)} guides, index mis à jour")

@@ -1,0 +1,140 @@
+{
+ "notes": [
+  {
+   "gid": "1848557880479055",
+   "titre": "Premiers changements et horaires des serveurs",
+   "message": {
+    "title": "Premiers changements et horaires des serveurs",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1848557880479055",
+    "description": "Après le playtest, un premier lot de changements, qui pourront encore bouger.\nPoliciers\n• Délai de réapparition plus long, qui s'allonge à chaque mort.\n• Les policiers peuvent acheter des insignes, selon leur district. Ils en gagnent beaucoup moins en fouillant et en salaire.\n• Sur un serveur neuf, les patrouilleurs n'ont que des pistolets. Le meilleur équipement se débloque quand le serveur vieillit.\nÉconomie et progression\n• Les colonies et parcelles de niveau 1 se paient en documents, plus en liquide.\n• Les activités de base (fermes, labos, contrebande…) rapportent beaucoup plus.\n• Plus de liquide dans les bennes.\n…\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1848557880479055)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-11-04T13:04:49+00:00"
+   }
+  },
+  {
+   "gid": "1849458702693254",
+   "titre": "Patch notes",
+   "message": {
+    "title": "Patch notes",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1849458702693254",
+    "description": "• Filtre d'insultes sur les noms de personnage.\n• Bouton Signaler plus visible sur l'écran de mort.\n• Les cargaisons ajoutées au menu de Lenny.\n• Ta progression et tes points de passe de combat te suivent si tu changes de région.\n• Option pour inverser l'axe vertical de la souris.\n• Limites de peine par jour et au total.\n• Sans parcelle ni peine accumulée, pas de chat vocal à la prison ni au motel de Lenny.\n• Les droits d'expulsion sont retirés du troc pour le moment.\n• Connexion plus stable.\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1849458702693254)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-11-17T11:19:45+00:00"
+   }
+  },
+  {
+   "gid": "1849827110432538",
+   "titre": "Patch notes",
+   "message": {
+    "title": "Patch notes",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1849827110432538",
+    "description": "• Nouvelles méthodes de détection des tricheurs.\n• Tes amis en ligne apparaissent dans la liste des serveurs : tu vois sur quel serveur ils jouent.\n• Le jeu vérifie qu'il reste une place de policier avant d'ouvrir le choix de l'équipement.\n• Personnalisation plus simple.\n• Plus d'ensembles, dont certains avec des skins à l'unité.\n• Le pseudo du propriétaire d'une colonie est masqué quand il quitte le serveur, pour éviter la confusion à son retour.\n• Un avertissement s'affiche quand un joueur sans domicile s'apprête à acheter de la contrebande.\n• Traduction corrigée.\n• Réseau plus performant.\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1849827110432538)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-11-20T14:59:56+00:00"
+   }
+  },
+  {
+   "gid": "1849827110441426",
+   "titre": "Anti-triche et serveurs",
+   "message": {
+    "title": "Anti-triche et serveurs",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1849827110441426",
+    "description": "Nouvelle vague de bannissements : plus de 200 000 comptes bloqués. Pour en faire la priorité, le studio repousse certaines mécaniques prévues, travaille avec l'équipe d'Easy Anti-Cheat, développe ses propres outils de détection et agrandit son équipe anti-triche.\nUn simple bannissement ne suffit pas dans un jeu gratuit : le tricheur recrée un compte. Les bannissements matériels sont à l'étude, et en attendant arrivent des serveurs séparés aux conditions d'entrée plus strictes (une peine minimale ou un total d'achats en jeu). Leurs joueurs sont réunis entre eux, Looty Bay compris.\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1849827110441426)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-11-23T11:57:54+00:00"
+   }
+  },
+  {
+   "gid": "1850460853003599",
+   "titre": "Mise à jour : anti-triche et serveurs protégés",
+   "message": {
+    "title": "Mise à jour : anti-triche et serveurs protégés",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1850460853003599",
+    "description": "Anti-triche\n• Plusieurs changements techniques contre les tricheurs. Les bannissements matériels sont en test, c'est la priorité du studio.\n• Nouveaux serveurs séparés, avec des conditions d'entrée contre les comptes créés en masse : selon le serveur, au moins 500 ans de peine ou au moins 17,99 $ d'achats en jeu. TPM 2.0 et Secure Boot doivent être activés. Les joueurs de ces serveurs ne croisent pas ceux des serveurs normaux. Ces conditions pourront changer.\n• Correction de signalements de joueurs qui ne partaient pas.\nAutres changements\n…\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1850460853003599)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-12-01T14:10:32+00:00"
+   }
+  },
+  {
+   "gid": "1851095567578528",
+   "titre": "Mise à jour",
+   "message": {
+    "title": "Mise à jour",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1851095567578528",
+    "description": "Le studio se concentre sur la lutte contre les tricheurs : la grosse mise à jour prévue prendra plus de temps, et d'ici là ce seront surtout de petites mises à jour.\n• La peine cumulée pour la progression sur un même serveur est plafonnée à 40 ans au total. La limite de 40 ans par jour reste.\n• Messages plus détaillés à l'entrée des serveurs Seasoned quand le jeu détecte un problème de TPM 2.0 ou de Secure Boot.\n• Le pseudo du propriétaire d'une colonie n'est plus visible que par lui, son groupe et son clan.\n• Impossible de parler en vocal quand tu te caches, par exemple dans une armoire ou une benne.\n• Collisions entre véhicules et personnages revues.\n…\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1851095567578528)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-12-04T15:03:19+00:00"
+   }
+  },
+  {
+   "gid": "1851729137113431",
+   "titre": "Mise à jour expérimentale : mode solo",
+   "message": {
+    "title": "Mise à jour expérimentale : mode solo",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1851729137113431",
+    "description": "• Nouveau mode Solo temporaire en ville, fermé aux joueurs en groupe. Les bonus solo y sont désactivés et il n'y a que 3 policiers. Les joueurs solo peuvent toujours jouer en mode mixte. Le studio surveille ce mode et pourra le modifier ou le retirer.\n• Bonus solo augmenté en mode mixte : un joueur solo commence directement au niveau 5 de notoriété.\n• 5 policiers en mode mixte.\n• Le rechargement de l'équipement des policiers prend 2 secondes de plus.\n• Les policiers portent moins de grenades aveuglantes.\n• Le statut « Most Wanted » arrive plus tard : tuer 3 PNJ le donne toujours vite, mais tu peux tuer plus de joueurs pacifiques avant de l'avoir.\n• Améliorations techniques de l'anti-triche.\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1851729137113431)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-12-10T07:49:06+00:00"
+   }
+  },
+  {
+   "gid": "1851729137119017",
+   "titre": "Correctif",
+   "message": {
+    "title": "Correctif",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1851729137119017",
+    "description": "Une petite mise à jour.\n• Les règles de matchmaking en ville changent pour éviter de croiser des joueurs venus de serveurs aux wipes très éloignés.\n• Retour à 4 policiers en mode mixte.\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1851729137119017)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-12-11T11:39:44+00:00"
+   }
+  }
+ ]
+}
