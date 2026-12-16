@@ -18,6 +18,10 @@ SPOTS = {"weapons": "Caisses d'armes", "jewellery": "Bijoux", "art": "Œuvres d'
          "bank_vault": "Coffres de banque", "deposit_box": "Coffres de dépôt", "container": "Conteneurs"}
 
 
+# Ce qu'une clé ouvre, vu en jeu par Tom (16/12/2026) : prioritaire sur les données MetaForge.
+VU_EN_JEU = {("Gas Station", "room-key-5"): "pièce en bas des escaliers : 1 coffre"}
+
+
 ANCIENS = {"villa-n-3": "cottage-n-3", "villa-n-4": "cottage-n-4", "villa-n-5": "cottage-n-5", "villa-d-elite": "cottage-d-elite"}
 
 
@@ -57,9 +61,9 @@ def cellule(it, objets):
     return f'<a class="bat-obj" href="../wiki/{it["slug"]}.html">{img}{nom}</a>' if o else f'<span class="bat-obj">{img}{nom}</span>'
 
 
-def lien_obj(o, objets, extra=""):
+def lien_obj(o, objets, extra="", suffixe=""):
     x = objets.get(o["slug"])
-    nom = html.escape(x["name"] if x else o["name"])
+    nom = html.escape((x["name"] if x else o["name"]) + suffixe)
     t = wiki.tuile(x) if x else ""
     corps = f'{t}<span class="item__name">{nom}</span>{extra}'
     return f'<a class="item item--sm" href="../wiki/{o["slug"]}.html">{corps}</a>' if x else f'<span class="item item--sm">{corps}</span>'
@@ -75,13 +79,21 @@ def page(b, objets, TETE, nav, liens_pied, total):
     dl = "".join(f"<div><dt>{a}</dt><dd>{v}</dd></div>" for a, v in faits)
     gear = b.get("gear", [])
     def role(g):
+        vu = VU_EN_JEU.get((b["name"], g["slug"]))
+        if vu:
+            return vu
         if g["role"] == "key":
             o = g.get("opens") or {}
             return "ouvre une porte" if "door" in o else "ouvre un coffre" if "safe" in o else "clé"
         return f"pour {g['spots']} coffre{'s' if g['spots'] > 1 else ''}" if g.get("spots") else "outil"
     bloc_gear = ""
     if gear:
-        lis = "".join(f'<li>{lien_obj(g, objets, f"<span class=item__price>{role(g)}</span>")}</li>' for g in gear)
+        noms = [(objets.get(g["slug"]) or g)["name"] for g in gear]
+        def suffixe(g, n):  # deux clés du même nom se distinguent par leur rareté
+            if noms.count(n) < 2:
+                return ""
+            return " " + wiki.RARETES.get((objets.get(g["slug"]) or g).get("rarity"), "").lower()
+        lis = "".join(f'<li>{lien_obj(g, objets, f"<span class=item__price>{role(g)}</span>", suffixe(g, n))}</li>' for g, n in zip(gear, noms))
         bloc_gear = f'<section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s\'achètent ou se débloquent en livraison.</p><ul class="items items--sm">{lis}</ul><p class="t-small"><a class="link" href="../planificateur/?batiment={b["s"]}">L\'ajouter à ton plan de braquage</a></p></section>'
     else:
         bloc_gear = '<section class="obj-sec"><h2>À prévoir</h2><p>Aucune clé ni outil particulier : tout s\'ouvre à la main.</p></section>'
