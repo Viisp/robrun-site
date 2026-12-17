@@ -13,6 +13,7 @@ from pathlib import Path
 RACINE = Path(__file__).resolve().parent.parent
 DISCORD = "https://discord.gg/Tfgf46ymF5"
 X = "https://x.com/RobRun_exe"
+TIKTOK = "https://www.tiktok.com/@robrun_exe"
 MAJ = "13 décembre 2026"
 ALTS = {
     "s-bijouterie": "Braquage d'une bijouterie, le vendeur tenu en joue",
@@ -34,6 +35,7 @@ ALTS = {
 }
 GUIDES = json.loads((RACINE / "data/guides.json").read_text(encoding="utf-8"))
 X_SVG = (RACINE / "assets/icons/x.svg").read_text(encoding="utf-8").strip()
+TT_SVG = (RACINE / "assets/icons/tiktok.svg").read_text(encoding="utf-8").strip()
 DC_SVG = (RACINE / "assets/icons/discord.svg").read_text(encoding="utf-8").strip()
 
 
@@ -136,6 +138,7 @@ def nav(p):
     </nav>
     <div class="nav__actions">
       <button class="nav__search" type="button" data-search aria-label="Rechercher sur le site" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="nav__search-l">Rechercher</span><kbd>/</kbd></button>
+      <a class="nav__link nav__x" href="{TIKTOK}" aria-label="RobRun.exe sur TikTok">{svg(TT_SVG, "TikTok")}</a>
       <a class="nav__link nav__x" href="{X}" aria-label="RobRun.exe sur X">{svg(X_SVG, "X")}</a>
       <a class="btn btn--primary" href="{DISCORD}"><span>Rejoindre<span class="nav-long"> le Discord</span></span></a>
     </div>
@@ -158,11 +161,11 @@ def liens_pied(p):
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
         <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RobRun.exe</span>
-        <div class="socials"><a href="{DISCORD}" aria-label="Discord">{svg(DC_SVG, "Discord")}</a><a href="{X}" aria-label="X">{svg(X_SVG, "X")}</a></div>
+        <div class="socials"><a href="{DISCORD}" aria-label="Discord">{svg(DC_SVG, "Discord")}</a><a href="{TIKTOK}" aria-label="TikTok">{svg(TT_SVG, "TikTok")}</a><a href="{X}" aria-label="X">{svg(X_SVG, "X")}</a></div>
         <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Objets, armes et livraisons : <a href="https://metaforge.app/rob-run">MetaForge</a>. Données à jour au {MAJ}.</span>
       </div>
     </div>'''
