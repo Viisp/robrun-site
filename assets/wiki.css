@@ -450,3 +450,20 @@ a.pb-obj:hover b { color: #E0A526; }
 .wp-steps { margin: 0; padding-left: 1.2em; color: var(--muted); display: grid; gap: var(--s-2); }
 .wp-steps li::marker { color: var(--accent); font-family: var(--font-mono); }
 #wp-res:empty { display: none; }
+
+/* Joueurs en direct (ROB RUN Status) */
+.live { margin-top: var(--s-5); padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--r-lg); display: grid; gap: var(--s-1); }
+.wp__side .live { margin: 0 0 var(--s-6); }
+.live p { margin: 0; }
+.live__etat { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.live__point { width: 8px; height: 8px; border-radius: 50%; background: #5bbf6a; }
+.live__etat--warn .live__point { background: #e0a526; }
+.live__etat--down .live__point, .live__etat--maint .live__point { background: #d9534f; }
+.live__nb { font-size: 40px; line-height: 1.1; color: var(--accent); font-variant-numeric: tabular-nums; margin-top: var(--s-2) !important; }
+.live__courbe { width: 100%; height: 56px; margin-top: var(--s-3); }
+.live__ligne { fill: none; stroke: var(--accent); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.live__aire { fill: color-mix(in oklab, var(--accent) 12%, transparent); stroke: none; }
+.live__dl { display: flex; gap: var(--s-6); margin: var(--s-3) 0 0; font-size: 14px; }
+.live__dl dt { color: var(--muted); }
+.live__dl dd { margin: 0; }
+.live__src { margin-top: var(--s-2) !important; }

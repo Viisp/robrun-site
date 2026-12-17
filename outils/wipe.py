@@ -51,6 +51,7 @@ def page(TETE, nav, liens_pied):
         </div>
       </section>
       <aside class="wp__side">
+        <div class="live" data-live hidden></div>
         <h2>Prochains wipes</h2>
         <div class="chips wp__reg" role="group" aria-label="Région">
           <button type="button" class="chip" data-r="EU" aria-pressed="true">Europe</button>
@@ -65,7 +66,8 @@ def page(TETE, nav, liens_pied):
 </main>
 
 {wiki.pied(liens_pied)}
-<script src="../assets/wipe.js"></script>'''
+<script src="../assets/wipe.js"></script>
+<script src="../assets/joueurs.js" defer></script>'''
     return wiki.tete(TETE, "Quand wipe mon serveur ? Compte à rebours Rob Run",
                      "Tape le numéro de ton serveur Rob Run (classique ou vétéran) et vois quand il wipe : compte à rebours, date et heure exactes, prochains wipes en Europe et aux États-Unis.") + corps
 
