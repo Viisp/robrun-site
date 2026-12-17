@@ -52,14 +52,14 @@
   /* ---------- peine de prison ---------- */
   if (D.calc === 'peine') {
     var peine = function () {
-      var biens = entier($('pe-biens').value) * ($('pe-vip').checked ? 1.25 : 1);
+      var biens = entier($('pe-biens').value);
       var gagne = Math.min(40, Math.floor(biens / 500000));
       var avecLenny = gagne + ($('pe-lenny').checked ? 10 : 0);
       var total = Math.min(40, avecLenny);  // 40 ans au plus en 24 h (dette de Lenny comptée dedans)
       $('pe-ans').textContent = ans(total);
       var reste = 500000 - (biens % 500000);
       $('pe-detail').textContent = gagne >= 40 ? 'Maximum atteint : posséder plus ne rapporte rien de plus.'
-        : biens ? 'Encore ' + prix(reste / ($('pe-vip').checked ? 1.25 : 1)) + ' pour l\'année suivante.' : '';
+        : biens ? 'Encore ' + prix(reste) + ' pour l\'année suivante.' : '';
       if (avecLenny > 40) $('pe-detail').textContent += ' La limite de 40 ans par 24 h coupe le reste.';
       var avant = entier($('pe-total').value), apres = Math.min(1200, avant + total);
       if (!$('pe-total').value) { $('pe-suite').innerHTML = ''; return; }
@@ -70,7 +70,7 @@
         + (prochain ? ', le suivant à ' + ans(prochain) : '') + '.'
         + (neuves.length ? '<br>Tu débloques : ' + neuves.map(function (l) { return l[0]; }).join(', ') + '.' : '');
     };
-    memoriser([$('pe-biens'), $('pe-total'), $('pe-vip'), $('pe-lenny')], peine);
+    memoriser([$('pe-biens'), $('pe-total'), $('pe-lenny')], peine);
     $('pe-biens').addEventListener('blur', function () { var v = entier(this.value); this.value = v ? nb(v) : ''; });
   }
 

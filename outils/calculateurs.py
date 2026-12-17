@@ -119,7 +119,6 @@ def page_peine(TETE, nav, liens_pied):
             <input id="pe-total" type="text" inputmode="numeric" placeholder="ex. 15" autocomplete="off"></label>
         </div>
         <div class="calc__cases">
-          <label><input type="checkbox" id="pe-vip"> VIP (+25 % de valeur)</label>
           <label><input type="checkbox" id="pe-lenny"> Je rembourse la dette de Lenny ce wipe (+10 ans)</label>
         </div>
         <p class="t-small muted">Tout compte : liquide, banque, objets, voitures, parcelles et bâtiments. Les prix de base sont dans les <a class="link" href="../wiki/">fiches objets</a>.</p>
@@ -137,7 +136,7 @@ def page_peine(TETE, nav, liens_pied):
         <h2>La règle</h2>
         <ul class="calc__liste">
           <li>1 an par tranche entière de 500 000 $ : 7 300 000 $ donnent 14 ans.</li>
-          <li>40 ans au maximum par serveur, atteints à 20 000 000 $ (16 000 000 $ en VIP).</li>
+          <li>40 ans au maximum par serveur, atteints à 20 000 000 $.</li>
           <li>40 ans au maximum en 24 heures, 1 200 ans au total.</li>
           <li>Les chefs d'accusation et une reddition volontaire changent le résultat ; le jeu ne dit pas de combien.</li>
           <li>Il faut 3 ans de peine pour écrire dans le chat. Tout personnage commence avec 1 an.</li>
@@ -156,7 +155,7 @@ def page_peine(TETE, nav, liens_pied):
       </section>
     </div>
 ''' + fin_page(liens_pied, {"calc": "peine", "tatouages": TATOUAGES, "livraisons": LIVRAISONS_PEINE})
-    return wiki.tete(TETE, "Calculateur de peine de prison Rob Run", "Combien d'années de prison tu prends au wipe de Rob Run : 1 an pour 500 000 $, 40 ans maximum, VIP et dette de Lenny, paliers de tatouage et livraisons débloquées.") + corps
+    return wiki.tete(TETE, "Calculateur de peine de prison Rob Run", "Combien d'années de prison tu prends au wipe de Rob Run : 1 an pour 500 000 $, 40 ans maximum, dette de Lenny, paliers de tatouage et livraisons débloquées.") + corps
 
 
 def page_decodeurs(TETE, nav, liens_pied):
