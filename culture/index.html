@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../assets/icons/icon.css">
 <link rel="stylesheet" href="../assets/palette.css">
 <link rel="stylesheet" href="../assets/site.css?v=8aa2cf26">
-<link rel="stylesheet" href="../assets/wiki.css?v=179759">
+<link rel="stylesheet" href="../assets/wiki.css?v=179760">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -124,12 +124,16 @@
   <div class="guide-body">
     <div class="wrap calc">
       <section class="calc__main">
-        <div class="calc__champs calc__champs--3">
-          <label class="calc__champ"><span>Tables de culture (6 plants chacune)</span><input id="cu-tables" type="number" min="1" max="6" value="6" inputmode="numeric"></label>
-          <label class="calc__champ"><span>Plants</span><select id="cu-plant"><option value="0">Niveau 1 (peu commun)</option><option value="1">Niveau 2 (épique)</option><option value="2">Niveau 3 (légendaire)</option></select></label>
-          <label class="calc__champ"><span>Notoriété</span><select id="cu-noto"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
-        </div>
-        <div class="calc__cases"><label><input type="checkbox" data-up="0"> Ventilateur (−12 %, 25 000 $ par table)</label><label><input type="checkbox" data-up="1"> Pompe à eau (−14 %, 70 000 $ par table)</label><label><input type="checkbox" data-up="2"> Lampe UV (−24 %, 250 000 $ par table)</label>
+        <label class="calc__champ calc__champ--court"><span>Tables de culture (6 plants chacune)</span><span class="pas"><button type="button" data-pas="-1" aria-label="Moins">−</button><input type="number" min="1" max="6" value="6" inputmode="numeric" id="cu-tables"><button type="button" data-pas="1" aria-label="Plus">+</button></span></label>
+        <div><p class="calc__titre">Plants</p>
+          <select id="cu-plant" class="sr-only" aria-label="Plants"><option value="0">Niveau 1</option><option value="1">Niveau 2</option><option value="2">Niveau 3</option></select>
+          <div class="picks picks--3" data-pour="cu-plant" role="group" aria-label="Plants"><button type="button" class="pick" data-v="0" aria-pressed="false"><span class="tile tile--r2"><img src="../img/objets/bush_drugs_1.webp" width="48" height="48" alt="" loading="lazy"></span><span class="pick__t"><b>Niveau 1</b><span>4 000 $ le sachet</span></span></button><button type="button" class="pick" data-v="1" aria-pressed="false"><span class="tile tile--r4"><img src="../img/objets/bush_drugs_2.webp" width="48" height="48" alt="" loading="lazy"></span><span class="pick__t"><b>Niveau 2</b><span>6 000 $ le sachet</span></span></button><button type="button" class="pick" data-v="2" aria-pressed="false"><span class="tile tile--r5"><img src="../img/objets/bush_drugs_3.webp" width="48" height="48" alt="" loading="lazy"></span><span class="pick__t"><b>Niveau 3</b><span>8 000 $ le sachet</span></span></button></div></div>
+        <div><p class="calc__titre">Améliorations sur chaque table</p>
+          <div class="picks picks--3"><label class="pick pick--case"><input type="checkbox" data-up="0" class="sr-only"><span class="tile tile--r2"><img src="../img/objets/fan_1.webp" width="48" height="48" alt="" loading="lazy"></span><span class="pick__t"><b>Ventilateur</b><span>−12 % · 25 000 $ par table</span></span></label><label class="pick pick--case"><input type="checkbox" data-up="1" class="sr-only"><span class="tile tile--r4"><img src="../img/objets/water_pump_2.webp" width="48" height="48" alt="" loading="lazy"></span><span class="pick__t"><b>Pompe à eau</b><span>−14 % · 70 000 $ par table</span></span></label><label class="pick pick--case"><input type="checkbox" data-up="2" class="sr-only"><span class="tile tile--r5"><img src="../img/objets/uv_lamp_3.webp" width="48" height="48" alt="" loading="lazy"></span><span class="pick__t"><b>Lampe UV</b><span>−24 % · 250 000 $ par table</span></span></label></div></div>
+        <div><p class="calc__titre">Ta notoriété</p>
+          <select id="cu-noto" class="sr-only" aria-label="Notoriété"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+          <div class="chips chips--wrap" data-pour="cu-noto" role="group" aria-label="Notoriété"><button type="button" class="chip" data-v="1" aria-pressed="false">Niveau 1</button><button type="button" class="chip" data-v="2" aria-pressed="false">Niveau 2</button><button type="button" class="chip" data-v="3" aria-pressed="false">Niveau 3</button><button type="button" class="chip" data-v="4" aria-pressed="false">Niveau 4</button><button type="button" class="chip" data-v="5" aria-pressed="false">Niveau 5</button></div></div>
+        <div class="calc__cases">
           <label><input type="checkbox" id="cu-ferme"> Bonus de ferme de la colonie (50 % de chances de 1 à 2 sachets en plus)</label>
           <label><input type="checkbox" id="cu-deja"> J'ai déjà la salle et les tables</label>
         </div>
@@ -153,13 +157,7 @@
       </section>
       <section>
         <h2>Ce que ça coûte</h2>
-        <table class="calc__table"><thead><tr><th scope="col">Élément</th><th scope="col">Prix</th><th scope="col">Déblocage</th></tr></thead><tbody>
-          <tr><td>Salle de culture</td><td class="t-mono">100 000 $</td><td class="t-mono">150 000 $</td></tr>
-          <tr><td>Table de culture</td><td class="t-mono">40 000 $</td><td class="t-mono">30 000 $</td></tr>
-          <tr><td>Ventilateur</td><td class="t-mono">25 000 $</td><td class="t-mono">100 000 $</td></tr>
-          <tr><td>Pompe à eau</td><td class="t-mono">70 000 $</td><td class="t-mono">200 000 $</td></tr>
-          <tr><td>Lampe UV</td><td class="t-mono">250 000 $</td><td class="t-mono">500 000 $</td></tr>
-        </tbody></table>
+        <div class="obs"><a class="ob" href="../wiki/grow-room.html"><span class="tile tile--r4"><img src="../img/objets/narco_farm_1.webp" width="40" height="40" alt="" loading="lazy"></span><span class="ob__t"><b>Salle de culture</b><span>Déblocage 150 000 $</span></span><span class="ob__v t-mono">100 000 $</span></a><a class="ob" href="../wiki/grow-table.html"><span class="tile tile--r2"><img src="../img/objets/cargo_charge_workbench_garden_bed.webp" width="40" height="40" alt="" loading="lazy"></span><span class="ob__t"><b>Table de culture</b><span>Déblocage 30 000 $</span></span><span class="ob__v t-mono">40 000 $</span></a><a class="ob" href="../wiki/fan.html"><span class="tile tile--r2"><img src="../img/objets/fan_1.webp" width="40" height="40" alt="" loading="lazy"></span><span class="ob__t"><b>Ventilateur</b><span>Déblocage 100 000 $</span></span><span class="ob__v t-mono">25 000 $</span></a><a class="ob" href="../wiki/water-pump.html"><span class="tile tile--r4"><img src="../img/objets/water_pump_2.webp" width="40" height="40" alt="" loading="lazy"></span><span class="ob__t"><b>Pompe à eau</b><span>Déblocage 200 000 $</span></span><span class="ob__v t-mono">70 000 $</span></a><a class="ob" href="../wiki/uv-lamp.html"><span class="tile tile--r5"><img src="../img/objets/uv_lamp_3.webp" width="40" height="40" alt="" loading="lazy"></span><span class="ob__t"><b>Lampe UV</b><span>Déblocage 500 000 $</span></span><span class="ob__v t-mono">250 000 $</span></a></div>
       </section>
     </div>
     <div class="wrap"><p class="wiki-credit">Valeurs de la configuration du jeu (20 novembre 2026) relevées par <a class="link" href="https://robrunstatus.com/">ROB RUN Status</a> (CC BY 4.0). Kefir peut les changer à chaque mise à jour.</p></div>
@@ -194,5 +192,5 @@
 </body>
 </html>
 
-<script type="application/json" id="calc-data">{"calc":"culture","secondes":3600,"ameliorations":[["Ventilateur",0.12,25000],["Pompe à eau",0.14,70000],["Lampe UV",0.24,250000]],"plants":[["Niveau 1 (peu commun)",[4000,4400,4800,5400,6000],30000],["Niveau 2 (épique)",[6000,6600,7200,8100,9000],45000],["Niveau 3 (légendaire)",[8000,8800,9600,10800,12000],60000]],"salle":100000,"table":40000}</script>
-<script src="../assets/calculateurs.js?v=9f658225"></script>
+<script type="application/json" id="calc-data">{"calc":"culture","secondes":3600,"ameliorations":[["Ventilateur",0.12,25000,"fan"],["Pompe à eau",0.14,70000,"water-pump"],["Lampe UV",0.24,250000,"uv-lamp"]],"plants":[["Niveau 1",[4000,4400,4800,5400,6000],30000,"harvest-package-1"],["Niveau 2",[6000,6600,7200,8100,9000],45000,"harvest-package-2"],["Niveau 3",[8000,8800,9600,10800,12000],60000,"harvest-package-3"]],"salle":100000,"table":40000}</script>
+<script src="../assets/calculateurs.js?v=a097ab8d"></script>

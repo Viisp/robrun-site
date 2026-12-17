@@ -527,3 +527,39 @@ a.pb-obj:hover b { color: #E0A526; }
 .rv__sugg li[aria-selected="true"], .rv__sugg li:hover { background: rgb(255 255 255 / .06); }
 .rv__sugg-nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rv__sugg .rv__sugg-vide { display: block; color: var(--muted); cursor: default; }
+/* Calculateurs : objets illustrés (icône du jeu, nom, détail, valeur) */
+.obs { display: grid; gap: 4px; margin-top: 12px; }
+.ob { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 8px 10px; border-radius: 10px; color: inherit; text-decoration: none; transition: background-color .15s; }
+a.ob:hover { background: rgb(255 255 255 / .04); }
+.ob .tile { width: 40px; height: 40px; border-radius: 8px; }
+.ob__t { display: grid; gap: 2px; min-width: 0; }
+.ob__t b { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ob__t span { color: var(--muted); font-size: var(--t-small); }
+.ob__v { color: var(--accent); }
+.obs--res { margin-top: 16px; }
+.obs--res .ob { padding: 8px 0; }
+/* cartes à choisir (bâtiment, plant, amélioration) */
+.picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.picks--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pick { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 12px; background: rgb(255 255 255 / .02); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .15s, background-color .15s, transform .15s; }
+.pick .tile { width: 56px; height: 56px; border-radius: 8px; }
+.picks--3 .pick .tile { width: 48px; height: 48px; }
+.pick:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.pick[aria-pressed="true"], .pick--case:has(input:checked) { border-color: var(--accent); background: color-mix(in oklab, var(--accent) 8%, transparent); }
+.pick:focus-visible, .pick--case:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pick__t { display: grid; gap: 2px; min-width: 0; }
+.pick__t b { font-weight: 500; font-size: 15px; line-height: 1.25; }
+.pick__t span { color: var(--muted); font-size: 13px; }
+.calc__titre { margin: 0 0 8px; color: var(--muted); font-size: var(--t-small); }
+.calc__lib { display: flex; align-items: center; gap: 8px; }
+.calc__lib .tile { width: 28px; height: 28px; border-radius: 6px; }
+.calc__champ--court { max-width: 260px; }
+.chips--wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+/* champ numérique avec − et + (flèches du navigateur masquées) */
+.pas { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; height: 44px; border: 1px solid rgb(255 255 255 / .12); border-radius: 10px; background: rgb(255 255 255 / .04); overflow: hidden; }
+.pas:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pas button { border: 0; background: none; color: var(--muted); font: inherit; font-size: 20px; cursor: pointer; transition: color .15s, background-color .15s; }
+.pas button:hover { color: var(--ink); background: rgb(255 255 255 / .06); }
+.pas input { width: 100%; min-width: 0; height: 100%; border: 0 !important; outline: 0 !important; background: none !important; color: inherit; font: inherit; font-family: var(--font-mono); text-align: center; padding: 0; -moz-appearance: textfield; appearance: textfield; }
+.pas input::-webkit-inner-spin-button, .pas input::-webkit-outer-spin-button, .calc input[type=number]::-webkit-inner-spin-button, .calc input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+@media (max-width: 639px) { .picks--3 { grid-template-columns: 1fr; } }

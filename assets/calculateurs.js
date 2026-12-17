@@ -25,6 +25,30 @@
     calcul();
   }
 
+  // cartes et puces qui pilotent un <select> caché (data-pour) ; le select reste la source de vérité
+  [].forEach.call(document.querySelectorAll('[data-pour]'), function (g) {
+    var sel = $(g.getAttribute('data-pour'));
+    var btns = [].slice.call(g.querySelectorAll('[data-v]'));
+    function marquer() { btns.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === sel.value)); }); }
+    btns.forEach(function (b) { b.addEventListener('click', function () {
+      var i = [].findIndex.call(sel.options, function (o) { return (o.value || o.text) === b.getAttribute('data-v'); });
+      if (i >= 0) sel.selectedIndex = i;
+      sel.dispatchEvent(new Event('change')); marquer();
+    }); });
+    sel.addEventListener('change', marquer);
+    setTimeout(marquer, 0);
+  });
+  // boutons − / + autour des champs numériques
+  [].forEach.call(document.querySelectorAll('.pas'), function (p) {
+    var c = p.querySelector('input');
+    [].forEach.call(p.querySelectorAll('[data-pas]'), function (b) { b.addEventListener('click', function () {
+      var v = (parseInt(c.value, 10) || 0) + +b.getAttribute('data-pas');
+      if (c.min !== '') v = Math.max(+c.min, v);
+      if (c.max !== '') v = Math.min(+c.max, v);
+      c.value = v; c.dispatchEvent(new Event('input'));
+    }); });
+  });
+
   /* ---------- peine de prison ---------- */
   if (D.calc === 'peine') {
     var peine = function () {
@@ -66,8 +90,10 @@
       $('de-def').textContent = def + (def > 1 ? ' points' : ' point');
       $('de-res').innerHTML = D.decodeurs.map(function (d) {
         var n = Math.ceil(def / d[1]), s = n * 12;
-        return '<li><b class="t-mono">' + n + '</b> décodeur' + (n > 1 ? 's' : '') + ' ' + d[0].toLowerCase() + (n > 1 ? 's' : '')
-          + '<span class="muted"> · ' + (s >= 60 ? Math.floor(s / 60) + ' min ' : '') + (s % 60 ? s % 60 + ' s' : '') + ' · valeur ' + prix(n * d[2]) + '</span></li>';
+        return '<div class="ob"><span class="tile tile--r' + d[5] + '"><img src="../img/objets/' + d[4] + '.webp" width="40" height="40" alt=""></span>'
+          + '<span class="ob__t"><b>Décodeur' + (n > 1 ? 's ' : ' ') + d[0].toLowerCase() + (n > 1 ? 's' : '') + '</b><span>'
+          + (s >= 60 ? Math.floor(s / 60) + ' min ' : '') + (s % 60 ? s % 60 + ' s' : '') + ' · valeur ' + prix(n * d[2]) + '</span></span>'
+          + '<span class="ob__v t-mono">× ' + n + '</span></div>';
       }).join('');
     };
     $('de-plein').addEventListener('click', function () {
