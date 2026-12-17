@@ -32,7 +32,7 @@ def objets():
     for o in discord_objet.candidats():
         n = next((n for n in livr["nodes"] if livr["items"].get(n["item"], {}).get("icon") == o["icon"]), None)
         liste.append({"slug": o["slug"], "nom": o["name"], "message": discord_objet.message(o)["embeds"][0],
-                      "tweet": x_kit.tweet_objet(o, n)})
+                      "tweet": x_kit.tweet_objet(o, n), "reponse": x_kit.lien_objet(o)})
     return liste
 
 

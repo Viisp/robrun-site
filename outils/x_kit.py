@@ -190,15 +190,20 @@ def tweet_objet(o, n):
     if n:
         t += f"\nDéblocage (livraisons) : {wiki.prix(n['cost'])}\nPuis achat au marché noir : {wiki.prix(n['buy'])}"
     t = t.replace("\u00a0", " ")
-    lien = f"\n\n{SITE}wiki/{o['slug']}.html"
-    trop = len(t) + 2 + 23 - 280  # X compte un lien pour 23 caract\u00e8res
+    # pas de lien dans le tweet (X le montre beaucoup moins) : il va en r\u00e9ponse, voir lien_objet
+    trop = len(t) - 280
     if trop > 0:  # description raccourcie \u00e0 la derni\u00e8re phrase (ou au dernier mot) qui tient
         d = desc.replace("\u00a0", " ")
         garde = d[:max(0, len(d) - trop - 1)]
         fins = [m.end(1) for m in re.finditer(r"([.!?])(\s|$)", garde)]
         coupe = garde[:fins[-1]] if fins else garde.rsplit(" ", 1)[0] + "\u2026"
         t = t.replace(d, coupe, 1)
-    return t + lien
+    return t
+
+
+def lien_objet(o):
+    """À poster en réponse au tweet de l'objet du jour."""
+    return f"La fiche complète : {SITE}wiki/{o['slug']}.html"
 
 
 def objets(nb=10):
@@ -209,7 +214,7 @@ def objets(nb=10):
     for i, slug in enumerate([s for s in CHOIX if s in par][:nb], 1):
         o = par[slug]
         n = carte_objet(o, livr, d / f"{i:02d}-{slug}.jpg")
-        (d / f"{i:02d}-{slug}.txt").write_text(tweet_objet(o, n), encoding="utf-8")
+        (d / f"{i:02d}-{slug}.txt").write_text(tweet_objet(o, n) + "\n\n--- en réponse ---\n" + lien_objet(o), encoding="utf-8")
         print("objet :", o["name"])
 
 
