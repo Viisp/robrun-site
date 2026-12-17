@@ -314,6 +314,25 @@ def page_notes(liste):
   </header>
   <div class="guide-body">
     <div class="wrap notes">
+        <article class="note" id="futures-saisons">
+          <div class="note__date"><span>Annoncé en jeu</span><span class="note__new">À venir</span></div>
+          <div class="note__body">
+            <h2>Dans les futures saisons</h2>
+            <p>Ce que les développeurs prévoient d'ajouter, d'après l'écran « Dans les futures saisons » du jeu (version 0.7.3). Aucune date n'est donnée.</p>
+            <ul>
+              <li>Table d'armes</li>
+              <li>Investissements</li>
+              <li>Gardes de transport de fonds</li>
+              <li>Avion</li>
+              <li>Métiers civils</li>
+              <li>Journaliste</li>
+              <li>Défense de la base</li>
+              <li>Lance-grenades</li>
+              <li>Laboratoire</li>
+            </ul>
+            <p>Les développeurs disent aussi vouloir ajouter des activités et des parcours de progression à chaque wipe, revoir l'équilibre et suivre les retours des joueurs.</p>
+          </div>
+        </article>
 {articles}
     </div>
   </div>
