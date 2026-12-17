@@ -116,6 +116,7 @@ def nav(p):
             <div class="menu-col span-3">
               <p class="t-label">Pratique</p>
               <a href="{p}debuter/">Débuter en 5 minutes<span>Les points clés</span></a>
+              <a href="{p}wipe/">Quand wipe mon serveur ?<span>Compte à rebours</span></a>
               <a href="{p}revente/">Calculateur de revente<span>Avec ta notoriété</span></a>
               <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
             </div>
@@ -128,7 +129,7 @@ def nav(p):
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}index.html#wipes">Wipes</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}wipe/">Wipes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
     </nav>
     <div class="nav__actions">
@@ -377,6 +378,8 @@ def main():
     print(len(batiments.generer(RACINE, TETE, nav, liens_pied, finaliser)), "bâtiments")
     import debuter
     debuter.generer(RACINE, TETE, nav, liens_pied, finaliser)
+    import wipe
+    wipe.generer(RACINE, TETE, nav, liens_pied, finaliser)
     import planificateur
     print(planificateur.generer(RACINE, TETE, nav, liens_pied, finaliser), "bâtiments dans le planificateur")
     import revente
