@@ -27,9 +27,12 @@ def page(TETE, nav, liens_pied, n):
   <div class="guide-body">
     <div class="wrap rv">
       <section class="rv__main">
-        <label class="carte-search"><span class="sr-only">Ajouter un objet</span>
-          <input id="rv-objet" type="search" list="rv-liste" placeholder="Ajouter un objet ({n} objets revendables)" autocomplete="off"></label>
-        <datalist id="rv-liste"></datalist>
+        <div class="rv__cherche">
+          <label class="carte-search"><span class="sr-only">Ajouter un objet</span>
+            <input id="rv-objet" type="search" placeholder="Ajouter un objet ({n} objets revendables)" autocomplete="off"
+                   role="combobox" aria-expanded="false" aria-controls="rv-sugg" aria-autocomplete="list"></label>
+          <ul class="rv__sugg" id="rv-sugg" role="listbox" hidden></ul>
+        </div>
         <table class="rv__table" aria-live="polite">
           <thead><tr><th scope="col">Objet</th><th scope="col">Quantité</th><th scope="col">Prix unitaire</th><th scope="col">Total</th><th scope="col"><span class="sr-only">Retirer</span></th></tr></thead>
           <tbody id="rv-lignes"></tbody>

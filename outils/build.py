@@ -106,29 +106,27 @@ def nav(p):
               <a href="{p}wiki/">Objets<span>482 fiches</span></a>
               <a href="{p}wiki/armes.html">Armes<span>Dégâts, cadence, prix</span></a>
               <a href="{p}livraisons/">Livraisons<span>Le planificateur</span></a>
-              <a href="{p}culture/">Salle de culture<span>Ce que rapporte une récolte</span></a>
+              <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Braquer</p>
               <a href="{p}carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
               <a href="{p}batiments/">Bâtiments à braquer<span>Clés, sécurité, endroits à fouiller</span></a>
               <a href="{p}planificateur/">Planificateur de braquage<span>Ta session, ton sac</span></a>
-              <a href="{p}decodeurs/">Calculateur de décodeurs<span>Défense et fusibles</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Pratique</p>
               <a href="{p}debuter/">Débuter en 5 minutes<span>Les points clés</span></a>
               <a href="{p}wipe/">Quand wipe mon serveur ?<span>Compte à rebours</span></a>
-              <a href="{p}revente/">Calculateur de revente<span>Avec ta notoriété</span></a>
-              <a href="{p}peine/">Peine de prison<span>Tes années au wipe</span></a>
               <a href="{p}conflits/">Conflits de clan<span>Le prochain, à ton heure</span></a>
-              <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
             </div>
-            <a class="menu-card span-3 start-10" href="{p}carte/">
-              <div class="panel"><img class="frame__img" src="{p}img/carte/looty-bay.webp" alt="" loading="lazy"></div>
-              <span class="t-card">Carte de Looty Bay</span>
-              <span class="t-small muted">Où trouver chaque objet</span>
-            </a>
+            <div class="menu-col span-3">
+              <p class="t-label">Calculateurs</p>
+              <a href="{p}revente/">Revente<span>Avec ta notoriété</span></a>
+              <a href="{p}decodeurs/">Décodeurs<span>Défense et fusibles</span></a>
+              <a href="{p}culture/">Salle de culture<span>Ce que rapporte une récolte</span></a>
+              <a href="{p}peine/">Peine de prison<span>Tes années au wipe</span></a>
+            </div>
           </div>
         </div>
       </div>

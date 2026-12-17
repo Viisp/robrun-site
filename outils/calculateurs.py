@@ -82,7 +82,7 @@ def fin_page(liens_pied, donnees):
 
 
 def page_peine(TETE, nav, liens_pied):
-    tatouages = "".join(f"<tr><td>{i}</td><td class=\"t-mono\">{a} an{'s' if a > 1 else ''}</td></tr>" for i, a in enumerate(TATOUAGES, 1))
+    tatouages = "".join(f'<li><span class="muted">{i}</span><b class="t-mono">{a} an{"s" if a > 1 else ""}</b></li>' for i, a in enumerate(TATOUAGES, 1))
     livr = "".join(f"<tr><td>{n}</td><td class=\"t-mono\">{a} ans</td><td class=\"t-mono\">{prix(p)}</td></tr>" for n, a, p in LIVRAISONS_PEINE)
     corps = tete_page(nav, "Calculateur de peine de prison", "Peine de prison",
                       "Au wipe, tout ce que tu possèdes sur le serveur devient de la peine : 1 an pour 500 000 $, 40 ans au maximum. Tape ta fortune, tu vois tes années et ce qu'elles débloquent.") + f'''    <div class="wrap calc">
@@ -107,6 +107,7 @@ def page_peine(TETE, nav, liens_pied):
       </aside>
     </div>
     <div class="wrap calc__plus">
+      <div class="calc__col">
       <section>
         <h2>La règle</h2>
         <ul class="calc__liste">
@@ -119,8 +120,10 @@ def page_peine(TETE, nav, liens_pied):
       </section>
       <section>
         <h2>Paliers de tatouage</h2>
-        <table class="calc__table"><thead><tr><th scope="col">Palier</th><th scope="col">Peine totale</th></tr></thead><tbody>{tatouages}</tbody></table>
+        <p class="muted">Peine totale qu'il faut pour chaque palier chez le tatoueur de la prison.</p>
+        <ol class="calc__paliers">{tatouages}</ol>
       </section>
+      </div>
       <section>
         <h2>Livraisons qui demandent de la peine</h2>
         <table class="calc__table"><thead><tr><th scope="col">Livraison</th><th scope="col">Peine</th><th scope="col">Déblocage</th></tr></thead><tbody>{livr}</tbody></table>
@@ -227,7 +230,11 @@ def page_culture(TETE, nav, liens_pied):
 
 
 def page_conflits(TETE, nav, liens_pied):
-    lignes = "".join(f"<tr><td>{n}</td><td>{PALIERS[t][0]}</td><td class=\"t-mono\">{prix(PALIERS[t][1])}</td><td class=\"t-mono\">{prix(PALIERS[t][2])}</td></tr>" for n, t in ENTREPRISES)
+    lignes = "".join(
+        f'<article class="calc__palier"><p class="calc__palier-t">Palier {t} <span class="muted">· {PALIERS[t][0]}</span></p>'
+        f'<dl class="calc__dl"><div><dt>Mise minimale</dt><dd class="t-mono">{prix(PALIERS[t][1])}</dd></div>'
+        f'<div><dt>Récompense</dt><dd class="t-mono">{prix(PALIERS[t][2])}</dd></div></dl>'
+        f'<p class="t-small muted">{", ".join(n for n, x in ENTREPRISES if x == t)}</p></article>' for t in (1, 2, 3))
     corps = tete_page(nav, "Conflits de clan : le minuteur", "Conflits de clan",
                       "Conflits de district chaque jour à 18 h UTC (19 h à Paris en hiver), conflits d'entreprise toutes les 4 heures. Le minuteur compte jusqu'au prochain, à ton heure.") + f'''    <div class="wrap calc calc--2">
       <section class="calc__res">
@@ -256,7 +263,8 @@ def page_conflits(TETE, nav, liens_pied):
       </section>
       <section>
         <h2>Entreprises à prendre</h2>
-        <table class="calc__table"><thead><tr><th scope="col">Entreprise</th><th scope="col">Équipes</th><th scope="col">Mise minimale</th><th scope="col">Récompense</th></tr></thead><tbody>{lignes}</tbody></table>
+        <p class="muted">22 entreprises de Looty Bay se prennent en conflit. Leur palier fixe la taille des équipes, la mise minimale et la récompense.</p>
+        <div class="calc__paliers-e">{lignes}</div>
         <p class="t-small muted">Une entreprise contrôlée par ton clan rapporte un revenu ; la fréquence n'est pas dans les fichiers du jeu.</p>
       </section>
     </div>

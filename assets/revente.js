@@ -13,7 +13,6 @@
   fetch('../assets/revente.json').then(function (r) { return r.json(); }).then(function (L) {
     var par = {};
     L.forEach(function (o) { par[o[0]] = o; });
-    document.getElementById('rv-liste').innerHTML = L.map(function (o) { return '<option value="' + esc(o[1]) + '">'; }).join('');
     var lignes = document.getElementById('rv-lignes'), vide = document.getElementById('rv-vide');
 
     function sauver() { try { localStorage.setItem(CLE, JSON.stringify(etat)); } catch (e) {} }
@@ -42,13 +41,45 @@
       }).join('');
       calculer();
     }
-    entree.addEventListener('input', function () {
+    // suggestions sous le champ : 8 au plus, le début du nom d'abord, flèches + Entrée, Échap pour fermer
+    var sugg = document.getElementById('rv-sugg'), choix = [], actif = -1;
+    var cles = L.map(function (o) { return norm(o[1]); });
+    function fermer() { sugg.hidden = true; entree.setAttribute('aria-expanded', 'false'); actif = -1; }
+    function surligner() {
+      [].forEach.call(sugg.children, function (li, i) { li.setAttribute('aria-selected', String(i === actif)); });
+      if (actif >= 0) sugg.children[actif].scrollIntoView({ block: 'nearest' });
+    }
+    function proposer() {
       var v = norm(entree.value);
-      var o = L.find(function (x) { return norm(x[1]) === v; });
-      if (!o) return;
+      if (!v) { fermer(); return; }
+      var debut = [], dedans = [];
+      L.forEach(function (o, i) { var k = cles[i].indexOf(v); if (k === 0) debut.push(o); else if (k > 0) dedans.push(o); });
+      choix = debut.concat(dedans).slice(0, 8);
+      sugg.innerHTML = choix.length ? choix.map(function (o, i) {
+        return '<li role="option" id="rv-o' + i + '" data-i="' + i + '"><span class="tile tile--r' + o[3] + '"><img src="../img/objets/' + o[2] + '.webp" width="32" height="32" alt="" loading="lazy"></span>'
+          + '<span class="rv__sugg-nom">' + esc(o[1]) + '</span><span class="t-mono muted">' + prix(o[4]) + '</span></li>';
+      }).join('') : '<li class="rv__sugg-vide">Aucun objet revendable ne porte ce nom.</li>';
+      actif = choix.length ? 0 : -1;
+      sugg.hidden = false; entree.setAttribute('aria-expanded', 'true'); surligner();
+    }
+    function ajouter(o) {
       etat.sac[o[0]] = (etat.sac[o[0]] || 0) + 1;
-      entree.value = ''; sauver(); dessiner();
+      entree.value = ''; fermer(); sauver(); dessiner(); entree.focus();
+    }
+    entree.addEventListener('input', proposer);
+    entree.addEventListener('focus', function () { if (entree.value) proposer(); });
+    entree.addEventListener('keydown', function (e) {
+      if (sugg.hidden && e.key === 'ArrowDown') { proposer(); return; }
+      if (e.key === 'ArrowDown' && choix.length) { actif = (actif + 1) % choix.length; surligner(); e.preventDefault(); }
+      else if (e.key === 'ArrowUp' && choix.length) { actif = (actif - 1 + choix.length) % choix.length; surligner(); e.preventDefault(); }
+      else if (e.key === 'Enter' && actif >= 0 && !sugg.hidden) { ajouter(choix[actif]); e.preventDefault(); }
+      else if (e.key === 'Escape') fermer();
     });
+    sugg.addEventListener('mousedown', function (e) {  // mousedown : avant que le champ perde le focus
+      var li = e.target.closest('[data-i]'); if (!li) return;
+      e.preventDefault(); ajouter(choix[+li.getAttribute('data-i')]);
+    });
+    entree.addEventListener('blur', function () { setTimeout(fermer, 100); });
     lignes.addEventListener('input', function (e) {
       var s = e.target.getAttribute('data-s');
       if (!s) return;
