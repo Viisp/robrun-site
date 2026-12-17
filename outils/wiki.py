@@ -96,8 +96,62 @@ def description(o):
     return "".join(f'<strong>{html.escape(x["t"])}</strong>' if x.get("hl") else html.escape(x["t"]) for x in o["description"])
 
 
+# Variantes d'un même objet : on précise laquelle (rareté, complète ou en cours, lieu) pour que chaque fiche ait un nom unique.
+VARIANTES = {
+    "painting-picture-fake-1": "fausse", "police-radio-police-radio-1": "portative",
+    "police-radio-car-police-radio-1": "de voiture",
+    "tool-box-cargo_exchange_workbench_additional_slot_upgrade": "1 emplacement",
+    "tool-box-cargo_exchange_workbench_additional_double_slot_upgrade": "2 emplacements",
+    "alarm-system-personal-alarm-1": "personnel", "alarm-system-location-alarm-1": "de lieu",
+    "alarm-system-clan-alarm-1": "de clan",
+}
+COMPLET = {"Outil de piratage USB": ("plein", "à remplir"), "Clés de coffres bancaires": ("pleines", "à remplir")}
+
+
+def nommer(objets):
+    """Ajoute à chaque objet « variante » (texte ou "") et « titre » (nom unique)."""
+    groupes = {}
+    for o in objets:
+        groupes.setdefault(o["name"], []).append(o)
+    for nom, g in groupes.items():
+        for o in g:
+            o["variante"] = ""
+        if len(g) < 2:
+            continue
+        plein = any(o["slug"].endswith("-full") for o in g)
+        lieux = not plein and all(o["note"] and o["note"] != "will not drop" for o in g)
+        rar = len({o["rarity"] for o in g}) > 1 and not lieux
+        plein = any(o["slug"].endswith("-full") for o in g)
+        for o in g:
+            if o["slug"] in VARIANTES:
+                o["variante"] = VARIANTES[o["slug"]]
+                continue
+            if o["slug"].startswith("poker-chips-"):
+                o["variante"] = o["slug"].rsplit("-", 1)[1]
+                continue
+            parts = []
+            if rar:
+                parts.append(RARETES.get(o["rarity"], ""))
+            if plein:
+                oui, non = COMPLET.get(nom, ("pleine", "à remplir"))
+                parts.append(oui if o["slug"].endswith("-full") else non)
+            if lieux:
+                parts.append(lieu(o["note"]).replace(" · ", ", "))
+            o["variante"] = " · ".join(parts)
+        vus = {}
+        for o in g:
+            vus.setdefault(o["variante"], []).append(o)
+        for v, d in vus.items():
+            if len(d) > 1:
+                for i, o in enumerate(d, 1):
+                    o["variante"] = f"{v} · n°{i}" if v else f"n°{i}"
+    for o in objets:
+        o["titre"] = f'{o["name"]} ({o["variante"].replace(" · ", ", ")})' if o["variante"] else o["name"]
+    return objets
+
+
 def charger():
-    objets = json.loads((RACINE / "data/mf-objets.json").read_text(encoding="utf-8"))["items"]
+    objets = nommer(json.loads((RACINE / "data/mf-objets.json").read_text(encoding="utf-8"))["items"])
     armes = json.loads((RACINE / "data/mf-armes.json").read_text(encoding="utf-8"))
     livr = json.loads((RACINE / "data/mf-livraisons.json").read_text(encoding="utf-8"))
     return objets, armes, livr
@@ -109,8 +163,8 @@ def tuile(o, p="../", grand=False):
             f'width="{256 if grand else 96}" height="{256 if grand else 96}" alt="" loading="lazy" decoding="async"></span>')
 
 
-def tete(TETE, titre, desc):
-    t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
+def tete(TETE, titre, desc, img="s-carte"):
+    t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img=img)
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
                      '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=179762">')
 
@@ -254,6 +308,7 @@ def bloc_carte(o, prefixe="../"):
 
 
 def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
+    par_slug = {x["slug"]: x for x in objets}
     type_fr = TYPES.get(o["type"], o["type"] or "Objet")
     r = o.get("rarity") or 1
     faits = [("Revente au receleur", prix(o["sell"])), ("Prix d'achat", prix(o["buy"]))]
@@ -286,6 +341,14 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
     if proches:
         lis = "".join(f'<li><a class="item item--sm" href="{x["slug"]}.html">{tuile(x)}<span class="item__name">{html.escape(x["name"])}</span><span class="item__price">{prix(x["sell"])}</span></a></li>' for x in proches)
         bloc_proches = f'<section class="obj-sec obj-more"><h2>Autres objets : {html.escape(type_fr.lower())}</h2><ul class="items items--sm">{lis}</ul></section>'
+    sous = " · ".join(x for x in o["variante"].split(" · ") if x != RARETES.get(r))
+    bloc_jauge = ""
+    autre = par_slug.get(o["slug"][:-5] if o["slug"].endswith("-full") else o["slug"] + "-full")
+    if autre:
+        if o["slug"].endswith("-full"):
+            bloc_jauge = f'<p class="t-small obj__calc">S’obtient en remplissant la jauge de la <a class="link" href="{autre["slug"]}.html">version à remplir</a> (actions criminelles à ta notoriété). Elle se revend {prix(o["sell"])}, contre {prix(autre["sell"])} vide.</p>'
+        else:
+            bloc_jauge = f'<p class="t-small obj__calc">Remplis sa jauge en commettant des actions criminelles à ta notoriété : l’objet devient la <a class="link" href="{autre["slug"]}.html">version pleine</a>, qui se revend {prix(autre["sell"])}.</p>'
     cat = CATEGORIES[o["category"]]
     corps = f'''{nav("../")}
 
@@ -297,9 +360,10 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
         {tuile(o, grand=True)}
         <div class="obj__main">
           <p class="obj__kind"><span class="rar rar--{r}">{RARETES.get(r, "")}</span> · {html.escape(type_fr)}</p>
-          <h1>{html.escape(o["name"])}</h1>
+          <h1>{html.escape(o["name"])}{f' <span class="obj__var">{html.escape(sous)}</span>' if sous else ""}</h1>
           <p class="t-lead obj__desc">{description(o)}</p>
           <dl class="facts">{dl}</dl>
+          {bloc_jauge}
           {f'<p class="t-small obj__calc"><a class="link" href="../revente/?objet={o["slug"]}">Calculer la revente avec ta notoriété</a></p>' if o["sell"] else ""}
         </div>
       </div>
@@ -317,8 +381,8 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
 </main>
 
 {pied(liens_pied)}'''
-    desc = f"{o['name']} dans Rob Run : {type_fr.lower()}, revente {prix(o['sell'])}. " + re.sub("<[^>]+>", "", description(o))
-    return tete(TETE, f"{o['name']} : objet Rob Run", desc[:155]) + corps
+    desc = f"{o['titre']} dans Rob Run : {type_fr.lower()}, revente {prix(o['sell'])}. " + re.sub("<[^>]+>", "", description(o))
+    return tete(TETE, f"{o['titre']} : objet Rob Run", desc[:155], img=f"partage/{o['slug']}") + corps
 
 
 # ---------- tableau des armes ----------
@@ -482,7 +546,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
 <script type="application/json" id="pl-data">{donnees}</script>
 
 {pied(liens_pied, '<script src="../assets/livraisons.js?v=162237" defer></script>' + chr(10))}'''
-    return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.") + corps
+    return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.", img="partage/livraisons") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):

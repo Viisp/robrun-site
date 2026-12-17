@@ -155,7 +155,7 @@ def page_peine(TETE, nav, liens_pied):
       </section>
     </div>
 ''' + fin_page(liens_pied, {"calc": "peine", "tatouages": TATOUAGES, "livraisons": LIVRAISONS_PEINE})
-    return wiki.tete(TETE, "Calculateur de peine de prison Rob Run", "Combien d'années de prison tu prends au wipe de Rob Run : 1 an pour 500 000 $, 40 ans maximum, dette de Lenny, paliers de tatouage et livraisons débloquées.") + corps
+    return wiki.tete(TETE, "Calculateur de peine de prison Rob Run", "Combien d'années de prison tu prends au wipe de Rob Run : 1 an pour 500 000 $, 40 ans maximum, dette de Lenny, paliers de tatouage et livraisons débloquées.", img="partage/peine") + corps
 
 
 def page_decodeurs(TETE, nav, liens_pied):
@@ -198,7 +198,7 @@ def page_decodeurs(TETE, nav, liens_pied):
     </div>
 ''' + fin_page(liens_pied, {"calc": "decodeurs", "batiments": BATIMENTS, "fusibles": FUSIBLES,
                               "decodeurs": [d + list(objet(d[3])) for d in DECODEURS]})
-    return wiki.tete(TETE, "Calculateur de décodeurs Rob Run", "Combien de décodeurs pour braquer une caravane, une petite maison ou un manoir dans Rob Run : défense de base, fusibles, temps et valeur.") + corps
+    return wiki.tete(TETE, "Calculateur de décodeurs Rob Run", "Combien de décodeurs pour braquer une caravane, une petite maison ou un manoir dans Rob Run : défense de base, fusibles, temps et valeur.", img="partage/decodeurs") + corps
 
 
 def page_culture(TETE, nav, liens_pied):
@@ -252,7 +252,7 @@ def page_culture(TETE, nav, liens_pied):
       </section>
     </div>
 ''' + fin_page(liens_pied, {"calc": "culture", **CULTURE})
-    return wiki.tete(TETE, "Calculateur de salle de culture Rob Run", "Combien rapporte une salle de culture dans Rob Run : temps de pousse, ventilateur, pompe à eau, lampe UV, sachets de récolte et prix selon ta notoriété.") + corps
+    return wiki.tete(TETE, "Calculateur de salle de culture Rob Run", "Combien rapporte une salle de culture dans Rob Run : temps de pousse, ventilateur, pompe à eau, lampe UV, sachets de récolte et prix selon ta notoriété.", img="partage/culture") + corps
 
 
 PAGES = {"peine": page_peine, "decodeurs": page_decodeurs, "culture": page_culture}

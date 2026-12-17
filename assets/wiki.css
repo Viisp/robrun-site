@@ -580,3 +580,4 @@ a.ob:hover { background: rgb(255 255 255 / .04); }
 .menu-col a.mi .tile { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; }
 .menu-col a.mi b { font-weight: 500; align-self: end; }
 .menu-col a.mi > span:last-child { align-self: start; }
+.obj__var { display:block; margin-top:8px; font-size:var(--t-body, 1rem); font-weight:500; color:var(--muted, #a39d94); letter-spacing:0; }

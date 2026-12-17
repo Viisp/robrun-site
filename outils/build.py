@@ -397,6 +397,9 @@ def main():
     (RACINE / "patch-notes").mkdir(exist_ok=True)
     (RACINE / "patch-notes/index.html").write_text(finaliser(page_notes(liste), "../", None).replace('<a class="nav__link" href="../patch-notes/"', '<a class="nav__link" aria-current="page" href="../patch-notes/"'), encoding="utf-8")
     import wiki
+    import partage
+    wiki.RACINE = RACINE
+    print(partage.tout(RACINE, wiki.charger()[0], wiki.RARETES, wiki.prix), "images de partage")
     nb = wiki.generer(RACINE, TETE, nav, liens_pied, finaliser)
     import jeu
     jeu.generer(RACINE, TETE, nav, liens_pied, finaliser)

@@ -34,7 +34,7 @@ def generer(racine):
     # objets
     objets, _, livr = wiki.charger()
     for o in objets:
-        E.append({"k": "o", "t": o["name"], "s": wiki.CATEGORIES.get(o["category"], ""), "u": f"wiki/{o['slug']}.html",
+        E.append({"k": "o", "t": o["titre"], "s": wiki.CATEGORIES.get(o["category"], ""), "u": f"wiki/{o['slug']}.html",
                   "i": f"img/objets/{o['icon']}.webp", "r": o.get("rarity") or 1})
     # livraisons
     for n in livr["nodes"]:

@@ -5,8 +5,8 @@ import wiki
 
 
 def donnees(racine):
-    objets = json.loads((racine / "data/mf-objets.json").read_text(encoding="utf-8"))["items"]
-    L = [[o["slug"], o["name"], o["icon"] or "", o.get("rarity") or 1, o["sell"]] for o in objets if o.get("sell")]
+    objets = wiki.nommer(json.loads((racine / "data/mf-objets.json").read_text(encoding="utf-8"))["items"])
+    L = [[o["slug"], o["titre"], o["icon"] or "", o.get("rarity") or 1, o["sell"]] for o in objets if o.get("sell")]
     L.sort(key=lambda x: x[1].lower())
     return L
 
@@ -57,7 +57,7 @@ def page(TETE, nav, liens_pied, n):
 
 {wiki.pied(liens_pied)}
 <script src="../assets/revente.js"></script>'''
-    return wiki.tete(TETE, "Calculateur de revente Rob Run", "Calcule ce que le receleur te paie pour tes objets dans Rob Run, avec le bonus de notoriété du niveau 1 au niveau 5.") + corps
+    return wiki.tete(TETE, "Calculateur de revente Rob Run", "Calcule ce que le receleur te paie pour tes objets dans Rob Run, avec le bonus de notoriété du niveau 1 au niveau 5.", img="partage/revente") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):
