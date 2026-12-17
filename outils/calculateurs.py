@@ -13,9 +13,9 @@ SOURCE = ('Valeurs de la configuration du jeu (20 novembre 2026) relevées par '
 
 # [nom, type, défense de base, emplacements de fusibles, fiche du wiki (icône), rareté]
 BATIMENTS = [
-    ["Caravane", "Maison", 5, 9, "trailer", 2], ["Petite maison", "Maison", 15, 27, "small-house", 4], ["Manoir", "Maison", 30, 42, "mansion", 5],
+    ["Caravane", "Maison", 5, 9, "trailer", 2], ["Petite maison", "Maison", 15, 27, "small-house", 4],
     ["Garage automobile", "Annexe", 4, 6, "car-garage", 2], ["Grand garage automobile", "Annexe", 6, 12, "large-car-garage", 4],
-    ["Ferme crypto", "Annexe", 5, 9, "", 4], ["Laboratoire de chimie", "Annexe", 3, 6, "chemical-laboratory", 4],
+    ["Laboratoire de chimie", "Annexe", 3, 6, "chemical-laboratory", 4],
     ["Salle de culture", "Annexe", 5, 9, "grow-room", 4], ["Entrepôt", "Annexe", 10, 15, "warehouse", 4], ["Atelier", "Annexe", 5, 9, "workshop", 4],
     ["Clôture grillagée", "Clôture", 2, 3, "mesh-fence", 2], ["Clôture métallique", "Clôture", 5, 6, "metal-fence", 4],
     ["Clôture en béton", "Clôture", 10, 9, "concrete-fence", 5],

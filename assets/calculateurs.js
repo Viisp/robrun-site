@@ -78,6 +78,7 @@
   if (D.calc === 'decodeurs') {
     var fus = [].slice.call(document.querySelectorAll('[data-fus]'));
     var decodeurs = function () {
+      if (!D.batiments[+$('de-bat').value]) $('de-bat').value = 0;
       var b = D.batiments[+$('de-bat').value], places = b[3], pris = 0, def = b[2];
       fus.forEach(function (f, i) {
         var n = Math.max(0, Math.min(places - pris, entier(f.value)));
