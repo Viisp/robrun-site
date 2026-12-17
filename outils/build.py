@@ -118,7 +118,6 @@ def nav(p):
               <p class="t-label">Pratique</p>
               <a href="{p}debuter/">Débuter en 5 minutes<span>Les points clés</span></a>
               <a href="{p}wipe/">Quand wipe mon serveur ?<span>Compte à rebours</span></a>
-              <a href="{p}conflits/">Conflits de clan<span>Le prochain, à ton heure</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Calculateurs</p>

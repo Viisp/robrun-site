@@ -1,4 +1,4 @@
-/* Calculateurs : peine de prison, décodeurs, salle de culture, conflits de clan.
+/* Calculateurs : peine de prison, décodeurs, salle de culture.
    Données dans <script id="calc-data"> (config du jeu relevée par ROB RUN Status, CC BY 4.0).
    Les réglages sont gardés sur l'appareil. */
 (function () {
@@ -104,41 +104,4 @@
     memoriser([$('cu-tables'), $('cu-plant'), $('cu-noto'), $('cu-ferme'), $('cu-deja')].concat(ups), culture);
   }
 
-  /* ---------- conflits de clan (horaires de la config, en UTC) ---------- */
-  if (D.calc === 'conflits') {
-    var H = 3600000, M = 60000, JOUR = 24 * H;
-    var heure = new Intl.DateTimeFormat('fr-FR', { hour: '2-digit', minute: '2-digit' });
-    var jourH = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
-    var t = function (ms) { return heure.format(new Date(ms)); };
-    // prochaine occurrence d'un horaire répété : origine (ms UTC depuis minuit) + k × période
-    function prochain(origine, periode, maintenant) {
-      var minuit = Date.UTC(new Date(maintenant).getUTCFullYear(), new Date(maintenant).getUTCMonth(), new Date(maintenant).getUTCDate());
-      var x = minuit + origine - JOUR;
-      while (x <= maintenant) x += periode;
-      return x;
-    }
-    function compte(ms) {
-      var s = Math.max(0, Math.floor(ms / 1000)), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60;
-      return (h ? h + ' h ' : '') + String(m).padStart(2, '0') + ' min ' + String(x).padStart(2, '0') + ' s';
-    }
-    var table = function () {
-      var dec = (+$('co-depart').value) * M, l = [['District', 7 * H, 16 * H, 18 * H + dec]];
-      for (var k = 0; k < 6; k++) l.push(['Entreprise', H + k * 4 * H, 3.5 * H + k * 4 * H, 4.5 * H + k * 4 * H]);
-      var base = Date.UTC(2026, 0, 1);
-      $('co-table').innerHTML = l.map(function (r) {
-        return '<tr><td>' + r[0] + '</td><td class="t-mono">' + t(base + r[1]) + '</td><td class="t-mono">' + t(base + r[2]) + '</td><td class="t-mono">' + t(base + r[3]) + '</td></tr>';
-      }).join('');
-    };
-    var tic = function () {
-      var now = Date.now(), dec = (+$('co-depart').value) * M;
-      var d = prochain(18 * H + dec, JOUR, now - 30 * M), e = prochain(30 * M, 4 * H, now - 30 * M);
-      [['district', d], ['entreprise', e]].forEach(function (c) {
-        var en = c[1] <= now;
-        $('co-' + c[0]).textContent = en ? 'En cours' : compte(c[1] - now);
-        $('co-' + c[0] + '-d').textContent = (en ? 'Depuis ' : 'Le ') + jourH.format(new Date(c[1])) + (en ? ', fin vers ' + t(c[1] + 30 * M) : '');
-      });
-    };
-    memoriser([$('co-depart')], function () { table(); tic(); });
-    setInterval(tic, 1000);
-  }
 })();

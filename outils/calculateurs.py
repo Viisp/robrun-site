@@ -1,4 +1,4 @@
-"""Quatre calculateurs : peine de prison, décodeurs, salle de culture, conflits de clan.
+"""Trois calculateurs : peine de prison, décodeurs, salle de culture.
 
 Valeurs tirées de la configuration du jeu telle que publiée par ROB RUN Status (robrunstatus.com,
 CC BY 4.0, config du 20/11/2026) : à créditer sur chaque page. Le calcul se fait dans assets/calculateurs.js.
@@ -42,15 +42,6 @@ CULTURE = {
                ["Niveau 3 (légendaire)", [8000, 8800, 9600, 10800, 12000], 60000]],
     "salle": 100000, "table": 40000,
 }
-
-# Entreprises : [nom, palier] ; palier -> équipes, mise minimale, récompense
-ENTREPRISES = [["Ocean Breeze Café", 1], ["Rusty Burgers Café", 1], ["Pharmacie (×2)", 1], ["Supérette (×3)", 1],
-               ["Gun Shop : est", 1], ["Gun Shop : ouest", 1], ["Equipment Store : est", 1], ["Equipment Store : ouest", 1],
-               ["Seasons Hotel", 1], ["Reef Hotel", 1], ["Magasin d'électronique (×2)", 1],
-               ["Gas Station", 2], ["Strip Club", 2], ["Jewelry Store : est", 2], ["Jewelry Store : ouest", 2],
-               ["Looty Bay Bank", 3], ["Art Gallery", 3], ["Grand Hotel", 3]]
-PALIERS = {1: ("3 contre 3", 50000, 250000), 2: ("6 contre 6", 100000, 500000), 3: ("12 contre 12", 200000, 900000)}
-
 
 def prix(n):
     return wiki.prix(n)
@@ -229,50 +220,7 @@ def page_culture(TETE, nav, liens_pied):
     return wiki.tete(TETE, "Calculateur de salle de culture Rob Run", "Combien rapporte une salle de culture dans Rob Run : temps de pousse, ventilateur, pompe à eau, lampe UV, sachets de récolte et prix selon ta notoriété.") + corps
 
 
-def page_conflits(TETE, nav, liens_pied):
-    lignes = "".join(
-        f'<article class="calc__palier"><p class="calc__palier-t">Palier {t} <span class="muted">· {PALIERS[t][0]}</span></p>'
-        f'<dl class="calc__dl"><div><dt>Mise minimale</dt><dd class="t-mono">{prix(PALIERS[t][1])}</dd></div>'
-        f'<div><dt>Récompense</dt><dd class="t-mono">{prix(PALIERS[t][2])}</dd></div></dl>'
-        f'<p class="t-small muted">{", ".join(n for n, x in ENTREPRISES if x == t)}</p></article>' for t in (1, 2, 3))
-    corps = tete_page(nav, "Conflits de clan : le minuteur", "Conflits de clan",
-                      "Conflits de district chaque jour à 18 h UTC (19 h à Paris en hiver), conflits d'entreprise toutes les 4 heures. Le minuteur compte jusqu'au prochain, à ton heure.") + f'''    <div class="wrap calc calc--2">
-      <section class="calc__res">
-        <p class="t-small muted">Prochain conflit de district</p>
-        <p class="calc__gros t-mono" id="co-district">…</p>
-        <p class="muted" id="co-district-d"></p>
-        <label class="calc__champ calc__champ--court"><span>Heure de début de ton district</span>
-          <select id="co-depart"><option value="0">18:00 UTC</option><option value="30">18:30 UTC</option><option value="60">19:00 UTC</option><option value="90">19:30 UTC</option></select></label>
-      </section>
-      <section class="calc__res">
-        <p class="t-small muted">Prochain conflit d'entreprise</p>
-        <p class="calc__gros t-mono" id="co-entreprise">…</p>
-        <p class="muted" id="co-entreprise-d"></p>
-      </section>
-    </div>
-    <div class="wrap calc__plus">
-      <section>
-        <h2>Le déroulé, à ton heure</h2>
-        <table class="calc__table"><thead><tr><th scope="col">Conflit</th><th scope="col">Mises</th><th scope="col">Tirage</th><th scope="col">Début</th></tr></thead><tbody id="co-table"></tbody></table>
-        <ul class="calc__liste">
-          <li>Les mises sont la phase d'enchères ; au tirage, les deux clans qui s'affrontent sont choisis.</li>
-          <li>Un conflit dure 30 min : 7 min de préparation, 15 min de combat, 8 min de fin.</li>
-          <li>Seuls les deux clans tirés y participent, et ton rang dans le clan doit être assez haut.</li>
-          <li>Les districts se jouent en 12 contre 12.</li>
-        </ul>
-      </section>
-      <section>
-        <h2>Entreprises à prendre</h2>
-        <p class="muted">22 entreprises de Looty Bay se prennent en conflit. Leur palier fixe la taille des équipes, la mise minimale et la récompense.</p>
-        <div class="calc__paliers-e">{lignes}</div>
-        <p class="t-small muted">Une entreprise contrôlée par ton clan rapporte un revenu ; la fréquence n'est pas dans les fichiers du jeu.</p>
-      </section>
-    </div>
-''' + fin_page(liens_pied, {"calc": "conflits"})
-    return wiki.tete(TETE, "Conflits de clan Rob Run : horaires et minuteur", "Quand ont lieu les conflits de clan dans Rob Run : districts chaque jour, entreprises toutes les 4 h, mises, tirage, équipes et récompenses, à ton heure.") + corps
-
-
-PAGES = {"peine": page_peine, "decodeurs": page_decodeurs, "culture": page_culture, "conflits": page_conflits}
+PAGES = {"peine": page_peine, "decodeurs": page_decodeurs, "culture": page_culture}
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):
