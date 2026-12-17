@@ -180,7 +180,7 @@ def page_liste(objets, TETE, nav, liens_pied):
 </main>
 
 {pied(liens_pied, '<script src="../assets/wiki.js?v=162237" defer></script>' + chr(10))}'''
-    return tete(TETE, "Objets de Rob Run : prix, stats et livraisons", "Les 482 objets de Rob Run en français : prix au receleur, stats, rareté et livraison qui les débloque.") + corps
+    return tete(TETE, "Objets de Rob Run : prix, stats et livraisons", "Les 481 objets de Rob Run en français : prix au receleur, stats, rareté et livraison qui les débloque.") + corps
 
 
 # ---------- fiche d'un objet ----------

@@ -104,7 +104,7 @@ def nav(p):
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Le jeu en données</p>
-              <a class="mi" href="{p}wiki/"><span class="tile tile--r4"><img src="{p}img/objets/phone_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Objets</b><span>482 fiches</span></a>
+              <a class="mi" href="{p}wiki/"><span class="tile tile--r4"><img src="{p}img/objets/phone_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Objets</b><span>481 fiches</span></a>
               <a class="mi" href="{p}wiki/armes.html"><span class="tile tile--r5"><img src="{p}img/objets/drm14_m1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Armes</b><span>Dégâts, cadence, prix</span></a>
               <a class="mi" href="{p}livraisons/"><span class="tile tile--r4"><img src="{p}img/objets/cargo_manifest_2_cumulative.webp" alt="" width="36" height="36" loading="lazy"></span><b>Livraisons</b><span>Le planificateur</span></a>
               <a class="mi" href="{p}jeu-en-images/"><span class="tile tile--r1"><img src="{p}img/objets/picture_fake_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Le jeu en images</b><span>61 fiches</span></a>

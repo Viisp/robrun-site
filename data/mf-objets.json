@@ -11096,28 +11096,6 @@
    }
   },
   {
-   "slug": "mansion",
-   "name": "Manoir",
-   "category": "base",
-   "type": "Structure",
-   "tier": null,
-   "rarity": 5,
-   "note": null,
-   "text": "Un spacieux manoir de luxe hautement sécurisé.",
-   "description": [
-    {
-     "t": "Un spacieux manoir de luxe hautement sécurisé."
-    }
-   ],
-   "icon": "home_3",
-   "size": "2 × 2",
-   "stack": null,
-   "sell": 600000,
-   "buy": null,
-   "stats": [],
-   "shipment": null
-  },
-  {
    "slug": "large-trunk-bags",
    "name": "Grands sacs de coffre",
    "category": "car-upgrades",

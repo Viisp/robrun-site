@@ -100,9 +100,14 @@ def carte():
     return chg
 
 
+# Objets listés par MetaForge mais pas encore dans le jeu : retirés du site (Tom, 17/12/2026)
+PAS_ENCORE = {"mansion"}
+
+
 def main():
     ICONES.mkdir(parents=True, exist_ok=True)
     objets = json.loads(lire(f"{API}/items?locale=fr"))
+    objets["items"] = [o for o in objets["items"] if o["slug"] not in PAS_ENCORE]
     armes = json.loads(lire(f"{API}/weapons"))
     livraisons = json.loads(lire(f"{API}/shipments?locale=fr"))
     changes = [
