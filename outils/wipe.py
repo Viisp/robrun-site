@@ -67,7 +67,7 @@ def page(TETE, nav, liens_pied):
 
 {wiki.pied(liens_pied)}
 <script src="../assets/wipe.js"></script>
-<script src="../assets/joueurs.js" defer></script>'''
+'''
     return wiki.tete(TETE, "Quand wipe mon serveur ? Compte à rebours Rob Run",
                      "Tape le numéro de ton serveur Rob Run (classique ou vétéran) et vois quand il wipe : compte à rebours, date et heure exactes, prochains wipes en Europe et aux États-Unis.") + corps
 

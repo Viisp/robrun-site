@@ -563,3 +563,20 @@ a.ob:hover { background: rgb(255 255 255 / .04); }
 .pas input { width: 100%; min-width: 0; height: 100%; border: 0 !important; outline: 0 !important; background: none !important; color: inherit; font: inherit; font-family: var(--font-mono); text-align: center; padding: 0; -moz-appearance: textfield; appearance: textfield; }
 .pas input::-webkit-inner-spin-button, .pas input::-webkit-outer-spin-button, .calc input[type=number]::-webkit-inner-spin-button, .calc input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 @media (max-width: 639px) { .picks--3 { grid-template-columns: 1fr; } }
+/* Barre du haut : joueurs en jeu (ROB RUN Status) */
+.nav__live { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: var(--t-small); text-decoration: none; white-space: nowrap; transition: border-color .15s, color .15s; }
+.nav__live:hover { color: var(--ink); border-color: var(--line-strong); }
+.nav__live b { color: var(--ink); font-weight: 500; }
+.nav__live .live__point { width: 7px; height: 7px; border-radius: 50%; background: #5fbf6f; box-shadow: 0 0 0 3px rgb(95 191 111 / .18); }
+.nav__live--warn .live__point { background: #E0A526; box-shadow: 0 0 0 3px rgb(224 165 38 / .18); }
+.nav__live--down .live__point { background: #d9534f; box-shadow: 0 0 0 3px rgb(217 83 79 / .18); }
+/* posée à droite du logo, dans la première colonne de la barre */
+.nav--centre .nav__live { grid-column: 1; grid-row: 1; justify-self: start; margin-left: 228px; }
+@media (max-width: 1499px) { .nav__live-l { display: none; } }
+@media (max-width: 1239px) { .nav__live { display: none !important; } }
+/* Menu Outils : icône du jeu devant chaque lien */
+.menu-col a.mi { grid-template-columns: 36px minmax(0, 1fr); column-gap: 12px; row-gap: 2px; align-items: center; padding: 6px 8px; margin: 0 -8px; border-radius: 10px; transition: background-color .15s; }
+.menu-col a.mi:hover { background: rgb(255 255 255 / .04); }
+.menu-col a.mi .tile { grid-row: span 2; width: 36px; height: 36px; border-radius: 8px; }
+.menu-col a.mi b { font-weight: 500; align-self: end; }
+.menu-col a.mi > span:last-child { align-self: start; }

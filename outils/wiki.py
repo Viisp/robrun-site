@@ -112,7 +112,7 @@ def tuile(o, p="../", grand=False):
 def tete(TETE, titre, desc):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img="s-carte")
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=179760">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=179762">')
 
 
 def pied(liens_pied, scripts=""):
@@ -122,6 +122,7 @@ def pied(liens_pied, scripts=""):
   </div>
 </footer>
 <script type="module" src="../assets/system.js"></script>
+<script src="../assets/joueurs.js" defer></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 {scripts}</body>
 </html>

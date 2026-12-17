@@ -72,6 +72,7 @@ def nav(p):
   <div class="wrap nav__bar">
     <a class="skip-link" href="#top">Aller au contenu</a>
     <a class="nav__logo" href="{accueil}"><img class="logo-mask" src="{p}img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
+    <a class="nav__live" href="{p}wipe/" data-live-mini hidden title="Joueurs connectés sur Steam (ROB RUN Status)"><span class="live__point" aria-hidden="true"></span><b class="t-mono">0</b><span class="nav__live-l"> en jeu</span></a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item">
         <a class="nav__link" href="{p}index.html#guides">Guides <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
@@ -103,28 +104,28 @@ def nav(p):
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Le jeu en données</p>
-              <a href="{p}wiki/">Objets<span>482 fiches</span></a>
-              <a href="{p}wiki/armes.html">Armes<span>Dégâts, cadence, prix</span></a>
-              <a href="{p}livraisons/">Livraisons<span>Le planificateur</span></a>
-              <a href="{p}jeu-en-images/">Le jeu en images<span>61 fiches</span></a>
+              <a class="mi" href="{p}wiki/"><span class="tile tile--r4"><img src="{p}img/objets/phone_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Objets</b><span>482 fiches</span></a>
+              <a class="mi" href="{p}wiki/armes.html"><span class="tile tile--r5"><img src="{p}img/objets/drm14_m1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Armes</b><span>Dégâts, cadence, prix</span></a>
+              <a class="mi" href="{p}livraisons/"><span class="tile tile--r4"><img src="{p}img/objets/cargo_manifest_2_cumulative.webp" alt="" width="36" height="36" loading="lazy"></span><b>Livraisons</b><span>Le planificateur</span></a>
+              <a class="mi" href="{p}jeu-en-images/"><span class="tile tile--r1"><img src="{p}img/objets/picture_fake_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Le jeu en images</b><span>61 fiches</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Braquer</p>
-              <a href="{p}carte/">Carte de Looty Bay<span>Butin, coffres, caméras</span></a>
-              <a href="{p}batiments/">Bâtiments à braquer<span>Clés, sécurité, endroits à fouiller</span></a>
-              <a href="{p}planificateur/">Planificateur de braquage<span>Ta session, ton sac</span></a>
+              <a class="mi" href="{p}carte/"><span class="tile tile--r5"><img src="{p}img/objets/vip_key_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Carte de Looty Bay</b><span>Butin, coffres, caméras</span></a>
+              <a class="mi" href="{p}batiments/"><span class="tile tile--r5"><img src="{p}img/objets/home_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Bâtiments à braquer</b><span>Clés, sécurité, endroits à fouiller</span></a>
+              <a class="mi" href="{p}planificateur/"><span class="tile tile--r5"><img src="{p}img/objets/backpack_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Planificateur de braquage</b><span>Ta session, ton sac</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Pratique</p>
-              <a href="{p}debuter/">Débuter en 5 minutes<span>Les points clés</span></a>
-              <a href="{p}wipe/">Quand wipe mon serveur ?<span>Compte à rebours</span></a>
+              <a class="mi" href="{p}debuter/"><span class="tile tile--r2"><img src="{p}img/objets/lockpick_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Débuter en 5 minutes</b><span>Les points clés</span></a>
+              <a class="mi" href="{p}wipe/"><span class="tile tile--r4"><img src="{p}img/objets/watch_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Quand wipe mon serveur ?</b><span>Compte à rebours</span></a>
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Calculateurs</p>
-              <a href="{p}revente/">Revente<span>Avec ta notoriété</span></a>
-              <a href="{p}decodeurs/">Décodeurs<span>Défense et fusibles</span></a>
-              <a href="{p}culture/">Salle de culture<span>Ce que rapporte une récolte</span></a>
-              <a href="{p}peine/">Peine de prison<span>Tes années au wipe</span></a>
+              <a class="mi" href="{p}revente/"><span class="tile tile--r2"><img src="{p}img/objets/cash_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Revente</b><span>Avec ta notoriété</span></a>
+              <a class="mi" href="{p}decodeurs/"><span class="tile tile--r5"><img src="{p}img/objets/decoder_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Décodeurs</b><span>Défense et fusibles</span></a>
+              <a class="mi" href="{p}culture/"><span class="tile tile--r4"><img src="{p}img/objets/bush_drugs_2.webp" alt="" width="36" height="36" loading="lazy"></span><b>Salle de culture</b><span>Ce que rapporte une récolte</span></a>
+              <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
             </div>
           </div>
         </div>
@@ -262,6 +263,7 @@ def page_guide(i, g):
   </div>
 </footer>
 <script type="module" src="../assets/system.js"></script>
+<script src="../assets/joueurs.js" defer></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 </body>
 </html>
@@ -345,6 +347,7 @@ def page_notes(liste):
   </div>
 </footer>
 <script type="module" src="../assets/system.js"></script>
+<script src="../assets/joueurs.js" defer></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 </body>
 </html>
@@ -448,6 +451,7 @@ def page_404():
   </div>
 </footer>
 <script type="module" src="/assets/system.js"></script>
+<script src="/assets/joueurs.js" defer></script>
 <script type="module" src="/assets/motion/motion.js"></script>
 <script src="/assets/site.js" defer></script>
 </body>
