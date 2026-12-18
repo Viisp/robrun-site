@@ -135,6 +135,23 @@
     },
     "timestamp": "2026-12-11T11:39:44+00:00"
    }
+  },
+  {
+   "gid": "1852363463737177",
+   "titre": "Mise à jour de Noël",
+   "message": {
+    "title": "Mise à jour de Noël",
+    "url": "https://robrun-exe.fr/patch-notes/#maj-1852363463737177",
+    "description": "La priorité de l'équipe reste la stabilité et l'amélioration du jeu, mais une petite mise à jour de Noël arrive pour l'ambiance.\n• Les lieux sont décorés pour Noël, et de nouvelles cargaisons en forme de paquets cadeaux apparaissent.\n• Nouveau pack de skins sur le thème des fêtes.\n• De nouveaux paquets cadeaux à ouvrir peuvent tomber en butin. Dedans : des objets communs comme des objets de grande valeur.\n• Plusieurs nouveaux objets de butin plus rares, dont certains s'ouvrent directement dans l'inventaire.\n• Pendant l'événement de ville Cargaison de valeur, on peut désormais tomber sur une cargaison extrêmement précieuse au lieu d'une cargaison normale.\n…\n\n**[Lire la mise à jour complète](https://robrun-exe.fr/patch-notes/#maj-1852363463737177)**",
+    "color": 14722342,
+    "image": {
+     "url": "https://robrun-exe.fr/img/patch-notes/banniere.jpg"
+    },
+    "footer": {
+     "text": "Patch notes officielles de Rob Run · robrun-exe.fr"
+    },
+    "timestamp": "2026-12-18T13:37:41+00:00"
+   }
   }
  ]
 }
