@@ -46,7 +46,8 @@
       "rarity": 6,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 0
      }
     ],
     "charge": [],
@@ -355,7 +356,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      }
     ],
     "charge": [
@@ -421,7 +423,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      }
     ],
     "charge": [
@@ -495,7 +498,8 @@
       "rarity": 5,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      }
     ],
     "charge": [],
@@ -559,7 +563,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 1
      },
      {
       "id": "room_key_6",
@@ -569,7 +574,8 @@
       "rarity": 5,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      },
      {
       "id": "safe_key_12",
@@ -653,7 +659,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      }
     ],
     "charge": [
@@ -727,7 +734,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      }
     ],
     "charge": [
@@ -801,7 +809,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      },
      {
       "id": "safe_key_2",
@@ -885,7 +894,8 @@
       "rarity": 5,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      }
     ],
     "charge": [
@@ -1167,7 +1177,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 1
      },
      {
       "id": "safe_key_9",
@@ -1315,7 +1326,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 1
      },
      {
       "id": "safe_key_4",
@@ -1399,7 +1411,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 1
      },
      {
       "id": "safe_key_5",
@@ -1483,7 +1496,8 @@
       "rarity": 4,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 1
      },
      {
       "id": "safe_key_10",
@@ -1559,7 +1573,8 @@
       "rarity": 5,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 3
      },
      {
       "id": "vip_key_4",
@@ -1569,7 +1584,8 @@
       "rarity": 6,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 0
      }
     ],
     "charge": [
@@ -1643,7 +1659,8 @@
       "rarity": 5,
       "opens": {
        "door": 1
-      }
+      },
+      "safes": 2
      },
      {
       "id": "safe_key_3",
@@ -27346,42 +27363,6 @@
    "instanceName": "Cargo Exchange"
   },
   {
-   "id": "7ad7d805-f7a6-5572-9492-a681ba6a9627",
-   "mapID": "looty-bay",
-   "lat": -181.2,
-   "lng": -292.54,
-   "category": "services",
-   "subcategory": "cargo_exchange",
-   "instanceName": "Cargo Exchange"
-  },
-  {
-   "id": "3aa08d3a-3674-5cc3-9731-aee8d587a66d",
-   "mapID": "looty-bay",
-   "lat": 474.31,
-   "lng": -102.06,
-   "category": "services",
-   "subcategory": "cargo_exchange",
-   "instanceName": "Cargo Exchange"
-  },
-  {
-   "id": "70c0f3e1-35e2-5ed8-80d9-1f038fbb09d3",
-   "mapID": "looty-bay",
-   "lat": -22.62,
-   "lng": 331.24,
-   "category": "services",
-   "subcategory": "cargo_exchange",
-   "instanceName": "Cargo Exchange"
-  },
-  {
-   "id": "932a9e7b-e941-52e1-994e-0d2a811ada63",
-   "mapID": "looty-bay",
-   "lat": 241.49,
-   "lng": 385.12,
-   "category": "services",
-   "subcategory": "cargo_exchange",
-   "instanceName": "Cargo Exchange"
-  },
-  {
    "id": "cdb875a2-1691-5e0b-906a-ec3956c7d009",
    "mapID": "looty-bay",
    "lat": 170.95,
@@ -31234,7 +31215,7 @@
    "rank": 2,
    "total": 28,
    "openSeconds": 182,
-   "untimed": true,
+   "untimed": false,
    "spots": [
     {
      "type": "weapons",
@@ -31446,7 +31427,7 @@
    "rank": 3,
    "total": 28,
    "openSeconds": 123,
-   "untimed": true,
+   "untimed": false,
    "spots": [
     {
      "type": "jewellery",
@@ -31627,7 +31608,7 @@
    "rank": 4,
    "total": 28,
    "openSeconds": 131,
-   "untimed": true,
+   "untimed": false,
    "spots": [
     {
      "type": "container",
@@ -31820,7 +31801,7 @@
    "rank": 5,
    "total": 28,
    "openSeconds": 134,
-   "untimed": true,
+   "untimed": false,
    "spots": [
     {
      "type": "container",
@@ -31951,7 +31932,7 @@
    "rank": 6,
    "total": 28,
    "openSeconds": 195,
-   "untimed": true,
+   "untimed": false,
    "spots": [
     {
      "type": "car_parts",

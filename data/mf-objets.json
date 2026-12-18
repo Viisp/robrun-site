@@ -7227,12 +7227,7 @@
      "2 s"
     ]
    ],
-   "shipment": {
-    "price": 50000,
-    "tier": "II",
-    "after": true,
-    "years": 0
-   }
+   "shipment": null
   },
   {
    "slug": "flash-grenade",

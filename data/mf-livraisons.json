@@ -1488,7 +1488,7 @@
     "belt_2"
    ],
    "unlocks": [
-    "smoke_grenade_1"
+    "frag_grenade_1"
    ],
    "cost": 25000,
    "years": 0,
@@ -1497,26 +1497,6 @@
    "isNew": false,
    "x": 2580,
    "y": 720
-  },
-  {
-   "id": "smoke_grenade_1",
-   "item": "smoke_grenade_1",
-   "name": "Grenade fumigène",
-   "rarity": 4,
-   "category": "custom_node_gears",
-   "requires": [
-    "flash_grenade_1"
-   ],
-   "unlocks": [
-    "frag_grenade_1"
-   ],
-   "cost": 50000,
-   "years": 0,
-   "tier": 2,
-   "buy": 5040,
-   "isNew": false,
-   "x": 2580,
-   "y": 900
   },
   {
    "id": "vest1_m1",
@@ -3109,7 +3089,7 @@
    "rarity": 5,
    "category": "custom_node_gears",
    "requires": [
-    "smoke_grenade_1"
+    "flash_grenade_1"
    ],
    "unlocks": [],
    "cost": 75000,
@@ -3118,7 +3098,7 @@
    "buy": 14960,
    "isNew": false,
    "x": 2580,
-   "y": 1080
+   "y": 900
   },
   {
    "id": "cb45_m1",
@@ -3365,6 +3345,42 @@
    "isNew": false,
    "x": -1140,
    "y": -1080
+  },
+  {
+   "id": "barbed_wire_1",
+   "item": "barbed_wire_1",
+   "name": "Fil barbelé",
+   "rarity": 2,
+   "category": "custom_node_houses",
+   "requires": [],
+   "unlocks": [
+    "barbed_wire_electric_1"
+   ],
+   "cost": 60000,
+   "years": 0,
+   "tier": 1,
+   "buy": 0,
+   "isNew": true,
+   "x": 60,
+   "y": -360
+  },
+  {
+   "id": "barbed_wire_electric_1",
+   "item": "barbed_wire_electric_1",
+   "name": "Fil barbelé électrifié",
+   "rarity": 4,
+   "category": "custom_node_houses",
+   "requires": [
+    "barbed_wire_1"
+   ],
+   "unlocks": [],
+   "cost": 180000,
+   "years": 0,
+   "tier": 2,
+   "buy": 0,
+   "isNew": true,
+   "x": 60,
+   "y": -720
   }
  ],
  "items": {
@@ -3884,13 +3900,6 @@
    "slug": "flash-grenade",
    "name": "Grenade incapacitante",
    "icon": "flash_grenade_1",
-   "rarity": 4
-  },
-  "smoke_grenade_1": {
-   "id": "smoke_grenade_1",
-   "slug": "smoke-grenade",
-   "name": "Grenade fumigène",
-   "icon": "smoke_grenade_1",
    "rarity": 4
   },
   "vest1_m1": {
@@ -4571,6 +4580,20 @@
    "name": "Insigne de capitaine",
    "icon": "police_badge_3",
    "rarity": 5
+  },
+  "barbed_wire_1": {
+   "id": "barbed_wire_1",
+   "slug": null,
+   "name": "Fil barbelé",
+   "icon": "barbed_wire_1",
+   "rarity": 2
+  },
+  "barbed_wire_electric_1": {
+   "id": "barbed_wire_electric_1",
+   "slug": null,
+   "name": "Fil barbelé électrifié",
+   "icon": "barbed_wire_electric_1",
+   "rarity": 4
   }
  },
  "tips": {
@@ -4611,7 +4634,10 @@
      "Cargo upgrade slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 80000,
+   "stack": null,
+   "weapon": null
   },
   "car_suspension_2": {
    "type": "Car Upgrade",
@@ -4633,7 +4659,10 @@
      "Affects",
      "Handling"
     ]
-   ]
+   ],
+   "sell": 24600,
+   "stack": null,
+   "weapon": null
   },
   "car_steering_rack_1": {
    "type": "Car Upgrade",
@@ -4655,7 +4684,10 @@
      "Affects",
      "Handling"
     ]
-   ]
+   ],
+   "sell": 27200,
+   "stack": null,
+   "weapon": null
   },
   "car_steering_rack_2": {
    "type": "Car Upgrade",
@@ -4677,7 +4709,10 @@
      "Affects",
      "Handling"
     ]
-   ]
+   ],
+   "sell": 108000,
+   "stack": null,
+   "weapon": null
   },
   "car_ecu_1": {
    "type": "Car Upgrade",
@@ -4699,7 +4734,10 @@
      "Affects",
      "Top speed"
     ]
-   ]
+   ],
+   "sell": 5600,
+   "stack": null,
+   "weapon": null
   },
   "car_ecu_2": {
    "type": "Car Upgrade",
@@ -4721,7 +4759,10 @@
      "Affects",
      "Top speed"
     ]
-   ]
+   ],
+   "sell": 30000,
+   "stack": null,
+   "weapon": null
   },
   "car_ecu_3": {
    "type": "Car Upgrade",
@@ -4743,7 +4784,10 @@
      "Affects",
      "Top speed"
     ]
-   ]
+   ],
+   "sell": 132000,
+   "stack": null,
+   "weapon": null
   },
   "royal_e": {
    "type": "Car",
@@ -4782,7 +4826,10 @@
      "Cargo upgrade slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 400000,
+   "stack": null,
+   "weapon": null
   },
   "longhorn_wild": {
    "type": "Car",
@@ -4821,7 +4868,10 @@
      "Cargo upgrade slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 1800000,
+   "stack": null,
+   "weapon": null
   },
   "buletti_soltempra": {
    "type": "Car",
@@ -4860,7 +4910,10 @@
      "Cargo upgrade slots",
      "0"
     ]
-   ]
+   ],
+   "sell": 4000000,
+   "stack": null,
+   "weapon": null
   },
   "car_turbocharger_1": {
    "type": "Car Upgrade",
@@ -4882,7 +4935,10 @@
      "Affects",
      "Acceleration"
     ]
-   ]
+   ],
+   "sell": 31800,
+   "stack": null,
+   "weapon": null
   },
   "car_turbocharger_2": {
    "type": "Car Upgrade",
@@ -4904,7 +4960,10 @@
      "Affects",
      "Acceleration"
     ]
-   ]
+   ],
+   "sell": 95200,
+   "stack": null,
+   "weapon": null
   },
   "car_engine_cooling_1": {
    "type": "Car Upgrade",
@@ -4926,7 +4985,10 @@
      "Affects",
      "Acceleration"
     ]
-   ]
+   ],
+   "sell": 28800,
+   "stack": null,
+   "weapon": null
   },
   "car_engine_cooling_2": {
    "type": "Car Upgrade",
@@ -4948,7 +5010,10 @@
      "Affects",
      "Acceleration"
     ]
-   ]
+   ],
+   "sell": 108000,
+   "stack": null,
+   "weapon": null
   },
   "longhorn_van": {
    "type": "Car",
@@ -4987,7 +5052,10 @@
      "Cargo upgrade slots",
      "3"
     ]
-   ]
+   ],
+   "sell": 72000,
+   "stack": null,
+   "weapon": null
   },
   "longhorn_titan": {
    "type": "Car",
@@ -5026,7 +5094,10 @@
      "Cargo upgrade slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 360000,
+   "stack": null,
+   "weapon": null
   },
   "royal_j": {
    "type": "Car",
@@ -5065,7 +5136,10 @@
      "Cargo upgrade slots",
      "2"
     ]
-   ]
+   ],
+   "sell": 1600000,
+   "stack": null,
+   "weapon": null
   },
   "car_police_radio_1": {
    "type": "Car Upgrade",
@@ -5082,7 +5156,10 @@
      "t": " à la mort."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 120000,
+   "stack": null,
+   "weapon": null
   },
   "car_inventory_1": {
    "type": "Car Upgrade",
@@ -5104,7 +5181,10 @@
      "Extra trunk rows",
      "1"
     ]
-   ]
+   ],
+   "sell": 480,
+   "stack": null,
+   "weapon": null
   },
   "car_inventory_2": {
    "type": "Car Upgrade",
@@ -5126,7 +5206,10 @@
      "Extra trunk rows",
      "2"
     ]
-   ]
+   ],
+   "sell": 28200,
+   "stack": null,
+   "weapon": null
   },
   "car_inventory_3": {
    "type": "Car Upgrade",
@@ -5148,7 +5231,10 @@
      "Extra trunk rows",
      "3"
     ]
-   ]
+   ],
+   "sell": 108000,
+   "stack": null,
+   "weapon": null
   },
   "car_cargo_1": {
    "type": "Car Upgrade",
@@ -5170,7 +5256,10 @@
      "Extra cargo slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 34600,
+   "stack": null,
+   "weapon": null
   },
   "car_cargo_2": {
    "type": "Car Upgrade",
@@ -5192,7 +5281,10 @@
      "Extra cargo slots",
      "2"
     ]
-   ]
+   ],
+   "sell": 140000,
+   "stack": null,
+   "weapon": null
   },
   "romanov_r8": {
    "type": "Helicopter",
@@ -5238,7 +5330,10 @@
      "Ceiling (soft / hard)",
      "175 / 210"
     ]
-   ]
+   ],
+   "sell": 4000000,
+   "stack": null,
+   "weapon": null
   },
   "action_camera_1_cumulative": {
    "type": "Electronics",
@@ -5267,7 +5362,10 @@
      "Points needed to fill",
      "40"
     ]
-   ]
+   ],
+   "sell": 1500,
+   "stack": null,
+   "weapon": null
   },
   "tablet_1_cumulative": {
    "type": "Tool",
@@ -5296,7 +5394,10 @@
      "Points needed to fill",
      "4"
     ]
-   ]
+   ],
+   "sell": 2000,
+   "stack": null,
+   "weapon": null
   },
   "usb_1_cumulative": {
    "type": "Tool",
@@ -5325,7 +5426,10 @@
      "Points needed to fill",
      "5"
     ]
-   ]
+   ],
+   "sell": 5000,
+   "stack": null,
+   "weapon": null
   },
   "lockpick_1": {
    "type": "Tool",
@@ -5349,7 +5453,10 @@
      "t": " d'un véhicule qui ne vous appartient pas."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 40,
+   "stack": 20,
+   "weapon": null
   },
   "storage_lockpick_1": {
    "type": "Tool",
@@ -5366,7 +5473,10 @@
      "t": " des autres joueurs."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 22000,
+   "stack": 5,
+   "weapon": null
   },
   "mini_drill_1": {
    "type": "Tool",
@@ -5383,7 +5493,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 7200,
+   "stack": null,
+   "weapon": null
   },
   "deposit_box_1_cumulative": {
    "type": "Tool",
@@ -5419,7 +5532,10 @@
      "Points needed to fill",
      "60"
     ]
-   ]
+   ],
+   "sell": 10000,
+   "stack": null,
+   "weapon": null
   },
   "plot_sale_1": {
    "type": "Structure",
@@ -5443,7 +5559,10 @@
      "t": ", et déverrouille l'accès à de nouveaux objets.\n\nVous ne pouvez louer une parcelle que dans une colonie ayant un propriétaire."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 40000,
+   "stack": null,
+   "weapon": null
   },
   "plot_sale_2": {
    "type": "Structure",
@@ -5467,7 +5586,10 @@
      "t": ", et déverrouille l'accès à de nouveaux objets.\n\nVous ne pouvez louer une parcelle que dans une colonie ayant un propriétaire."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 320000,
+   "stack": null,
+   "weapon": null
   },
   "plot_sale_3": {
    "type": "Structure",
@@ -5491,7 +5613,10 @@
      "t": ", et déverrouille l'accès à de nouveaux objets.\n\nVous ne pouvez louer une parcelle que dans une colonie ayant un propriétaire."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 800000,
+   "stack": null,
+   "weapon": null
   },
   "settlement_sale_1": {
    "type": "Structure",
@@ -5522,7 +5647,10 @@
      "t": " une parcelle de terrain, proposer des parcelles en location à d'autres joueurs et collecter des taxes lors de leurs transactions financières."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 80000,
+   "stack": null,
+   "weapon": null
   },
   "settlement_sale_2": {
    "type": "Structure",
@@ -5553,7 +5681,10 @@
      "t": " une parcelle de terrain, proposer des parcelles en location à d'autres joueurs et collecter des taxes lors de leurs transactions financières."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 800000,
+   "stack": null,
+   "weapon": null
   },
   "settlement_sale_3": {
    "type": "Structure",
@@ -5584,7 +5715,10 @@
      "t": " une parcelle de terrain, proposer des parcelles en location à d'autres joueurs et collecter des taxes lors de leurs transactions financières."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 2400000,
+   "stack": null,
+   "weapon": null
   },
   "dp9_m1": {
    "type": "Pistol",
@@ -5601,7 +5735,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 27"
     ],
     [
      "Rate of fire",
@@ -5613,21 +5747,62 @@
     ],
     [
      "Full damage range",
-     "20"
+     "20 m"
     ],
     [
      "Reload",
-     "2.2 s"
+     "2.2 s · fast 1.9 s"
     ],
     [
      "Aiming",
      "0.2 s"
     ],
     [
-     "Drawbest",
+     "Draw",
      "0.25 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 120,
+   "stack": null,
+   "weapon": {
+    "type": "Pistol",
+    "magazine": 14,
+    "automatic": false,
+    "ammo": {
+     "id": "pistol_ammo_1",
+     "slug": "pistol-ammo",
+     "name": "Munitions de pistolet",
+     "icon": "pistol_ammo_1",
+     "rarity": 1
+    },
+    "damage": 18,
+    "fullRange": 20,
+    "head": 1.5,
+    "cooldownMs": 180,
+    "reloadMs": 2200,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 250,
+    "intervals": [
+     [
+      24,
+      8
+     ],
+     [
+      26,
+      1
+     ],
+     [
+      80,
+      1
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "dp9_m2": {
    "type": "Pistol",
@@ -5644,7 +5819,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 27"
     ],
     [
      "Rate of fire",
@@ -5656,21 +5831,62 @@
     ],
     [
      "Full damage range",
-     "20"
+     "20 m"
     ],
     [
      "Reload",
-     "2.2 s"
+     "2.2 s · fast 1.9 s"
     ],
     [
-     "Aimingbest",
+     "Aiming",
      "0.15 s"
     ],
     [
-     "Drawbest",
+     "Draw",
      "0.25 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 120,
+   "stack": null,
+   "weapon": {
+    "type": "Pistol",
+    "magazine": 14,
+    "automatic": false,
+    "ammo": {
+     "id": "pistol_ammo_1",
+     "slug": "pistol-ammo",
+     "name": "Munitions de pistolet",
+     "icon": "pistol_ammo_1",
+     "rarity": 1
+    },
+    "damage": 18,
+    "fullRange": 20,
+    "head": 1.5,
+    "cooldownMs": 180,
+    "reloadMs": 2200,
+    "perShell": false,
+    "aimMs": 150,
+    "drawMs": 250,
+    "intervals": [
+     [
+      31,
+      8
+     ],
+     [
+      21,
+      1
+     ],
+     [
+      78,
+      1
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "lbr44_m1": {
    "type": "Pistol",
@@ -5687,7 +5903,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 51"
     ],
     [
      "Rate of fire",
@@ -5699,11 +5915,11 @@
     ],
     [
      "Full damage range",
-     "35"
+     "35 m"
     ],
     [
      "Reload",
-     "2.5 s"
+     "2.5 s · fast 2.2 s"
     ],
     [
      "Aiming",
@@ -5712,8 +5928,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 8000,
+   "stack": null,
+   "weapon": {
+    "type": "Pistol",
+    "magazine": 6,
+    "automatic": false,
+    "ammo": {
+     "id": "pistol_ammo_1",
+     "slug": "pistol-ammo",
+     "name": "Munitions de pistolet",
+     "icon": "pistol_ammo_1",
+     "rarity": 1
+    },
+    "damage": 34,
+    "fullRange": 35,
+    "head": 1.5,
+    "cooldownMs": 300,
+    "reloadMs": 2500,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      30,
+      20
+     ],
+     [
+      40,
+      8
+     ],
+     [
+      45,
+      8
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "lbr44_m2": {
    "type": "Pistol",
@@ -5730,7 +5987,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 51"
     ],
     [
      "Rate of fire",
@@ -5742,21 +5999,62 @@
     ],
     [
      "Full damage range",
-     "35"
+     "35 m"
     ],
     [
      "Reload",
-     "2.5 s"
+     "2.5 s · fast 2 s"
     ],
     [
-     "Aimingbest",
+     "Aiming",
      "0.15 s"
     ],
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 8000,
+   "stack": null,
+   "weapon": {
+    "type": "Pistol",
+    "magazine": 6,
+    "automatic": false,
+    "ammo": {
+     "id": "pistol_ammo_1",
+     "slug": "pistol-ammo",
+     "name": "Munitions de pistolet",
+     "icon": "pistol_ammo_1",
+     "rarity": 1
+    },
+    "damage": 34,
+    "fullRange": 35,
+    "head": 1.5,
+    "cooldownMs": 300,
+    "reloadMs": 2500,
+    "perShell": false,
+    "aimMs": 150,
+    "drawMs": 350,
+    "intervals": [
+     [
+      35,
+      20
+     ],
+     [
+      35,
+      8
+     ],
+     [
+      45,
+      8
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "vulture50_m1": {
    "type": "Pistol",
@@ -5768,12 +6066,12 @@
    ],
    "stats": [
     [
-     "Damagebest",
+     "Damage",
      "36"
     ],
     [
-     "Headshotbest",
-     "×1.5"
+     "Headshot",
+     "×1.5 = 54"
     ],
     [
      "Rate of fire",
@@ -5785,21 +6083,62 @@
     ],
     [
      "Full damage range",
-     "40"
+     "40 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
      "0.2 s"
     ],
     [
-     "Drawbest",
+     "Draw",
      "0.25 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 20000,
+   "stack": null,
+   "weapon": {
+    "type": "Pistol",
+    "magazine": 7,
+    "automatic": false,
+    "ammo": {
+     "id": "pistol_ammo_1",
+     "slug": "pistol-ammo",
+     "name": "Munitions de pistolet",
+     "icon": "pistol_ammo_1",
+     "rarity": 1
+    },
+    "damage": 36,
+    "fullRange": 40,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 250,
+    "intervals": [
+     [
+      35,
+      25
+     ],
+     [
+      30,
+      14
+     ],
+     [
+      45,
+      10
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "vulture50_m2": {
    "type": "Pistol",
@@ -5811,12 +6150,12 @@
    ],
    "stats": [
     [
-     "Damagebest",
+     "Damage",
      "36"
     ],
     [
-     "Headshotbest",
-     "×1.5"
+     "Headshot",
+     "×1.5 = 54"
     ],
     [
      "Rate of fire",
@@ -5828,21 +6167,62 @@
     ],
     [
      "Full damage range",
-     "40"
+     "40 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
-     "Aimingbest",
+     "Aiming",
      "0.15 s"
     ],
     [
-     "Drawbest",
+     "Draw",
      "0.25 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 20000,
+   "stack": null,
+   "weapon": {
+    "type": "Pistol",
+    "magazine": 7,
+    "automatic": false,
+    "ammo": {
+     "id": "pistol_ammo_1",
+     "slug": "pistol-ammo",
+     "name": "Munitions de pistolet",
+     "icon": "pistol_ammo_1",
+     "rarity": 1
+    },
+    "damage": 36,
+    "fullRange": 40,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 150,
+    "drawMs": 250,
+    "intervals": [
+     [
+      40,
+      25
+     ],
+     [
+      30,
+      14
+     ],
+     [
+      40,
+      10
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "harris500_m1": {
    "type": "Shotgun",
@@ -5859,7 +6239,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -5871,10 +6251,10 @@
     ],
     [
      "Full damage range",
-     "7"
+     "7 m"
     ],
     [
-     "Reloadbest",
+     "Reload",
      "0.35 s"
     ],
     [
@@ -5884,8 +6264,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 5,
+    "automatic": false,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 7,
+    "head": 1.5,
+    "cooldownMs": 500,
+    "reloadMs": 350,
+    "perShell": true,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      13,
+      3
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      115,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "harris500_m2": {
    "type": "Shotgun",
@@ -5902,7 +6323,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -5914,10 +6335,10 @@
     ],
     [
      "Full damage range",
-     "7"
+     "7 m"
     ],
     [
-     "Reloadbest",
+     "Reload",
      "0.35 s"
     ],
     [
@@ -5927,8 +6348,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 5,
+    "automatic": false,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 7,
+    "head": 1.5,
+    "cooldownMs": 500,
+    "reloadMs": 350,
+    "perShell": true,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      18,
+      3
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      115,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "harris500_m3": {
    "type": "Shotgun",
@@ -5945,7 +6407,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -5957,10 +6419,10 @@
     ],
     [
      "Full damage range",
-     "9"
+     "9 m"
     ],
     [
-     "Reloadbest",
+     "Reload",
      "0.35 s"
     ],
     [
@@ -5970,8 +6432,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 7,
+    "automatic": false,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 9,
+    "head": 1.5,
+    "cooldownMs": 500,
+    "reloadMs": 350,
+    "perShell": true,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      18,
+      3
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      113,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "ordr12_m1": {
    "type": "Shotgun",
@@ -5988,7 +6491,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -6000,10 +6503,10 @@
     ],
     [
      "Full damage range",
-     "7"
+     "7 m"
     ],
     [
-     "Reloadbest",
+     "Reload",
      "0.35 s"
     ],
     [
@@ -6013,8 +6516,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 11200,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 6,
+    "automatic": false,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 7,
+    "head": 1.5,
+    "cooldownMs": 350,
+    "reloadMs": 350,
+    "perShell": true,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      13,
+      4
+     ],
+     [
+      20,
+      1
+     ],
+     [
+      110,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "ordr12_m2": {
    "type": "Shotgun",
@@ -6031,7 +6575,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -6043,10 +6587,10 @@
     ],
     [
      "Full damage range",
-     "7"
+     "7 m"
     ],
     [
-     "Reloadbest",
+     "Reload",
      "0.35 s"
     ],
     [
@@ -6056,8 +6600,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 11200,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 6,
+    "automatic": false,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 7,
+    "head": 1.5,
+    "cooldownMs": 350,
+    "reloadMs": 350,
+    "perShell": true,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      17,
+      4
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      110,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "ordr12_m3": {
    "type": "Shotgun",
@@ -6074,7 +6659,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -6086,10 +6671,10 @@
     ],
     [
      "Full damage range",
-     "9"
+     "9 m"
     ],
     [
-     "Reloadbest",
+     "Reload",
      "0.35 s"
     ],
     [
@@ -6099,8 +6684,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 11200,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 8,
+    "automatic": false,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 9,
+    "head": 1.5,
+    "cooldownMs": 350,
+    "reloadMs": 350,
+    "perShell": true,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      17,
+      4
+     ],
+     [
+      16,
+      1
+     ],
+     [
+      108,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "tag12k_m1": {
    "type": "Shotgun",
@@ -6117,7 +6743,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -6129,11 +6755,11 @@
     ],
     [
      "Full damage range",
-     "8"
+     "8 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6142,8 +6768,49 @@
     [
      "Draw",
      "0.5 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 44000,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 5,
+    "automatic": true,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 8,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 500,
+    "intervals": [
+     [
+      17,
+      4
+     ],
+     [
+      15,
+      1
+     ],
+     [
+      110,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "tag12k_m2": {
    "type": "Shotgun",
@@ -6160,7 +6827,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -6172,11 +6839,11 @@
     ],
     [
      "Full damage range",
-     "8"
+     "8 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6185,8 +6852,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 44000,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 5,
+    "automatic": true,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 8,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      22,
+      4
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      110,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "tag12k_m3": {
    "type": "Shotgun",
@@ -6203,7 +6911,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 14"
     ],
     [
      "Rate of fire",
@@ -6215,11 +6923,11 @@
     ],
     [
      "Full damage range",
-     "10"
+     "10 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6228,8 +6936,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 44000,
+   "stack": null,
+   "weapon": {
+    "type": "Shotgun",
+    "magazine": 8,
+    "automatic": true,
+    "ammo": {
+     "id": "shotgun_ammo_1",
+     "slug": "shotgun-ammo",
+     "name": "Munitions de fusil à pompe",
+     "icon": "shotgun_ammo_1",
+     "rarity": 1
+    },
+    "damage": 9,
+    "fullRange": 10,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      22,
+      4
+     ],
+     [
+      10,
+      1
+     ],
+     [
+      108,
+      1
+     ]
+    ],
+    "pellets": 8
+   }
   },
   "mc10_m1": {
    "type": "SMG",
@@ -6246,7 +6995,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 18"
     ],
     [
      "Rate of fire",
@@ -6258,11 +7007,11 @@
     ],
     [
      "Full damage range",
-     "25"
+     "25 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -6271,8 +7020,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 20,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 12,
+    "fullRange": 25,
+    "head": 1.5,
+    "cooldownMs": 90,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      28,
+      5
+     ],
+     [
+      42,
+      1
+     ],
+     [
+      55,
+      1
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "mc10_m2": {
    "type": "SMG",
@@ -6289,7 +7079,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 18"
     ],
     [
      "Rate of fire",
@@ -6301,11 +7091,11 @@
     ],
     [
      "Full damage range",
-     "25"
+     "25 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -6314,8 +7104,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 20,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 12,
+    "fullRange": 25,
+    "head": 1.5,
+    "cooldownMs": 90,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      33,
+      5
+     ],
+     [
+      37,
+      1
+     ],
+     [
+      51,
+      1
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "mc10_m3": {
    "type": "SMG",
@@ -6332,7 +7163,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 18"
     ],
     [
      "Rate of fire",
@@ -6344,11 +7175,11 @@
     ],
     [
      "Full damage range",
-     "29"
+     "29 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -6357,8 +7188,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 40,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 12,
+    "fullRange": 29,
+    "head": 1.5,
+    "cooldownMs": 90,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      33,
+      5
+     ],
+     [
+      37,
+      1
+     ],
+     [
+      51,
+      1
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "jp7_m1": {
    "type": "SMG",
@@ -6375,7 +7247,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 23"
     ],
     [
      "Rate of fire",
@@ -6387,11 +7259,11 @@
     ],
     [
      "Full damage range",
-     "27"
+     "27 m"
     ],
     [
      "Reload",
-     "2.2 s"
+     "2.2 s · fast 1.9 s"
     ],
     [
      "Aiming",
@@ -6400,8 +7272,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 11600,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 25,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 15,
+    "fullRange": 27,
+    "head": 1.5,
+    "cooldownMs": 80,
+    "reloadMs": 2200,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      28,
+      6
+     ],
+     [
+      40,
+      3
+     ],
+     [
+      55,
+      3
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "jp7_m2": {
    "type": "SMG",
@@ -6418,7 +7331,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 23"
     ],
     [
      "Rate of fire",
@@ -6430,11 +7343,11 @@
     ],
     [
      "Full damage range",
-     "27"
+     "27 m"
     ],
     [
      "Reload",
-     "2.2 s"
+     "2.2 s · fast 1.9 s"
     ],
     [
      "Aiming",
@@ -6443,8 +7356,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 11600,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 25,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 15,
+    "fullRange": 27,
+    "head": 1.5,
+    "cooldownMs": 80,
+    "reloadMs": 2200,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      33,
+      6
+     ],
+     [
+      35,
+      3
+     ],
+     [
+      51,
+      3
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "jp7_m3": {
    "type": "SMG",
@@ -6461,7 +7415,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 23"
     ],
     [
      "Rate of fire",
@@ -6473,11 +7427,11 @@
     ],
     [
      "Full damage range",
-     "31"
+     "31 m"
     ],
     [
      "Reload",
-     "2.2 s"
+     "2.2 s · fast 1.9 s"
     ],
     [
      "Aiming",
@@ -6486,8 +7440,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 11600,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 40,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 15,
+    "fullRange": 31,
+    "head": 1.5,
+    "cooldownMs": 80,
+    "reloadMs": 2200,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      33,
+      6
+     ],
+     [
+      35,
+      3
+     ],
+     [
+      51,
+      3
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "apscalar_m1": {
    "type": "SMG",
@@ -6504,10 +7499,10 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 21"
     ],
     [
-     "Rate of firebest",
+     "Rate of fire",
      "1,000 rounds/min"
     ],
     [
@@ -6516,11 +7511,11 @@
     ],
     [
      "Full damage range",
-     "30"
+     "30 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6529,8 +7524,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 46000,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 25,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 14,
+    "fullRange": 30,
+    "head": 1.5,
+    "cooldownMs": 60,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      30,
+      7
+     ],
+     [
+      50,
+      3
+     ],
+     [
+      40,
+      3
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "apscalar_m2": {
    "type": "SMG",
@@ -6547,10 +7583,10 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 21"
     ],
     [
-     "Rate of firebest",
+     "Rate of fire",
      "1,000 rounds/min"
     ],
     [
@@ -6559,11 +7595,11 @@
     ],
     [
      "Full damage range",
-     "30"
+     "30 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6572,8 +7608,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 46000,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 25,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 14,
+    "fullRange": 30,
+    "head": 1.5,
+    "cooldownMs": 60,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      34,
+      7
+     ],
+     [
+      46,
+      3
+     ],
+     [
+      40,
+      3
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "apscalar_m3": {
    "type": "SMG",
@@ -6590,10 +7667,10 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 21"
     ],
     [
-     "Rate of firebest",
+     "Rate of fire",
      "1,000 rounds/min"
     ],
     [
@@ -6602,11 +7679,11 @@
     ],
     [
      "Full damage range",
-     "34"
+     "34 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6615,8 +7692,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 46000,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 45,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 14,
+    "fullRange": 34,
+    "head": 1.5,
+    "cooldownMs": 60,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      34,
+      7
+     ],
+     [
+      46,
+      3
+     ],
+     [
+      36,
+      3
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "kl545_m1": {
    "type": "Assault Rifle",
@@ -6633,7 +7751,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 23"
     ],
     [
      "Rate of fire",
@@ -6645,11 +7763,11 @@
     ],
     [
      "Full damage range",
-     "45"
+     "45 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -6658,8 +7776,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 2400,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 30,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 15,
+    "fullRange": 45,
+    "head": 1.5,
+    "cooldownMs": 100,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 300,
+    "drawMs": 350,
+    "intervals": [
+     [
+      40,
+      7
+     ],
+     [
+      35,
+      2
+     ],
+     [
+      30,
+      2
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "kl545_m2": {
    "type": "Assault Rifle",
@@ -6676,7 +7835,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 23"
     ],
     [
      "Rate of fire",
@@ -6688,11 +7847,11 @@
     ],
     [
      "Full damage range",
-     "45"
+     "45 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -6701,8 +7860,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 2400,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 30,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 15,
+    "fullRange": 45,
+    "head": 1.5,
+    "cooldownMs": 100,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      7
+     ],
+     [
+      30,
+      2
+     ],
+     [
+      30,
+      2
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "kl545_m3": {
    "type": "Assault Rifle",
@@ -6719,7 +7919,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 23"
     ],
     [
      "Rate of fire",
@@ -6731,11 +7931,11 @@
     ],
     [
      "Full damage range",
-     "50"
+     "50 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -6744,8 +7944,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 2400,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 45,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 15,
+    "fullRange": 50,
+    "head": 1.5,
+    "cooldownMs": 100,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      7
+     ],
+     [
+      30,
+      2
+     ],
+     [
+      25,
+      2
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "rc556_m1": {
    "type": "Assault Rifle",
@@ -6762,7 +8003,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 24"
     ],
     [
      "Rate of fire",
@@ -6774,11 +8015,11 @@
     ],
     [
      "Full damage range",
-     "55"
+     "55 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6787,8 +8028,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 12800,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 30,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 16,
+    "fullRange": 55,
+    "head": 1.5,
+    "cooldownMs": 90,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 300,
+    "drawMs": 350,
+    "intervals": [
+     [
+      40,
+      8
+     ],
+     [
+      35,
+      4
+     ],
+     [
+      20,
+      4
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "rc556_m2": {
    "type": "Assault Rifle",
@@ -6805,7 +8087,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 24"
     ],
     [
      "Rate of fire",
@@ -6817,11 +8099,11 @@
     ],
     [
      "Full damage range",
-     "55"
+     "55 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6830,8 +8112,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 12800,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 30,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 16,
+    "fullRange": 55,
+    "head": 1.5,
+    "cooldownMs": 90,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      8
+     ],
+     [
+      30,
+      4
+     ],
+     [
+      20,
+      4
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "rc556_m3": {
    "type": "Assault Rifle",
@@ -6848,7 +8171,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 24"
     ],
     [
      "Rate of fire",
@@ -6860,11 +8183,11 @@
     ],
     [
      "Full damage range",
-     "60"
+     "60 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6873,8 +8196,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 12800,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 50,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 16,
+    "fullRange": 60,
+    "head": 1.5,
+    "cooldownMs": 90,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      8
+     ],
+     [
+      30,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "srreaper_m1": {
    "type": "Assault Rifle",
@@ -6891,7 +8255,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 26"
     ],
     [
      "Rate of fire",
@@ -6903,11 +8267,11 @@
     ],
     [
      "Full damage range",
-     "65"
+     "65 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6916,8 +8280,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 48000,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 20,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 17,
+    "fullRange": 65,
+    "head": 1.5,
+    "cooldownMs": 80,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 300,
+    "drawMs": 350,
+    "intervals": [
+     [
+      40,
+      9
+     ],
+     [
+      30,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "srreaper_m2": {
    "type": "Assault Rifle",
@@ -6934,7 +8339,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 26"
     ],
     [
      "Rate of fire",
@@ -6946,11 +8351,11 @@
     ],
     [
      "Full damage range",
-     "65"
+     "65 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -6959,8 +8364,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 48000,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 20,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 17,
+    "fullRange": 65,
+    "head": 1.5,
+    "cooldownMs": 80,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      9
+     ],
+     [
+      25,
+      4
+     ],
+     [
+      15,
+      4
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "srreaper_m3": {
    "type": "Assault Rifle",
@@ -6977,7 +8423,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 26"
     ],
     [
      "Rate of fire",
@@ -6989,11 +8435,11 @@
     ],
     [
      "Full damage range",
-     "70"
+     "70 m"
     ],
     [
      "Reload",
-     "2.3 s"
+     "2.3 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -7002,8 +8448,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 48000,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 40,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 17,
+    "fullRange": 70,
+    "head": 1.5,
+    "cooldownMs": 80,
+    "reloadMs": 2300,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      9
+     ],
+     [
+      25,
+      4
+     ],
+     [
+      10,
+      4
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "backpack_2": {
    "type": "Bag",
@@ -7018,7 +8505,10 @@
      "Inventory rows",
      "2"
     ]
-   ]
+   ],
+   "sell": 2000,
+   "stack": null,
+   "weapon": null
   },
   "backpack_3": {
    "type": "Bag",
@@ -7033,7 +8523,10 @@
      "Inventory rows",
      "4"
     ]
-   ]
+   ],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "backpack_4": {
    "type": "Bag",
@@ -7048,7 +8541,10 @@
      "Inventory rows",
      "6"
     ]
-   ]
+   ],
+   "sell": 16000,
+   "stack": null,
+   "weapon": null
   },
   "flash_grenade_1": {
    "type": "Grenade",
@@ -7086,45 +8582,10 @@
      "Fuse timer",
      "2 s"
     ]
-   ]
-  },
-  "smoke_grenade_1": {
-   "type": "Grenade",
-   "size": "1 × 1",
-   "description": [
-    {
-     "t": "Une grenade qui crée un "
-    },
-    {
-     "t": "écran de fumée",
-     "hl": true
-    },
-    {
-     "t": " lors de la détonation."
-    }
    ],
-   "stats": [
-    [
-     "Reuse delay",
-     "1 s"
-    ],
-    [
-     "Draw",
-     "0.25 s"
-    ],
-    [
-     "Use",
-     "0.45 s"
-    ],
-    [
-     "After use",
-     "0.6 s"
-    ],
-    [
-     "Fuse timer",
-     "2 s"
-    ]
-   ]
+   "sell": 1600,
+   "stack": 5,
+   "weapon": null
   },
   "vest1_m1": {
    "type": "Armor",
@@ -7147,7 +8608,10 @@
      "Segments",
      "1"
     ]
-   ]
+   ],
+   "sell": 1600,
+   "stack": null,
+   "weapon": null
   },
   "vest2_m1": {
    "type": "Armor",
@@ -7170,7 +8634,10 @@
      "Segments",
      "2"
     ]
-   ]
+   ],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "vest3_m1": {
    "type": "Armor",
@@ -7193,7 +8660,10 @@
      "Segments",
      "3"
     ]
-   ]
+   ],
+   "sell": 28000,
+   "stack": null,
+   "weapon": null
   },
   "vest4_m1": {
    "type": "Armor",
@@ -7216,7 +8686,10 @@
      "Segments",
      "4"
     ]
-   ]
+   ],
+   "sell": 56000,
+   "stack": null,
+   "weapon": null
   },
   "armor_plate_1": {
    "type": "Armor",
@@ -7255,7 +8728,10 @@
      "Armor segments",
      "1"
     ]
-   ]
+   ],
+   "sell": 400,
+   "stack": 5,
+   "weapon": null
   },
   "armor_plate_2": {
    "type": "Armor",
@@ -7294,7 +8770,10 @@
      "Armor segments",
      "2"
     ]
-   ]
+   ],
+   "sell": 2000,
+   "stack": 5,
+   "weapon": null
   },
   "belt_1": {
    "type": "Bag",
@@ -7309,7 +8788,10 @@
      "Pockets",
      "1"
     ]
-   ]
+   ],
+   "sell": 100,
+   "stack": null,
+   "weapon": null
   },
   "belt_2": {
    "type": "Bag",
@@ -7324,7 +8806,10 @@
      "Pockets",
      "2"
     ]
-   ]
+   ],
+   "sell": 480,
+   "stack": null,
+   "weapon": null
   },
   "belt_3": {
    "type": "Bag",
@@ -7339,7 +8824,10 @@
      "Pockets",
      "3"
     ]
-   ]
+   ],
+   "sell": 1080,
+   "stack": null,
+   "weapon": null
   },
   "belt_4": {
    "type": "Bag",
@@ -7354,7 +8842,10 @@
      "Pockets",
      "4"
     ]
-   ]
+   ],
+   "sell": 4800,
+   "stack": null,
+   "weapon": null
   },
   "afak_1": {
    "type": "Medicine",
@@ -7393,7 +8884,10 @@
      "Healing amount",
      "100"
     ]
-   ]
+   ],
+   "sell": 200,
+   "stack": null,
+   "weapon": null
   },
   "painkiller_1": {
    "type": "Medicine",
@@ -7432,7 +8926,10 @@
      "Healing amount",
      "25"
     ]
-   ]
+   ],
+   "sell": 200,
+   "stack": 5,
+   "weapon": null
   },
   "painkiller_2": {
    "type": "Medicine",
@@ -7471,7 +8968,10 @@
      "Healing amount",
      "40"
     ]
-   ]
+   ],
+   "sell": 640,
+   "stack": 5,
+   "weapon": null
   },
   "injector_1": {
    "type": "Medicine",
@@ -7521,7 +9021,10 @@
      "Effect ticks",
      "5"
     ]
-   ]
+   ],
+   "sell": 800,
+   "stack": 5,
+   "weapon": null
   },
   "injector_2": {
    "type": "Medicine",
@@ -7571,7 +9074,10 @@
      "Effect ticks",
      "5"
     ]
-   ]
+   ],
+   "sell": 2400,
+   "stack": 5,
+   "weapon": null
   },
   "home_1": {
    "type": "Structure",
@@ -7590,7 +9096,10 @@
      "Laundering speedup slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 4000,
+   "stack": null,
+   "weapon": null
   },
   "home_2": {
    "type": "Structure",
@@ -7609,7 +9118,10 @@
      "Laundering speedup slots",
      "3"
     ]
-   ]
+   ],
+   "sell": 240000,
+   "stack": null,
+   "weapon": null
   },
   "wall_2": {
    "type": "Structure",
@@ -7619,7 +9131,10 @@
      "t": "Une clôture bon marché en grillage de chantier."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "wall_3": {
    "type": "Structure",
@@ -7629,7 +9144,10 @@
      "t": "Une clôture standard en tôles métalliques."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 20000,
+   "stack": null,
+   "weapon": null
   },
   "wall_4": {
    "type": "Structure",
@@ -7639,7 +9157,10 @@
      "t": "Une clôture solide en béton et en pierre."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 200000,
+   "stack": null,
+   "weapon": null
   },
   "defense_module_1": {
    "type": "Security & Raids",
@@ -7661,7 +9182,10 @@
      "Defense points",
      "1"
     ]
-   ]
+   ],
+   "sell": 8000,
+   "stack": null,
+   "weapon": null
   },
   "defense_module_2": {
    "type": "Security & Raids",
@@ -7690,7 +9214,10 @@
      "Defense points",
      "3"
     ]
-   ]
+   ],
+   "sell": 40000,
+   "stack": null,
+   "weapon": null
   },
   "defense_module_3": {
    "type": "Security & Raids",
@@ -7712,7 +9239,10 @@
      "Defense points",
      "5"
     ]
-   ]
+   ],
+   "sell": 100000,
+   "stack": null,
+   "weapon": null
   },
   "clan_alarm_1": {
    "type": "Security & Raids",
@@ -7736,7 +9266,10 @@
      "t": " lorsqu'un cambriolage commence."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 80000,
+   "stack": null,
+   "weapon": null
   },
   "location_alarm_1": {
    "type": "Security & Raids",
@@ -7760,7 +9293,10 @@
      "t": " lorsqu'un cambriolage commence."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 12000,
+   "stack": null,
+   "weapon": null
   },
   "personal_alarm_1": {
    "type": "Security & Raids",
@@ -7784,7 +9320,10 @@
      "t": " lorsqu'un cambriolage commence."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 24000,
+   "stack": null,
+   "weapon": null
   },
   "money_workbench_speedup_1": {
    "type": "Workbench Upgrade",
@@ -7801,7 +9340,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 12000,
+   "stack": null,
+   "weapon": null
   },
   "money_workbench_speedup_2": {
    "type": "Workbench Upgrade",
@@ -7818,7 +9360,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 26000,
+   "stack": null,
+   "weapon": null
   },
   "money_workbench_speedup_3": {
    "type": "Workbench Upgrade",
@@ -7835,7 +9380,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 60000,
+   "stack": null,
+   "weapon": null
   },
   "collection_upgrade_1": {
    "type": "Workbench Upgrade",
@@ -7852,7 +9400,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 13600,
+   "stack": null,
+   "weapon": null
   },
   "collection_upgrade_2": {
    "type": "Workbench Upgrade",
@@ -7869,7 +9420,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 40000,
+   "stack": null,
+   "weapon": null
   },
   "collection_upgrade_3": {
    "type": "Workbench Upgrade",
@@ -7886,7 +9440,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 100000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_workbench_1": {
    "type": "Structure",
@@ -7901,7 +9458,10 @@
      "Slots",
      "2"
     ]
-   ]
+   ],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_workbench_slot_1": {
    "type": "Workbench Upgrade",
@@ -7918,7 +9478,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 100000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_workbench_toolbox_1": {
    "type": "Workbench Upgrade",
@@ -7940,7 +9503,10 @@
      "Speedup",
      "+20%"
     ]
-   ]
+   ],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_workbench_circular_saw_1": {
    "type": "Workbench Upgrade",
@@ -7962,7 +9528,10 @@
      "Speedup",
      "+20%"
     ]
-   ]
+   ],
+   "sell": 16400,
+   "stack": null,
+   "weapon": null
   },
   "cargo_exchange_workbench_1": {
    "type": "Structure",
@@ -8006,7 +9575,10 @@
      "Extra space slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 8000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_exchange_workbench_additional_slot_upgrade": {
    "type": "Workbench Upgrade",
@@ -8028,7 +9600,10 @@
      "Extra cargo slots",
      "1"
     ]
-   ]
+   ],
+   "sell": 80000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_exchange_workbench_additional_double_slot_upgrade": {
    "type": "Workbench Upgrade",
@@ -8050,7 +9625,10 @@
      "Extra cargo slots",
      "2"
     ]
-   ]
+   ],
+   "sell": 160000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_exchange_workbench_speedup_upgrade_1": {
    "type": "Workbench Upgrade",
@@ -8072,7 +9650,10 @@
      "Speedup",
      "+15%"
     ]
-   ]
+   ],
+   "sell": 12000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_exchange_workbench_speedup_upgrade_2": {
    "type": "Workbench Upgrade",
@@ -8094,7 +9675,10 @@
      "Speedup",
      "+25%"
     ]
-   ]
+   ],
+   "sell": 60000,
+   "stack": null,
+   "weapon": null
   },
   "first_aid_cabinet_1": {
    "type": "Furniture",
@@ -8118,7 +9702,10 @@
      "t": " à côté d'elle."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "storage_4": {
    "type": "Furniture",
@@ -8141,7 +9728,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 1600,
+   "stack": null,
+   "weapon": null
   },
   "storage_1": {
    "type": "Furniture",
@@ -8171,7 +9761,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 12800,
+   "stack": null,
+   "weapon": null
   },
   "storage_2": {
    "type": "Furniture",
@@ -8201,7 +9794,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 27200,
+   "stack": null,
+   "weapon": null
   },
   "storage_3": {
    "type": "Furniture",
@@ -8231,7 +9827,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 50800,
+   "stack": null,
+   "weapon": null
   },
   "storage_5": {
    "type": "Furniture",
@@ -8254,7 +9853,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 11680,
+   "stack": null,
+   "weapon": null
   },
   "storage_6": {
    "type": "Furniture",
@@ -8277,7 +9879,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 18160,
+   "stack": null,
+   "weapon": null
   },
   "shelving_1": {
    "type": "Furniture",
@@ -8300,7 +9905,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 1400,
+   "stack": null,
+   "weapon": null
   },
   "shelving_2": {
    "type": "Furniture",
@@ -8323,7 +9931,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 10600,
+   "stack": null,
+   "weapon": null
   },
   "shelving_3": {
    "type": "Furniture",
@@ -8346,7 +9957,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 18600,
+   "stack": null,
+   "weapon": null
   },
   "shelving_4": {
    "type": "Furniture",
@@ -8376,7 +9990,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 12120,
+   "stack": null,
+   "weapon": null
   },
   "shelving_5": {
    "type": "Furniture",
@@ -8406,7 +10023,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 28000,
+   "stack": null,
+   "weapon": null
   },
   "shelving_6": {
    "type": "Furniture",
@@ -8436,7 +10056,10 @@
      "Hacking time",
      "1 s"
     ]
-   ]
+   ],
+   "sell": 52800,
+   "stack": null,
+   "weapon": null
   },
   "car_lift_1": {
    "type": "Workbench Upgrade",
@@ -8453,7 +10076,10 @@
      "t": " d'un véhicule."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 4000,
+   "stack": null,
+   "weapon": null
   },
   "car_garage_1": {
    "type": "Structure",
@@ -8477,7 +10103,10 @@
      "t": " supplémentaires peuvent être placés ici."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 10000,
+   "stack": null,
+   "weapon": null
   },
   "car_garage_2": {
    "type": "Structure",
@@ -8501,7 +10130,10 @@
      "t": " supplémentaires peuvent être placés ici."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 28000,
+   "stack": null,
+   "weapon": null
   },
   "helicopter_garage_1": {
    "type": "Structure",
@@ -8518,7 +10150,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 200000,
+   "stack": null,
+   "weapon": null
   },
   "workshop_building_1": {
    "type": "Structure",
@@ -8535,7 +10170,10 @@
      "t": " supplémentaires."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 30000,
+   "stack": null,
+   "weapon": null
   },
   "storage_building_1": {
    "type": "Structure",
@@ -8552,7 +10190,10 @@
      "t": " supplémentaires."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 40000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_manifest_2_cumulative": {
    "type": "Cargo Sheet",
@@ -8581,7 +10222,10 @@
      "Points needed to fill",
      "12"
     ]
-   ]
+   ],
+   "sell": 3000,
+   "stack": null,
+   "weapon": null
   },
   "narco_farm_1": {
    "type": "Structure",
@@ -8591,7 +10235,10 @@
      "t": "Une petite ferme cachée des regards indiscrets."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 40000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_charge_workbench_garden_bed": {
    "type": "Workbench Upgrade",
@@ -8614,7 +10261,10 @@
      "Collecting the result",
      "5 s"
     ]
-   ]
+   ],
+   "sell": 16000,
+   "stack": null,
+   "weapon": null
   },
   "fan_1": {
    "type": "Workbench Upgrade",
@@ -8636,7 +10286,10 @@
      "Speedup",
      "+12%"
     ]
-   ]
+   ],
+   "sell": 10000,
+   "stack": null,
+   "weapon": null
   },
   "water_pump_2": {
    "type": "Workbench Upgrade",
@@ -8658,7 +10311,10 @@
      "Speedup",
      "+14%"
     ]
-   ]
+   ],
+   "sell": 28000,
+   "stack": null,
+   "weapon": null
   },
   "uv_lamp_3": {
    "type": "Workbench Upgrade",
@@ -8680,7 +10336,10 @@
      "Speedup",
      "+24%"
     ]
-   ]
+   ],
+   "sell": 100000,
+   "stack": null,
+   "weapon": null
   },
   "meth_lab_1": {
    "type": "Structure",
@@ -8690,7 +10349,10 @@
      "t": "Un garage réaménagé pour la synthèse de substances chimiques. Convient au traitement des bidons de réactif."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 44000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_workbench_lab_table_1": {
    "type": "Workbench Upgrade",
@@ -8705,7 +10367,10 @@
      "Slots",
      "2"
     ]
-   ]
+   ],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_open_workbench_upgrade_additional_slot_2": {
    "type": "Workbench Upgrade",
@@ -8722,7 +10387,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_production_workbench_1": {
    "type": "Workbench Upgrade",
@@ -8741,7 +10409,10 @@
      "Cycles",
      "4"
     ]
-   ]
+   ],
+   "sell": 16000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_production_workbench_2": {
    "type": "Workbench Upgrade",
@@ -8760,7 +10431,10 @@
      "Cycles",
      "6"
     ]
-   ]
+   ],
+   "sell": 120000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_production_workbench_3": {
    "type": "Workbench Upgrade",
@@ -8779,7 +10453,10 @@
      "Cycles",
      "8"
     ]
-   ]
+   ],
+   "sell": 280000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_production_workbench_upgrade_engine_1": {
    "type": "Workbench Upgrade",
@@ -8796,7 +10473,10 @@
      "t": ". Augmente légèrement les chances d'obtenir des cristaux de meilleure qualité."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 8000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_production_workbench_upgrade_thermometer_1": {
    "type": "Workbench Upgrade",
@@ -8813,7 +10493,10 @@
      "t": ". Augmente considérablement les chances d'obtenir des cristaux de meilleure qualité."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 48000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_production_workbench_upgrade_converter_1": {
    "type": "Workbench Upgrade",
@@ -8830,7 +10513,10 @@
      "t": ". Augmente considérablement les chances d'obtenir des cristaux de meilleure qualité."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 120000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_charge_workbench_lab_freezer_1": {
    "type": "Workbench Upgrade",
@@ -8853,7 +10539,10 @@
      "Collecting the result",
      "5 s"
     ]
-   ]
+   ],
+   "sell": 8000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_charge_workbench_lab_freezer_2": {
    "type": "Workbench Upgrade",
@@ -8876,7 +10565,10 @@
      "Collecting the result",
      "5 s"
     ]
-   ]
+   ],
+   "sell": 36000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_charge_workbench_lab_freezer_3": {
    "type": "Workbench Upgrade",
@@ -8899,7 +10591,10 @@
      "Collecting the result",
      "5 s"
     ]
-   ]
+   ],
+   "sell": 100000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_charge_workbench_upgrade_evaporator_1": {
    "type": "Workbench Upgrade",
@@ -8921,7 +10616,10 @@
      "Speedup",
      "+11,7%"
     ]
-   ]
+   ],
+   "sell": 40000,
+   "stack": null,
+   "weapon": null
   },
   "cargo_charge_workbench_upgrade_refrigerant_1": {
    "type": "Workbench Upgrade",
@@ -8943,7 +10641,10 @@
      "Speedup",
      "+13%"
     ]
-   ]
+   ],
+   "sell": 100000,
+   "stack": null,
+   "weapon": null
   },
   "action_camera_2_cumulative": {
    "type": "Electronics",
@@ -8972,7 +10673,10 @@
      "Points needed to fill",
      "70"
     ]
-   ]
+   ],
+   "sell": 3000,
+   "stack": null,
+   "weapon": null
   },
   "action_camera_3_cumulative": {
    "type": "Electronics",
@@ -9001,7 +10705,10 @@
      "Points needed to fill",
      "100"
     ]
-   ]
+   ],
+   "sell": 5000,
+   "stack": null,
+   "weapon": null
   },
   "collection_table": {
    "type": "Furniture",
@@ -9011,7 +10718,10 @@
      "t": "Lorsque vous emballez une collection, vous recevez une cargaison qui peut être vendue au contrebandier."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 6000,
+   "stack": null,
+   "weapon": null
   },
   "frag_grenade_1": {
    "type": "Grenade",
@@ -9053,7 +10763,10 @@
      "Max damage",
      "300"
     ]
-   ]
+   ],
+   "sell": 5984,
+   "stack": 5,
+   "weapon": null
   },
   "cb45_m1": {
    "type": "SMG",
@@ -9070,7 +10783,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 21"
     ],
     [
      "Rate of fire",
@@ -9082,11 +10795,11 @@
     ],
     [
      "Full damage range",
-     "34"
+     "34 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -9095,8 +10808,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 1512,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 25,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 14,
+    "fullRange": 34,
+    "head": 1.5,
+    "cooldownMs": 110,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      32,
+      9
+     ],
+     [
+      38,
+      2
+     ],
+     [
+      46,
+      2
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "cb45_m2": {
    "type": "SMG",
@@ -9113,7 +10867,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 21"
     ],
     [
      "Rate of fire",
@@ -9125,11 +10879,11 @@
     ],
     [
      "Full damage range",
-     "34"
+     "34 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -9138,8 +10892,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 1512,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 25,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 14,
+    "fullRange": 34,
+    "head": 1.5,
+    "cooldownMs": 110,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      37,
+      9
+     ],
+     [
+      33,
+      2
+     ],
+     [
+      46,
+      2
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "cb45_m3": {
    "type": "SMG",
@@ -9156,7 +10951,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 21"
     ],
     [
      "Rate of fire",
@@ -9168,11 +10963,11 @@
     ],
     [
      "Full damage range",
-     "40"
+     "40 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2 s"
     ],
     [
      "Aiming",
@@ -9181,8 +10976,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 1512,
+   "stack": null,
+   "weapon": {
+    "type": "Submachine Gun",
+    "magazine": 40,
+    "automatic": true,
+    "ammo": {
+     "id": "mp_ammo_1",
+     "slug": "smg-ammo",
+     "name": "Munitions de pistolet-mitrailleur",
+     "icon": "mp_ammo_1",
+     "rarity": 1
+    },
+    "damage": 14,
+    "fullRange": 40,
+    "head": 1.5,
+    "cooldownMs": 110,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 200,
+    "drawMs": 350,
+    "intervals": [
+     [
+      37,
+      9
+     ],
+     [
+      33,
+      2
+     ],
+     [
+      40,
+      2
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "starh_m1": {
    "type": "Assault Rifle",
@@ -9199,7 +11035,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 32"
     ],
     [
      "Rate of fire",
@@ -9211,11 +11047,11 @@
     ],
     [
      "Full damage range",
-     "50"
+     "50 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -9224,8 +11060,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 11000,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 20,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 21,
+    "fullRange": 50,
+    "head": 1.5,
+    "cooldownMs": 120,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 300,
+    "drawMs": 350,
+    "intervals": [
+     [
+      55,
+      11
+     ],
+     [
+      45,
+      5
+     ],
+     [
+      50,
+      5
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "starh_m2": {
    "type": "Assault Rifle",
@@ -9242,7 +11119,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 32"
     ],
     [
      "Rate of fire",
@@ -9254,11 +11131,11 @@
     ],
     [
      "Full damage range",
-     "50"
+     "50 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -9267,8 +11144,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 11000,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 20,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 21,
+    "fullRange": 50,
+    "head": 1.5,
+    "cooldownMs": 120,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      60,
+      11
+     ],
+     [
+      40,
+      5
+     ],
+     [
+      50,
+      5
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "starh_m3": {
    "type": "Assault Rifle",
@@ -9285,7 +11203,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 32"
     ],
     [
      "Rate of fire",
@@ -9297,11 +11215,11 @@
     ],
     [
      "Full damage range",
-     "55"
+     "55 m"
     ],
     [
      "Reload",
-     "2.4 s"
+     "2.4 s · fast 2.1 s"
     ],
     [
      "Aiming",
@@ -9310,8 +11228,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Auto"
     ]
-   ]
+   ],
+   "sell": 11000,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 40,
+    "automatic": true,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 21,
+    "fullRange": 55,
+    "head": 1.5,
+    "cooldownMs": 120,
+    "reloadMs": 2400,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      60,
+      11
+     ],
+     [
+      40,
+      5
+     ],
+     [
+      50,
+      5
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "drm14_m1": {
    "type": "Assault Rifle",
@@ -9328,7 +11287,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 51"
     ],
     [
      "Rate of fire",
@@ -9340,11 +11299,11 @@
     ],
     [
      "Full damage range",
-     "95"
+     "95 m"
     ],
     [
      "Reload",
-     "2.5 s"
+     "2.5 s · fast 2.2 s"
     ],
     [
      "Aiming",
@@ -9353,8 +11312,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 41400,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 10,
+    "automatic": false,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 34,
+    "fullRange": 95,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2500,
+    "perShell": false,
+    "aimMs": 300,
+    "drawMs": 350,
+    "intervals": [
+     [
+      40,
+      23
+     ],
+     [
+      40,
+      12
+     ],
+     [
+      30,
+      8
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "drm14_m2": {
    "type": "Assault Rifle",
@@ -9371,7 +11371,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 51"
     ],
     [
      "Rate of fire",
@@ -9383,11 +11383,11 @@
     ],
     [
      "Full damage range",
-     "95"
+     "95 m"
     ],
     [
      "Reload",
-     "2.5 s"
+     "2.5 s · fast 2.2 s"
     ],
     [
      "Aiming",
@@ -9396,8 +11396,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 41400,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 10,
+    "automatic": false,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 34,
+    "fullRange": 95,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2500,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      23
+     ],
+     [
+      35,
+      12
+     ],
+     [
+      30,
+      8
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "drm14_m3": {
    "type": "Assault Rifle",
@@ -9414,7 +11455,7 @@
     ],
     [
      "Headshot",
-     "×1.5"
+     "×1.5 = 51"
     ],
     [
      "Rate of fire",
@@ -9425,12 +11466,12 @@
      "20 rounds"
     ],
     [
-     "Full damage rangebest",
+     "Full damage range",
      "100"
     ],
     [
      "Reload",
-     "2.5 s"
+     "2.5 s · fast 2.2 s"
     ],
     [
      "Aiming",
@@ -9439,8 +11480,49 @@
     [
      "Draw",
      "0.35 s"
+    ],
+    [
+     "Fire mode",
+     "Single"
     ]
-   ]
+   ],
+   "sell": 41400,
+   "stack": null,
+   "weapon": {
+    "type": "Assault Rifle",
+    "magazine": 20,
+    "automatic": false,
+    "ammo": {
+     "id": "rifle_ammo_1",
+     "slug": "assault-rifle-ammo",
+     "name": "Munitions de fusil d'assaut",
+     "icon": "rifle_ammo_1",
+     "rarity": 1
+    },
+    "damage": 34,
+    "fullRange": 100,
+    "head": 1.5,
+    "cooldownMs": 250,
+    "reloadMs": 2500,
+    "perShell": false,
+    "aimMs": 250,
+    "drawMs": 350,
+    "intervals": [
+     [
+      45,
+      23
+     ],
+     [
+      35,
+      12
+     ],
+     [
+      25,
+      8
+     ]
+    ],
+    "pellets": 1
+   }
   },
   "police_radio_1": {
    "type": "Tool",
@@ -9450,7 +11532,10 @@
      "t": "Affiche l'emplacement des patrouilles les plus proches sur la carte ainsi que le journal des rencontres á Looty Bay."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 1000,
+   "stack": null,
+   "weapon": null
   },
   "police_badge_1": {
    "type": "Tool",
@@ -9467,7 +11552,10 @@
      "t": "."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 800,
+   "stack": 10,
+   "weapon": null
   },
   "police_badge_2": {
    "type": "Tool",
@@ -9477,7 +11565,10 @@
      "t": "Permet de choisir une fois l'équipement du lieutenant pendant le service de police."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 4000,
+   "stack": 5,
+   "weapon": null
   },
   "police_badge_3": {
    "type": "Tool",
@@ -9487,7 +11578,42 @@
      "t": "Permet de choisir une fois l'équipement du capitaine pendant le service de police."
     }
    ],
-   "stats": []
+   "stats": [],
+   "sell": 10000,
+   "stack": 3,
+   "weapon": null
+  },
+  "barbed_wire_1": {
+   "type": "Security & Raids",
+   "size": "",
+   "description": [
+    {
+     "t": "Se pose dans l'emplacement "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " de la clôture. Blesse et ralentit quiconque escalade la clôture ou le portail. Colonie de niveau 1 ou plus."
+    }
+   ]
+  },
+  "barbed_wire_electric_1": {
+   "type": "Security & Raids",
+   "size": "",
+   "description": [
+    {
+     "t": "Se pose dans l'emplacement "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " de la clôture. Blesse plus fort et ralentit quiconque escalade la clôture ou le portail. Colonie de niveau 2 ou plus."
+    }
+   ]
   }
  }
 }

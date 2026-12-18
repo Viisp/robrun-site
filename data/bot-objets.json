@@ -12046,18 +12046,13 @@
       "name": "Où le trouver (99 emplacements)",
       "value": "Commissariat · 29\nArmurerie ouest · 19\nArmurerie est · 19\n[Voir la carte](https://robrun-exe.fr/wiki/smoke-grenade.html#carte)",
       "inline": false
-     },
-     {
-      "name": "Livraison",
-      "value": "Recherche 50 000 $, puis achat au marché noir, chez toi ou chez Lenny.",
-      "inline": false
      }
     ],
     "footer": {
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grenade fumigène\n\nUne grenade qui crée un écran de fumée lors de la détonation.\n\nRevente au receleur : 2 016 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 5 040 $",
+   "tweet": "Objet du jour : Grenade fumigène\n\nUne grenade qui crée un écran de fumée lors de la détonation.\n\nRevente au receleur : 2 016 $",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/smoke-grenade.html"
   },
   {

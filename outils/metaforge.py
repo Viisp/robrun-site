@@ -103,13 +103,40 @@ def carte():
 # Objets listés par MetaForge mais pas encore dans le jeu : retirés du site (Tom, 17/12/2026)
 PAS_ENCORE = {"mansion"}
 
+# Livraisons arrivées en jeu mais pas encore chez MetaForge (captures de Tom, 18/12/2026, mise à jour de Noël).
+# Ajoutées seulement si MetaForge ne les a pas : dès qu'il les liste, ses données prennent le relais.
+def _barbele(id_, nom, rarete, niveau, cout, req, deb, x, y, texte):
+    return ({"id": id_, "item": id_, "name": nom, "rarity": rarete, "category": "custom_node_houses", "requires": req,
+             "unlocks": deb, "cost": cout, "years": 0, "tier": niveau, "buy": 0, "isNew": True, "x": x, "y": y},
+            {"id": id_, "slug": None, "name": nom, "icon": id_, "rarity": rarete},
+            {"type": "Security & Raids", "size": "", "description": [{"t": "Se pose dans l'emplacement "}, {"t": "Système de sécurité", "hl": True},
+                                                                   {"t": " de la clôture. " + texte}]})
+
+
+SUPPLEMENT = [
+    _barbele("barbed_wire_1", "Fil barbelé", 2, 1, 60000, [], ["barbed_wire_electric_1"], 60, -360,
+             "Blesse et ralentit quiconque escalade la clôture ou le portail. Colonie de niveau 1 ou plus."),
+    _barbele("barbed_wire_electric_1", "Fil barbelé électrifié", 4, 2, 180000, ["barbed_wire_1"], [], 60, -720,
+             "Blesse plus fort et ralentit quiconque escalade la clôture ou le portail. Colonie de niveau 2 ou plus."),
+]
+
+
+def completer(livraisons):
+    ids = {n["id"] for n in livraisons["nodes"]}
+    for noeud, item, tip in SUPPLEMENT:
+        if noeud["id"] not in ids:
+            livraisons["nodes"].append(noeud)
+            livraisons["items"][noeud["item"]] = item
+            livraisons.setdefault("tips", {})[noeud["id"]] = tip
+    return livraisons
+
 
 def main():
     ICONES.mkdir(parents=True, exist_ok=True)
     objets = json.loads(lire(f"{API}/items?locale=fr"))
     objets["items"] = [o for o in objets["items"] if o["slug"] not in PAS_ENCORE]
     armes = json.loads(lire(f"{API}/weapons"))
-    livraisons = json.loads(lire(f"{API}/shipments?locale=fr"))
+    livraisons = completer(json.loads(lire(f"{API}/shipments?locale=fr")))
     changes = [
         ecrire_si_change(RACINE / "data/mf-objets.json", objets),
         ecrire_si_change(RACINE / "data/mf-armes.json", armes),
