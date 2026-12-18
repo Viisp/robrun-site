@@ -255,7 +255,7 @@ def page_culture(TETE, nav, liens_pied):
     return wiki.tete(TETE, "Calculateur de salle de culture Rob Run", "Combien rapporte une salle de culture dans Rob Run : temps de pousse, ventilateur, pompe à eau, lampe UV, sachets de récolte et prix selon ta notoriété.", img="partage/culture") + corps
 
 
-PAGES = {"peine": page_peine, "decodeurs": page_decodeurs, "culture": page_culture}
+PAGES = {"peine": page_peine, "decodeurs": page_decodeurs}
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):

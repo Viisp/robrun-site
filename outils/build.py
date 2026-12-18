@@ -126,7 +126,6 @@ def nav(p):
               <p class="t-label">Calculateurs</p>
               <a class="mi" href="{p}revente/"><span class="tile tile--r2"><img src="{p}img/objets/cash_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Revente</b><span>Avec ta notoriété</span></a>
               <a class="mi" href="{p}decodeurs/"><span class="tile tile--r5"><img src="{p}img/objets/decoder_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Décodeurs</b><span>Défense et fusibles</span></a>
-              <a class="mi" href="{p}culture/"><span class="tile tile--r4"><img src="{p}img/objets/bush_drugs_2.webp" alt="" width="36" height="36" loading="lazy"></span><b>Salle de culture</b><span>Ce que rapporte une récolte</span></a>
               <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
             </div>
           </div>

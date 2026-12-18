@@ -96,7 +96,6 @@ def tout(racine, objets, rarete_fr, prix):
 CALCULS = [
     ("peine", ["cash_1"], 5, "Calculateur de peine de prison", "Tes années de prison au wipe, la dette de Lenny"),
     ("decodeurs", ["decoder_3", "decoder_1"], 5, "Calculateur de décodeurs", "Combien de décodeurs pour chaque bâtiment"),
-    ("culture", ["bush_drugs_2"], 2, "Calculateur de salle de culture", "Temps de pousse, améliorations et gains"),
     ("revente", ["cash_1", "watch_4"], 4, "Calculateur de revente", "Ce que le receleur te paie, selon ta notoriété"),
     ("livraisons", ["cargo_manifest_2_cumulative"], 4, "Planificateur de livraisons", "L'arbre complet, coûts et peine requise"),
 ]
