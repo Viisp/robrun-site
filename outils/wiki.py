@@ -1,9 +1,18 @@
 """Wiki des objets, tableau des armes et planificateur de livraisons, à partir des données MetaForge."""
+import hashlib
 import html
 import json
 import re
+from pathlib import Path
 
 RACINE = None  # fixé par build.py
+_ASSETS = Path(__file__).resolve().parent.parent / "assets"
+
+
+def version(nom):
+    """Empreinte du fichier : le navigateur recharge le CSS/JS dès qu'il change."""
+    return hashlib.md5((_ASSETS / nom).read_bytes()).hexdigest()[:8]
+
 CREDIT = '<a class="link" href="https://metaforge.app/rob-run">MetaForge</a>'
 
 CATEGORIES = {
@@ -165,8 +174,10 @@ def tuile(o, p="../", grand=False):
 
 def tete(TETE, titre, desc, img="s-carte"):
     t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img=img)
+    if "assets/wiki.css" in t:
+        return t
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
-                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=179763">')
+                     '<link rel="stylesheet" href="../assets/site.css">\n<link rel="stylesheet" href="../assets/wiki.css?v=' + version("wiki.css") + '">')
 
 
 def pied(liens_pied, scripts=""):
@@ -233,7 +244,7 @@ def page_liste(objets, TETE, nav, liens_pied):
   </div>
 </main>
 
-{pied(liens_pied, '<script src="../assets/wiki.js?v=162237" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/wiki.js?v=' + version("wiki.js") + '" defer></script>' + chr(10))}'''
     return tete(TETE, "Wiki Rob Run en français : objets, prix et stats", f"Le wiki Rob Run en français : les {len(objets)} objets avec leur prix au receleur, leurs stats, leur rareté et la livraison qui les débloque.") + corps
 
 
@@ -459,7 +470,7 @@ def page_armes(objets, armes, TETE, nav, liens_pied):
   </div>
 </main>
 
-{pied(liens_pied, '<script src="../assets/wiki.js?v=162237" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/wiki.js?v=' + version("wiki.js") + '" defer></script>' + chr(10))}'''
     return tete(TETE, "Armes de Rob Run : dégâts, cadence et prix", "Toutes les armes de Rob Run comparées : dégâts, cadence, chargeur, portée, rechargement et prix.") + corps
 
 
@@ -545,7 +556,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
 </main>
 <script type="application/json" id="pl-data">{donnees}</script>
 
-{pied(liens_pied, '<script src="../assets/livraisons.js?v=162237" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/livraisons.js?v=' + version("livraisons.js") + '" defer></script>' + chr(10))}'''
     return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.", img="partage/livraisons") + corps
 
 

@@ -199,6 +199,7 @@ TETE = '''<!doctype html>
 <link rel="stylesheet" href="../assets/icons/icon.css">
 <link rel="stylesheet" href="../assets/palette.css">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/wiki.css">
 </head>
 <body>
 '''
