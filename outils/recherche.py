@@ -15,7 +15,7 @@ def generer(racine):
     # pages
     for t, u, s in [("Planificateur de livraisons", "livraisons/", "Outil"), ("Comparer les armes", "wiki/armes.html", "Outil"),
                     ("Tous les objets", "wiki/", "Outil"), ("Patch notes en français", "patch-notes/", "Page"),
-                    ("Le jeu en images", "jeu-en-images/", "Page"), ("Carte de Looty Bay", "carte/", "Page"), ("Calculateur de revente", "revente/", "Page"), ("Planificateur de braquage", "planificateur/", "Outil"), ("Débuter en 5 minutes", "debuter/", "Page"), ("Quand wipe mon serveur ?", "wipe/", "Outil"), ("Calculateur de peine de prison", "peine/", "Outil"), ("Calculateur de décodeurs", "decodeurs/", "Outil"), ("Live de Viisp", "live/", "Page")]:
+                    ("Le jeu en images", "jeu-en-images/", "Page"), ("Carte de Looty Bay", "carte/", "Page"), ("Calculateur de revente", "revente/", "Page"), ("Collections : caisses à 500 000 $", "collections/", "Outil"), ("Planificateur de braquage", "planificateur/", "Outil"), ("Débuter en 5 minutes", "debuter/", "Page"), ("Quand wipe mon serveur ?", "wipe/", "Outil"), ("Calculateur de peine de prison", "peine/", "Outil"), ("Calculateur de décodeurs", "decodeurs/", "Outil"), ("Live de Viisp", "live/", "Page")]:
         E.append({"k": "p", "t": t, "s": s, "u": u})
     for f in sorted((racine / "batiments").glob("*.html")):
         if f.name == "index.html":

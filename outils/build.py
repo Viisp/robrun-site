@@ -125,6 +125,7 @@ def nav(p):
             <div class="menu-col span-3">
               <p class="t-label">Calculateurs</p>
               <a class="mi" href="{p}revente/"><span class="tile tile--r2"><img src="{p}img/objets/cash_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Revente</b><span>Avec ta notoriété</span></a>
+              <a class="mi" href="{p}collections/"><span class="tile tile--r5"><img src="{p}img/objets/blade_5.webp" alt="" width="36" height="36" loading="lazy"></span><b>Collections</b><span>Jusqu'à 500 000 $ la caisse</span></a>
               <a class="mi" href="{p}decodeurs/"><span class="tile tile--r5"><img src="{p}img/objets/decoder_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Décodeurs</b><span>Défense et fusibles</span></a>
               <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
             </div>
@@ -160,7 +161,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -415,6 +416,8 @@ def main():
     calculateurs.generer(RACINE, TETE, nav, liens_pied, finaliser)
     import planificateur
     print(planificateur.generer(RACINE, TETE, nav, liens_pied, finaliser), "bâtiments dans le planificateur")
+    import ensembles
+    print(ensembles.generer(RACINE, TETE, nav, liens_pied, finaliser), "collections")
     import revente
     print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")
     import carte
