@@ -210,7 +210,7 @@ def page_liste(objets, TETE, nav, liens_pied):
   <header class="guide-head">
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Objets</p>
-      <h1>Tous les objets de Rob Run</h1>
+      <h1>Wiki Rob Run : tous les objets</h1>
       <p class="t-lead">{len(objets)} objets avec leur prix au receleur, leurs stats et la livraison qui les débloque.</p>
       <p class="meta"><a class="link" href="armes.html">Comparer les armes</a> · <a class="link" href="../livraisons/">Planificateur de livraisons</a> · Données : {CREDIT}</p>
     </div>
@@ -234,7 +234,7 @@ def page_liste(objets, TETE, nav, liens_pied):
 </main>
 
 {pied(liens_pied, '<script src="../assets/wiki.js?v=162237" defer></script>' + chr(10))}'''
-    return tete(TETE, "Objets de Rob Run : prix, stats et livraisons", "Les 481 objets de Rob Run en français : prix au receleur, stats, rareté et livraison qui les débloque.") + corps
+    return tete(TETE, "Wiki Rob Run en français : objets, prix et stats", f"Le wiki Rob Run en français : les {len(objets)} objets avec leur prix au receleur, leurs stats, leur rareté et la livraison qui les débloque.") + corps
 
 
 # ---------- fiche d'un objet ----------
