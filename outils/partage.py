@@ -97,5 +97,6 @@ CALCULS = [
     ("peine", ["cash_1"], 5, "Calculateur de peine de prison", "Tes années de prison au wipe, la dette de Lenny"),
     ("decodeurs", ["decoder_3", "decoder_1"], 5, "Calculateur de décodeurs", "Combien de décodeurs pour chaque bâtiment"),
     ("revente", ["cash_1", "watch_4"], 4, "Calculateur de revente", "Ce que le receleur te paie, selon ta notoriété"),
+    ("live", ["action_camera_3_full"], 4, "Le live Rob Run de Viisp", "Braquages et wipes en direct, avec le chat"),
     ("livraisons", ["cargo_manifest_2_cumulative"], 4, "Planificateur de livraisons", "L'arbre complet, coûts et peine requise"),
 ]
