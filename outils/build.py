@@ -133,7 +133,7 @@ def nav(p):
       </div>
       <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}wipe/">Wipes</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}live/">Live</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}live/">Live<span class="nav__stream" data-stream hidden><span class="nav__stream-p" aria-hidden="true"></span><span class="sr-only">, en direct</span></span></a></div>
       <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
     </nav>
     <div class="nav__actions">

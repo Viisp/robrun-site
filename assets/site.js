@@ -138,3 +138,23 @@
     if ((e.key === '/' && !typing) || (e.key.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
   });
 })();
+
+// Point rouge « En live » dans le menu quand Viisp streame (decapi.me, sans clé ; résultat gardé 2 min)
+(function () {
+  var el = document.querySelector('[data-stream]'); if (!el) return;
+  var CLE = 'rr-stream', DUREE = 120000;
+  function poser(on) { el.hidden = !on; }
+  try {
+    var c = JSON.parse(sessionStorage.getItem(CLE) || 'null');
+    if (c && Date.now() - c.t < DUREE) return poser(c.on);
+  } catch (e) {}
+  fetch('https://decapi.me/twitch/uptime/viisp', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (t) {
+      t = (t || '').toLowerCase();
+      var on = !!t && t.indexOf('offline') < 0 && t.indexOf('error') < 0 && t.indexOf('not found') < 0;
+      try { sessionStorage.setItem(CLE, JSON.stringify({ on: on, t: Date.now() })); } catch (e) {}
+      poser(on);
+    })
+    .catch(function () {});
+})();

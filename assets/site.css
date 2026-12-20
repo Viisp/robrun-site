@@ -149,3 +149,6 @@ html.srch-on { overflow: hidden; }
 main > section#guides { height: auto; min-height: 0; }
 main > section#guides > .wrap { height: auto; }
 .note__img { display: block; width: 100%; max-width: 640px; height: auto; border-radius: 12px; margin-bottom: 16px; }
+.nav__stream { display: inline-flex; align-items: center; margin-left: 6px; }
+.nav__stream[hidden] { display: none; }
+.nav__stream-p { width: 7px; height: 7px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 3px rgb(229 72 77 / .22); }
