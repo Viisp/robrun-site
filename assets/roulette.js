@@ -55,7 +55,17 @@
     do crypto.getRandomValues(b); while (b[0] >= 222);                  // 222 = 6 × 37 : chaque numéro a la même chance
     return b[0] % 37;
   }
-  const R = { ORDRE, ROUGES, DEHORS, JETONS, DEPART, MAX_CASE, ATTENTE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
+  // La maison est gentille (argent fictif) : 10 % de chances de gagner en plus. Un tirage perdant est parfois
+  // remplacé par un numéro gagnant, juste assez pour passer de P à 1,1 × P.
+  const CHANCE = 0.1;
+  function tirerChanceux(mises) {
+    const n = tirer(), t = Object.values(mises).reduce((a, b) => a + b, 0);
+    const bons = [0, ...tous].filter(k => Object.entries(mises).reduce((s, [id, m]) => s + rendu(id, m, k), 0) > t), P = bons.length / 37;
+    if (!P || bons.includes(n)) return n;
+    const hasard = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
+    return hasard() < CHANCE * P / (1 - P) ? bons[Math.floor(hasard() * bons.length)] : n;
+  }
+  const R = { tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, MAX_CASE, ATTENTE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
   if (typeof document === 'undefined') { globalThis.ROULETTE = R; return; }
 
   // ---------- 2. la roue ----------
@@ -378,7 +388,7 @@
   $('[data-lancer]').addEventListener('click', async () => {
     const t = total(); if (tourne || !t || t > S.solde) return;
     tourne = true; montrer(null);
-    const jouees = { ...mises }, tire = tirer(), gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
+    const jouees = { ...mises }, tire = tirerChanceux(jouees), gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
     // le résultat est enregistré tout de suite : recharger la page ne rembourse pas
     const avant = S.solde; S.solde = avant - t + gagne; S.lancers++; S.record = Math.max(S.record, gagne - t);
     S.hist = [tire, ...S.hist].slice(0, 14); if (!S.solde) S.retour = Date.now() + ATTENTE;

@@ -67,7 +67,7 @@ def page(TETE, nav, liens_pied, discord):
       <div class="rl-suite">
         <section aria-labelledby="t-gains">
           <h2 id="t-gains">Ce que rapporte chaque mise</h2>
-          <table class="rl-gains"><thead><tr><th scope="col">Mise</th><th scope="col">Où poser le jeton</th><th scope="col">Rapporte</th><th scope="col">Chances</th></tr></thead><tbody>{gains}</tbody></table>
+          <table class="rl-gains"><thead><tr><th scope="col">Mise</th><th scope="col">Où poser le jeton</th><th scope="col">Rapporte</th><th scope="col">Chances à une vraie table</th></tr></thead><tbody>{gains}</tbody></table>
         </section>
         <section aria-labelledby="t-regles">
           <h2 id="t-regles">Bon à savoir</h2>

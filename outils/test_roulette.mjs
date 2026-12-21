@@ -36,3 +36,16 @@ const vus = Array(37).fill(0); for (let i = 0; i < 370000; i++) vus[R.tirer()]++
 const khi = vus.reduce((s, v) => s + (v - 10000) ** 2 / 10000, 0);
 assert.ok(khi < 80, 'tirage déséquilibré : ' + khi);
 console.log('roulette : ' + mises.size + ' mises vérifiées, tirage équilibré (khi² ' + khi.toFixed(1) + ' pour 36 attendus)');
+
+// le coup de pouce : 1,1 fois les chances normales, quelle que soit la mise
+{
+  const J = globalThis.ROULETTE, N = 150000;
+  for (const [mises, bons] of [[{ rouge: 5000 }, 18], [{ d1: 5000 }, 12], [{ n17: 5000 }, 1], [{ n17: 1000, rouge: 5000 }, 19]]) {
+    let g = 0;
+    for (let i = 0; i < N; i++) { const n = J.tirerChanceux(mises); if (Object.entries(mises).reduce((s, [id, m]) => s + J.rendu(id, m, n), 0) > Object.values(mises).reduce((a, b) => a + b)) g++; }
+    const vu = g / N, attendu = 1.1 * bons / 37, marge = 5 * Math.sqrt(attendu * (1 - attendu) / N);
+    if (Math.abs(vu - attendu) > marge) throw new Error(`coup de pouce ${JSON.stringify(mises)} : ${vu} au lieu de ${attendu}`);
+    console.log(`coup de pouce ${Object.keys(mises).join(' + ')} : ${(vu * 100).toFixed(2)} % (vraie table ${(bons / 37 * 100).toFixed(2)} %)`);
+  }
+  const partout = { rouge: 5000, noir: 5000 }; for (let i = 0; i < 1000; i++) J.tirerChanceux(partout);   // aucun gain possible : tirage normal
+}
