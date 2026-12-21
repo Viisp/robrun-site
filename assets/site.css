@@ -84,12 +84,18 @@
 .dc-pop__x:hover { color: var(--ink); background: rgba(243,239,232,.06); }
 .dc-pop__x:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .dc-pop, .dc-pop-bg { transition: none; transform: none; } }
-/* seven nav items: drop the secondary ones before they collide with the logo */
-@media (min-width: 1024px) and (max-width: 1499px) {
-  .nav__links .nav__item:nth-child(6) { display: none; }
-  .nav__x { display: none; }
+/* the bar: seven words on a wide screen; on a small laptop the last two stay in the Outils panel and the footer */
+@media (min-width: 1024px) and (max-width: 1379px) { .nav__item--large { display: none; } }
+@media (min-width: 1024px) and (max-width: 1499px) { .nav__x { display: none; } }
+@media (min-width: 1024px) and (max-width: 1179px) { .nav-long { display: none; } }
+.nav__menu .menu-card { align-content: start; gap: var(--s-2); }
+.nav__menu .menu-card:hover .t-card { color: var(--accent); }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions { grid-template-columns: 1fr 1fr; }
+  .nav.is-open .nav__actions .btn { grid-column: 1 / -1; }
+  .nav.is-open .nav__actions .nav-long { display: inline; }
+  .nav.is-open .nav__actions .nav__x { width: 100%; border: 1px solid var(--line); border-radius: var(--r-btn); }
 }
-@media (min-width: 1500px) and (max-width: 1799px) { .nav__links .nav__item:nth-child(6) { display: none; } }
 .guide-article a.wlink { color: inherit; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .15s; }
 .guide-article a.wlink:hover { color: var(--accent); }
 .home-tools { display: grid; gap: var(--s-2); margin-top: var(--s-6); }

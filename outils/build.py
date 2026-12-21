@@ -82,6 +82,7 @@ def nav(p):
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Bien démarrer</p>
+              <a href="{p}debuter/">Débuter en 5 minutes<span>Les points clés, en images</span></a>
 {liens}
             </div>
             <div class="menu-col span-3">
@@ -105,38 +106,39 @@ def nav(p):
         <div class="nav__menu">
           <div class="wrap grid">
             <div class="menu-col span-3">
-              <p class="t-label">Le jeu en données</p>
+              <p class="t-label">Préparer un braquage</p>
+              <a class="mi" href="{p}carte/"><span class="tile tile--r5"><img src="{p}img/objets/vip_key_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Carte de Looty Bay</b><span>Butin, coffres, caméras</span></a>
+              <a class="mi" href="{p}batiments/"><span class="tile tile--r5"><img src="{p}img/objets/home_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Bâtiments à braquer</b><span>Clés, alarmes, cachettes</span></a>
+              <a class="mi" href="{p}planificateur/"><span class="tile tile--r5"><img src="{p}img/objets/backpack_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Planificateur de braquage</b><span>Ta session, ton sac</span></a>
+              <a class="mi" href="{p}decodeurs/"><span class="tile tile--r5"><img src="{p}img/objets/decoder_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Décodeurs</b><span>Défense et fusibles</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Objets et argent</p>
               <a class="mi" href="{p}wiki/"><span class="tile tile--r4"><img src="{p}img/objets/phone_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Objets</b><span>481 fiches</span></a>
               <a class="mi" href="{p}wiki/armes.html"><span class="tile tile--r5"><img src="{p}img/objets/drm14_m1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Armes</b><span>Dégâts, cadence, prix</span></a>
-              <a class="mi" href="{p}livraisons/"><span class="tile tile--r4"><img src="{p}img/objets/cargo_manifest_2_cumulative.webp" alt="" width="36" height="36" loading="lazy"></span><b>Livraisons</b><span>Le planificateur</span></a>
-              <a class="mi" href="{p}jeu-en-images/"><span class="tile tile--r1"><img src="{p}img/objets/picture_fake_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Le jeu en images</b><span>61 fiches</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Braquer</p>
-              <a class="mi" href="{p}carte/"><span class="tile tile--r5"><img src="{p}img/objets/vip_key_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Carte de Looty Bay</b><span>Butin, coffres, caméras</span></a>
-              <a class="mi" href="{p}batiments/"><span class="tile tile--r5"><img src="{p}img/objets/home_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Bâtiments à braquer</b><span>Clés, sécurité, endroits à fouiller</span></a>
-              <a class="mi" href="{p}planificateur/"><span class="tile tile--r5"><img src="{p}img/objets/backpack_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Planificateur de braquage</b><span>Ta session, ton sac</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Pratique</p>
-              <a class="mi" href="{p}debuter/"><span class="tile tile--r2"><img src="{p}img/objets/lockpick_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Débuter en 5 minutes</b><span>Les points clés</span></a>
-              <a class="mi" href="{p}wipe/"><span class="tile tile--r4"><img src="{p}img/objets/watch_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Quand wipe mon serveur ?</b><span>Compte à rebours</span></a>
-              <a class="mi" href="{p}roulette/"><span class="tile tile--r5"><img src="{p}img/objets/roulette_chip_50.webp" alt="" width="36" height="36" loading="lazy"></span><b>Roulette</b><span>100 000 $ fictifs pour jouer</span></a>
-            </div>
-            <div class="menu-col span-3">
-              <p class="t-label">Calculateurs</p>
               <a class="mi" href="{p}revente/"><span class="tile tile--r2"><img src="{p}img/objets/cash_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Revente</b><span>Avec ta notoriété</span></a>
               <a class="mi" href="{p}collections/"><span class="tile tile--r5"><img src="{p}img/objets/blade_5.webp" alt="" width="36" height="36" loading="lazy"></span><b>Collections</b><span>Jusqu'à 500 000 $ la caisse</span></a>
-              <a class="mi" href="{p}decodeurs/"><span class="tile tile--r5"><img src="{p}img/objets/decoder_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Décodeurs</b><span>Défense et fusibles</span></a>
-              <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
             </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Suivre sa partie</p>
+              <a class="mi" href="{p}wipe/"><span class="tile tile--r4"><img src="{p}img/objets/watch_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Quand wipe mon serveur ?</b><span>Compte à rebours</span></a>
+              <a class="mi" href="{p}livraisons/"><span class="tile tile--r4"><img src="{p}img/objets/cargo_manifest_2_cumulative.webp" alt="" width="36" height="36" loading="lazy"></span><b>Livraisons</b><span>Ce qu'il faut débloquer</span></a>
+              <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
+              <a class="mi" href="{p}patch-notes/"><span class="tile tile--r1"><img src="{p}img/objets/picture_fake_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Patch notes</b><span>Traduites en français</span></a>
+            </div>
+            <a class="menu-card span-3" href="{p}roulette/">
+              <div class="panel"><img class="frame__img" src="{p}img/s-casino.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Roulette</span>
+              <span class="t-small muted">100 000 $ fictifs pour jouer</span>
+            </a>
           </div>
         </div>
       </div>
-      <div class="nav__item"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}carte/">Carte</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}wipe/">Wipes</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}live/">Live<span class="nav__stream" data-stream hidden><span class="nav__stream-p" aria-hidden="true"></span><span class="sr-only">, en direct</span></span></a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}index.html#discord">Communauté</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}roulette/">Roulette</a></div>
+      <div class="nav__item nav__item--large"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
+      <div class="nav__item nav__item--large"><a class="nav__link" href="{p}live/">Live<span class="nav__stream" data-stream hidden><span class="nav__stream-p" aria-hidden="true"></span><span class="sr-only">, en direct</span></span></a></div>
     </nav>
     <div class="nav__actions">
       <button class="nav__search" type="button" data-search aria-label="Rechercher sur le site" aria-keyshortcuts="/"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 13l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="nav__search-l">Rechercher</span><kbd>/</kbd></button>
@@ -439,7 +441,9 @@ def main():
     s = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda _: "<!--NAV-->\n" + nav("") + "\n<!--/NAV-->", s, flags=re.S)
     s = re.sub(r"<!--FOOT-->.*?<!--/FOOT-->", lambda _: "<!--FOOT-->\n" + liens_pied("") + "\n    <!--/FOOT-->", s, flags=re.S)
     if liste:
+        s = re.sub(r"<!--NOTE-->.*?<!--/NOTE-->", lambda _: f"<!--NOTE-->{derniere_note(liste[0])}<!--/NOTE-->", s, flags=re.S)
         s = re.sub(r"<!--MAJ-->.*?<!--/MAJ-->", lambda _: f'<!--MAJ--><a class="link" href="patch-notes/">{date_fr(liste[0]["date"])}</a><!--/MAJ-->', s, flags=re.S)
+        s = re.sub(r"<!--MAJD-->.*?<!--/MAJD-->", lambda _: f'<!--MAJD-->{date_fr(liste[0]["date"])}<!--/MAJD-->', s, flags=re.S)
     idx.write_text(finaliser(s, ""), encoding="utf-8")
     page_404()
     import recherche
@@ -451,6 +455,15 @@ def main():
     import seo
     print(seo.passer(RACINE), "pages dans le sitemap")
     print(f"{len(GUIDES)} guides, index mis à jour")
+
+
+def derniere_note(n):
+    """Accueil : la dernière mise à jour, avec ses trois premiers points."""
+    points = [" ".join(re.sub(r"<[^>]+>", "", x).split()) for x in re.findall(r"<li>(.*?)</li>", n["html"], re.S)]
+    reste = len(points) - 3
+    suite = f"Lire les {len(points)} changements" if reste > 0 else "Lire la mise à jour"
+    return (f'<div class="ac-note__t"><p class="muted">{date_fr(n["date"])}</p><h2 id="note-h">{html.escape(n["titre"])}</h2>'
+            f'<a class="link" href="patch-notes/">{suite}</a></div><ul class="ac-note__l">' + "".join(f"<li>{x}</li>" for x in points[:3]) + "</ul>")
 
 
 def page_404():

@@ -52,7 +52,7 @@ def passer(racine):
     pages = [racine / "index.html", racine / "404.html"] + sorted(racine.glob("guides/*.html")) + sorted(racine.glob("wiki/*.html")) + sorted(racine.glob("batiments/*.html")) \
         + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html", racine / "collections/index.html", racine / "planificateur/index.html", racine / "debuter/index.html", racine / "wipe/index.html", racine / "peine/index.html", racine / "decodeurs/index.html", racine / "live/index.html", racine / "roulette/index.html"]
     aujourdhui = datetime.date.today().isoformat()
-    vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "wiki.css", "wiki.js", "livraisons.js", "site.js", "carte.js", "revente.js", "wipe.js", "calculateurs.js", "live.js", "roulette.js", "roulette.css")}
+    vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "wiki.css", "wiki.js", "livraisons.js", "site.js", "carte.js", "revente.js", "wipe.js", "calculateurs.js", "live.js", "roulette.js", "roulette.css", "joueurs.js", "accueil.css")}
     plan = []
     # date de dernier vrai changement : seulement quand le contenu de la page bouge, pas à chaque construction
     f_dates = racine / "outils/dates.json"
@@ -65,6 +65,9 @@ def passer(racine):
             continue
         url = url_de(racine, f)
         rel = f.relative_to(racine).as_posix()
+        dossier = rel.split("/")[0]  # page ouverte marquée dans le menu
+        for cls in ("nav__link", "mi"):
+            s = s.replace(f'<a class="{cls}" href="../{dossier}/"', f'<a class="{cls}" aria-current="page" href="../{dossier}/"') if rel == f"{dossier}/index.html" else s
         corps = re.sub(r"\?v=[0-9a-f]+", "", s[s.find("<main"):s.find("</main>")] + re.search(r"<title>.*?</title>", s, re.S).group(0))
         empreinte = hashlib.md5(corps.encode()).hexdigest()[:10]
         if dates.get(rel, [""])[0] != empreinte:

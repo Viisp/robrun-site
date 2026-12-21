@@ -142,9 +142,9 @@
 
 // Point rouge « En live » dans le menu quand Viisp streame (decapi.me, sans clé ; résultat gardé 2 min)
 (function () {
-  var el = document.querySelector('[data-stream]'); if (!el) return;
+  var els = document.querySelectorAll('[data-stream]'); if (!els.length) return;
   var CLE = 'rr-stream', DUREE = 120000;
-  function poser(on) { el.hidden = !on; }
+  function poser(on) { els.forEach(function (el) { el.hidden = !on; }); }
   try {
     var c = JSON.parse(sessionStorage.getItem(CLE) || 'null');
     if (c && Date.now() - c.t < DUREE) return poser(c.on);
