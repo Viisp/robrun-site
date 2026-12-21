@@ -500,6 +500,11 @@
     try { const e = await COMPTE.rpc('roulette_moi'), avant = S.solde; tourne = false; appliquer(e); changer(true); if (saluer) dire(relu && !avant && S.solde ? `Te revoilà avec ${fmt(S.solde)}. Bonne chance !` : S.solde ? `Content de te revoir, ${moi.pseudo}.` : 'Plus un jeton.', 'oui'); }
     catch (e) { tourne = false; if (connecte && COMPTE.actif) { maj(); return dire('Ton compte ne répond pas. Vérifie ta connexion internet.', 'non'); } changer(false); dire(COMPTE.actif ? 'Ton compte ne répond pas : tu joues sans compte pour l\'instant. Recharge la page pour réessayer.' : 'Connecte-toi de nouveau pour retrouver ton compte.', 'non'); }
   }
+  // on revient sur l'onglet : le staff a pu donner de l'argent, ou on a joué sur un autre appareil
+  addEventListener('focus', async () => {
+    if (!connecte || tourne || total() || Date.now() - relu < 5000) return; relu = Date.now();
+    try { const e = await COMPTE.rpc('roulette_moi'); if (tourne || total() || !connecte || e.solde === S.solde && e.lancers === S.lancers) return; nettoyer(); appliquer(e); maj(); verifier(); classement(); } catch { /* au prochain retour */ }
+  });
   async function classement() {
     let d; try { d = await COMPTE.rpc('roulette_classement', {}, true); } catch { if (!tableau.querySelector('li')) tableau.querySelector('[data-vide]').textContent = 'Le classement ne répond pas pour l\'instant.'; return; }
     const ol = tableau.querySelector('ol'), mien = d.liste.find(j => j.moi);
@@ -514,7 +519,7 @@
     ol.replaceChildren(...d.liste.map(j => {
       const li = document.createElement('li'); if (j.moi) li.className = 'moi'; if (j.rang > 10) li.classList.add('loin');
       const mot = (c, t) => { const s = document.createElement('span'); s.className = c; s.textContent = t; return s; };
-      li.append(mot('rl-rang', j.rang), portrait(j.avatar, j.pseudo), mot('rl-pseudo', j.pseudo), mot('rl-gain', fmt(j.record)), mot('rl-solde', fmt(j.solde))); return li;
+      li.append(mot('rl-rang', j.rang), portrait(j.avatar, j.pseudo), mot('rl-pseudo', j.pseudo + (j.hors ? ' (hors concours)' : '')), mot('rl-gain', fmt(j.record)), mot('rl-solde', fmt(j.solde))); return li;
     }));
     q('[data-rang]').textContent = mien ? `${mien.rang}${mien.rang === 1 ? 'er' : 'e'} sur ${d.joueurs}` : 'Lance la bille une fois pour entrer au classement.';
   }

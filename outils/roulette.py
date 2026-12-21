@@ -81,6 +81,7 @@ def page(TETE, nav, liens_pied, discord):
             <li>Le premier est celui qui a le plus d'argent fictif le dernier jour du mois à minuit, heure de Paris. En cas d'égalité, le plus gros gain départage.</li>
             <li>Les 10 € sont versés seulement si au moins 30 joueurs ont lancé la bille dans le mois. Sinon, il n'y a pas de prix ce mois-là.</li>
             <li>Le prix est réservé aux plus de 18 ans. Un seul compte par personne : les doublons et les robots sont exclus. Viisp et le staff ne peuvent pas gagner.</li>
+            <li>Le staff peut offrir de l'argent fictif pendant un événement. Le joueur reste au classement, mais il est hors concours pour les 10 € de ce mois-là : le prix va au premier qui n'a rien reçu.</li>
             <li>Viisp vérifie le résultat, puis contacte le gagnant sur <a class="link" href="{discord}">le Discord</a> et paie les 10 €. Sans réponse sous 14 jours, le prix est perdu.</li>
             <li>Tous les comptes ont exactement les mêmes chances au tirage. L'argent du jeu ne s'achète pas et ne s'échange pas.</li>
             <li>Concours organisé par Viisp. Ni Discord ni Kefir n'y participent.</li>
