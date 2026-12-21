@@ -36,12 +36,27 @@ def ariane(s, url):
     return json.dumps({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items}, ensure_ascii=False)
 
 
+def article(s, url, date):
+    """Données structurées des guides : titre, résumé, image et vraie date de mise à jour."""
+    def meta(prop):
+        m = re.search(r'<meta (?:property|name)="' + prop + r'" content="([^"]*)"', s)
+        return html.unescape(m.group(1)) if m else ""
+    titre = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S).group(1)))
+    qui = {"@type": "Organization", "name": "RobRun.exe", "url": BASE}
+    return json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": f"{titre} : guide Rob Run", "description": meta("description"),
+                       "image": BASE + re.sub(r"^(?:\.\./|https://robrun-exe\.fr/)", "", meta("og:image")), "dateModified": date, "inLanguage": "fr",
+                       "mainEntityOfPage": url, "author": qui, "publisher": qui}, ensure_ascii=False)
+
+
 def passer(racine):
     pages = [racine / "index.html", racine / "404.html"] + sorted(racine.glob("guides/*.html")) + sorted(racine.glob("wiki/*.html")) + sorted(racine.glob("batiments/*.html")) \
         + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html", racine / "collections/index.html", racine / "planificateur/index.html", racine / "debuter/index.html", racine / "wipe/index.html", racine / "peine/index.html", racine / "decodeurs/index.html", racine / "live/index.html", racine / "roulette/index.html"]
     aujourdhui = datetime.date.today().isoformat()
     vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "wiki.css", "wiki.js", "livraisons.js", "site.js", "carte.js", "revente.js", "wipe.js", "calculateurs.js", "live.js", "roulette.js", "roulette.css")}
     plan = []
+    # date de dernier vrai changement : seulement quand le contenu de la page bouge, pas à chaque construction
+    f_dates = racine / "outils/dates.json"
+    dates = json.loads(f_dates.read_text(encoding="utf-8")) if f_dates.exists() else {}
     for f in pages:
         if not f.exists():
             continue
@@ -49,6 +64,11 @@ def passer(racine):
         if 'http-equiv="refresh"' in s:  # ancienne adresse redirigée
             continue
         url = url_de(racine, f)
+        rel = f.relative_to(racine).as_posix()
+        corps = re.sub(r"\?v=[0-9a-f]+", "", s[s.find("<main"):s.find("</main>")] + re.search(r"<title>.*?</title>", s, re.S).group(0))
+        empreinte = hashlib.md5(corps.encode()).hexdigest()[:10]
+        if dates.get(rel, [""])[0] != empreinte:
+            dates[rel] = [empreinte, aujourdhui]
         s = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|\n<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
         tete = f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
         if f.name == "index.html" and f.parent == racine:
@@ -59,13 +79,16 @@ def passer(racine):
             ld = ariane(s, url)
             if ld:
                 tete += f'\n<script type="application/ld+json" data-seo>{ld}</script>'
+            if f.parent.name == "guides":
+                tete += f'\n<script type="application/ld+json" data-seo>{article(s, url, dates[rel][1])}</script>'
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + tete, 1)
         s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?:\.\./)?(?!https?:)([^"]+)"', lambda m: m.group(1) + BASE + m.group(2) + '"', s)
         for n, v in vers.items():
             s = re.sub(r'(assets/' + re.escape(n) + r')(\?v=[0-9a-f]+)?"', lambda m, v=v: m.group(1) + '?v=' + v + '"', s)
         f.write_text(s, encoding="utf-8")
         if f.name != "404.html":
-            plan.append(f"  <url><loc>{url}</loc></url>")
+            plan.append(f"  <url><loc>{url}</loc><lastmod>{dates[rel][1]}</lastmod></url>")
+    f_dates.write_text(json.dumps(dates, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     (racine / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                         + "\n".join(plan) + "\n</urlset>\n", encoding="utf-8")
     (racine / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")

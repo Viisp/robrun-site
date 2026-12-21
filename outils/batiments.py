@@ -165,7 +165,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
 
 {wiki.pied(liens_pied)}'''
     desc = f"Braquer {b['fr']} dans Rob Run : {places} emplacements de butin, clés et outils à prévoir, caméras et alarmes."
-    return wiki.tete(TETE, f"{b['fr']} : braquage Rob Run", desc[:155]) + corps
+    return wiki.tete(TETE, f"{b['fr']} : braquage Rob Run", desc) + corps
 
 
 def index(B, TETE, nav, liens_pied):

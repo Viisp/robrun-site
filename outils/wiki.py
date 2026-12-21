@@ -168,12 +168,25 @@ def charger():
 
 def tuile(o, p="../", grand=False):
     r = o.get("rarity") or 1
+    # la grande image d'une fiche est décrite ; les vignettes sont déjà suivies de leur nom
+    alt, charge = (html.escape(f'{o["titre"]}, objet de Rob Run'), 'fetchpriority="high"') if grand else ("", 'loading="lazy"')
     return (f'<span class="tile tile--r{r}{" tile--lg" if grand else ""}"><img src="{p}img/objets/{o["icon"]}.webp" '
-            f'width="{256 if grand else 96}" height="{256 if grand else 96}" alt="" loading="lazy" decoding="async"></span>')
+            f'width="{256 if grand else 96}" height="{256 if grand else 96}" alt="{alt}" {charge} decoding="async"></span>')
+
+
+def resumer(texte, limite=155):
+    """Description pour Google : texte simple, coupé entre deux mots."""
+    t = " ".join(html.unescape(re.sub(r"<[^>]+>", "", texte)).split())
+    if len(t) <= limite:
+        return t if t[-1:] in ".!?…" else t + "."
+    return t[:limite].rsplit(" ", 1)[0].rstrip(" ,;:.(-") + "…"
 
 
 def tete(TETE, titre, desc, img="s-carte"):
-    t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(desc), img=img)
+    t = TETE.replace("{titre} : guide Rob Run en français", "{titre}").format(titre=html.escape(titre), desc=html.escape(resumer(desc)), img=img)
+    if len(titre) + len(" | RobRun.exe") > 65:  # Google coupe : le nom du site, qu'il affiche déjà au-dessus, saute en premier
+        court = titre if len(titre) <= 65 else titre.replace(" : objet Rob Run", ", Rob Run").replace(" quartier, gratuite", ", gratuite")
+        t = re.sub(r"<title>.*?</title>", lambda _: f"<title>{html.escape(court)}</title>", t, count=1)
     if "assets/wiki.css" in t:
         return t
     return t.replace('<link rel="stylesheet" href="../assets/site.css">',
@@ -393,7 +406,7 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
 
 {pied(liens_pied)}'''
     desc = f"{o['titre']} dans Rob Run : {type_fr.lower()}, revente {prix(o['sell'])}. " + re.sub("<[^>]+>", "", description(o))
-    return tete(TETE, f"{o['titre']} : objet Rob Run", desc[:155], img=f"partage/{o['slug']}") + corps
+    return tete(TETE, f"{o['titre']} : objet Rob Run", desc, img=f"partage/{o['slug']}") + corps
 
 
 # ---------- tableau des armes ----------

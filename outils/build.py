@@ -274,7 +274,11 @@ def page_guide(i, g):
 </body>
 </html>
 '''
-    return TETE.format(titre=html.escape(g["titre"]), desc=html.escape(desc), img=g["img"]) + corps
+    import wiki
+    tete = TETE.format(titre=html.escape(g["titre"]), desc=html.escape(wiki.resumer(desc)), img=g["img"])
+    if len(g["titre"]) > 22:  # titre trop long pour Google : sans le nom du site
+        tete = tete.replace(" : guide Rob Run en français | RobRun.exe</title>", " : guide Rob Run en français</title>")
+    return tete + corps
 
 
 MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()

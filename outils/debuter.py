@@ -40,7 +40,7 @@ def page(TETE, nav, liens_pied):
     blocs = []
     for i, (titre, img, alt, points, (lien, slug)) in enumerate(ETAPES, 1):
         if img is None:
-            roles = "".join(f'''<li class="db-role"><img src="../img/jeu/{im}.webp" width="772" height="498" alt="" loading="lazy">
+            roles = "".join(f'''<li class="db-role"><img src="../img/jeu/{im}.webp" width="772" height="498" alt="{r} dans Rob Run" loading="lazy">
               <h3>{r}</h3><p>{t}</p></li>''' for r, im, t in ROLES)
             corps = f'''<p class="db-p">Le rôle se choisit <b>à chaque entrée à Looty Bay</b>. Une fois criminel, tu le restes jusqu'à ce que tu quittes la ville.</p>
             <ul class="db-roles">{roles}</ul>'''
