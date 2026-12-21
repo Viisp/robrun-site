@@ -168,7 +168,7 @@ def liens_pied(p):
         <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; 2026 RobRun.exe</span>
+        <span>&copy; 2026 RobRun.exe · <a href="{p}confidentialite/">Confidentialité</a></span>
         <div class="socials"><a href="{DISCORD}" aria-label="Discord">{svg(DC_SVG, "Discord")}</a><a href="{TIKTOK}" aria-label="TikTok">{svg(TT_SVG, "TikTok")}</a><a href="{X}" aria-label="X">{svg(X_SVG, "X")}</a></div>
         <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Objets, armes et livraisons : <a href="https://metaforge.app/rob-run">MetaForge</a>. Données à jour au {MAJ}.</span>
       </div>
@@ -426,6 +426,8 @@ def main():
     print(planificateur.generer(RACINE, TETE, nav, liens_pied, finaliser), "bâtiments dans le planificateur")
     import ensembles
     print(ensembles.generer(RACINE, TETE, nav, liens_pied, finaliser), "collections")
+    import confidentialite
+    confidentialite.generer(RACINE, TETE, nav, liens_pied, finaliser, DISCORD)
     import roulette
     roulette.generer(RACINE, TETE, nav, liens_pied, finaliser, DISCORD)
     import revente

@@ -50,9 +50,9 @@ def article(s, url, date):
 
 def passer(racine):
     pages = [racine / "index.html", racine / "404.html"] + sorted(racine.glob("guides/*.html")) + sorted(racine.glob("wiki/*.html")) + sorted(racine.glob("batiments/*.html")) \
-        + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html", racine / "collections/index.html", racine / "planificateur/index.html", racine / "debuter/index.html", racine / "wipe/index.html", racine / "peine/index.html", racine / "decodeurs/index.html", racine / "live/index.html", racine / "roulette/index.html"]
+        + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html", racine / "collections/index.html", racine / "planificateur/index.html", racine / "debuter/index.html", racine / "wipe/index.html", racine / "peine/index.html", racine / "decodeurs/index.html", racine / "live/index.html", racine / "roulette/index.html", racine / "confidentialite/index.html"]
     aujourdhui = datetime.date.today().isoformat()
-    vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "wiki.css", "wiki.js", "livraisons.js", "site.js", "carte.js", "revente.js", "wipe.js", "calculateurs.js", "live.js", "roulette.js", "roulette.css", "joueurs.js", "accueil.css")}
+    vers = {n: hashlib.md5((racine / "assets" / n).read_bytes()).hexdigest()[:8] for n in ("site.css", "wiki.css", "wiki.js", "livraisons.js", "site.js", "carte.js", "revente.js", "wipe.js", "calculateurs.js", "live.js", "roulette.js", "roulette.css", "compte.js", "joueurs.js", "accueil.css")}
     plan = []
     # date de dernier vrai changement : seulement quand le contenu de la page bouge, pas à chaque construction
     f_dates = racine / "outils/dates.json"

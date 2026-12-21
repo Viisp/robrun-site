@@ -1,4 +1,5 @@
-/* La roulette de Looty Bay : argent fictif, tout se passe dans le navigateur.
+/* La roulette de Looty Bay : argent fictif. Sans compte, tout se passe dans le navigateur ; avec un compte Discord
+   (assets/compte.js), c'est la base qui tire le numéro et garde l'argent.
    1. les règles (sans page, testées avec outils/test_roulette.mjs)  2. la roue (canvas)  3. la table. */
 (() => {
   'use strict';
@@ -75,9 +76,10 @@
   const PLAT = 0.8;                                                     // la roue est vue de biais, comme à la table du jeu
   class Roue {
     constructor(toile) {
-      this.t = toile; this.c = toile.getContext('2d'); this.S = toile.width; this.R = this.S / 2; this.cy = this.R * PLAT + 4;
+      this.t = toile; this.c = toile.getContext('2d'); this.mesurer();
       this.angle = 0.35; this.bille = null;
     }
+    mesurer() { this.S = this.t.width; this.R = this.S / 2; this.cy = this.R * PLAT + 4; }
     calque(f) {
       const k = document.createElement('canvas'); k.width = k.height = this.S;
       const c = k.getContext('2d'); c.translate(this.R, this.R); c.scale(this.R, this.R); f(c); return k;
@@ -264,7 +266,8 @@
   function lire() {
     try { const d = JSON.parse(localStorage.getItem(CLE)); if (d && Number.isFinite(d.solde) && d.solde >= 0) S = { ...S, ...d, hist: Array.isArray(d.hist) ? d.hist : [] }; } catch { /* navigation privée */ }
   }
-  const sauver = () => { try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* idem */ } };
+  let connecte = false, moi = null;                                     // connecté : S vient de la base, le navigateur n'enregistre rien
+  const sauver = () => { if (!connecte) try { localStorage.setItem(CLE, JSON.stringify(S)); } catch { /* idem */ } };
   let mises = {}, pas = [], dernieres = null, jeton = 5000, tourne = false, resultat = false, affiche = 0;
   const total = () => Object.values(mises).reduce((a, b) => a + b, 0);
   const somme = o => Object.values(o).reduce((a, b) => a + b, 0);
@@ -302,6 +305,7 @@
     b.textContent = double ? 'Doubler' : 'Remiser';
     b.disabled = tourne || (double ? t > libre || Object.values(mises).some(m => m * 2 > MAX_CASE) : !dernieres || somme(dernieres) > libre);
     $('[data-lancer]').disabled = tourne || !t;
+    majCompte();
     $('.rl-hist').innerHTML = S.hist.slice(0, 14).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
     document.querySelector('[data-record]').textContent = S.record ? fmt(S.record) : 'aucun';
     document.querySelector('[data-lancers]').textContent = S.lancers.toLocaleString('fr-FR');
@@ -359,6 +363,7 @@
     else if (k === 'z') annuler();
     else if (k === 'r') $('[data-remiser]').click();
     else if (k === 'x') $('[data-effacer]').click();
+    else if (k === 'f' && bPlein.offsetParent) plein();
   });
   table.addEventListener('pointerleave', () => { montrer(null); if (!tourne && !resultat && !total()) dire(ACCUEIL); });
   table.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) montrer(e.target.dataset.pos); });
@@ -372,9 +377,33 @@
     dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${fmt(total())} sur la table.`);
   });
 
-  const toile = $('canvas'), large = toile.offsetWidth || Math.min(innerWidth - 12, 520);   // aussi net que l'écran, jamais plus
-  toile.width = Math.min(1100, Math.round(large * Math.min(2, Math.max(1.5, devicePixelRatio || 1)))); toile.height = Math.round(toile.width * .895);
+  const toile = $('canvas');
+  function tailler() {                                                  // aussi net que l'écran, jamais plus
+    const large = toile.offsetWidth || Math.min(innerWidth - 12, 520), w = Math.min(1400, Math.round(large * Math.min(2, Math.max(1.5, devicePixelRatio || 1))));
+    if (Math.abs(w - toile.width) < 40) return false;
+    toile.width = w; toile.height = Math.round(w * .895); return true;
+  }
+  tailler();
   const roue = new Roue(toile);
+
+  // plein écran (ordinateur) : bouton ou touche F, Échap pour sortir
+  const bPlein = $('[data-plein]');
+  const enPlein = () => jeu.classList.contains('plein');
+  function mettre(oui) {                                                // si le navigateur refuse, la table remplit quand même la fenêtre
+    if (oui === enPlein()) return;
+    jeu.classList.toggle('plein', oui); document.documentElement.style.overflow = oui ? 'hidden' : '';
+    bPlein.setAttribute('aria-pressed', oui); bPlein.title = oui ? 'Quitter le plein écran (Échap)' : 'Plein écran (F)';
+    requestAnimationFrame(() => requestAnimationFrame(retailler));
+  }
+  function plein() {
+    if (enPlein()) { mettre(false); if (document.fullscreenElement) document.exitFullscreen(); return; }
+    mettre(true); try { jeu.requestFullscreen?.({ navigationUI: 'hide' })?.catch(() => {}); } catch { /* la fenêtre suffit */ }
+  }
+  let aRetailler = false;
+  const retailler = () => { if (tourne) { aRetailler = true; return; } aRetailler = false; if (tailler()) { roue.mesurer(); roue.preparer(); } };
+  bPlein.addEventListener('click', plein);
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) mettre(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && enPlein()) mettre(false); });
   $('.rl-roue').addEventListener('click', () => { if (tourne && !roue.saute) { roue.saute = true; sons.abreger(); } });
 
   const CLE_SON = CLE + '-son', bSon = $('[data-son]');
@@ -384,16 +413,31 @@
   majSon(); sons.charger(jeu.dataset.sons);
   jeu.addEventListener('pointerdown', () => sons.reveiller()); addEventListener('keydown', () => sons.reveiller());
 
-  $$('.rl-actions button, [data-son]').forEach(b => b.addEventListener('click', e => { if (e.detail) b.blur(); }));
+  $$('.rl-actions button, [data-son], [data-plein]').forEach(b => b.addEventListener('click', e => { if (e.detail) b.blur(); }));
   $('[data-lancer]').addEventListener('click', async () => {
     const t = total(); if (tourne || !t || t > S.solde) return;
     tourne = true; montrer(null);
-    const jouees = { ...mises }, tire = tirerChanceux(jouees), gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
+    const jouees = { ...mises }, vu = { hist: S.hist, record: S.record, lancers: S.lancers };
+    let tire, gagne;
+    if (connecte) {                                                     // la base vérifie la mise, tire le numéro et paie
+      maj(); dire('Rien ne va plus.');
+      try {
+        const attendre = dernierLancer + 1600 - Date.now(); if (attendre > 0) await new Promise(ok => setTimeout(ok, attendre));
+        const r = await COMPTE.rpc('roulette_lancer', { mises: jouees }); dernierLancer = Date.now(); tire = r.tire; gagne = r.gagne; appliquer(r);
+      } catch (e) {                                                     // le lancer a pu passer quand même : on relit le compte
+        tourne = false; pas = []; mises = {}; dessinerMises(); await charger(false);
+        dire(connecte ? 'Le lancer n\'est pas parti ou la réponse s\'est perdue. Ton argent est à jour, remise et relance.' : 'Tu as été déconnecté. Reconnecte-toi pour retrouver ton compte.', 'non'); return;
+      }
+    } else {
+      tire = tirerChanceux(jouees); gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
+    }
     // le résultat est enregistré tout de suite : recharger la page ne rembourse pas
-    const avant = S.solde; S.solde = avant - t + gagne; S.lancers++; S.record = Math.max(S.record, gagne - t);
-    S.hist = [tire, ...S.hist].slice(0, 14); if (!S.solde) S.retour = Date.now() + ATTENTE;
-    sauver();
-    const vu = S.hist; S.hist = vu.slice(1); mises = jouees; maj(); S.hist = vu;
+    if (!connecte) {
+      S.solde = S.solde - t + gagne; S.lancers++; S.record = Math.max(S.record, gagne);
+      S.hist = [tire, ...S.hist].slice(0, 14); if (!S.solde) S.retour = Date.now() + ATTENTE;
+      sauver();
+    }
+    const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
     dire('Rien ne va plus.'); jeu.classList.add('tourne'); badge.hidden = true;
     await roue.lancer(tire, sons.lancer());
 
@@ -402,11 +446,11 @@
     cases['n' + tire].classList.add('sorti'); jeu.classList.add('fini');
     $$('.pile').forEach(p => {
       const g = rendu(p.dataset.id, jouees[p.dataset.id], tire);
-      p.classList.add(g ? 'pile--gagne' : 'pile--perdue'); if (g) p.querySelector('b').textContent = '+' + court(g - jouees[p.dataset.id]);
+      p.classList.add(g ? 'pile--gagne' : 'pile--perdue'); if (g) p.querySelector('b').textContent = court(g);
     });
-    dire(`Le ${tire}${detail}. ` + (net > 0 ? `Tu gagnes ${fmt(net)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu récupères ${fmt(gagne)} sur ${fmt(t)}.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
+    dire(`Le ${tire}${detail}. ` + (net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
     if (gagne) sons.jouer('gain', .75);
-    dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj();
+    dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
     setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1500);
   });
@@ -417,6 +461,7 @@
     if (S.solde > 0) { S.retour = 0; pause.hidden = true; return; }
     if (!S.retour) { S.retour = Date.now() + ATTENTE; sauver(); }
     const reste = S.retour - Date.now();
+    if (reste <= 0 && connecte) { if (Date.now() - relu > 5000) { relu = Date.now(); charger(true); } return; }
     if (reste <= 0) {
       S.solde = DEPART; S.retour = 0; sauver(); pause.hidden = true; nettoyer(); maj();
       dire(`Te revoilà avec ${fmt(DEPART)}. Bonne chance !`, 'oui'); return;
@@ -427,10 +472,68 @@
     $('[data-heure]').textContent = new Date(S.retour).toLocaleString('fr-FR', { weekday: 'long', hour: '2-digit', minute: '2-digit' });
     pause.hidden = false;
   }
-  addEventListener('storage', e => { if (e.key === CLE && !tourne) { lire(); mises = {}; pas = []; dessinerMises(); maj(); verifier(); } });
+  addEventListener('storage', e => { if (e.key === CLE && !tourne && !connecte) { lire(); mises = {}; pas = []; dessinerMises(); maj(); verifier(); } });
+
+  // ---------- le compte Discord et le classement ----------
+  const COMPTE = window.COMPTE, barre = document.querySelector('[data-compte]'), tableau = document.querySelector('[data-classement]');
+  const q = s => barre.querySelector(s);
+  let dernierLancer = 0, relu = 0, message = '';
+  function appliquer(e) { moi = { pseudo: e.pseudo, avatar: e.avatar }; S = { solde: e.solde, retour: e.reste ? Date.now() + e.reste * 1000 : 0, hist: e.hist, lancers: e.lancers, record: e.record }; }
+  const portrait = (url, nom) => {
+    const s = document.createElement('span'); s.className = 'rl-tete'; s.textContent = [...nom][0].toUpperCase();
+    if (url) { const i = new Image(32, 32); i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); i.src = url + (url.includes('?') ? '' : '?size=64'); s.append(i); }
+    return s;
+  };
+  function majCompte() {
+    if (barre.dataset.etat === (connecte ? 'oui' : 'non') && (!connecte || q('[data-pseudo]').textContent === moi.pseudo)) return;
+    barre.dataset.etat = connecte ? 'oui' : 'non'; q('[data-dehors]').hidden = connecte; q('[data-dedans]').hidden = !connecte;
+    if (connecte) { q('[data-pseudo]').textContent = moi.pseudo; q('[data-tete]').replaceChildren(portrait(moi.avatar, moi.pseudo)); }
+    document.querySelector('[data-supprimer]').hidden = !connecte;
+  }
+  function changer(oui) {                                               // on passe du jeu sans compte au compte, ou l'inverse
+    connecte = oui; if (!oui) { moi = null; S = { solde: DEPART, retour: 0, hist: [], lancers: 0, record: 0 }; lire(); }
+    mises = {}; pas = []; dernieres = null; nettoyer(); dessinerMises(); if (S.solde && jeton > S.solde) jeton = 1000; maj(); verifier();
+  }
+  async function charger(saluer) {
+    if (!COMPTE.actif) { if (connecte) changer(false); return; }
+    tourne = true; maj(); dire('On retrouve ton compte…');
+    try { const e = await COMPTE.rpc('roulette_moi'), avant = S.solde; tourne = false; appliquer(e); changer(true); if (saluer) dire(relu && !avant && S.solde ? `Te revoilà avec ${fmt(S.solde)}. Bonne chance !` : S.solde ? `Content de te revoir, ${moi.pseudo}.` : 'Plus un jeton.', 'oui'); }
+    catch (e) { tourne = false; if (connecte && COMPTE.actif) { maj(); return dire('Ton compte ne répond pas. Vérifie ta connexion internet.', 'non'); } changer(false); dire(COMPTE.actif ? 'Ton compte ne répond pas : tu joues sans compte pour l\'instant. Recharge la page pour réessayer.' : 'Connecte-toi de nouveau pour retrouver ton compte.', 'non'); }
+  }
+  async function classement() {
+    let d; try { d = await COMPTE.rpc('roulette_classement', {}, true); } catch { if (!tableau.querySelector('li')) tableau.querySelector('[data-vide]').textContent = 'Le classement ne répond pas pour l\'instant.'; return; }
+    const ol = tableau.querySelector('ol'), mien = d.liste.find(j => j.moi);
+    tableau.querySelector('[data-vide]').hidden = d.liste.length > 0; ol.hidden = !d.liste.length;
+    tableau.querySelector('[data-vide]').textContent = 'Personne pour l\'instant : la première place est libre.';
+    const manque = d.minimum - d.joueurs, fin = new Date(+d.mois.slice(0, 4), +d.mois.slice(5), 0).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    tableau.querySelector('[data-fin]').textContent = `Fin le ${fin} à minuit, puis tout le monde repart à 100 000 $.`;
+    tableau.querySelector('[data-prix]').textContent = manque > 0 ? `${d.joueurs} joueur${d.joueurs > 1 ? 's' : ''} sur ${d.minimum}. Il en manque ${manque} pour que le prix soit en jeu.` : `${d.joueurs} joueurs : le prix est en jeu.`;
+    const jauge = tableau.querySelector('[data-jauge]'); jauge.max = d.minimum; jauge.value = Math.min(d.joueurs, d.minimum);
+    const p = d.precedent, pr = tableau.querySelector('[data-precedent]'); pr.hidden = !p;
+    if (p) pr.textContent = `Premier en ${new Date(+p.mois.slice(0, 4), +p.mois.slice(5) - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })} : ${p.pseudo}, avec ${fmt(p.solde)}.`;
+    ol.replaceChildren(...d.liste.map(j => {
+      const li = document.createElement('li'); if (j.moi) li.className = 'moi'; if (j.rang > 10) li.classList.add('loin');
+      const mot = (c, t) => { const s = document.createElement('span'); s.className = c; s.textContent = t; return s; };
+      li.append(mot('rl-rang', j.rang), portrait(j.avatar, j.pseudo), mot('rl-pseudo', j.pseudo), mot('rl-gain', fmt(j.record)), mot('rl-solde', fmt(j.solde))); return li;
+    }));
+    q('[data-rang]').textContent = mien ? `${mien.rang}${mien.rang === 1 ? 'er' : 'e'} sur ${d.joueurs}` : 'Lance la bille une fois pour entrer au classement.';
+  }
+  q('[data-connecter]').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; try { await COMPTE.connecter(); } catch { b.disabled = false; dire('Impossible d\'ouvrir Discord. Réessaie.', 'non'); } });
+  addEventListener('pageshow', () => { q('[data-connecter]').disabled = false; });
+  q('[data-deconnecter]').addEventListener('click', async () => { if (tourne) return; const f = COMPTE.deconnecter(); changer(false); dire('Tu es déconnecté. Ton compte garde ton argent.'); await f; classement(); });
+  const bSup = document.querySelector('[data-supprimer]'); let sur = 0;
+  bSup.addEventListener('click', async () => {
+    if (tourne) return;
+    if (!sur) { bSup.textContent = 'Clique encore pour tout supprimer'; sur = setTimeout(() => { sur = 0; bSup.textContent = 'Supprimer mon compte'; }, 5000); return; }
+    clearTimeout(sur); sur = 0; bSup.disabled = true;
+    try { await COMPTE.rpc('roulette_supprimer'); COMPTE.oublier(); changer(false); dire('Ton compte et ton classement sont supprimés.'); classement(); }
+    catch { dire('La suppression n\'est pas passée. Réessaie.', 'non'); }
+    bSup.disabled = false; bSup.textContent = 'Supprimer mon compte';
+  });
 
   lire(); affiche = S.solde; $('[data-solde]').textContent = fmt(S.solde);
   if (S.solde && jeton > S.solde) jeton = 1000;
   dire(ACCUEIL); maj(); verifier(); setInterval(verifier, 1000);
+  (async () => { message = await COMPTE.retour(); await charger(true); if (message) dire(message, 'non'); classement(); })();
   (document.fonts ? document.fonts.load('700 30px "Mona Sans"').catch(() => {}) : Promise.resolve()).then(() => { roue.preparer(); jeu.classList.add('pret'); });
 })();
