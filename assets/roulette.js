@@ -249,7 +249,7 @@
     },
     jeton(volume = .5) { this.jouer('jeton' + (1 + Math.floor(Math.random() * 3)), volume, .94 + Math.random() * .12); },
     taire(duree = .06) { const b = this.bille; this.bille = null; if (b) { b.g.gain.setTargetAtTime(0, this.ctx.currentTime, duree / 3); b.s.stop(this.ctx.currentTime + duree * 2); } },
-    lancer() { this.taire(); this.bille = this.jouer('bille', .9); return this.bille ? (this.ctx.outputLatency || this.ctx.baseLatency || 0) : 0; },
+    lancer(volume = .9) { this.taire(); this.bille = this.jouer('bille', volume); return this.bille ? (this.ctx.outputLatency || this.ctx.baseLatency || 0) : 0; },
     abreger() { if (this.bille) { this.taire(); this.bille = this.jouer('bille', .9, 1, CHUTE + CHOCS[CHOCS.length - 1] - .01); } },
   };
 
@@ -322,11 +322,11 @@
     const b = $('[data-remiser]'), double = t > 0;
     b.textContent = double ? 'x2' : 'Remiser'; b.title = double ? 'Doubler toutes les mises (R)' : 'Reposer la dernière mise jouée (R)'; b.setAttribute('aria-label', b.title);
     b.disabled = tourne || (double ? t > libre || Object.values(mises).some(m => m * 2 > MAX_CASE) : !dernieres || somme(dernieres) > libre);
-    $('[data-lancer]').disabled = tourne || !t || commun();
-    if (commun() && !tourne && !resultat && cle(mises) !== envoye) { clearTimeout(minuterie); minuterie = setTimeout(sonder, 250); }
+    $('[data-lancer]').disabled = tourne || !t || commun() || connecte || !T.pret;
+    if (commun() && connecte && !tourne && !resultat && cle(mises) !== envoye) { clearTimeout(minuterie); minuterie = setTimeout(sonder, 250); }
     $('[data-garder]').disabled = tourne || !t && !dernieres; $$('.rl-fav').forEach(b => { b.disabled = tourne; });
     majCompte();
-    $('.rl-hist').innerHTML = S.hist.slice(0, 14).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
+    $('.rl-hist').innerHTML = S.hist.slice(0, 15).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
     document.querySelector('[data-record]').textContent = S.record ? fmt(S.record) : 'aucun';
     document.querySelector('[data-lancers]').textContent = S.lancers.toLocaleString('fr-FR');
   }
@@ -530,35 +530,21 @@
 
   $$('.rl-actions button, [data-son], [data-plein]').forEach(b => b.addEventListener('click', e => { if (e.detail) b.blur(); }));
   $('[data-lancer]').addEventListener('click', async () => {
-    const t = total(); if (tourne || !t || t > S.solde || commun()) return;
+    const t = total(); if (tourne || !t || t > S.solde || commun() || connecte) return;   // secours sans compte, si la table ne répond pas
     tourne = true; montrer(null);
-    const jouees = { ...mises }, vu = { hist: S.hist, record: S.record, lancers: S.lancers };
-    let tire, gagne;
-    if (connecte) {                                                     // la base vérifie la mise, tire le numéro et paie
-      maj(); dire('Rien ne va plus.');
-      try {
-        const attendre = dernierLancer + 1600 - Date.now(); if (attendre > 0) await new Promise(ok => setTimeout(ok, attendre));
-        const r = await COMPTE.rpc('roulette_lancer', { mises: jouees }); dernierLancer = Date.now(); tire = r.tire; gagne = r.gagne; appliquer(r);
-      } catch (e) {                                                     // le lancer a pu passer quand même : on relit le compte
-        tourne = false; pas = []; mises = {}; dessinerMises(); await charger(false);
-        dire(connecte ? 'Le lancer n\'est pas parti ou la réponse s\'est perdue. Ton argent est à jour, remise et relance.' : 'Tu as été déconnecté. Reconnecte-toi pour retrouver ton compte.', 'non'); return;
-      }
-    } else {
-      tire = tirerChanceux(jouees); gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
-    }
-    // le résultat est enregistré tout de suite : recharger la page ne rembourse pas
-    if (!connecte) {
-      S.solde = S.solde - t + gagne; S.lancers++; S.record = Math.max(S.record, gagne);
-      S.hist = [tire, ...S.hist].slice(0, 14); if (!S.solde) S.retour = minuit();
-      sauver();
-    }
+    const jouees = { ...mises }, vu = { hist: S.hist, record: S.record, lancers: S.lancers }, tire = tirerChanceux(jouees), gagne = encaisser(jouees, tire);
+    S.hist = [tire, ...S.hist].slice(0, 15); sauver();
     await jouer(jouees, tire, gagne, vu);
   });
+  function encaisser(jouees, tire) {                                    // sans compte ; enregistré tout de suite : recharger la page ne rembourse pas
+    const gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
+    S.solde += gagne - somme(jouees); S.lancers++; S.record = Math.max(S.record, gagne); if (!S.solde) S.retour = minuit(); return gagne;
+  }
   async function jouer(jouees, tire, gagne, vu) {                        // la bille tombe sur un résultat déjà décidé
     const t = somme(jouees); tourne = true;
     const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
     dire('Rien ne va plus.'); jeu.classList.add('tourne'); badge.hidden = true;
-    await roue.lancer(tire, sons.lancer());
+    await roue.lancer(tire, sons.lancer(t ? .9 : .4));                   // plus discret quand on n'a rien misé
 
     const net = gagne - t, c = couleur(tire), detail = c === 'vert' ? '' : ` ${c}, ${tire % 2 ? 'impair' : 'pair'}`;
     badge.className = 'rl-badge n-' + c; badge.textContent = tire; badge.hidden = false;
@@ -567,21 +553,22 @@
       const g = rendu(p.dataset.id, jouees[p.dataset.id], tire);
       p.classList.add(g ? 'pile--gagne' : 'pile--perdue'); if (g) p.querySelector('b').textContent = court(g);
     });
-    dire(`Le ${tire}${detail}. ` + (!t ? 'Tu n\'avais rien misé.' : net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
+    dire(`Le ${tire}${detail}. ` + (!t ? '' : net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
     if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (t && !gagne) sons.jouer('perte', .7);
-    if (t) dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte) classement();
+    if (t) dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte && t) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
     setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1500);
   }
 
-  // ---------- la table commune : seul on lance quand on veut, à deux ou plus la base tient un minuteur de 30 s ----------
-  const T = { fin: 0, manche: null, vue: null, joueurs: [] }, bande = $('[data-commune]'), bLancer = $('[data-lancer]');
+  // ---------- la roulette commune : elle tourne en continu, la même bille pour tout le monde, avec ou sans compte ----------
+  const T = { fin: 0, manche: null, vue: null, joueurs: [], nb: 0, pret: false }, bande = $('[data-commune]'), defile = $('.rl-defile'), bLancer = $('[data-lancer]');
   let envoye = null, file = Promise.resolve(), minuterie = 0, tour = 0, cloture = false, dessin = '';
-  const commun = () => connecte && T.fin > 0, dormir = ms => new Promise(ok => setTimeout(ok, ms));
+  const commun = () => T.fin > 0, dormir = ms => new Promise(ok => setTimeout(ok, ms));
   function envoyer(m) {                                                 // un appel à la fois ; null = je suis là, sans toucher à mes mises
-    file = file.catch(() => {}).then(() => { if (m) envoye = cle(m); return COMPTE.rpc('roulette_table', { p_mises: m, p_manche: T.manche }); }); return file;
+    file = file.catch(() => {}).then(() => { if (!connecte) return COMPTE.rpc('roulette_fil', {}, true); if (m) envoye = cle(m); return COMPTE.rpc('roulette_table', { p_mises: m, p_manche: T.manche }); }); return file;
   }
   function quitter() { T.fin = 0; T.joueurs = []; presents = null; dessinerCommune(); }
+  function oublierTable() { T.manche = T.vue = envoye = null; T.pret = false; journal.replaceChildren(); journal.hidden = true; quitter(); }
   // le journal : qui arrive, qui part (les 4 dernières lignes)
   const journal = $('[data-journal]'); let presents = null;
   function noter(joueurs) {
@@ -595,55 +582,64 @@
     journal.hidden = !journal.children.length; journal.scrollTop = journal.scrollHeight;
   }
   async function sonder() {
-    clearTimeout(minuterie); const n = ++tour;
-    if (!connecte) { T.manche = T.vue = null; journal.replaceChildren(); journal.hidden = true; return quitter(); }
+    clearTimeout(minuterie); const n = ++tour, qui = connecte;
     if (pause.hidden && !cloture && (!document.hidden || commun() && total())) {
-      try { const e = await envoyer(tourne || resultat ? {} : mises); if (n !== tour && !connecte) return; recevoir(e); } catch { if (T.fin && T.fin < performance.now() - 5000) { quitter(); maj(); } }
+      try { const e = await envoyer(tourne || resultat ? {} : mises); if (qui !== connecte) return; T.pret = true; recevoir(e); }
+      catch { T.pret = true; if (T.fin < performance.now() - 5000) quitter(); if (!tourne) maj(); }
     } else if (!cloture && T.fin) { quitter(); maj(); }
-    if (n === tour) minuterie = setTimeout(sonder, commun() ? 2000 : 4000);
+    if (n === tour) minuterie = setTimeout(sonder, !commun() ? 4000 : !connecte ? 15000 : T.joueurs.length < 2 ? 5000 : Math.min(6000, 1700 + 150 * T.joueurs.length));   // plus il y a de monde, moins on demande
   }
   function recevoir(e) {
-    const avant = commun(), d = e.dernier;
+    const d = e.dernier, clos = cloture;
     if (e.manche !== T.manche) { T.manche = e.manche; envoye = null; }
-    T.fin = e.fin === null ? 0 : performance.now() + e.fin; T.joueurs = e.joueurs; noter(e.joueurs); T.vue ??= d ? d.manche : 0;
+    T.fin = performance.now() + e.fin; T.joueurs = e.joueurs || []; T.nb = e.nb || 0; if (connecte) noter(T.joueurs); T.vue ??= d ? d.manche : 0;
     if (tourne && !cloture) return;
-    if (d && d.manche !== T.vue) { T.vue = d.manche; cloture = tourne = false; resultatCommun(e); return; }
+    if (d && d.manche !== T.vue) { T.vue = d.manche; cloture = tourne = false; resultatCommun(e, clos); return; }
     if (cloture) return;
-    if (e.solde !== S.solde || e.lancers !== S.lancers) { appliquer(e); if (total() > S.solde) { mises = {}; pas = []; dessinerMises(); } }
-    maj(); dessinerCommune();
-    if (!avant && commun()) dire(`${T.joueurs.find(j => !j.moi)?.pseudo || 'Quelqu\'un'} est à la table : la bille part pour tout le monde à la fin du minuteur.`, 'oui');
-    else if (avant && !commun()) dire('Tu es seul à la table : lance quand tu veux.');
+    if (connecte && (e.solde !== S.solde || e.lancers !== S.lancers)) { appliquer(e); if (total() > S.solde) { mises = {}; pas = []; dessinerMises(); } }
+    S.hist = e.hist; maj(); dessinerCommune();
   }
   async function cloturer() {                                           // dernière seconde : on envoie les mises et on attend le numéro
     cloture = true; finir(); tourne = true; maj(); dire('Rien ne va plus.');
     let e = null;
     try {
       e = await envoyer({ ...mises }); recevoir(e);
-      for (let i = 0; cloture && i < 14 && e.fin !== null && e.fin < 5000; i++) { await dormir(i ? 500 : Math.max(150, T.fin - performance.now() + 200)); e = await envoyer(null); recevoir(e); }
+      for (let i = 0; cloture && i < 14 && e.fin < 5000; i++) { await dormir(i ? 500 : Math.max(150, T.fin - performance.now() + 200)); e = await envoyer(null); recevoir(e); }
     } catch { e = null; }
     if (!cloture) return;
-    cloture = tourne = false; maj(); dessinerCommune();
-    dire(!e ? 'La table ne répond pas. Vérifie ta connexion internet.' : e.fin === null ? 'Tu es seul à la table : lance quand tu veux.' : 'Personne n\'a misé : le minuteur repart.', e ? '' : 'non');
+    cloture = tourne = false; if (!e) quitter(); maj(); dessinerCommune();
+    dire(e ? 'Tour passé : la bille repart bientôt.' : 'La table ne répond pas. Vérifie ta connexion internet.', 'non');
   }
-  async function resultatCommun(e) {
-    const d = e.dernier, jouees = d.mises || {}, gagne = d.gagne || 0, t = somme(jouees), vu = { hist: S.hist, record: S.record, lancers: S.lancers };
-    const r = jeu.getBoundingClientRect(), visible = r.bottom > 80 && r.top < innerHeight - 80;
-    appliquer(e); nettoyer(); pas = [];
+  async function resultatCommun(e, clos) {
+    const d = e.dernier, vu = { hist: S.hist, record: S.record, lancers: S.lancers };
+    let jouees = d.mises || {}, gagne = d.gagne || 0;
+    if (connecte) appliquer(e);
+    else if (clos) { jouees = { ...mises }; if (somme(jouees)) gagne = encaisser(jouees, d.tire); }
+    S.hist = e.hist; sauver();
+    if (!connecte && !clos && total()) { maj(); dessinerCommune(); return; }   // de retour sur l'onglet : la mise posée attend le prochain tour
+    const t = somme(jouees), r = jeu.getBoundingClientRect(), visible = r.bottom > 80 && r.top < innerHeight - 80;
+    nettoyer(); pas = [];
     if (d.age > 6000 || !t && !visible) {                               // on revient trop tard, ou on lit le bas de la page : pas d'animation
-      if (t) { mises = {}; dernieres = jouees; } dessinerMises(); maj(); dessinerCommune();
+      if (t) { mises = {}; dernieres = jouees; } if (total() > S.solde) mises = {}; dessinerMises(); maj(); dessinerCommune();
       if (t) dire(`Pendant ton absence, le ${d.tire} est sorti : ${gagne ? 'tu touches ' + fmt(gagne) : 'perdu, ' + fmt(t)}.`); return;
     }
     mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu); dessinerCommune();
   }
   function dessinerCommune() {
     bande.hidden = !commun(); if (tourne) return;
-    const s = JSON.stringify([commun(), T.joueurs]); if (s === dessin) return; dessin = s;
+    const s = JSON.stringify([commun(), connecte, T.nb, T.joueurs]); if (s === dessin) return; dessin = s;
     $$('.autre').forEach(a => a.remove()); if (!commun()) return;
-    bande.querySelector('ul').replaceChildren(...T.joueurs.map(j => {
+    bande.querySelector('[data-monde]').textContent = connecte ? 'Table commune' : T.nb ? `${T.nb} joueur${T.nb > 1 ? 's' : ''} à la table` : 'Table commune';
+    const vignette = j => {
       const li = document.createElement('li'), p = document.createElement('span'), b = document.createElement('b'), m = somme(j.mises), net = j.gagne - j.mise;
       p.textContent = j.moi ? 'Toi' : j.pseudo; b.textContent = m ? court(m) : j.mise ? (net > 0 ? '+' : net < 0 ? '\u2212' : '') + court(Math.abs(net)) : '';
       if (!m && j.mise) b.className = net > 0 ? 'plus' : net < 0 ? 'moins' : ''; li.append(portrait(j.avatar, j.pseudo), p, b); return li;
-    }));
+    };
+    const autres = T.joueurs.filter(j => !j.moi), ul = defile.firstElementChild, L = autres.map(vignette);
+    bande.querySelector('[data-toi]').replaceChildren(...T.joueurs.filter(j => j.moi).map(vignette)); ul.replaceChildren(...L);
+    const large = L.length ? L.at(-1).offsetLeft + L.at(-1).offsetWidth - L[0].offsetLeft : 0, trop = large > defile.clientWidth;
+    if (trop) { ul.append(...autres.map(j => { const li = vignette(j); li.setAttribute('aria-hidden', 'true'); return li; })); ul.style.setProperty('--duree', Math.max(8, 4 * L.length) + 's'); }
+    defile.classList.toggle('va', trop);
     const deja = {};
     for (const j of T.joueurs) if (!j.moi) for (const id of Object.keys(j.mises).slice(0, 25)) {   // leurs jetons, avec leur portrait et le montant au-dessus
       const k = deja[id] = (deja[id] ?? -1) + 1; if (k > 2) continue;
@@ -655,7 +651,7 @@
   }
   setInterval(() => {
     const c = commun(), r = T.fin - performance.now(), s = Math.min(30, Math.max(0, Math.ceil(r / 1000)));
-    const mot = c ? (tourne ? 'La bille roule' : `Bille dans ${s} s`) : 'Lancer la bille'; if (bLancer.textContent !== mot) bLancer.textContent = mot;
+    const mot = c ? (tourne ? 'La bille roule' : `Bille dans ${s} s`) : connecte || !T.pret ? 'Connexion…' : 'Lancer la bille'; if (bLancer.textContent !== mot) bLancer.textContent = mot;
     if (!c) return;
     bande.querySelector('[data-secondes]').textContent = tourne ? '' : s; bande.classList.toggle('presse', !tourne && s <= 5);
     if (r < 1000 && !tourne && !cloture) cloturer();
@@ -681,8 +677,8 @@
   // ---------- le compte Discord et le classement ----------
   const COMPTE = window.COMPTE, barre = document.querySelector('[data-compte]'), tableau = document.querySelector('[data-classement]');
   const q = s => barre.querySelector(s);
-  let dernierLancer = 0, relu = 0, message = '';
-  function appliquer(e) { moi = { pseudo: e.pseudo, avatar: e.avatar }; S = { solde: e.solde, retour: e.reste ? Date.now() + e.reste * 1000 : 0, hist: e.hist, lancers: e.lancers, record: e.record }; }
+  let relu = 0, message = '';
+  function appliquer(e) { moi = { pseudo: e.pseudo, avatar: e.avatar }; S = { solde: e.solde, retour: e.reste ? Date.now() + e.reste * 1000 : 0, hist: S.hist, lancers: e.lancers, record: e.record }; }
   const portrait = (url, nom) => {
     const s = document.createElement('span'); s.className = 'rl-tete'; s.textContent = [...nom][0].toUpperCase();
     if (url) { const i = new Image(32, 32); i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); i.src = url + (url.includes('?') ? '' : '?size=64'); s.append(i); }
@@ -696,18 +692,18 @@
   }
   function changer(oui) {                                               // on passe du jeu sans compte au compte, ou l'inverse
     connecte = oui; if (!oui) { moi = null; S = neuf(); lire(); }
-    mises = {}; pas = []; dernieres = null; nettoyer(); dessinerMises(); if (S.solde && jeton > S.solde) jeton = 1000; maj(); verifier(); sonder();
+    mises = {}; pas = []; dernieres = null; nettoyer(); dessinerMises(); if (S.solde && jeton > S.solde) jeton = 1000; oublierTable(); maj(); verifier(); sonder();
   }
   async function charger(saluer) {
-    if (!COMPTE.actif) { if (connecte) changer(false); return; }
+    if (!COMPTE.actif) { if (connecte) changer(false); else sonder(); return; }
     tourne = true; maj(); dire('On retrouve ton compte…');
     try { const e = await COMPTE.rpc('roulette_moi'); tourne = false; appliquer(e); changer(true); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui. Tu as ${fmt(S.solde)}.`, 'oui'); else if (saluer) dire(S.solde ? `Content de te revoir, ${moi.pseudo}.` : 'Plus un jeton.', 'oui'); }
     catch (e) { tourne = false; if (connecte && COMPTE.actif) { maj(); return dire('Ton compte ne répond pas. Vérifie ta connexion internet.', 'non'); } changer(false); dire(COMPTE.actif ? 'Ton compte ne répond pas : tu joues sans compte pour l\'instant. Recharge la page pour réessayer.' : 'Connecte-toi de nouveau pour retrouver ton compte.', 'non'); }
   }
   // on revient sur l'onglet : le staff a pu donner de l'argent, ou on a joué sur un autre appareil
   addEventListener('focus', async () => {
-    if (!connecte || tourne || total() || commun() || Date.now() - relu < 5000) return; relu = Date.now();
-    try { const e = await COMPTE.rpc('roulette_moi'); if (tourne || total() || commun() || !connecte || e.solde === S.solde && e.lancers === S.lancers) return; nettoyer(); appliquer(e); maj(); verifier(); classement(); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui.`, 'oui'); } catch { /* au prochain retour */ }
+    if (!connecte || tourne || total() || Date.now() - relu < 5000) return; relu = Date.now();
+    try { const e = await COMPTE.rpc('roulette_moi'); if (tourne || total() || !connecte || e.solde === S.solde && e.lancers === S.lancers) return; nettoyer(); appliquer(e); maj(); verifier(); classement(); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui.`, 'oui'); } catch { /* au prochain retour */ }
   });
   async function classement() {
     let d; try { d = await COMPTE.rpc('roulette_classement', {}, true); } catch { if (!tableau.querySelector('li')) tableau.querySelector('[data-vide]').textContent = 'Le classement ne répond pas pour l\'instant.'; return; }
@@ -725,7 +721,7 @@
       const mot = (c, t) => { const s = document.createElement('span'); s.className = c; s.textContent = t; return s; };
       li.append(mot('rl-rang', j.rang), portrait(j.avatar, j.pseudo), mot('rl-pseudo', j.pseudo + (j.hors ? ' (hors concours)' : '')), mot('rl-gain', fmt(j.record)), mot('rl-solde', fmt(j.solde))); return li;
     }));
-    q('[data-rang]').textContent = mien ? `${mien.rang}${mien.rang === 1 ? 'er' : 'e'} sur ${d.joueurs}` : 'Lance la bille une fois pour entrer au classement.';
+    q('[data-rang]').textContent = mien ? `${mien.rang}${mien.rang === 1 ? 'er' : 'e'} sur ${d.joueurs}` : 'Mise une fois pour entrer au classement.';
   }
   q('[data-connecter]').addEventListener('click', async e => { const b = e.currentTarget; b.disabled = true; try { await COMPTE.connecter(); } catch { b.disabled = false; dire('Impossible d\'ouvrir Discord. Réessaie.', 'non'); } });
   addEventListener('pageshow', () => { q('[data-connecter]').disabled = false; });

@@ -53,7 +53,7 @@ def page(TETE, nav, liens_pied, discord):
           <button type="button" class="rl-roue" aria-label="Roue : clique pendant qu'elle tourne pour passer l'animation" tabindex="-1"><canvas width="1100" height="984" aria-hidden="true"></canvas><span class="rl-badge" hidden></span></button>
           <div class="rl-plan">{tapis()}</div>
           <div class="rl-bas"><p class="rl-info" role="status">Choisis un jeton, puis clique sur le tapis.</p><ol class="rl-hist" aria-label="Derniers numéros sortis"></ol><div class="rl-volume"><button type="button" class="rl-son" data-son aria-label="Son" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 8l4 4M17.2 8l-4 4"/></svg></button><input type="range" min="0" max="100" step="5" value="100" data-volume aria-label="Volume du son"></div><button type="button" class="rl-son rl-plein" data-plein aria-label="Plein écran" aria-pressed="false" title="Plein écran (F)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="off" d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><path class="on" d="M7 3v4H3M17 7h-4V3M13 17v-4h4M3 13h4v4"/></svg></button></div>
-          <div class="rl-commune" data-commune hidden><p><b data-secondes>30</b><span>Table commune</span></p><ul aria-label="Joueurs à la table"></ul></div>
+          <div class="rl-commune" data-commune hidden><p><b data-secondes>30</b><span data-monde>Table commune</span></p><ul data-toi></ul><div class="rl-defile"><ul aria-label="Autres joueurs à la table"></ul></div></div>
           <ol class="rl-journal" data-journal role="log" aria-label="Arrivées et départs" hidden></ol>
           <div class="rl-favoris"><button type="button" data-garder disabled>Enregistrer la mise</button><ul data-favoris aria-label="Mises enregistrées"></ul></div>
           <div class="rl-pause" hidden>
@@ -101,7 +101,7 @@ def page(TETE, nav, liens_pied, discord):
         <section aria-labelledby="t-regles">
           <h2 id="t-regles">Bon à savoir</h2>
           <p>Le gain comprend ta mise : 5 000 $ sur un numéro gagnant rendent 180 000 $. Le 0 fait perdre toutes les mises qui ne le couvrent pas.</p>
-          <p>Connecté avec Discord et seul à la table, tu lances la bille quand tu veux. Dès que vous êtes deux, un minuteur de 30 secondes démarre : la même bille tombe pour tout le monde, et chacun voit les mises des autres.</p>
+          <p>La roulette tourne en continu, et la même bille tombe pour tout le monde. Tu as 30 secondes pour miser, puis elle part toute seule. Les 15 derniers numéros sortis sont affichés, même ceux tombés avant ton arrivée. Connecté avec Discord, tu vois les autres joueurs et leurs mises.</p>
           <p>Tu peux miser jusqu'à 200 000 $ au même endroit. Pendant que la bille tourne, clique sur la roue pour aller directement au résultat.</p>
           <dl class="rl-touches">
             <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>
@@ -109,7 +109,7 @@ def page(TETE, nav, liens_pied, discord):
             <div><dt>Clic droit</dt><dd>Retirer la mise. Maintenu, il retire tout ce que tu survoles</dd></div>
             <div><dt>Clic droit dans le vide</dt><dd>Annuler le dernier geste</dd></div>
             <div><dt><kbd>1</kbd> à <kbd>5</kbd></dt><dd>Choisir le jeton</dd></div>
-            <div><dt><kbd>Espace</kbd></dt><dd>Lancer la bille, puis passer l'animation</dd></div>
+            <div><dt><kbd>Espace</kbd></dt><dd>Passer l'animation de la bille</dd></div>
             <div><dt><kbd>F</kbd></dt><dd>Passer en plein écran</dd></div>
             <div><dt><kbd>Z</kbd> <kbd>X</kbd> <kbd>R</kbd></dt><dd>Annuler, tout effacer, remiser ou doubler</dd></div>
           </dl>
