@@ -22,10 +22,11 @@ SITE = "https://robrun-exe.fr"
 ETAT = RACINE / "data/discord-objet.json"
 
 
-# Seulement ce qui intéresse les joueurs : armes, armures, cargaison, défense et raids, sacs, véhicules.
-# Pas de téléphones, bijoux, objets de collection, alcool, meubles, pièces de voiture ni petit matériel (réchauds, mousquetons…).
+# Seulement ce qui intéresse les joueurs : armes, armures, cargaison, défense et raids, structures (clôtures,
+# garages…), meubles, sacs, véhicules. Pas de téléphones, bijoux, objets de collection, alcool, pièces de voiture
+# ni petit matériel (réchauds, mousquetons…).
 UTILES = {"Assault Rifle", "SMG", "Shotgun", "Pistol", "Grenade", "Armor", "Cargo Sheet", "Security & Raids",
-          "Bag", "Car", "Helicopter"}
+          "Structure", "Furniture", "Bag", "Car", "Helicopter"}
 
 
 def candidats():
