@@ -318,7 +318,7 @@
     if (!tourne) compter(libre);
     $('[data-mise]').textContent = fmt(t);
     $$('[data-jeton]').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.jeton === jeton); b.disabled = tourne || +b.dataset.jeton > libre && +b.dataset.jeton !== jeton; });
-    $('[data-annuler]').disabled = $('[data-effacer]').disabled = tourne || !t;
+    $('[data-annuler]').disabled = tourne || !pas.length; $('[data-effacer]').disabled = tourne || !t; if (gomme && (tourne || !t)) prendreGomme(false);
     const b = $('[data-remiser]'), double = t > 0;
     b.textContent = double ? 'x2' : 'Remiser'; b.title = double ? 'Doubler toutes les mises (R)' : 'Reposer la dernière mise jouée (R)'; b.setAttribute('aria-label', b.title);
     b.disabled = tourne || (double ? t > libre || Object.values(mises).some(m => m * 2 > MAX_CASE) : !dernieres || somme(dernieres) > libre);
@@ -333,7 +333,21 @@
   const dire = (texte, ton = '') => { info.textContent = texte; info.dataset.ton = ton; };
   const ACCUEIL = 'Choisis un jeton, puis clique sur le tapis.';
 
+  // la gomme : tant qu'elle est prise, un clic sur une mise enlève le jeton du dessus
+  let gomme = false, prisA = 0;
+  function prendreGomme(oui) {
+    gomme = oui; jeu.classList.toggle('gomme', oui); $('[data-effacer]').setAttribute('aria-pressed', oui);
+  }
+  function gommer(id) {
+    if (tourne || resultat || !pause.hidden) return;
+    if (!mises[id]) return dire('Gomme : clique sur un jeton posé pour l\'enlever.');
+    let r = mises[id], v = 0; for (const j of [...JETONS].reverse()) while (r >= j) { r -= j; v = j; }   // le plus petit jeton de la pile est au-dessus
+    pas.push({ ...mises }); mises[id] -= v; mises = propre(mises); dessinerMises(); sons.jeton(.25);
+    if (!total()) prendreGomme(false);
+    maj(); dire(`${nom(id)} : ${fmt(v)} enlevés, ${mises[id] ? `il reste ${fmt(mises[id])}` : 'plus rien dessus'}.`);
+  }
   function poser(id) {
+    if (gomme) return gommer(id);
     if (tourne || !pause.hidden) return;
     nettoyer();
     const libre = S.solde - total(), deja = mises[id] || 0;
@@ -367,7 +381,8 @@
     $$('.vise').forEach(b => b.classList.remove('vise'));
     if (!id || tourne) return;
     numeros(id).forEach(n => cases['n' + n].classList.add('vise')); if (DEHORS[id]) cases[id].classList.add('vise');
-    if (!resultat) dire(`${nom(id)} : rapporte ${rapport(id)} fois la mise.`);
+    if (gomme) dire(mises[id] ? `${nom(id)} : ${fmt(mises[id])} posés. Clique pour enlever un jeton.` : 'Gomme : clique sur un jeton posé pour l\'enlever.');
+    else if (!resultat) dire(`${nom(id)} : rapporte ${rapport(id)} fois la mise.`);
   }
   // souris : gauche pose, droit retire (maintenu : retire tout ce qu'on survole), droit dans le vide annule le dernier geste
   table.addEventListener('click', e => { if (glisse || lache) return; const id = idSous(e); if (id) poser(id); if (e.detail) document.activeElement?.blur(); });
@@ -379,7 +394,7 @@
   let prise = null, glisse = false, lache = false;
   function finir() { prise?.fantome?.remove(); $$('.pile--prise').forEach(p => p.classList.remove('pile--prise')); jeu.classList.remove('glisse'); prise = null; glisse = false; }
   table.addEventListener('pointerdown', e => {
-    if (e.button || !e.isPrimary || tourne || resultat || !pause.hidden) return;
+    if (e.button || !e.isPrimary || gomme || tourne || resultat || !pause.hidden) return;
     const p = e.target.closest('.pile'), b = e.target.closest('[data-pos]'), id = p?.dataset.id ?? (e.pointerType === 'mouse' && b && !zone.contains(b) ? b.dataset.pos : null);
     if (!id || !mises[id]) return;
     if (e.target.hasPointerCapture?.(e.pointerId)) e.target.releasePointerCapture(e.pointerId);
@@ -473,9 +488,13 @@
   table.addEventListener('pointerleave', () => { montrer(null); if (!tourne && !resultat && !total()) dire(ACCUEIL); });
   table.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) montrer(e.target.dataset.pos); });
   table.addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && e.target.dataset.pos) { e.preventDefault(); retirer(e.target.dataset.pos); } });
-  $$('[data-jeton]').forEach(b => b.addEventListener('click', e => { jeton = +b.dataset.jeton; nettoyer(); maj(); sons.jeton(.25); if (e.detail) b.blur(); }));
+  $$('[data-jeton]').forEach(b => b.addEventListener('click', e => { jeton = +b.dataset.jeton; prendreGomme(false); nettoyer(); maj(); sons.jeton(.25); if (e.detail) b.blur(); }));
   $('[data-annuler]').addEventListener('click', annuler);
-  $('[data-effacer]').addEventListener('click', () => { pas.push({ ...mises }); mises = {}; dessinerMises(); maj(); dire(ACCUEIL); });
+  $('[data-effacer]').addEventListener('click', e => {
+    const double = performance.now() - prisA < 350; prisA = double ? 0 : performance.now(); if (e.detail) e.currentTarget.blur();
+    if (double) { pas.push({ ...mises }); mises = {}; prendreGomme(false); dessinerMises(); maj(); return dire('Tout est effacé.'); }
+    prendreGomme(!gomme); dire(gomme ? 'Gomme : clique sur un jeton posé pour l\'enlever.' : 'Gomme rangée.');
+  });
   $('[data-remiser]').addEventListener('click', () => {
     nettoyer(); pas.push({ ...mises });
     mises = total() ? Object.fromEntries(Object.entries(mises).map(([k, m]) => [k, m * 2])) : { ...dernieres };

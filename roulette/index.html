@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="../assets/palette.css">
 <link rel="stylesheet" href="../assets/site.css?v=caa72602">
 <link rel="stylesheet" href="../assets/wiki.css?v=027b6f4b">
-<link rel="stylesheet" href="../assets/roulette.css?v=7f86b3b8">
+<link rel="stylesheet" href="../assets/roulette.css?v=1cad85dc">
 </head>
 <body>
 <header class="nav nav--centre">
@@ -153,7 +153,7 @@
         <div class="rl-bord">
           <dl class="rl-argent"><div><dt>Ton argent</dt><dd data-solde>100 000 $</dd></div><div><dt>Mise totale</dt><dd data-mise>0 $</dd></div></dl>
           <div class="rl-jetons" role="group" aria-label="Valeur du jeton"><button type="button" data-jeton="1000" aria-pressed="false" aria-label="Jeton de 1 000 $"><img src="../img/objets/roulette_chip_1.webp" width="122" height="98" alt=""><span>1k</span></button><button type="button" data-jeton="5000" aria-pressed="false" aria-label="Jeton de 5 000 $"><img src="../img/objets/roulette_chip_5.webp" width="122" height="98" alt=""><span>5k</span></button><button type="button" data-jeton="25000" aria-pressed="false" aria-label="Jeton de 25 000 $"><img src="../img/objets/roulette_chip_25.webp" width="122" height="98" alt=""><span>25k</span></button><button type="button" data-jeton="50000" aria-pressed="false" aria-label="Jeton de 50 000 $"><img src="../img/objets/roulette_chip_50.webp" width="122" height="98" alt=""><span>50k</span></button><button type="button" data-jeton="100000" aria-pressed="false" aria-label="Jeton de 100 000 $"><img src="../img/objets/roulette_chip_100.webp" width="122" height="98" alt=""><span>100k</span></button></div>
-          <div class="rl-actions"><button type="button" class="rl-ico" data-annuler disabled aria-label="Annuler le dernier geste" title="Annuler le dernier geste (Z)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button><button type="button" class="rl-ico" data-effacer disabled aria-label="Effacer toutes les mises" title="Effacer toutes les mises (X)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 20 3.6 15.1a1.8 1.8 0 0 1 0-2.6l8.9-8.9a1.8 1.8 0 0 1 2.6 0l5.3 5.3a1.8 1.8 0 0 1 0 2.6L11.9 20z"/><path d="M8.2 7.9 16.1 15.8M8.5 20H21"/></svg></button><button type="button" data-remiser disabled>Remiser</button><button type="button" class="rl-go" data-lancer disabled>Lancer la bille</button></div>
+          <div class="rl-actions"><button type="button" class="rl-ico" data-annuler disabled aria-label="Annuler le dernier geste" title="Annuler le dernier geste (Z)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button><button type="button" class="rl-ico" data-effacer disabled aria-pressed="false" aria-label="Gomme : enlever un jeton" title="Gomme : enlève un jeton à chaque clic (X). Double-clic : tout effacer"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 20 3.6 15.1a1.8 1.8 0 0 1 0-2.6l8.9-8.9a1.8 1.8 0 0 1 2.6 0l5.3 5.3a1.8 1.8 0 0 1 0 2.6L11.9 20z"/><path d="M8.2 7.9 16.1 15.8M8.5 20H21"/></svg></button><button type="button" data-remiser disabled>Remiser</button><button type="button" class="rl-go" data-lancer disabled>Lancer la bille</button></div>
         </div>
       </div>
       <p class="rl-stats">Lancers joués : <b data-lancers>0</b> · Plus gros gain : <b data-record>aucun</b></p>
@@ -192,12 +192,13 @@
           <dl class="rl-touches">
             <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>
             <div><dt>Glisser un jeton posé</dt><dd>Le déplacer sur une autre case, à la souris ou au doigt</dd></div>
+            <div><dt>Gomme</dt><dd>Chaque clic sur une mise enlève un jeton. Double-clic sur la gomme : tout effacer</dd></div>
             <div><dt>Clic droit</dt><dd>Retirer la mise. Maintenu, il retire tout ce que tu survoles</dd></div>
             <div><dt>Clic droit dans le vide</dt><dd>Annuler le dernier geste</dd></div>
             <div><dt><kbd>1</kbd> à <kbd>5</kbd></dt><dd>Choisir le jeton</dd></div>
             <div><dt><kbd>Espace</kbd></dt><dd>Passer l'animation de la bille</dd></div>
             <div><dt><kbd>F</kbd></dt><dd>Passer en plein écran</dd></div>
-            <div><dt><kbd>Z</kbd> <kbd>X</kbd> <kbd>R</kbd></dt><dd>Annuler, tout effacer, remiser ou doubler</dd></div>
+            <div><dt><kbd>Z</kbd> <kbd>X</kbd> <kbd>R</kbd></dt><dd>Annuler, prendre la gomme, remiser ou doubler</dd></div>
           </dl>
           <p>Sans compte, ton argent reste dans ce navigateur. Pour la roulette dans le jeu, regarde <a class="link" href="../jeu-en-images/#roulette">la fiche en images</a>.</p>
           <p class="rl-note">Cet argent est fictif : il ne s'achète pas et ne se retire pas. Dans la vraie vie, jouer comporte des risques : endettement, isolement, dépendance. Pour être aidé, appelle le 09 74 75 13 13 (Joueurs Info Service, appel non surtaxé).</p>
@@ -233,7 +234,7 @@
 <script src="../assets/joueurs.js?v=42936991" defer></script>
 <script type="module" src="../assets/motion/motion.js"></script>
 <script src="../assets/compte.js?v=effde82b" defer></script>
-<script src="../assets/roulette.js?v=30d87c44" defer></script>
+<script src="../assets/roulette.js?v=79827f2a" defer></script>
 <script data-goatcounter="https://viisp.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="../assets/site.js?v=5626b221" defer></script>
 </body>
