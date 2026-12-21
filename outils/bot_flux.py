@@ -2,6 +2,7 @@
 
 data/bot-objets.json      : la liste des objets du jour, dans l'ordre (le bot prend jour % longueur),
                             avec le message Discord et le texte du tweet de chacun.
+data/bot-quiz.json        : le butin qui se revend bien, avec son prix, pour le juste prix du receleur (quiz du soir).
 data/bot-patchnotes.json  : les patch notes, de la plus ancienne à la plus récente, avec leur message Discord.
 Appelé par build.py à chaque construction du site.
 """
@@ -36,6 +37,21 @@ def objets():
     return liste
 
 
+PRIX_MIN = 10000  # le quiz ne montre que du butin repris au moins à ce prix
+
+
+def quiz():
+    """Le butin (trouvé ou volé, donc sans livraison) qui se revend bien, dans un ordre mélangé fixe."""
+    import random
+    import wiki
+    tous = wiki.nommer(json.loads((RACINE / "data/mf-objets.json").read_text(encoding="utf-8"))["items"])
+    L = [{"nom": o["titre"], "prix": o["sell"], "image": f"https://robrun-exe.fr/img/objets/{o['icon']}.webp",
+          "lien": f"https://robrun-exe.fr/wiki/{o['slug']}.html"}
+         for o in sorted(tous, key=lambda o: o["slug"]) if (o.get("sell") or 0) >= PRIX_MIN and o.get("icon") and not o.get("shipment")]
+    random.Random(2026).shuffle(L)
+    return L
+
+
 def notes():
     import build
     import discord_notes
@@ -46,7 +62,8 @@ def notes():
 def generer():
     a = ecrire("bot-objets.json", {"objets": objets()})
     b = ecrire("bot-patchnotes.json", {"notes": notes()})
-    return a or b
+    c = ecrire("bot-quiz.json", {"objets": quiz()})
+    return a or b or c
 
 
 if __name__ == "__main__":
