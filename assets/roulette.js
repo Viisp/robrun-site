@@ -231,13 +231,15 @@
   }
 
   // ---------- 2 bis. les sons (vrais enregistrements, préparés par outils/sons_roulette.py) ----------
+  const FOND = .35;                                                     // le piano reste derrière les bruits de la table
   const sons = {
     ctx: null, brut: {}, pret: {}, niveau: 1, sortie: null, bille: null,
-    charger(base) { for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
+    charger(base) { this.base = base; for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
     reveiller() {                                                       // le navigateur n'autorise le son qu'après un geste
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.sortie = this.ctx.createGain(); this.sortie.gain.value = this.niveau; this.sortie.connect(this.ctx.destination); this.decoder(); }
       if (this.ctx.state === 'suspended') this.ctx.resume();
+      if (this.veutPiano && (!this.piano || this.piano.paused)) this.musique();
     },
     regler(v) { this.niveau = v * v; if (this.sortie) this.sortie.gain.setTargetAtTime(this.niveau, this.ctx.currentTime, .015); },   // au carré : la jauge suit l'oreille
     decoder() { if (this.ctx) for (const [n, b] of Object.entries(this.brut)) if (b) { this.brut[n] = null; this.ctx.decodeAudioData(b, a => { this.pret[n] = a; }, () => {}); } },
@@ -246,6 +248,19 @@
       const s = this.ctx.createBufferSource(), g = this.ctx.createGain();
       s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.sortie); s.start(0, depuis);
       return { s, g };
+    },
+    piano: null, fond: null, veutPiano: false, base: '',               // l'ambiance : lue au fil de l'eau, téléchargée seulement si on l'écoute
+    musique(oui = this.veutPiano) {
+      this.veutPiano = oui; if (!this.ctx) return;
+      if (oui && !document.hidden) {
+        if (!this.piano) {
+          this.piano = new Audio(`${this.base}ambiance.mp3`); this.piano.loop = true;
+          this.fond = this.ctx.createGain(); this.fond.gain.value = 0; this.ctx.createMediaElementSource(this.piano).connect(this.fond).connect(this.sortie);
+        }
+        clearTimeout(this.arret); this.piano.play().catch(() => {}); this.fond.gain.setTargetAtTime(FOND, this.ctx.currentTime, .5);
+      } else if (this.piano) {
+        this.fond.gain.setTargetAtTime(0, this.ctx.currentTime, .12); clearTimeout(this.arret); this.arret = setTimeout(() => this.piano.pause(), 500);
+      }
     },
     jeton(volume = .5) { this.jouer('jeton' + (1 + Math.floor(Math.random() * 3)), volume, .94 + Math.random() * .12); },
     taire(duree = .06) { const b = this.bille; this.bille = null; if (b) { b.g.gain.setTargetAtTime(0, this.ctx.currentTime, duree / 3); b.s.stop(this.ctx.currentTime + duree * 2); } },
@@ -483,6 +498,7 @@
     else if (k === 'z') annuler();
     else if (k === 'r') $('[data-remiser]').click();
     else if (k === 'x') $('[data-effacer]').click();
+    else if (k === 'm') bMusique.click();
     else if (k === 'f' && bPlein.offsetParent) plein();
   });
   table.addEventListener('pointerleave', () => { montrer(null); if (!tourne && !resultat && !total()) dire(ACCUEIL); });
@@ -544,6 +560,14 @@
   bSon.addEventListener('click', () => { volume(+gVol.value ? 0 : avant); if (!tourne) sons.jeton(); });
   let vu0 = null; try { vu0 = localStorage.getItem(CLE_SON); } catch { /* idem */ }
   volume(vu0 === 'non' ? 0 : /^\d+$/.test(vu0 || '') ? +vu0 : 100, false);
+  const CLE_MUSIQUE = CLE + '-musique', bMusique = $('[data-musique]');
+  function musique(oui, garder = true) {
+    bMusique.setAttribute('aria-pressed', oui); bMusique.title = (oui ? 'Couper la musique' : 'Remettre la musique') + ' (M)'; sons.musique(oui);
+    if (garder) try { localStorage.setItem(CLE_MUSIQUE, oui ? 'oui' : 'non'); } catch { /* idem */ }
+  }
+  bMusique.addEventListener('click', e => { sons.reveiller(); musique(bMusique.getAttribute('aria-pressed') !== 'true'); if (e.detail) bMusique.blur(); });
+  let vuM = null; try { vuM = localStorage.getItem(CLE_MUSIQUE); } catch { /* idem */ }
+  musique(vuM !== 'non', false); addEventListener('visibilitychange', () => sons.musique());
   sons.charger(jeu.dataset.sons);
   jeu.addEventListener('pointerdown', () => sons.reveiller()); addEventListener('keydown', () => sons.reveiller());
 
