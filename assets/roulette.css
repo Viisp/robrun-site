@@ -128,7 +128,7 @@
 .rl-compte > div { display: flex; align-items: center; gap: var(--s-4); } .rl-compte > div[hidden] { display: none; }
 .rl-compte p { margin: 0; color: var(--muted); } .rl-compte b { color: var(--ink); font-weight: 500; }
 .rl-compte [data-dehors] { justify-content: space-between; } .rl-compte .btn { flex: none; }
-.rl-discord { background: #5865F2; border-color: #5865F2; color: #fff; gap: 10px; } .rl-discord:hover { background: #4752C4; border-color: #4752C4; color: #fff; }
+.rl-discord { gap: 10px; }
 .rl-compte [data-dedans] { gap: 12px; } .rl-compte [data-dedans] p { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 2px 12px; } .rl-compte [data-pseudo] { overflow-wrap: anywhere; }
 .rl-lien { padding: 10px 0; border: 0; background: none; color: var(--muted); font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .rl-lien:hover { color: var(--ink); } .rl-lien:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; } .rl-lien[hidden] { display: none; }
