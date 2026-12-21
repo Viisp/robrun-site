@@ -53,6 +53,7 @@ def page(TETE, nav, liens_pied, discord):
           <button type="button" class="rl-roue" aria-label="Roue : clique pendant qu'elle tourne pour passer l'animation" tabindex="-1"><canvas width="1100" height="984" aria-hidden="true"></canvas><span class="rl-badge" hidden></span></button>
           <div class="rl-plan">{tapis()}</div>
           <div class="rl-bas"><p class="rl-info" role="status">Choisis un jeton, puis clique sur le tapis.</p><ol class="rl-hist" aria-label="Derniers numéros sortis"></ol><button type="button" class="rl-son" data-son aria-label="Son" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 8l4 4M17.2 8l-4 4"/></svg></button><button type="button" class="rl-son rl-plein" data-plein aria-label="Plein écran" aria-pressed="false" title="Plein écran (F)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="off" d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><path class="on" d="M7 3v4H3M17 7h-4V3M13 17v-4h4M3 13h4v4"/></svg></button></div>
+          <div class="rl-commune" data-commune hidden><p><b data-secondes>30</b><span>Table commune</span></p><ul aria-label="Joueurs à la table"></ul></div>
           <div class="rl-favoris"><button type="button" data-garder disabled>Enregistrer la mise</button><ul data-favoris aria-label="Mises enregistrées"></ul></div>
           <div class="rl-pause" hidden>
             <h2>Plus un jeton</h2>
@@ -65,7 +66,7 @@ def page(TETE, nav, liens_pied, discord):
         <div class="rl-bord">
           <dl class="rl-argent"><div><dt>Ton argent</dt><dd data-solde>100 000 $</dd></div><div><dt>Mise totale</dt><dd data-mise>0 $</dd></div></dl>
           <div class="rl-jetons" role="group" aria-label="Valeur du jeton">{jetons}</div>
-          <div class="rl-actions"><button type="button" data-annuler disabled>Annuler</button><button type="button" data-effacer disabled>Effacer</button><button type="button" data-remiser disabled>Remiser</button><button type="button" class="rl-go" data-lancer disabled>Lancer la bille</button></div>
+          <div class="rl-actions"><button type="button" class="rl-ico" data-annuler disabled aria-label="Annuler le dernier geste" title="Annuler le dernier geste (Z)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5 4 9.5 8.5 14"/><path d="M4 9.5h10a5.5 5.5 0 0 1 0 11h-3"/></svg></button><button type="button" class="rl-ico" data-effacer disabled aria-label="Effacer toutes les mises" title="Effacer toutes les mises (X)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 20 3.6 15.1a1.8 1.8 0 0 1 0-2.6l8.9-8.9a1.8 1.8 0 0 1 2.6 0l5.3 5.3a1.8 1.8 0 0 1 0 2.6L11.9 20z"/><path d="M8.2 7.9 16.1 15.8M8.5 20H21"/></svg></button><button type="button" data-remiser disabled>Remiser</button><button type="button" class="rl-go" data-lancer disabled>Lancer la bille</button></div>
         </div>
       </div>
       <p class="rl-stats">Lancers joués : <b data-lancers>0</b> · Plus gros gain : <b data-record>aucun</b></p>
@@ -99,6 +100,7 @@ def page(TETE, nav, liens_pied, discord):
         <section aria-labelledby="t-regles">
           <h2 id="t-regles">Bon à savoir</h2>
           <p>Le gain comprend ta mise : 5 000 $ sur un numéro gagnant rendent 180 000 $. Le 0 fait perdre toutes les mises qui ne le couvrent pas.</p>
+          <p>Connecté avec Discord et seul à la table, tu lances la bille quand tu veux. Dès que vous êtes deux, un minuteur de 30 secondes démarre : la même bille tombe pour tout le monde, et chacun voit les mises des autres.</p>
           <p>Tu peux miser jusqu'à 200 000 $ au même endroit. Pendant que la bille tourne, clique sur la roue pour aller directement au résultat.</p>
           <dl class="rl-touches">
             <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>

@@ -312,9 +312,10 @@
     $$('[data-jeton]').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.jeton === jeton); b.disabled = tourne || +b.dataset.jeton > libre && +b.dataset.jeton !== jeton; });
     $('[data-annuler]').disabled = $('[data-effacer]').disabled = tourne || !t;
     const b = $('[data-remiser]'), double = t > 0;
-    b.textContent = double ? 'Doubler' : 'Remiser';
+    b.textContent = double ? 'x2' : 'Remiser'; b.title = double ? 'Doubler toutes les mises (R)' : 'Reposer la dernière mise jouée (R)'; b.setAttribute('aria-label', b.title);
     b.disabled = tourne || (double ? t > libre || Object.values(mises).some(m => m * 2 > MAX_CASE) : !dernieres || somme(dernieres) > libre);
-    $('[data-lancer]').disabled = tourne || !t;
+    $('[data-lancer]').disabled = tourne || !t || commun();
+    if (commun() && !tourne && !resultat && cle(mises) !== envoye) { clearTimeout(minuterie); minuterie = setTimeout(sonder, 250); }
     $('[data-garder]').disabled = tourne || !t && !dernieres; $$('.rl-fav').forEach(b => { b.disabled = tourne; });
     majCompte();
     $('.rl-hist').innerHTML = S.hist.slice(0, 14).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
@@ -404,31 +405,45 @@
   const cle = o => Object.keys(o).sort().map(k => k + ':' + o[k]).join(' ');
   const valable = o => o && typeof o === 'object' && Object.keys(o).length > 0 && Object.entries(o).every(([id, m]) =>
     (Object.hasOwn(DEHORS, id) || /^n\d+(-\d+)*$/.test(id) && (id === 'n0' || viser(...ancre(id).map((v, i) => Math.min(i ? 2.99 : 11.99, Math.max(.01, v)))) === id)) && Number.isInteger(m) && m >= 1000 && m <= MAX_CASE && m % 1000 === 0);
-  function favoris() { try { const l = JSON.parse(localStorage.getItem(CLE_FAV)); return Array.isArray(l) ? l.filter(valable).slice(0, MAX_FAVORIS) : []; } catch { return []; } }
+  function favoris() { try { const l = JSON.parse(localStorage.getItem(CLE_FAV)); return Array.isArray(l) ? l.map(f => valable(f?.mises) ? { nom: String(f.nom || '').slice(0, 20), mises: f.mises } : valable(f) ? { nom: '', mises: f } : null).filter(Boolean).slice(0, MAX_FAVORIS) : []; } catch { return []; } }
   function garder(l) { try { localStorage.setItem(CLE_FAV, JSON.stringify(l)); return true; } catch { return false; } }
   function titre(o) { const n = Object.keys(o).map(nom); return n.length < 3 ? n.join(' + ') : `${n[0]} + ${n.length - 1} autres`; }
+  const nomDe = f => f.nom || titre(f.mises);
+  const CRAYON = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 16l.8-3.4L13.4 4a1.4 1.4 0 0 1 2 0l.6.6a1.4 1.4 0 0 1 0 2L7.4 15.2z"/></svg>';
   function dessinerFavoris() {
-    liste.replaceChildren(...favoris().map(o => {
-      const li = document.createElement('li'), b = document.createElement('button'), x = document.createElement('button'), t = document.createElement('b');
-      b.type = x.type = 'button'; b.className = 'rl-fav'; x.className = 'rl-fav-x'; b.title = Object.entries(o).map(([id, m]) => `${nom(id)} : ${fmt(m)}`).join('\n');
-      t.textContent = court(somme(o)); b.append(titre(o) + ' ', t); x.textContent = '×'; x.setAttribute('aria-label', `Oublier la mise ${titre(o)}`);
-      b.addEventListener('click', e => { rejouer(o); if (e.detail) b.blur(); });
-      x.addEventListener('click', () => { garder(favoris().filter(f => cle(f) !== cle(o))); dessinerFavoris(); maj(); dire('Mise oubliée.'); });
-      li.append(b, x); return li;
+    liste.replaceChildren(...favoris().map(f => {
+      const o = f.mises, li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('button'), x = document.createElement('button'), t = document.createElement('b');
+      b.type = n.type = x.type = 'button'; b.className = 'rl-fav'; n.className = 'rl-fav-n'; x.className = 'rl-fav-x'; b.title = Object.entries(o).map(([id, m]) => `${nom(id)} : ${fmt(m)}`).join('\n');
+      t.textContent = court(somme(o)); b.append(nomDe(f) + ' ', t); n.innerHTML = CRAYON; n.title = 'Renommer'; n.setAttribute('aria-label', `Renommer la mise ${nomDe(f)}`); x.textContent = '×'; x.setAttribute('aria-label', `Oublier la mise ${nomDe(f)}`);
+      b.addEventListener('click', e => { rejouer(f); if (e.detail) b.blur(); });
+      n.addEventListener('click', () => renommer(li, f));
+      x.addEventListener('click', () => { garder(favoris().filter(g => cle(g.mises) !== cle(o))); dessinerFavoris(); maj(); dire('Mise oubliée.'); });
+      li.append(b, n, x); return li;
     }));
   }
-  function rejouer(o) {
+  function renommer(li, f) {                                            // Entrée ou clic ailleurs garde le nom, Échap annule, vide = nom automatique
+    const i = document.createElement('input'); let fini = false; i.type = 'text'; i.maxLength = 20; i.value = f.nom; i.placeholder = titre(f.mises); i.setAttribute('aria-label', 'Nom de la mise');
+    const fin = oui => {
+      if (fini) return; fini = true; const v = i.value.trim();
+      if (oui && v !== f.nom) { garder(favoris().map(g => cle(g.mises) === cle(f.mises) ? { ...g, nom: v } : g)); dire(v ? `Mise renommée : ${v}.` : 'La mise reprend son nom automatique.'); }
+      dessinerFavoris(); maj();
+    };
+    i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') fin(true); else if (e.key === 'Escape') { e.preventDefault(); fin(false); } });
+    i.addEventListener('blur', () => fin(true)); li.replaceChildren(i); i.focus(); i.select();
+  }
+  function rejouer(f) {
+    const o = f.mises;
     if (tourne || !pause.hidden) return;
     if (somme(o) > S.solde) return dire(`Cette mise coûte ${fmt(somme(o))}, il te reste ${fmt(S.solde)}.`, 'non');
-    nettoyer(); pas.push({ ...mises }); mises = { ...o }; dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${titre(o)} : ${fmt(total())} sur la table.`);
+    nettoyer(); pas.push({ ...mises }); mises = { ...o }; dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${nomDe(f)} : ${fmt(total())} sur la table.`);
   }
   const aGarder = () => total() ? mises : dernieres;                    // la mise posée, sinon la dernière jouée
   bGarder.addEventListener('click', () => {
     const o = aGarder(), l = favoris(); if (tourne || !o) return;
-    if (l.some(f => cle(f) === cle(o))) return dire('Cette mise est déjà enregistrée.');
+    if (l.some(f => cle(f.mises) === cle(o))) return dire('Cette mise est déjà enregistrée.');
     if (l.length >= MAX_FAVORIS) return dire(`${MAX_FAVORIS} mises enregistrées maximum : oublies-en une d'abord.`, 'non');
-    if (!garder([...l, { ...o }])) return dire('Ton navigateur bloque l\'enregistrement.', 'non');
-    dessinerFavoris(); dire('Mise enregistrée. Clique dessus pour la reposer quand tu veux.', 'oui');
+    if (!garder([...l, { nom: '', mises: { ...o } }])) return dire('Ton navigateur bloque l\'enregistrement.', 'non');
+    dessinerFavoris(); dire('Mise enregistrée. Clique dessus pour la reposer, ou sur le crayon pour la renommer.', 'oui');
   });
   dessinerFavoris();
   addEventListener('storage', e => { if (e.key === CLE_FAV) dessinerFavoris(); });
@@ -497,7 +512,7 @@
 
   $$('.rl-actions button, [data-son], [data-plein]').forEach(b => b.addEventListener('click', e => { if (e.detail) b.blur(); }));
   $('[data-lancer]').addEventListener('click', async () => {
-    const t = total(); if (tourne || !t || t > S.solde) return;
+    const t = total(); if (tourne || !t || t > S.solde || commun()) return;
     tourne = true; montrer(null);
     const jouees = { ...mises }, vu = { hist: S.hist, record: S.record, lancers: S.lancers };
     let tire, gagne;
@@ -519,6 +534,10 @@
       S.hist = [tire, ...S.hist].slice(0, 14); if (!S.solde) S.retour = minuit();
       sauver();
     }
+    await jouer(jouees, tire, gagne, vu);
+  });
+  async function jouer(jouees, tire, gagne, vu) {                        // la bille tombe sur un résultat déjà décidé
+    const t = somme(jouees); tourne = true;
     const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
     dire('Rien ne va plus.'); jeu.classList.add('tourne'); badge.hidden = true;
     await roue.lancer(tire, sons.lancer());
@@ -530,12 +549,86 @@
       const g = rendu(p.dataset.id, jouees[p.dataset.id], tire);
       p.classList.add(g ? 'pile--gagne' : 'pile--perdue'); if (g) p.querySelector('b').textContent = court(g);
     });
-    dire(`Le ${tire}${detail}. ` + (net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
-    if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (!gagne) sons.jouer('perte', .7);
-    dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte) classement();
+    dire(`Le ${tire}${detail}. ` + (!t ? 'Tu n\'avais rien misé.' : net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
+    if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (t && !gagne) sons.jouer('perte', .7);
+    if (t) dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
     setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1500);
-  });
+  }
+
+  // ---------- la table commune : seul on lance quand on veut, à deux ou plus la base tient un minuteur de 30 s ----------
+  const T = { fin: 0, manche: null, vue: null, joueurs: [] }, bande = $('[data-commune]'), bLancer = $('[data-lancer]');
+  let envoye = null, file = Promise.resolve(), minuterie = 0, tour = 0, cloture = false, dessin = '';
+  const commun = () => connecte && T.fin > 0, dormir = ms => new Promise(ok => setTimeout(ok, ms));
+  function envoyer(m) {                                                 // un appel à la fois ; null = je suis là, sans toucher à mes mises
+    file = file.catch(() => {}).then(() => { if (m) envoye = cle(m); return COMPTE.rpc('roulette_table', { p_mises: m, p_manche: T.manche }); }); return file;
+  }
+  function quitter() { T.fin = 0; T.joueurs = []; dessinerCommune(); }
+  async function sonder() {
+    clearTimeout(minuterie); const n = ++tour;
+    if (!connecte) { T.manche = T.vue = null; return quitter(); }
+    if (pause.hidden && !cloture && (!document.hidden || commun() && total())) {
+      try { const e = await envoyer(tourne || resultat ? {} : mises); if (n !== tour && !connecte) return; recevoir(e); } catch { if (T.fin && T.fin < performance.now() - 5000) { quitter(); maj(); } }
+    } else if (!cloture && T.fin) { quitter(); maj(); }
+    if (n === tour) minuterie = setTimeout(sonder, commun() ? 2000 : 4000);
+  }
+  function recevoir(e) {
+    const avant = commun(), d = e.dernier;
+    if (e.manche !== T.manche) { T.manche = e.manche; envoye = null; }
+    T.fin = e.fin === null ? 0 : performance.now() + e.fin; T.joueurs = e.joueurs; T.vue ??= d ? d.manche : 0;
+    if (tourne && !cloture) return;
+    if (d && d.manche !== T.vue) { T.vue = d.manche; cloture = tourne = false; resultatCommun(e); return; }
+    if (cloture) return;
+    if (e.solde !== S.solde || e.lancers !== S.lancers) { appliquer(e); if (total() > S.solde) { mises = {}; pas = []; dessinerMises(); } }
+    maj(); dessinerCommune();
+    if (!avant && commun()) dire(`${T.joueurs.find(j => !j.moi)?.pseudo || 'Quelqu\'un'} est à la table : la bille part pour tout le monde à la fin du minuteur.`, 'oui');
+    else if (avant && !commun()) dire('Tu es seul à la table : lance quand tu veux.');
+  }
+  async function cloturer() {                                           // dernière seconde : on envoie les mises et on attend le numéro
+    cloture = true; finir(); tourne = true; maj(); dire('Rien ne va plus.');
+    let e = null;
+    try {
+      e = await envoyer({ ...mises }); recevoir(e);
+      for (let i = 0; cloture && i < 14 && e.fin !== null && e.fin < 5000; i++) { await dormir(i ? 500 : Math.max(150, T.fin - performance.now() + 200)); e = await envoyer(null); recevoir(e); }
+    } catch { e = null; }
+    if (!cloture) return;
+    cloture = tourne = false; maj(); dessinerCommune();
+    dire(!e ? 'La table ne répond pas. Vérifie ta connexion internet.' : e.fin === null ? 'Tu es seul à la table : lance quand tu veux.' : 'Personne n\'a misé : le minuteur repart.', e ? '' : 'non');
+  }
+  async function resultatCommun(e) {
+    const d = e.dernier, jouees = d.mises || {}, gagne = d.gagne || 0, t = somme(jouees), vu = { hist: S.hist, record: S.record, lancers: S.lancers };
+    const r = jeu.getBoundingClientRect(), visible = r.bottom > 80 && r.top < innerHeight - 80;
+    appliquer(e); nettoyer(); pas = [];
+    if (d.age > 6000 || !t && !visible) {                               // on revient trop tard, ou on lit le bas de la page : pas d'animation
+      if (t) { mises = {}; dernieres = jouees; } dessinerMises(); maj(); dessinerCommune();
+      if (t) dire(`Pendant ton absence, le ${d.tire} est sorti : ${gagne ? 'tu touches ' + fmt(gagne) : 'perdu, ' + fmt(t)}.`); return;
+    }
+    mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu); dessinerCommune();
+  }
+  function dessinerCommune() {
+    bande.hidden = !commun(); if (tourne) return;
+    const s = JSON.stringify([commun(), T.joueurs]); if (s === dessin) return; dessin = s;
+    $$('.autre').forEach(a => a.remove()); if (!commun()) return;
+    bande.querySelector('ul').replaceChildren(...T.joueurs.map(j => {
+      const li = document.createElement('li'), p = document.createElement('span'), b = document.createElement('b'), m = somme(j.mises), net = j.gagne - j.mise;
+      p.textContent = j.moi ? 'Toi' : j.pseudo; b.textContent = m ? court(m) : j.mise ? (net > 0 ? '+' : net < 0 ? '\u2212' : '') + court(Math.abs(net)) : '';
+      if (!m && j.mise) b.className = net > 0 ? 'plus' : net < 0 ? 'moins' : ''; li.append(portrait(j.avatar, j.pseudo), p, b); return li;
+    }));
+    const deja = {};
+    for (const j of T.joueurs) if (!j.moi) for (const id of Object.keys(j.mises).slice(0, 25)) {   // leur portrait à côté de la case jouée
+      const k = deja[id] = (deja[id] ?? -1) + 1; if (k > 2) continue;
+      const a = document.createElement('em'); a.className = 'autre'; a.style.setProperty('--k', k); a.append(portrait(j.avatar, j.pseudo));
+      if (DEHORS[id] || id === 'n0') cases[id].append(a); else { const [x, y] = ancre(id); a.style.setProperty('--x', x / 12); a.style.setProperty('--y', y / 3); couche.append(a); }
+    }
+  }
+  setInterval(() => {
+    const c = commun(), r = T.fin - performance.now(), s = Math.min(30, Math.max(0, Math.ceil(r / 1000)));
+    const mot = c ? (tourne ? 'La bille roule' : `Bille dans ${s} s`) : 'Lancer la bille'; if (bLancer.textContent !== mot) bLancer.textContent = mot;
+    if (!c) return;
+    bande.querySelector('[data-secondes]').textContent = tourne ? '' : s; bande.classList.toggle('presse', !tourne && s <= 5);
+    if (r < 1000 && !tourne && !cloture) cloturer();
+  }, 200);
+  addEventListener('visibilitychange', () => { if (!document.hidden) sonder(); });
 
   // ---------- à sec : 30 000 $ de nouveau à minuit ----------
   function verifier() {
@@ -571,7 +664,7 @@
   }
   function changer(oui) {                                               // on passe du jeu sans compte au compte, ou l'inverse
     connecte = oui; if (!oui) { moi = null; S = neuf(); lire(); }
-    mises = {}; pas = []; dernieres = null; nettoyer(); dessinerMises(); if (S.solde && jeton > S.solde) jeton = 1000; maj(); verifier();
+    mises = {}; pas = []; dernieres = null; nettoyer(); dessinerMises(); if (S.solde && jeton > S.solde) jeton = 1000; maj(); verifier(); sonder();
   }
   async function charger(saluer) {
     if (!COMPTE.actif) { if (connecte) changer(false); return; }
@@ -581,8 +674,8 @@
   }
   // on revient sur l'onglet : le staff a pu donner de l'argent, ou on a joué sur un autre appareil
   addEventListener('focus', async () => {
-    if (!connecte || tourne || total() || Date.now() - relu < 5000) return; relu = Date.now();
-    try { const e = await COMPTE.rpc('roulette_moi'); if (tourne || total() || !connecte || e.solde === S.solde && e.lancers === S.lancers) return; nettoyer(); appliquer(e); maj(); verifier(); classement(); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui.`, 'oui'); } catch { /* au prochain retour */ }
+    if (!connecte || tourne || total() || commun() || Date.now() - relu < 5000) return; relu = Date.now();
+    try { const e = await COMPTE.rpc('roulette_moi'); if (tourne || total() || commun() || !connecte || e.solde === S.solde && e.lancers === S.lancers) return; nettoyer(); appliquer(e); maj(); verifier(); classement(); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui.`, 'oui'); } catch { /* au prochain retour */ }
   });
   async function classement() {
     let d; try { d = await COMPTE.rpc('roulette_classement', {}, true); } catch { if (!tableau.querySelector('li')) tableau.querySelector('[data-vide]').textContent = 'Le classement ne répond pas pour l\'instant.'; return; }
