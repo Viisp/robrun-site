@@ -193,11 +193,13 @@ def tweet_objet(o, n):
     s = discord_objet.sert(o)
     t += f"\n\nÀ quoi il sert : {s}" if s else f"\n\n{desc}"  # la phrase simple remplace la description du jeu
     u = discord_objet.utilite(o)
-    if u:
-        t += "\n\n" + "\n".join(u)
-    if n:
-        t += f"\n\nDéblocage : {wiki.prix(n['cost'])} (livraisons), puis marché noir"
-    t = t.replace("\u00a0", " ")
+    fin = f"\n\nDéblocage : {wiki.prix(n['cost'])} (livraisons), puis marché noir" if n else ""
+
+    def assembler(u):
+        return (t + ("\n\n" + "\n".join(u) if u else "") + fin).replace("\u00a0", " ")
+    while u and len(assembler(u)) > 280:  # trop long : on retire des stats avant de couper la phrase
+        u = u[:-1]
+    t = assembler(u)
     # pas de lien dans le tweet (X le montre beaucoup moins) : il va en r\u00e9ponse, voir lien_objet
     trop = len(t) - 280
     if trop > 0:  # description raccourcie \u00e0 la derni\u00e8re phrase (ou au dernier mot) qui tient
