@@ -22,7 +22,7 @@ def page(TETE, nav, liens_pied, discord):
         <p>Discord te demande ton accord, puis transmet ton identifiant, ton pseudo, ton avatar et ton adresse e-mail. Le site ne reçoit jamais ton mot de passe et ne peut pas écrire à ta place.</p>
         <ul>
           <li><b>Visible par tous :</b> ton pseudo, ton avatar, ton argent fictif, ton plus gros gain et ton nombre de lancers, dans le classement de la roulette. Le bot du serveur Discord peut aussi afficher ce classement.</li>
-          <li><b>Utilisé par le bot :</b> ton identifiant Discord, un simple numéro, pour te donner le rôle du premier sur le serveur. Il figure aussi dans l'adresse de ton avatar.</li>
+          <li><b>Utilisé par le bot :</b> ton identifiant Discord, un simple numéro, pour te donner le rôle du premier sur le serveur et noter ton inscription au concours si tu cliques sur « Je participe ». Il figure aussi dans l'adresse de ton avatar.</li>
           <li><b>Jamais affiché :</b> ton adresse e-mail, et l'adresse IP et le navigateur de ta connexion. Ils servent seulement à faire marcher ton compte.</li>
         </ul>
         <p>Rien n'est vendu et tu ne recevras pas de publicité.</p>

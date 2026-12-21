@@ -233,7 +233,7 @@
   // ---------- 2 bis. les sons (vrais enregistrements, préparés par outils/sons_roulette.py) ----------
   const sons = {
     ctx: null, brut: {}, pret: {}, actif: true, bille: null,
-    charger(base) { for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
+    charger(base) { for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
     reveiller() {                                                       // le navigateur n'autorise le son qu'après un geste
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.decoder(); }
@@ -449,7 +449,7 @@
       p.classList.add(g ? 'pile--gagne' : 'pile--perdue'); if (g) p.querySelector('b').textContent = court(g);
     });
     dire(`Le ${tire}${detail}. ` + (net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
-    if (gagne) sons.jouer('gain', .75);
+    if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (!gagne) sons.jouer('perte', .7);
     dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
     setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1500);
@@ -510,10 +510,10 @@
     const ol = tableau.querySelector('ol'), mien = d.liste.find(j => j.moi);
     tableau.querySelector('[data-vide]').hidden = d.liste.length > 0; ol.hidden = !d.liste.length;
     tableau.querySelector('[data-vide]').textContent = 'Personne pour l\'instant : la première place est libre.';
-    const manque = d.minimum - d.joueurs, fin = new Date(+d.mois.slice(0, 4), +d.mois.slice(5), 0).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
+    const n = d.participants, manque = d.minimum - n, fin = new Date(+d.mois.slice(0, 4), +d.mois.slice(5), 0).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
     tableau.querySelector('[data-fin]').textContent = `Fin le ${fin} à minuit, puis tout le monde repart à 100 000 $.`;
-    tableau.querySelector('[data-prix]').textContent = manque > 0 ? `${d.joueurs} joueur${d.joueurs > 1 ? 's' : ''} sur ${d.minimum}. Il en manque ${manque} pour que le prix soit en jeu.` : `${d.joueurs} joueurs : le prix est en jeu.`;
-    const jauge = tableau.querySelector('[data-jauge]'); jauge.max = d.minimum; jauge.value = Math.min(d.joueurs, d.minimum);
+    tableau.querySelector('[data-prix]').textContent = manque > 0 ? `${n} participant${n > 1 ? 's' : ''} sur ${d.minimum}. Il en manque ${manque} pour que le prix soit en jeu.` : `${n} participants : le prix est en jeu.`;
+    const jauge = tableau.querySelector('[data-jauge]'); jauge.max = d.minimum; jauge.value = Math.min(n, d.minimum);
     const p = d.precedent, pr = tableau.querySelector('[data-precedent]'); pr.hidden = !p;
     if (p) pr.textContent = `Premier en ${new Date(+p.mois.slice(0, 4), +p.mois.slice(5) - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })} : ${p.pseudo}, avec ${fmt(p.solde)}.`;
     ol.replaceChildren(...d.liste.map(j => {
