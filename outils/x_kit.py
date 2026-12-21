@@ -228,17 +228,24 @@ def cartes_du_jour(nb=45):
     d = RACINE / "x"
     d.mkdir(exist_ok=True)
     auj = datetime.date.today()
+    index = d / "objets.json"  # date -> objet dessiné : une carte est refaite dès que l'objet du jour change
+    deja = json.loads(index.read_text(encoding="utf-8")) if index.exists() else {}
     for vieux in d.glob("objet-*.jpg"):
         if vieux.stem[6:] < auj.isoformat():
             vieux.unlink()
+    neuf, faites = {}, 0
     for k in range(nb):
         jour = auj + datetime.timedelta(days=k)
         chemin = d / f"objet-{jour.isoformat()}.jpg"
-        if not chemin.exists():
-            o = L[jour.toordinal() % len(L)]
+        o = L[jour.toordinal() % len(L)]
+        if not chemin.exists() or deja.get(jour.isoformat()) != o["slug"]:
             carte_objet(o, livr, chemin)
             Image.open(chemin).save(chemin, quality=82, optimize=True)
-    print(nb, "cartes jusqu'au", (auj + datetime.timedelta(days=nb - 1)).isoformat())
+            faites += 1
+        neuf[jour.isoformat()] = o["slug"]
+    if neuf != deja:
+        index.write_text(json.dumps(neuf, indent=1) + "\n", encoding="utf-8")
+    print(nb, "cartes jusqu'au", (auj + datetime.timedelta(days=nb - 1)).isoformat(), f"({faites} refaites)")
 
 
 if __name__ == "__main__":

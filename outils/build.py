@@ -439,6 +439,8 @@ def main():
     print(recherche.generer(RACINE), "entrées dans la recherche")
     import bot_flux
     bot_flux.generer()  # objet du jour et patch notes pour le bot Discord
+    import x_kit
+    x_kit.cartes_du_jour()  # cartes du tweet : toujours le même objet que le bot
     import seo
     print(seo.passer(RACINE), "pages dans le sitemap")
     print(f"{len(GUIDES)} guides, index mis à jour")

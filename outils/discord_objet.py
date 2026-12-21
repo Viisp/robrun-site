@@ -22,12 +22,15 @@ SITE = "https://robrun-exe.fr"
 ETAT = RACINE / "data/discord-objet.json"
 
 
+# Seulement ce qui intéresse les joueurs : armes, armures, cargaison, défense et raids, sacs, véhicules.
+# Pas de téléphones, bijoux, objets de collection, alcool, meubles, pièces de voiture ni petit matériel (réchauds, mousquetons…).
+UTILES = {"Assault Rifle", "SMG", "Shotgun", "Pistol", "Grenade", "Armor", "Cargo Sheet", "Security & Raids",
+          "Bag", "Car", "Helicopter"}
+
+
 def candidats():
     objets = json.loads((RACINE / "data/mf-objets.json").read_text(encoding="utf-8"))["items"]
-    c = wiki._carte()
-    trouvables = {s for v in c["types"].values() for s in v} | {s for p in c["points"] for s in p["found"]}
-    L = [o for o in objets if o.get("icon") and (o.get("sell") or o.get("buy"))
-         and ((o.get("rarity") or 1) >= 3 or o["slug"] in trouvables or o.get("shipment"))]
+    L = [o for o in objets if o.get("icon") and o.get("type") in UTILES]
     L.sort(key=lambda o: o["slug"])
     random.Random(2026).shuffle(L)
     return L
