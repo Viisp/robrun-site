@@ -185,10 +185,18 @@ def carte_objet(o, livr, chemin):
 
 
 def tweet_objet(o, n):
+    import discord_objet
     desc = html.unescape(re.sub(r"<[^>]+>", "", wiki.description(o)))
-    t = f"Objet du jour : {o['name']}\n\n{desc}\n\nRevente au receleur : {wiki.prix(o['sell'])}"
+    type_ = wiki.TYPES.get(o["type"], o["type"] or "")
+    nom = o["name"]
+    t = f"Objet du jour : {nom}" + (f" ({type_.lower()})" if type_ and type_.lower() not in nom.lower() else "")
+    s = discord_objet.sert(o)
+    t += f"\n\nÀ quoi il sert : {s}" if s else f"\n\n{desc}"  # la phrase simple remplace la description du jeu
+    u = discord_objet.utilite(o)
+    if u:
+        t += "\n\n" + "\n".join(u)
     if n:
-        t += f"\nDéblocage (livraisons) : {wiki.prix(n['cost'])}\nPuis achat au marché noir : {wiki.prix(n['buy'])}"
+        t += f"\n\nDéblocage : {wiki.prix(n['cost'])} (livraisons), puis marché noir"
     t = t.replace("\u00a0", " ")
     # pas de lien dans le tweet (X le montre beaucoup moins) : il va en r\u00e9ponse, voir lien_objet
     trop = len(t) - 280

@@ -13,19 +13,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "41 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "103 500 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 34\nCadence : 240 coups/min\nChargeur : 10 balles\nPortée pleine : 95",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -42,7 +42,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : DRM-14 Mk1\n\nUn fusil à longue portée.\n\nRevente au receleur : 41 400 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 103 500 $",
+   "tweet": "Objet du jour : DRM-14 Mk1 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 34\nCadence : 240 coups/min\nChargeur : 10 balles\nPortée pleine : 95\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/drm-14-mk1.html"
   },
   {
@@ -58,13 +58,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -77,7 +72,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Décodeur\n\nDispositif à usage unique permettant de s'introduire dans les structures d'autrui. Réduit le niveau de défense de la structure de la valeur d'effraction. Peut être troqué.\n\nRevente au receleur : 1 000 $",
+   "tweet": "Objet du jour : Décodeur (sécurité et raids)\n\nDispositif à usage unique permettant de s'introduire dans les structures d'autrui. Réduit le niveau de défense de la structure de la valeur d'effraction. Peut être troqué.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/decoder-1.html"
   },
   {
@@ -93,13 +88,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "24 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "60 000 $",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -117,7 +107,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Système d'alarme\n\nPeut être installé dans l'emplacement Système de sécurité de la structure et avertit le propriétaire lorsqu'un cambriolage commence.\n\nRevente au receleur : 24 000 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 60 000 $",
+   "tweet": "Objet du jour : Système d'alarme (sécurité et raids)\n\nPeut être installé dans l'emplacement Système de sécurité de la structure et avertit le propriétaire lorsqu'un cambriolage commence.\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/alarm-system-personal-alarm-1.html"
   },
   {
@@ -133,19 +123,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "52 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "132 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base. Fermé : il faut une clé ou le pirater pour l'ouvrir.\nEmplacements : 12\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -157,7 +147,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grande armoire grillagée\n\nUn grand rayonnage pour stocker des cargaisons. Une clé passe-partout est nécessaire pour le déverrouiller.\n\nRevente au receleur : 52 800 $\nDéblocage (livraisons) : 130 000 $\nPuis achat au marché noir : 132 000 $",
+   "tweet": "Objet du jour : Grande armoire grillagée (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base. Fermé : il faut une clé ou le pirater pour l'ouvrir.\n\nEmplacements : 12\nTemps de piratage : 1 s\n\nDéblocage : 130 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/large-security-cabinet.html"
   },
   {
@@ -173,19 +163,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 512 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 780 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 14\nCadence : 545 coups/min\nChargeur : 40 balles\nPortée pleine : 40",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -202,7 +192,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : CB45 Mk3\n\nUn pistolet-mitrailleur polyvalent et fiable.\n\nRevente au receleur : 1 512 $\nDéblocage (livraisons) : 60 000 $\nPuis achat au marché noir : 3 780 $",
+   "tweet": "Objet du jour : CB45 Mk3 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 14\nCadence : 545 coups/min\nChargeur : 40 balles\nPortée pleine : 40\n\nDéblocage : 60 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cb45-mk3.html"
   },
   {
@@ -218,19 +208,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "46 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "115 000 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 14\nCadence : 1 000 coups/min\nChargeur : 45 balles\nPortée pleine : 34",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -247,7 +237,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : AP Scalar Mk3\n\nUn pistolet-mitrailleur moderne aux performances améliorées.\n\nRevente au receleur : 46 000 $\nDéblocage (livraisons) : 1 600 000 $\nPuis achat au marché noir : 115 000 $",
+   "tweet": "Objet du jour : AP Scalar Mk3 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 14\nCadence : 1 000 coups/min\nChargeur : 45 balles\nPortée pleine : 34\n\nDéblocage : 1 600 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/ap-scalar-mk3.html"
   },
   {
@@ -263,19 +253,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "80 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "200 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 30\nAccélération : 40\nRangées d'inventaire : 2\nEmplacements de cargaison : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -287,7 +277,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fukurou Tensa\n\nUne voiture abordable pour un usage quotidien.\n\nRevente au receleur : 80 000 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 200 000 $",
+   "tweet": "Objet du jour : Fukurou Tensa (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 30\nAccélération : 40\nRangées d'inventaire : 2\nEmplacements de cargaison : 1\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/fukurou-tensa.html"
   },
   {
@@ -303,19 +293,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "4 000 $",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\nSegments de gilet : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -327,7 +317,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Gilet pare-balles léger\n\nGilet pare-balles léger standard.\n\nRevente au receleur : 1 600 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 4 000 $",
+   "tweet": "Objet du jour : Gilet pare-balles léger\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\n\nSegments de gilet : 1\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/light-body-armor.html"
   },
   {
@@ -343,19 +333,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "240 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "600 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Limite d'argent sale : 50 000 000\nAccélérateurs de blanchiment : 3",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -367,7 +357,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Petite maison\n\nUne maison modeste ordinaire avec une protection de base.\n\nRevente au receleur : 240 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 600 000 $",
+   "tweet": "Objet du jour : Petite maison (construction)\n\nUne maison modeste ordinaire avec une protection de base.\n\nLimite d'argent sale : 50 000 000\nAccélérateurs de blanchiment : 3\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/small-house.html"
   },
   {
@@ -383,13 +373,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "800 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "2 000 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -407,7 +392,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Titre de la colonie\n\nVous permet d'acheter une colonie dans un district de niveau 2.\n\nRevente au receleur : 800 000 $\nDéblocage (livraisons) : 500 000 $\nPuis achat au marché noir : 2 000 000 $",
+   "tweet": "Objet du jour : Titre de la colonie (construction)\n\nVous permet d'acheter une colonie dans un district de niveau 2.\n\nDéblocage : 500 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/settlement-title-2.html"
   },
   {
@@ -423,19 +408,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "46 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "115 000 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 14\nCadence : 1 000 coups/min\nChargeur : 25 balles\nPortée pleine : 30",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -452,7 +437,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : AP Scalar Mk2\n\nUn pistolet-mitrailleur moderne aux performances améliorées.\n\nRevente au receleur : 46 000 $\nDéblocage (livraisons) : 800 000 $\nPuis achat au marché noir : 115 000 $",
+   "tweet": "Objet du jour : AP Scalar Mk2 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 14\nCadence : 1 000 coups/min\nChargeur : 25 balles\nPortée pleine : 30\n\nDéblocage : 800 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/ap-scalar-mk2.html"
   },
   {
@@ -468,19 +453,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 200 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "28 000 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 171 coups/min\nChargeur : 8 balles\nPortée pleine : 9",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -497,7 +482,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : ORDR-12 Mk3\n\nUn fusil à pompe à tir rapide.\n\nRevente au receleur : 11 200 $\nDéblocage (livraisons) : 640 000 $\nPuis achat au marché noir : 28 000 $",
+   "tweet": "Objet du jour : ORDR-12 Mk3 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 171 coups/min\nChargeur : 8 balles\nPortée pleine : 9\n\nDéblocage : 640 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/ordr-12-mk3.html"
   },
   {
@@ -513,19 +498,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "100 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "250 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.\nPoches : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -537,7 +522,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Pochette polyvalente\n\nPour un accès rapide aux objets\n\nRevente au receleur : 100 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 250 $",
+   "tweet": "Objet du jour : Pochette polyvalente (sac)\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nPoches : 1\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/versatile-pouch-1.html"
   },
   {
@@ -553,19 +538,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "4 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "10 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Limite d'argent sale : 5 000 000\nAccélérateurs de blanchiment : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -577,7 +562,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Caravane\n\nUne caravane basique pour un hébergement temporaire.\n\nRevente au receleur : 4 000 $\nDéblocage (livraisons) : —\nPuis achat au marché noir : 10 000 $",
+   "tweet": "Objet du jour : Caravane (construction)\n\nUne caravane basique pour un hébergement temporaire.\n\nLimite d'argent sale : 5 000 000\nAccélérateurs de blanchiment : 1\n\nDéblocage : — (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/trailer.html"
   },
   {
@@ -593,19 +578,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "48 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "120 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 17\nCadence : 750 coups/min\nChargeur : 40 balles\nPortée pleine : 70",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -622,7 +607,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : SR Reaper Mk3\n\nUn fusil militaire exotique.\n\nRevente au receleur : 48 000 $\nDéblocage (livraisons) : 1 600 000 $\nPuis achat au marché noir : 120 000 $",
+   "tweet": "Objet du jour : SR Reaper Mk3 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 17\nCadence : 750 coups/min\nChargeur : 40 balles\nPortée pleine : 70\n\nDéblocage : 1 600 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/sr-reaper-mk3.html"
   },
   {
@@ -638,13 +623,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "64 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -657,7 +637,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Brouilleur\n\nOutil de crochetage compact et calibré. Permet de voler l'œuvre exposée au grand hôtel. Fonctionne silencieusement et rapidement.\n\nRevente au receleur : 64 000 $",
+   "tweet": "Objet du jour : Brouilleur (sécurité et raids)\n\nOutil de crochetage compact et calibré. Permet de voler l'œuvre exposée au grand hôtel. Fonctionne silencieusement et rapidement.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/jammer.html"
   },
   {
@@ -673,19 +653,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "83 840 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Exotique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 18\nCadence : 706 coups/min\nChargeur : 200 balles\nPortée pleine : 75",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -697,7 +677,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : LM 249 Mk2\n\nUne mitrailleuse d'assaut légère dotée d'une grande puissance de feu.\n\nRevente au receleur : 83 840 $",
+   "tweet": "Objet du jour : LM 249 Mk2 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 18\nCadence : 706 coups/min\nChargeur : 200 balles\nPortée pleine : 75",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/lm-249-mk2.html"
   },
   {
@@ -713,19 +693,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "10 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "26 500 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nEmplacements : 9\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -737,7 +717,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Rayonnage moyen\n\nUne étagère moyenne pour le stockage de marchandises.\n\nRevente au receleur : 10 600 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 26 500 $",
+   "tweet": "Objet du jour : Rayonnage moyen (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nEmplacements : 9\nTemps de piratage : 1 s\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/medium-rack.html"
   },
   {
@@ -753,19 +733,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "400 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "1 000 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 62\nAccélération : 70\nRangées d'inventaire : 3\nEmplacements de cargaison : 2",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -777,7 +757,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Royal E\n\nUne berline confortable avec un coffre extra-large.\n\nRevente au receleur : 400 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 1 000 000 $",
+   "tweet": "Objet du jour : Royal E (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 62\nAccélération : 70\nRangées d'inventaire : 3\nEmplacements de cargaison : 2\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/royal-e.html"
   },
   {
@@ -793,19 +773,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "8 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "20 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Emplacements de base : 1\nAccélérateurs : 2\nPlace en plus : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -817,7 +797,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Établi de contrebande\n\nPermet de remballer une cargaison de contrebande provenant de Looty Bay, du motel de Lenny, ou du centre de distribution pour en faire…\n\nRevente au receleur : 8 000 $\nDéblocage (livraisons) : 20 000 $\nPuis achat au marché noir : 20 000 $",
+   "tweet": "Objet du jour : Établi de contrebande (construction)\n\nPermet de remballer une cargaison de contrebande provenant de Looty Bay, du motel de Lenny, ou du centre de…\n\nEmplacements de base : 1\nAccélérateurs : 2\nPlace en plus : 1\n\nDéblocage : 20 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/contraband-workbench.html"
   },
   {
@@ -833,19 +813,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "27 500 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 21\nCadence : 500 coups/min\nChargeur : 40 balles\nPortée pleine : 55",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -862,7 +842,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : STAR-H Mk3\n\nUn puissant fusil d'assaut.\n\nRevente au receleur : 11 000 $\nDéblocage (livraisons) : 400 000 $\nPuis achat au marché noir : 27 500 $",
+   "tweet": "Objet du jour : STAR-H Mk3 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 21\nCadence : 500 coups/min\nChargeur : 40 balles\nPortée pleine : 55\n\nDéblocage : 400 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/star-h-mk3.html"
   },
   {
@@ -878,19 +858,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 512 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 780 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 14\nCadence : 545 coups/min\nChargeur : 25 balles\nPortée pleine : 34",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -907,7 +887,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : CB45 Mk1\n\nUn pistolet-mitrailleur polyvalent et fiable.\n\nRevente au receleur : 1 512 $\nDéblocage (livraisons) : 15 000 $\nPuis achat au marché noir : 3 780 $",
+   "tweet": "Objet du jour : CB45 Mk1 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 14\nCadence : 545 coups/min\nChargeur : 25 balles\nPortée pleine : 34\n\nDéblocage : 15 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cb45-mk1.html"
   },
   {
@@ -923,13 +903,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "30 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "75 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -947,7 +922,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Atelier\n\nUne dépendance pouvant accueillir un grand nombre d'établis supplémentaires.\n\nRevente au receleur : 30 000 $\nDéblocage (livraisons) : 125 000 $\nPuis achat au marché noir : 75 000 $",
+   "tweet": "Objet du jour : Atelier (construction)\n\nUne dépendance pouvant accueillir un grand nombre d'établis supplémentaires.\n\nDéblocage : 125 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/workshop.html"
   },
   {
@@ -963,19 +938,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "15 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -987,7 +962,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Table de collections\n\nLorsque vous emballez une collection, vous recevez une cargaison qui peut être vendue au contrebandier.\n\nRevente au receleur : 6 000 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 15 000 $",
+   "tweet": "Objet du jour : Table de collections (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/collection-table.html"
   },
   {
@@ -1003,19 +978,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "72 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "180 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 30\nAccélération : 20\nRangées d'inventaire : 8\nEmplacements de cargaison : 6",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1027,7 +1002,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Longhorn Van\n\nUn fourgon spacieux pour transporter votre butin.\n\nRevente au receleur : 72 000 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 180 000 $",
+   "tweet": "Objet du jour : Longhorn Van (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 30\nAccélération : 20\nRangées d'inventaire : 8\nEmplacements de cargaison : 6\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/longhorn-van.html"
   },
   {
@@ -1043,13 +1018,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "200 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "500 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -1067,7 +1037,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Clôture en béton\n\nUne clôture solide en béton et en pierre.\n\nRevente au receleur : 200 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 500 000 $",
+   "tweet": "Objet du jour : Clôture en béton (construction)\n\nUne clôture solide en béton et en pierre.\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/concrete-fence.html"
   },
   {
@@ -1083,13 +1053,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "44 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "110 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -1107,7 +1072,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Laboratoire de chimie\n\nUn garage réaménagé pour la synthèse de substances chimiques. Convient au traitement des bidons de réactif.\n\nRevente au receleur : 44 000 $\nDéblocage (livraisons) : 160 000 $\nPuis achat au marché noir : 110 000 $",
+   "tweet": "Objet du jour : Laboratoire de chimie (construction)\n\nUn garage réaménagé pour la synthèse de substances chimiques. Convient au traitement des bidons de réactif.\n\nDéblocage : 160 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/chemical-laboratory.html"
   },
   {
@@ -1123,19 +1088,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "18 160 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "45 400 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nCapacité : 6 × 27 cases\nPiratage sans clé : Oui\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1147,7 +1112,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grande table de chevet\n\nUn grand meuble pour ranger des objets.\n\nRevente au receleur : 18 160 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 45 400 $",
+   "tweet": "Objet du jour : Grande table de chevet (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nCapacité : 6 × 27 cases\nPiratage sans clé : Oui\nTemps de piratage : 1 s\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/large-nightstand.html"
   },
   {
@@ -1163,19 +1128,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "100 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "250 000 $",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Points de défense : 5",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1187,7 +1152,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fusible électronique\n\nAugmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de système de sécurité.\n\nRevente au receleur : 100 000 $\nDéblocage (livraisons) : 500 000 $\nPuis achat au marché noir : 250 000 $",
+   "tweet": "Objet du jour : Fusible électronique (sécurité et raids)\n\nAugmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de système de sécurité.\n\nPoints de défense : 5\n\nDéblocage : 500 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/electronic-fuse-3.html"
   },
   {
@@ -1203,19 +1168,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "16 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "40 000 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1227,7 +1192,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Sac de sport\n\nIl peut contenir beaucoup d'objets utiles.\n\nRevente au receleur : 16 000 $\nDéblocage (livraisons) : 150 000 $\nPuis achat au marché noir : 40 000 $",
+   "tweet": "Objet du jour : Sac de sport\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nDéblocage : 150 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/sports-bag-4.html"
   },
   {
@@ -1243,19 +1208,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "44 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "110 000 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 240 coups/min\nChargeur : 8 balles\nPortée pleine : 10",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1272,7 +1237,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : TAG-12K Mk3\n\nUn fusil de chasse automatique à chargeur.\n\nRevente au receleur : 44 000 $\nDéblocage (livraisons) : 1 600 000 $\nPuis achat au marché noir : 110 000 $",
+   "tweet": "Objet du jour : TAG-12K Mk3 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 240 coups/min\nChargeur : 8 balles\nPortée pleine : 10\n\nDéblocage : 1 600 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/tag-12k-mk3.html"
   },
   {
@@ -1288,19 +1253,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "32 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 16\nCadence : 667 coups/min\nChargeur : 30 balles\nPortée pleine : 55",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1317,7 +1282,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : RC 5.56 Mk2\n\nUn fusil d'assaut classique.\n\nRevente au receleur : 12 800 $\nDéblocage (livraisons) : 400 000 $\nPuis achat au marché noir : 32 000 $",
+   "tweet": "Objet du jour : RC 5.56 Mk2 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 16\nCadence : 667 coups/min\nChargeur : 30 balles\nPortée pleine : 55\n\nDéblocage : 400 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/rc-5-56-mk2.html"
   },
   {
@@ -1333,19 +1298,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 016 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "5 040 $",
+      "name": "Type",
+      "value": "Grenade",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Retardateur : 2 s",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1357,7 +1322,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grenade fumigène\n\nUne grenade qui crée un écran de fumée lors de la détonation.\n\nRevente au receleur : 2 016 $",
+   "tweet": "Objet du jour : Grenade fumigène\n\nUne grenade qui crée un écran de fumée lors de la détonation.\n\nRetardateur : 2 s",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/smoke-grenade.html"
   },
   {
@@ -1373,19 +1338,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 080 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "2 700 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.\nPoches : 3",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1397,7 +1362,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Pochette polyvalente\n\nPour un accès rapide aux objets\n\nRevente au receleur : 1 080 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 2 700 $",
+   "tweet": "Objet du jour : Pochette polyvalente (sac)\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nPoches : 3\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/versatile-pouch-3.html"
   },
   {
@@ -1413,19 +1378,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "18 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "46 500 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nEmplacements : 12\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1437,7 +1402,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grand rayonnage\n\nUne grande étagère pour le stockage de marchandises.\n\nRevente au receleur : 18 600 $\nDéblocage (livraisons) : 45 000 $\nPuis achat au marché noir : 46 500 $",
+   "tweet": "Objet du jour : Grand rayonnage (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nEmplacements : 12\nTemps de piratage : 1 s\n\nDéblocage : 45 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/large-rack.html"
   },
   {
@@ -1453,19 +1418,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "28 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "70 000 $",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\nSegments de gilet : 3",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1477,7 +1442,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Gilet pare-balles d'assaut\n\nGilet pare-balles d'assaut standard.\n\nRevente au receleur : 28 000 $\nDéblocage (livraisons) : 250 000 $\nPuis achat au marché noir : 70 000 $",
+   "tweet": "Objet du jour : Gilet pare-balles d'assaut\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\n\nSegments de gilet : 3\n\nDéblocage : 250 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/assault-body-armor.html"
   },
   {
@@ -1493,13 +1458,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "15 092 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Grenade",
       "inline": true
      },
      {
@@ -1517,7 +1477,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grenade à gaz\n\nUne grenade qui crée un nuage de gaz toxique.\n\nRevente au receleur : 15 092 $",
+   "tweet": "Objet du jour : Grenade à gaz\n\nUne grenade qui crée un nuage de gaz toxique.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/gas-grenade.html"
   },
   {
@@ -1533,19 +1493,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 12\nCadence : 667 coups/min\nChargeur : 40 balles\nPortée pleine : 29",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1562,7 +1522,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : MC-10 Mk3\n\nUn pistolet-mitrailleur pour le combat rapproché.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 60 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : MC-10 Mk3 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 12\nCadence : 667 coups/min\nChargeur : 40 balles\nPortée pleine : 29\n\nDéblocage : 60 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/mc-10-mk3.html"
   },
   {
@@ -1578,19 +1538,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "4 000 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "10 000 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Exotique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 90\nAccélération : 95\nRangées d'inventaire : 2",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1602,7 +1562,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Buletti Soltempra\n\nVitesse maximale. Prestige maximal.\n\nRevente au receleur : 4 000 000 $\nDéblocage (livraisons) : 2 000 000 $\nPuis achat au marché noir : 10 000 000 $",
+   "tweet": "Objet du jour : Buletti Soltempra (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 90\nAccélération : 95\nRangées d'inventaire : 2\n\nDéblocage : 2 000 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/buletti-soltempra.html"
   },
   {
@@ -1618,13 +1578,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "80 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "200 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -1642,7 +1597,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Titre de la colonie\n\nVous permet d'acheter une colonie dans un district de niveau 1.\n\nRevente au receleur : 80 000 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 200 000 $",
+   "tweet": "Objet du jour : Titre de la colonie (construction)\n\nVous permet d'acheter une colonie dans un district de niveau 1.\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/settlement-title-1.html"
   },
   {
@@ -1658,13 +1613,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "20 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "50 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -1682,7 +1632,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Clôture métallique\n\nUne clôture standard en tôles métalliques.\n\nRevente au receleur : 20 000 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 50 000 $",
+   "tweet": "Objet du jour : Clôture métallique (construction)\n\nUne clôture standard en tôles métalliques.\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/metal-fence.html"
   },
   {
@@ -1698,19 +1648,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "32 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 16\nCadence : 667 coups/min\nChargeur : 50 balles\nPortée pleine : 60",
+      "inline": false
      },
      {
       "name": "Où le trouver (102 emplacements)",
@@ -1727,7 +1677,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : RC 5.56 Mk3\n\nUn fusil d'assaut classique.\n\nRevente au receleur : 12 800 $\nDéblocage (livraisons) : 800 000 $\nPuis achat au marché noir : 32 000 $",
+   "tweet": "Objet du jour : RC 5.56 Mk3 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 16\nCadence : 667 coups/min\nChargeur : 50 balles\nPortée pleine : 60\n\nDéblocage : 800 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/rc-5-56-mk3.html"
   },
   {
@@ -1743,19 +1693,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "29 000 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 15\nCadence : 750 coups/min\nChargeur : 40 balles\nPortée pleine : 31",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1772,7 +1722,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : JP-7 Mk3\n\nUn pistolet-mitrailleur légendaire.\n\nRevente au receleur : 11 600 $\nDéblocage (livraisons) : 640 000 $\nPuis achat au marché noir : 29 000 $",
+   "tweet": "Objet du jour : JP-7 Mk3 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 15\nCadence : 750 coups/min\nChargeur : 40 balles\nPortée pleine : 31\n\nDéblocage : 640 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/jp-7-mk3.html"
   },
   {
@@ -1788,19 +1738,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "20 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "50 000 $",
+      "name": "Type",
+      "value": "Pistolet",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "L'arme de secours : petite, rapide à sortir.\nDégâts : 36\nCadence : 240 coups/min\nChargeur : 7 balles\nPortée pleine : 40",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1817,7 +1767,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Vautour 50 Mk2\n\nUn pistolet semi-automatique emblématique.\n\nRevente au receleur : 20 000 $\nDéblocage (livraisons) : 600 000 $\nPuis achat au marché noir : 50 000 $",
+   "tweet": "Objet du jour : Vautour 50 Mk2 (pistolet)\n\nÀ quoi il sert : L'arme de secours : petite, rapide à sortir.\n\nDégâts : 36\nCadence : 240 coups/min\nChargeur : 7 balles\nPortée pleine : 40\n\nDéblocage : 600 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/vulture-50-mk2.html"
   },
   {
@@ -1833,19 +1783,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 120 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "30 300 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base. Fermé : il faut une clé ou le pirater pour l'ouvrir.\nEmplacements : 6\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1857,7 +1807,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Petite armoire grillagée\n\nUn petit rayonnage pour stocker des cargaisons. Une clé passe-partout est nécessaire pour le déverrouiller.\n\nRevente au receleur : 12 120 $\nDéblocage (livraisons) : 40 000 $\nPuis achat au marché noir : 30 300 $",
+   "tweet": "Objet du jour : Petite armoire grillagée (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base. Fermé : il faut une clé ou le pirater pour l'ouvrir.\n\nEmplacements : 6\nTemps de piratage : 1 s\n\nDéblocage : 40 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/small-security-cabinet.html"
   },
   {
@@ -1873,19 +1823,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 12\nCadence : 667 coups/min\nChargeur : 20 balles\nPortée pleine : 25",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1902,7 +1852,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : MC-10 Mk1\n\nUn pistolet-mitrailleur pour le combat rapproché.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 15 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : MC-10 Mk1 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 12\nCadence : 667 coups/min\nChargeur : 20 balles\nPortée pleine : 25\n\nDéblocage : 15 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/mc-10-mk1.html"
   },
   {
@@ -1918,19 +1868,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 320 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 13\nCadence : 857 coups/min\nChargeur : 50 balles\nPortée pleine : 31",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -1942,7 +1892,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : PDW90 Mk1\n\nUn pistolet-mitrailleur précis à tir rapide.\n\nRevente au receleur : 12 320 $",
+   "tweet": "Objet du jour : PDW90 Mk1 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 13\nCadence : 857 coups/min\nChargeur : 50 balles\nPortée pleine : 31",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/pdw90-mk1.html"
   },
   {
@@ -1958,19 +1908,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "15 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Emplacements : 2",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -1982,7 +1932,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Établi de cargaison\n\nUn établi équipé d'outils pour ouvrir les cargaisons.\n\nRevente au receleur : 6 000 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 15 000 $",
+   "tweet": "Objet du jour : Établi de cargaison (construction)\n\nUn établi équipé d'outils pour ouvrir les cargaisons.\n\nEmplacements : 2\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-workbench.html"
   },
   {
@@ -1998,19 +1948,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "40 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "100 000 $",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Points de défense : 3",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -2022,7 +1972,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fusible électronique\n\nAugmente le niveau de défense de la structure lorsqu'il est installé dans un emplacement de système de sécurité. Peut être troqué.\n\nRevente au receleur : 40 000 $\nDéblocage (livraisons) : 150 000 $\nPuis achat au marché noir : 100 000 $",
+   "tweet": "Objet du jour : Fusible électronique (sécurité et raids)\n\nAugmente le niveau de défense de la structure lorsqu'il est installé dans un emplacement de système de sécurité. Peut être troqué.\n\nPoints de défense : 3\n\nDéblocage : 150 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/electronic-fuse-2.html"
   },
   {
@@ -2038,19 +1988,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "32 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 16\nCadence : 667 coups/min\nChargeur : 30 balles\nPortée pleine : 55",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2067,7 +2017,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : RC 5.56 Mk1\n\nUn fusil d'assaut classique.\n\nRevente au receleur : 12 800 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 32 000 $",
+   "tweet": "Objet du jour : RC 5.56 Mk1 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 16\nCadence : 667 coups/min\nChargeur : 30 balles\nPortée pleine : 55\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/rc-5-56-mk1.html"
   },
   {
@@ -2083,19 +2033,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "480 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "1 200 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.\nPoches : 2",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -2107,7 +2057,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Pochette polyvalente\n\nPour un accès rapide aux objets\n\nRevente au receleur : 480 $\nDéblocage (livraisons) : 10 000 $\nPuis achat au marché noir : 1 200 $",
+   "tweet": "Objet du jour : Pochette polyvalente (sac)\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nPoches : 2\n\nDéblocage : 10 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/versatile-pouch-2.html"
   },
   {
@@ -2123,19 +2073,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "15 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -2147,7 +2097,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Armoire de premiers secours\n\nUne armoire de premiers secours murale qui vous permet de vous soigner et de réapparaître à côté d'elle.\n\nRevente au receleur : 6 000 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 15 000 $",
+   "tweet": "Objet du jour : Armoire de premiers secours (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/first-aid-cabinet.html"
   },
   {
@@ -2163,13 +2113,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "15 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -2187,7 +2132,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Clôture grillagée\n\nUne clôture bon marché en grillage de chantier.\n\nRevente au receleur : 6 000 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 15 000 $",
+   "tweet": "Objet du jour : Clôture grillagée (construction)\n\nUne clôture bon marché en grillage de chantier.\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/mesh-fence.html"
   },
   {
@@ -2203,19 +2148,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "29 000 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 15\nCadence : 750 coups/min\nChargeur : 25 balles\nPortée pleine : 27",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2232,7 +2177,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : JP-7 Mk2\n\nUn pistolet-mitrailleur légendaire.\n\nRevente au receleur : 11 600 $\nDéblocage (livraisons) : 320 000 $\nPuis achat au marché noir : 29 000 $",
+   "tweet": "Objet du jour : JP-7 Mk2 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 15\nCadence : 750 coups/min\nChargeur : 25 balles\nPortée pleine : 27\n\nDéblocage : 320 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/jp-7-mk2.html"
   },
   {
@@ -2248,19 +2193,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 200 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "28 000 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 171 coups/min\nChargeur : 6 balles\nPortée pleine : 7",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2277,7 +2222,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : ORDR-12 Mk2\n\nUn fusil à pompe à tir rapide.\n\nRevente au receleur : 11 200 $\nDéblocage (livraisons) : 320 000 $\nPuis achat au marché noir : 28 000 $",
+   "tweet": "Objet du jour : ORDR-12 Mk2 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 171 coups/min\nChargeur : 6 balles\nPortée pleine : 7\n\nDéblocage : 320 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/ordr-12-mk2.html"
   },
   {
@@ -2293,19 +2238,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "120 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "300 $",
+      "name": "Type",
+      "value": "Pistolet",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "L'arme de secours : petite, rapide à sortir.\nDégâts : 18\nCadence : 333 coups/min\nChargeur : 14 balles\nPortée pleine : 20",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2322,7 +2267,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : DP-9 Mk1\n\nUn pistolet semi-automatique polyvalent.\n\nRevente au receleur : 120 $\nDéblocage (livraisons) : —\nPuis achat au marché noir : 300 $",
+   "tweet": "Objet du jour : DP-9 Mk1 (pistolet)\n\nÀ quoi il sert : L'arme de secours : petite, rapide à sortir.\n\nDégâts : 18\nCadence : 333 coups/min\nChargeur : 14 balles\nPortée pleine : 20\n\nDéblocage : — (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/dp-9-mk1.html"
   },
   {
@@ -2338,26 +2283,26 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "140 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Exotique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.",
+      "inline": false
      }
     ],
     "footer": {
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Gilet pare-balles \"Bastion\"\n\nGilet pare-balles d'assaut avancé pour les opérations de combat prolongées.\n\nRevente au receleur : 140 000 $",
+   "tweet": "Objet du jour : Gilet pare-balles \"Bastion\"\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/bastion-body-armor.html"
   },
   {
@@ -2373,19 +2318,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "6 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 15\nCadence : 600 coups/min\nChargeur : 45 balles\nPortée pleine : 50",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2402,7 +2347,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : KL-545 Mk3\n\nUn fusil d'assaut fiable.\n\nRevente au receleur : 2 400 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 6 000 $",
+   "tweet": "Objet du jour : KL-545 Mk3 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 15\nCadence : 600 coups/min\nChargeur : 45 balles\nPortée pleine : 50\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/kl-545-mk3.html"
   },
   {
@@ -2418,19 +2363,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "41 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "103 500 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 34\nCadence : 240 coups/min\nChargeur : 20 balles\nPortée pleine : 100",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2447,7 +2392,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : DRM-14 Mk3\n\nUn fusil à longue portée.\n\nRevente au receleur : 41 400 $\nDéblocage (livraisons) : 800 000 $\nPuis achat au marché noir : 103 500 $",
+   "tweet": "Objet du jour : DRM-14 Mk3 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 34\nCadence : 240 coups/min\nChargeur : 20 balles\nPortée pleine : 100\n\nDéblocage : 800 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/drm-14-mk3.html"
   },
   {
@@ -2463,26 +2408,26 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "400 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Exotique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Points de défense : 20\nDécodeurs pour l'annuler : 4 légendaires · 7 épiques · 20 peu communs",
+      "inline": false
      }
     ],
     "footer": {
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fusible électronique\n\nAugmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de système de sécurité.\n\nRevente au receleur : 400 000 $\nDéblocage (livraisons) : 10 000 $\nPuis achat au marché noir : 20 000 $",
+   "tweet": "Objet du jour : Fusible électronique (sécurité et raids)\n\nAugmente le niveau de défense de la structure lorsqu'elle est installée…\n\nPoints de défense : 20\nDécodeurs pour l'annuler : 4 légendaires · 7 épiques · 20 peu communs\n\nDéblocage : 10 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/electronic-fuse-4.html"
   },
   {
@@ -2498,19 +2443,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "27 500 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 21\nCadence : 500 coups/min\nChargeur : 20 balles\nPortée pleine : 50",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2527,7 +2472,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : STAR-H Mk1\n\nUn puissant fusil d'assaut.\n\nRevente au receleur : 11 000 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 27 500 $",
+   "tweet": "Objet du jour : STAR-H Mk1 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 21\nCadence : 500 coups/min\nChargeur : 20 balles\nPortée pleine : 50\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/star-h-mk1.html"
   },
   {
@@ -2543,19 +2488,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "4 000 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "10 000 000 $",
+      "name": "Type",
+      "value": "Hélicoptère",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Exotique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Traverser la carte par les airs. Il faut une hélisurface dans ta base.\nVitesse max : 75\nVitesse de montée : 35\nPlafond (souple / max) : 175 / 210",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -2567,7 +2512,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Romanov R8\n\nUn hélicoptère polyvalent pour les vols privés et professionnels. Nécessite une hélisurface.\n\nRevente au receleur : 4 000 000 $\nDéblocage (livraisons) : 2 000 000 $\nPuis achat au marché noir : 10 000 000 $",
+   "tweet": "Objet du jour : Romanov R8 (hélicoptère)\n\nÀ quoi il sert : Traverser la carte par les airs. Il faut une hélisurface dans ta base.\n\nVitesse max : 75\nVitesse de montée : 35\nPlafond (souple / max) : 175 / 210\n\nDéblocage : 2 000 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/romanov-r8.html"
   },
   {
@@ -2583,13 +2528,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "5 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -2602,7 +2542,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Décodeur\n\nDispositif à usage unique permettant de s'introduire dans les structures d'autrui. Réduit le niveau de défense de la structure de la valeur d'effraction. Peut être troqué.\n\nRevente au receleur : 5 000 $",
+   "tweet": "Objet du jour : Décodeur (sécurité et raids)\n\nDispositif à usage unique permettant de s'introduire dans les structures d'autrui. Réduit le niveau de défense de la structure de la valeur d'effraction. Peut être troqué.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/decoder-2.html"
   },
   {
@@ -2618,19 +2558,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "44 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "110 000 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 240 coups/min\nChargeur : 5 balles\nPortée pleine : 8",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2647,7 +2587,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : TAG-12K Mk2\n\nUn fusil de chasse automatique à chargeur.\n\nRevente au receleur : 44 000 $\nDéblocage (livraisons) : 800 000 $\nPuis achat au marché noir : 110 000 $",
+   "tweet": "Objet du jour : TAG-12K Mk2 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 240 coups/min\nChargeur : 5 balles\nPortée pleine : 8\n\nDéblocage : 800 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/tag-12k-mk2.html"
   },
   {
@@ -2663,19 +2603,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "6 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 15\nCadence : 600 coups/min\nChargeur : 30 balles\nPortée pleine : 45",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2692,7 +2632,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : KL-545 Mk2\n\nUn fusil d'assaut fiable.\n\nRevente au receleur : 2 400 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 6 000 $",
+   "tweet": "Objet du jour : KL-545 Mk2 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 15\nCadence : 600 coups/min\nChargeur : 30 balles\nPortée pleine : 45\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/kl-545-mk2.html"
   },
   {
@@ -2708,13 +2648,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "28 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "70 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -2732,7 +2667,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grand garage automobile\n\nUn grand garage avec deux places de parking. Des objets de stockage supplémentaires peuvent être placés ici.\n\nRevente au receleur : 28 000 $\nDéblocage (livraisons) : 40 000 $\nPuis achat au marché noir : 70 000 $",
+   "tweet": "Objet du jour : Grand garage automobile (construction)\n\nUn grand garage avec deux places de parking. Des objets de stockage supplémentaires peuvent être placés ici.\n\nDéblocage : 40 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/large-car-garage.html"
   },
   {
@@ -2748,19 +2683,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 120 coups/min\nChargeur : 7 balles\nPortée pleine : 9",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2777,7 +2712,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Harris 500 Mk3\n\nUn fusil à pompe classique et fiable.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 60 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : Harris 500 Mk3 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 120 coups/min\nChargeur : 7 balles\nPortée pleine : 9\n\nDéblocage : 60 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/harris-500-mk3.html"
   },
   {
@@ -2793,19 +2728,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "56 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "140 000 $",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\nSegments de gilet : 4",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -2817,7 +2752,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Gilet pare-balles lourd\n\nGilet pare-balles lourd standard.\n\nRevente au receleur : 56 000 $\nDéblocage (livraisons) : 500 000 $\nPuis achat au marché noir : 140 000 $",
+   "tweet": "Objet du jour : Gilet pare-balles lourd\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\n\nSegments de gilet : 4\n\nDéblocage : 500 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/heavy-body-armor.html"
   },
   {
@@ -2833,19 +2768,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "46 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "115 000 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 14\nCadence : 1 000 coups/min\nChargeur : 25 balles\nPortée pleine : 30",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2862,7 +2797,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : AP Scalaire Mk1\n\nUn pistolet-mitrailleur moderne aux performances améliorées.\n\nRevente au receleur : 46 000 $\nDéblocage (livraisons) : 400 000 $\nPuis achat au marché noir : 115 000 $",
+   "tweet": "Objet du jour : AP Scalaire Mk1 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 14\nCadence : 1 000 coups/min\nChargeur : 25 balles\nPortée pleine : 30\n\nDéblocage : 400 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/ap-scalar-mk1.html"
   },
   {
@@ -2878,19 +2813,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "4 000 $",
+      "name": "Type",
+      "value": "Grenade",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Retardateur : 2 s",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2907,7 +2842,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grenade incapacitante\n\nUne grenade qui aveugle temporairement les ennemis.\n\nRevente au receleur : 1 600 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 4 000 $",
+   "tweet": "Objet du jour : Grenade incapacitante\n\nUne grenade qui aveugle temporairement les ennemis.\n\nRetardateur : 2 s\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/flash-grenade.html"
   },
   {
@@ -2923,19 +2858,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 512 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 780 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 14\nCadence : 545 coups/min\nChargeur : 25 balles\nPortée pleine : 34",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -2952,7 +2887,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : CB45 Mk2\n\nUn pistolet-mitrailleur polyvalent et fiable.\n\nRevente au receleur : 1 512 $\nDéblocage (livraisons) : 30 000 $\nPuis achat au marché noir : 3 780 $",
+   "tweet": "Objet du jour : CB45 Mk2 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 14\nCadence : 545 coups/min\nChargeur : 25 balles\nPortée pleine : 34\n\nDéblocage : 30 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cb45-mk2.html"
   },
   {
@@ -2968,13 +2903,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "800 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "2 000 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -2992,7 +2922,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Titre de parcelle de terrain\n\nVous permet de louer une parcelle de terrain dans une colonie d'un district de niveau 3, et déverrouille l'accès à de…\n\nRevente au receleur : 800 000 $\nDéblocage (livraisons) : 1 000 000 $\nPuis achat au marché noir : 2 000 000 $",
+   "tweet": "Objet du jour : Titre de parcelle de terrain (construction)\n\nVous permet de louer une parcelle de terrain dans une colonie d'un district de niveau 3, et déverrouille l'accès à de nouveaux objets.\n\nDéblocage : 1 000 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/land-plot-title-3.html"
   },
   {
@@ -3008,19 +2938,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "48 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "120 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 17\nCadence : 750 coups/min\nChargeur : 20 balles\nPortée pleine : 65",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3037,7 +2967,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : SR Faucheur Mk1\n\nUn fusil militaire exotique.\n\nRevente au receleur : 48 000 $\nDéblocage (livraisons) : 400 000 $\nPuis achat au marché noir : 120 000 $",
+   "tweet": "Objet du jour : SR Faucheur Mk1 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 17\nCadence : 750 coups/min\nChargeur : 20 balles\nPortée pleine : 65\n\nDéblocage : 400 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/sr-reaper-mk1.html"
   },
   {
@@ -3053,13 +2983,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "240 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3072,7 +2997,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Clôture agricole\n\nUne clôture basse pour marquer les limites du territoire.\n\nRevente au receleur : 240 $",
+   "tweet": "Objet du jour : Clôture agricole (construction)\n\nUne clôture basse pour marquer les limites du territoire.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/farm-fence.html"
   },
   {
@@ -3088,19 +3013,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "360 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "900 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 55\nAccélération : 45\nRangées d'inventaire : 6\nEmplacements de cargaison : 6",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -3112,7 +3037,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Longhorn Titan\n\nUn SUV puissant et spacieux.\n\nRevente au receleur : 360 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 900 000 $",
+   "tweet": "Objet du jour : Longhorn Titan (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 55\nAccélération : 45\nRangées d'inventaire : 6\nEmplacements de cargaison : 6\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/longhorn-titan.html"
   },
   {
@@ -3128,19 +3053,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "1 000 $",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\nSegments de gilet : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -3152,7 +3077,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Plaque d'acier\n\nRestaure l'intégrité du gilet pare-balles.\n\nRevente au receleur : 400 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 1 000 $",
+   "tweet": "Objet du jour : Plaque d'acier (gilet pare-balles)\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\n\nSegments de gilet : 1\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/steel-plate-1.html"
   },
   {
@@ -3168,13 +3093,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "60 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Bon de livraison",
       "inline": true
      },
      {
@@ -3187,7 +3107,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fiche de cargaison\n\nUne fiche de cargaison contenant de précieuses informations logistiques sur le transport de marchandises illégales.\n\nRevente au receleur : 60 000 $",
+   "tweet": "Objet du jour : Fiche de cargaison (bon de livraison)\n\nUne fiche de cargaison contenant de précieuses informations logistiques sur le transport de marchandises illégales.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-sheet-1-full.html"
   },
   {
@@ -3203,13 +3123,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "40 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "100 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3227,7 +3142,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Salle de culture\n\nUne petite ferme cachée des regards indiscrets.\n\nRevente au receleur : 40 000 $\nDéblocage (livraisons) : 150 000 $\nPuis achat au marché noir : 100 000 $",
+   "tweet": "Objet du jour : Salle de culture (construction)\n\nUne petite ferme cachée des regards indiscrets.\n\nDéblocage : 150 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/grow-room.html"
   },
   {
@@ -3243,13 +3158,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "10 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "25 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3267,7 +3177,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Garage automobile\n\nUn petit garage avec une place de parking. Des objets de stockage supplémentaires peuvent être placés ici.\n\nRevente au receleur : 10 000 $\nDéblocage (livraisons) : 10 000 $\nPuis achat au marché noir : 25 000 $",
+   "tweet": "Objet du jour : Garage automobile (construction)\n\nUn petit garage avec une place de parking. Des objets de stockage supplémentaires peuvent être placés ici.\n\nDéblocage : 10 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/car-garage.html"
   },
   {
@@ -3283,19 +3193,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "20 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "50 000 $",
+      "name": "Type",
+      "value": "Pistolet",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "L'arme de secours : petite, rapide à sortir.\nDégâts : 36\nCadence : 240 coups/min\nChargeur : 7 balles\nPortée pleine : 40",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3312,7 +3222,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Vautour 50 Mk1\n\nUn pistolet semi-automatique emblématique.\n\nRevente au receleur : 20 000 $\nDéblocage (livraisons) : 300 000 $\nPuis achat au marché noir : 50 000 $",
+   "tweet": "Objet du jour : Vautour 50 Mk1 (pistolet)\n\nÀ quoi il sert : L'arme de secours : petite, rapide à sortir.\n\nDégâts : 36\nCadence : 240 coups/min\nChargeur : 7 balles\nPortée pleine : 40\n\nDéblocage : 300 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/vulture-50-mk1.html"
   },
   {
@@ -3328,13 +3238,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "200 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "500 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3352,7 +3257,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Hélisurface\n\nUne plateforme d'atterrissage pour hélicoptère.\n\nRevente au receleur : 200 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 500 000 $",
+   "tweet": "Objet du jour : Hélisurface (construction)\n\nUne plateforme d'atterrissage pour hélicoptère.\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/helipad.html"
   },
   {
@@ -3368,19 +3273,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 120 coups/min\nChargeur : 5 balles\nPortée pleine : 7",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3397,7 +3302,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Harris 500 Mk2\n\nUn fusil à pompe classique et fiable.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 30 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : Harris 500 Mk2 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 120 coups/min\nChargeur : 5 balles\nPortée pleine : 7\n\nDéblocage : 30 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/harris-500-mk2.html"
   },
   {
@@ -3413,19 +3318,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 120 coups/min\nChargeur : 5 balles\nPortée pleine : 7",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3442,7 +3347,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Harris 500 Mk1\n\nUn fusil à pompe classique et fiable.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 15 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : Harris 500 Mk1 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 120 coups/min\nChargeur : 5 balles\nPortée pleine : 7\n\nDéblocage : 15 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/harris-500-mk1.html"
   },
   {
@@ -3458,19 +3363,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "8 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "20 000 $",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Points de défense : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -3482,7 +3387,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fusible électronique\n\nAugmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de système de sécurité.\n\nRevente au receleur : 8 000 $\nDéblocage (livraisons) : 10 000 $\nPuis achat au marché noir : 20 000 $",
+   "tweet": "Objet du jour : Fusible électronique (sécurité et raids)\n\nAugmente le niveau de défense de la structure lorsqu'elle est installée dans un emplacement de système de sécurité.\n\nPoints de défense : 1\n\nDéblocage : 10 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/electronic-fuse-1.html"
   },
   {
@@ -3498,19 +3403,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "29 000 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 15\nCadence : 750 coups/min\nChargeur : 25 balles\nPortée pleine : 27",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3527,7 +3432,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : JP-7 Mk1\n\nUn pistolet-mitrailleur légendaire.\n\nRevente au receleur : 11 600 $\nDéblocage (livraisons) : 160 000 $\nPuis achat au marché noir : 29 000 $",
+   "tweet": "Objet du jour : JP-7 Mk1 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 15\nCadence : 750 coups/min\nChargeur : 25 balles\nPortée pleine : 27\n\nDéblocage : 160 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/jp-7-mk1.html"
   },
   {
@@ -3543,13 +3448,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "40 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -3562,7 +3462,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Décodeur\n\nDispositif à usage unique permettant de s'introduire dans les structures d'autrui. Réduit le niveau de défense de la structure de la valeur d'effraction.\n\nRevente au receleur : 40 000 $",
+   "tweet": "Objet du jour : Décodeur (sécurité et raids)\n\nDispositif à usage unique permettant de s'introduire dans les structures d'autrui. Réduit le niveau de défense de la structure de la valeur d'effraction.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/decoder-3.html"
   },
   {
@@ -3578,13 +3478,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "40 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "100 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3602,7 +3497,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Entrepôt\n\nUne dépendance pouvant accueillir un grand nombre d'objets de stockage supplémentaires.\n\nRevente au receleur : 40 000 $\nDéblocage (livraisons) : 130 000 $\nPuis achat au marché noir : 100 000 $",
+   "tweet": "Objet du jour : Entrepôt (construction)\n\nUne dépendance pouvant accueillir un grand nombre d'objets de stockage supplémentaires.\n\nDéblocage : 130 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/warehouse.html"
   },
   {
@@ -3618,19 +3513,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 320 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 13\nCadence : 857 coups/min\nChargeur : 50 balles\nPortée pleine : 31",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3642,7 +3537,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : PDW90 Mk2\n\nUn pistolet-mitrailleur précis à tir rapide.\n\nRevente au receleur : 12 320 $",
+   "tweet": "Objet du jour : PDW90 Mk2 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 13\nCadence : 857 coups/min\nChargeur : 50 balles\nPortée pleine : 31",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/pdw90-mk2.html"
   },
   {
@@ -3658,19 +3553,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "5 000 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -3682,7 +3577,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Sac de sport\n\nIl peut contenir beaucoup d'objets utiles.\n\nRevente au receleur : 2 000 $\nDéblocage (livraisons) : 5 000 $\nPuis achat au marché noir : 5 000 $",
+   "tweet": "Objet du jour : Sac de sport\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nDéblocage : 5 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/sports-bag-2.html"
   },
   {
@@ -3698,19 +3593,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 320 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 13\nCadence : 857 coups/min\nChargeur : 50 balles\nPortée pleine : 35",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -3722,7 +3617,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : PDW90 Mk3\n\nUn pistolet-mitrailleur précis à tir rapide.\n\nRevente au receleur : 12 320 $",
+   "tweet": "Objet du jour : PDW90 Mk3 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 13\nCadence : 857 coups/min\nChargeur : 50 balles\nPortée pleine : 35",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/pdw90-mk3.html"
   },
   {
@@ -3738,13 +3633,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "30 000 $",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -3762,7 +3652,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Système d'alarme\n\nPeut être installé dans l'emplacement Système de sécurité de la structure et avertit tous les joueurs présents sur le lieu lorsqu'un…\n\nRevente au receleur : 12 000 $\nDéblocage (livraisons) : 15 000 $\nPuis achat au marché noir : 30 000 $",
+   "tweet": "Objet du jour : Système d'alarme (sécurité et raids)\n\nPeut être installé dans l'emplacement Système de sécurité de la structure et avertit tous les joueurs présents sur le lieu lorsqu'un cambriolage commence.\n\nDéblocage : 15 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/alarm-system-location-alarm-1.html"
   },
   {
@@ -3778,13 +3668,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "320 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "800 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3802,7 +3687,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Titre de parcelle de terrain\n\nVous permet de louer une parcelle de terrain dans une colonie d'un district de niveau 2, et déverrouille l'accès à de nouveaux…\n\nRevente au receleur : 320 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 800 000 $",
+   "tweet": "Objet du jour : Titre de parcelle de terrain (construction)\n\nVous permet de louer une parcelle de terrain dans une colonie d'un district de niveau 2, et déverrouille l'accès à de nouveaux objets.\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/land-plot-title-2.html"
   },
   {
@@ -3818,19 +3703,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "3 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "30 000 $",
+      "name": "Type",
+      "value": "Bon de livraison",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Points pour remplir : 12",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -3842,7 +3727,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fiche de cargaison\n\nSe remplit à chaque livraison de cargaison au contrebandier. Une fois pleine, peut être vendue à bon prix.\n\nRevente au receleur : 3 000 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 30 000 $",
+   "tweet": "Objet du jour : Fiche de cargaison (bon de livraison)\n\nSe remplit à chaque livraison de cargaison au contrebandier. Une fois pleine, peut être vendue à bon prix.\n\nPoints pour remplir : 12\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-sheet-2.html"
   },
   {
@@ -3858,13 +3743,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "—",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -3877,7 +3757,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Droit d'expulsion\n\nExpulse le joueur de la parcelle et le dépossède des biens qui s'y trouvent. Vous pouvez conserver une partie des biens pour vous-même après l'expulsion.\\n\\nLe titre est appliqué au plan de la parcelle.\n\nRevente au receleur : —",
+   "tweet": "Objet du jour : Droit d'expulsion (construction)\n\nExpulse le joueur de la parcelle et le dépossède des biens qui s'y trouvent. Vous pouvez conserver une partie des biens pour vous-même après l'expulsion.\\n\\nLe titre est appliqué au plan de la parcelle.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/eviction-right.html"
   },
   {
@@ -3893,13 +3773,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Bon de livraison",
       "inline": true
      },
      {
@@ -3912,7 +3787,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fiche de cargaison\n\nSe remplit à chaque livraison de cargaison au contrebandier. Une fois pleine, peut être vendue à bon prix.\n\nRevente au receleur : 6 000 $",
+   "tweet": "Objet du jour : Fiche de cargaison (bon de livraison)\n\nSe remplit à chaque livraison de cargaison au contrebandier. Une fois pleine, peut être vendue à bon prix.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-sheet-3.html"
   },
   {
@@ -3928,13 +3803,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 500 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Bon de livraison",
       "inline": true
      },
      {
@@ -3947,7 +3817,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fiche de cargaison\n\nSe remplit à chaque livraison de cargaison au contrebandier. Une fois pleine, peut être vendue à bon prix.\n\nRevente au receleur : 1 500 $",
+   "tweet": "Objet du jour : Fiche de cargaison (bon de livraison)\n\nSe remplit à chaque livraison de cargaison au contrebandier. Une fois pleine, peut être vendue à bon prix.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-sheet-1.html"
   },
   {
@@ -3963,19 +3833,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "27 200 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "68 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nCapacité : 6 × 18 cases\nPiratage sans clé : Non\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -3987,7 +3857,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Coffre-fort moyen\n\nUn coffre-fort moyen pour ranger des objets. Un passe-partout est nécessaire pour le déverrouiller.\n\nRevente au receleur : 27 200 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 68 000 $",
+   "tweet": "Objet du jour : Coffre-fort moyen (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nCapacité : 6 × 18 cases\nPiratage sans clé : Non\nTemps de piratage : 1 s\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/medium-safe.html"
   },
   {
@@ -4003,13 +3873,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "80 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "200 000 $",
+      "name": "Type",
+      "value": "Sécurité et raids",
       "inline": true
      },
      {
@@ -4027,7 +3892,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Système d'alarme\n\nPeut être installé dans l'emplacement Système de sécurité de la structure et avertit le propriétaire ainsi que son clan tout entier…\n\nRevente au receleur : 80 000 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 200 000 $",
+   "tweet": "Objet du jour : Système d'alarme (sécurité et raids)\n\nPeut être installé dans l'emplacement Système de sécurité de la structure et avertit le propriétaire ainsi que son clan tout entier lorsqu'un cambriolage commence.\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/alarm-system-clan-alarm-1.html"
   },
   {
@@ -4043,19 +3908,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "41 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "103 500 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 34\nCadence : 240 coups/min\nChargeur : 10 balles\nPortée pleine : 95",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4072,7 +3937,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : DRM-14 Mk2\n\nUn fusil à longue portée.\n\nRevente au receleur : 41 400 $\nDéblocage (livraisons) : 400 000 $\nPuis achat au marché noir : 103 500 $",
+   "tweet": "Objet du jour : DRM-14 Mk2 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 34\nCadence : 240 coups/min\nChargeur : 10 balles\nPortée pleine : 95\n\nDéblocage : 400 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/drm-14-mk2.html"
   },
   {
@@ -4088,13 +3953,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "40 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "100 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -4112,7 +3972,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Titre de parcelle de terrain\n\nVous permet de louer une parcelle de terrain dans une colonie d'un district de niveau 1, et déverrouille l'accès à de nouveaux…\n\nRevente au receleur : 40 000 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 100 000 $",
+   "tweet": "Objet du jour : Titre de parcelle de terrain (construction)\n\nVous permet de louer une parcelle de terrain dans une colonie d'un district de niveau 1, et déverrouille l'accès à de nouveaux objets.\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/land-plot-title-1.html"
   },
   {
@@ -4128,19 +3988,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "15 000 $",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\nSegments de gilet : 2",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4152,7 +4012,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Gilet pare-balles moyen\n\nGilet pare-balles moyen standard.\n\nRevente au receleur : 6 000 $\nDéblocage (livraisons) : 15 000 $\nPuis achat au marché noir : 15 000 $",
+   "tweet": "Objet du jour : Gilet pare-balles moyen\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\n\nSegments de gilet : 2\n\nDéblocage : 15 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/medium-body-armor.html"
   },
   {
@@ -4168,19 +4028,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "6 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "15 000 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4192,7 +4052,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Sac de sport\n\nIl peut contenir beaucoup d'objets utiles.\n\nRevente au receleur : 6 000 $\nDéblocage (livraisons) : 35 000 $\nPuis achat au marché noir : 15 000 $",
+   "tweet": "Objet du jour : Sac de sport\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nDéblocage : 35 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/sports-bag-3.html"
   },
   {
@@ -4208,13 +4068,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 400 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "6 000 000 $",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -4232,7 +4087,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Titre de la colonie\n\nVous permet d'acheter une colonie dans un district de niveau 3.\n\nRevente au receleur : 2 400 000 $\nDéblocage (livraisons) : 2 000 000 $\nPuis achat au marché noir : 6 000 000 $",
+   "tweet": "Objet du jour : Titre de la colonie (construction)\n\nVous permet d'acheter une colonie dans un district de niveau 3.\n\nDéblocage : 2 000 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/settlement-title-3.html"
   },
   {
@@ -4248,19 +4103,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "50 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "127 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nCapacité : 6 × 27 cases\nPiratage sans clé : Non\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4272,7 +4127,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grand coffre-fort\n\nUn grand coffre-fort pour ranger des objets. Un passe-partout est nécessaire pour le déverrouiller.\n\nRevente au receleur : 50 800 $\nDéblocage (livraisons) : 150 000 $\nPuis achat au marché noir : 127 000 $",
+   "tweet": "Objet du jour : Grand coffre-fort (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nCapacité : 6 × 27 cases\nPiratage sans clé : Non\nTemps de piratage : 1 s\n\nDéblocage : 150 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/large-safe.html"
   },
   {
@@ -4288,19 +4143,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 600 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "4 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nCapacité : 6 × 9 cases\nPiratage sans clé : Oui\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4312,7 +4167,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Petite table de chevet\n\nUn petit meuble pour ranger des objets.\n\nRevente au receleur : 1 600 $\nDéblocage (livraisons) : 15 000 $\nPuis achat au marché noir : 4 000 $",
+   "tweet": "Objet du jour : Petite table de chevet (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nCapacité : 6 × 9 cases\nPiratage sans clé : Oui\nTemps de piratage : 1 s\n\nDéblocage : 15 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/small-nightstand.html"
   },
   {
@@ -4328,19 +4183,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nEmplacements : 6\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4352,7 +4207,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Petit rayonnage\n\nUne petite étagère pour le stockage de marchandises.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 12 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : Petit rayonnage (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nEmplacements : 6\nTemps de piratage : 1 s\n\nDéblocage : 12 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/small-rack.html"
   },
   {
@@ -4368,19 +4223,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 600 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "4 000 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 65\nAccélération : 85\nRangées d'inventaire : 6\nEmplacements de cargaison : 4",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4392,7 +4247,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Royal J\n\nUn crossover polyvalent pour des déplacements confortables en ville comme en dehors.\n\nRevente au receleur : 1 600 000 $\nDéblocage (livraisons) : 500 000 $\nPuis achat au marché noir : 4 000 000 $",
+   "tweet": "Objet du jour : Royal J (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 65\nAccélération : 85\nRangées d'inventaire : 6\nEmplacements de cargaison : 4\n\nDéblocage : 500 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/royal-j.html"
   },
   {
@@ -4408,19 +4263,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "48 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "120 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 17\nCadence : 750 coups/min\nChargeur : 20 balles\nPortée pleine : 65",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4437,7 +4292,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : SR Reaper Mk2\n\nUn fusil militaire exotique.\n\nRevente au receleur : 48 000 $\nDéblocage (livraisons) : 800 000 $\nPuis achat au marché noir : 120 000 $",
+   "tweet": "Objet du jour : SR Reaper Mk2 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 17\nCadence : 750 coups/min\nChargeur : 20 balles\nPortée pleine : 65\n\nDéblocage : 800 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/sr-reaper-mk2.html"
   },
   {
@@ -4453,19 +4308,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 800 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "4 500 000 $",
+      "name": "Type",
+      "value": "Voiture",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Te déplacer vite et transporter ton butin dans le coffre.\nVitesse max : 75\nAccélération : 90\nRangées d'inventaire : 3\nEmplacements de cargaison : 1",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4477,7 +4332,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Longhorn Wild\n\nUne voiture puissante à l'accélération rapide.\n\nRevente au receleur : 1 800 000 $\nDéblocage (livraisons) : 500 000 $\nPuis achat au marché noir : 4 500 000 $",
+   "tweet": "Objet du jour : Longhorn Wild (voiture)\n\nÀ quoi il sert : Te déplacer vite et transporter ton butin dans le coffre.\n\nVitesse max : 75\nAccélération : 90\nRangées d'inventaire : 3\nEmplacements de cargaison : 1\n\nDéblocage : 500 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/longhorn-wild.html"
   },
   {
@@ -4493,19 +4348,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "1 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "3 500 $",
+      "name": "Type",
+      "value": "Pistolet-mitrailleur",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Arroser de près : idéal en intérieur, pendant un braquage.\nDégâts : 12\nCadence : 667 coups/min\nChargeur : 20 balles\nPortée pleine : 25",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4522,7 +4377,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : MC-10 Mk2\n\nUn pistolet-mitrailleur pour le combat rapproché.\n\nRevente au receleur : 1 400 $\nDéblocage (livraisons) : 30 000 $\nPuis achat au marché noir : 3 500 $",
+   "tweet": "Objet du jour : MC-10 Mk2 (pistolet-mitrailleur)\n\nÀ quoi il sert : Arroser de près : idéal en intérieur, pendant un braquage.\n\nDégâts : 12\nCadence : 667 coups/min\nChargeur : 20 balles\nPortée pleine : 25\n\nDéblocage : 30 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/mc-10-mk2.html"
   },
   {
@@ -4538,19 +4393,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "12 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "32 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nCapacité : 6 × 9 cases\nPiratage sans clé : Non\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4562,7 +4417,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Petit coffre-fort\n\nUn petit coffre-fort pour ranger des objets. Un passe-partout est nécessaire pour le déverrouiller.\n\nRevente au receleur : 12 800 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 32 000 $",
+   "tweet": "Objet du jour : Petit coffre-fort (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nCapacité : 6 × 9 cases\nPiratage sans clé : Non\nTemps de piratage : 1 s\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/small-safe.html"
   },
   {
@@ -4578,19 +4433,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 400 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "6 000 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 15\nCadence : 600 coups/min\nChargeur : 30 balles\nPortée pleine : 45",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4607,7 +4462,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : KL-545 Mk1\n\nUn fusil d'assaut fiable.\n\nRevente au receleur : 2 400 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 6 000 $",
+   "tweet": "Objet du jour : KL-545 Mk1 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 15\nCadence : 600 coups/min\nChargeur : 30 balles\nPortée pleine : 45\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/kl-545-mk1.html"
   },
   {
@@ -4623,13 +4478,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "40 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Construction",
       "inline": true
      },
      {
@@ -4642,7 +4492,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Portefeuille perdu\n\nJuste un portefeuille ordinaire. Je devrais regarder à l'intérieur, il y a peut-être quelque chose de précieux.\n\nRevente au receleur : 40 $",
+   "tweet": "Objet du jour : Portefeuille perdu (construction)\n\nJuste un portefeuille ordinaire. Je devrais regarder à l'intérieur, il y a peut-être quelque chose de précieux.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/lost-wallet.html"
   },
   {
@@ -4658,19 +4508,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "28 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "70 000 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base. Fermé : il faut une clé ou le pirater pour l'ouvrir.\nEmplacements : 9\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4682,7 +4532,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Armoire grillagée moyenne\n\nUn rayonnage moyen pour stocker des cargaisons. Une clé passe-partout est nécessaire pour le déverrouiller.\n\nRevente au receleur : 28 000 $\nDéblocage (livraisons) : 90 000 $\nPuis achat au marché noir : 70 000 $",
+   "tweet": "Objet du jour : Armoire grillagée moyenne (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base. Fermé : il faut une clé ou le pirater pour l'ouvrir.\n\nEmplacements : 9\nTemps de piratage : 1 s\n\nDéblocage : 90 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/medium-security-cabinet.html"
   },
   {
@@ -4698,19 +4548,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 680 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "29 200 $",
+      "name": "Type",
+      "value": "Meuble",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Ranger ton butin dans ta base.\nCapacité : 6 × 18 cases\nPiratage sans clé : Oui\nTemps de piratage : 1 s",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4722,7 +4572,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Table de chevet moyenne\n\nUn meuble de taille moyenne pour ranger des objets.\n\nRevente au receleur : 11 680 $\nDéblocage (livraisons) : 30 000 $\nPuis achat au marché noir : 29 200 $",
+   "tweet": "Objet du jour : Table de chevet moyenne (meuble)\n\nÀ quoi il sert : Ranger ton butin dans ta base.\n\nCapacité : 6 × 18 cases\nPiratage sans clé : Oui\nTemps de piratage : 1 s\n\nDéblocage : 30 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/medium-nightstand.html"
   },
   {
@@ -4738,19 +4588,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "44 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "110 000 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 240 coups/min\nChargeur : 5 balles\nPortée pleine : 8",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4767,7 +4617,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : TAG-12K Mk1\n\nUn fusil de chasse automatique à chargeur.\n\nRevente au receleur : 44 000 $\nDéblocage (livraisons) : 400 000 $\nPuis achat au marché noir : 110 000 $",
+   "tweet": "Objet du jour : TAG-12K Mk1 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 240 coups/min\nChargeur : 5 balles\nPortée pleine : 8\n\nDéblocage : 400 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/tag-12k-mk1.html"
   },
   {
@@ -4783,19 +4633,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "120 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "300 $",
+      "name": "Type",
+      "value": "Pistolet",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Peu commun",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "L'arme de secours : petite, rapide à sortir.\nDégâts : 18\nCadence : 333 coups/min\nChargeur : 14 balles\nPortée pleine : 20",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4812,7 +4662,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : DP-9 Mk2\n\nUn pistolet semi-automatique polyvalent.\n\nRevente au receleur : 120 $\nDéblocage (livraisons) : 25 000 $\nPuis achat au marché noir : 300 $",
+   "tweet": "Objet du jour : DP-9 Mk2 (pistolet)\n\nÀ quoi il sert : L'arme de secours : petite, rapide à sortir.\n\nDégâts : 18\nCadence : 333 coups/min\nChargeur : 14 balles\nPortée pleine : 20\n\nDéblocage : 25 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/dp-9-mk2.html"
   },
   {
@@ -4828,19 +4678,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "2 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "5 000 $",
+      "name": "Type",
+      "value": "Gilet pare-balles",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\nSegments de gilet : 2",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -4852,7 +4702,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Plaque d'acier\n\nRestaure l'intégrité du gilet pare-balles.\n\nRevente au receleur : 2 000 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 5 000 $",
+   "tweet": "Objet du jour : Plaque d'acier (gilet pare-balles)\n\nÀ quoi il sert : Se porte sur toi pour encaisser des balles. Plus il a de segments, plus il tient.\n\nSegments de gilet : 2\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/steel-plate-2.html"
   },
   {
@@ -4868,13 +4718,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "80 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Bon de livraison",
       "inline": true
      },
      {
@@ -4887,7 +4732,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fiche de cargaison\n\nUne fiche de cargaison contenant de précieuses informations logistiques sur le transport de marchandises illégales.\n\nRevente au receleur : 80 000 $",
+   "tweet": "Objet du jour : Fiche de cargaison (bon de livraison)\n\nUne fiche de cargaison contenant de précieuses informations logistiques sur le transport de marchandises illégales.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-sheet-2-full.html"
   },
   {
@@ -4903,19 +4748,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "27 500 $",
+      "name": "Type",
+      "value": "Fusil d'assaut",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Tirer de loin et faire mal : l'arme des fusillades à distance.\nDégâts : 21\nCadence : 500 coups/min\nChargeur : 20 balles\nPortée pleine : 50",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4932,7 +4777,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : STAR-H Mk2\n\nUn puissant fusil d'assaut.\n\nRevente au receleur : 11 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 27 500 $",
+   "tweet": "Objet du jour : STAR-H Mk2 (fusil d'assaut)\n\nÀ quoi il sert : Tirer de loin et faire mal : l'arme des fusillades à distance.\n\nDégâts : 21\nCadence : 500 coups/min\nChargeur : 20 balles\nPortée pleine : 50\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/star-h-mk2.html"
   },
   {
@@ -4948,19 +4793,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "11 200 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "28 000 $",
+      "name": "Type",
+      "value": "Fusil à pompe",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Faire très mal à bout portant, dans les couloirs et derrière les portes.\nDégâts : 9\nCadence : 171 coups/min\nChargeur : 6 balles\nPortée pleine : 7",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -4977,7 +4822,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : ORDR-12 Mk1\n\nUn fusil à pompe à tir rapide.\n\nRevente au receleur : 11 200 $\nDéblocage (livraisons) : 160 000 $\nPuis achat au marché noir : 28 000 $",
+   "tweet": "Objet du jour : ORDR-12 Mk1 (fusil à pompe)\n\nÀ quoi il sert : Faire très mal à bout portant, dans les couloirs et derrière les portes.\n\nDégâts : 9\nCadence : 171 coups/min\nChargeur : 6 balles\nPortée pleine : 7\n\nDéblocage : 160 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/ordr-12-mk1.html"
   },
   {
@@ -4993,19 +4838,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "8 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "20 000 $",
+      "name": "Type",
+      "value": "Pistolet",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "L'arme de secours : petite, rapide à sortir.\nDégâts : 34\nCadence : 200 coups/min\nChargeur : 6 balles\nPortée pleine : 35",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -5022,7 +4867,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : LBR-44 Mk2\n\nUn puissant revolver à six coups.\n\nRevente au receleur : 8 000 $\nDéblocage (livraisons) : 200 000 $\nPuis achat au marché noir : 20 000 $",
+   "tweet": "Objet du jour : LBR-44 Mk2 (pistolet)\n\nÀ quoi il sert : L'arme de secours : petite, rapide à sortir.\n\nDégâts : 34\nCadence : 200 coups/min\nChargeur : 6 balles\nPortée pleine : 35\n\nDéblocage : 200 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/lbr-44-mk2.html"
   },
   {
@@ -5038,19 +4883,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "4 800 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "12 000 $",
+      "name": "Type",
+      "value": "Sac",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Garder des objets à portée de main sur toi.\nPoches : 4",
+      "inline": false
      },
      {
       "name": "Livraison",
@@ -5062,7 +4907,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Pochette polyvalente\n\nPour un accès rapide aux objets\n\nRevente au receleur : 4 800 $\nDéblocage (livraisons) : 50 000 $\nPuis achat au marché noir : 12 000 $",
+   "tweet": "Objet du jour : Pochette polyvalente (sac)\n\nÀ quoi il sert : Garder des objets à portée de main sur toi.\n\nPoches : 4\n\nDéblocage : 50 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/versatile-pouch-4.html"
   },
   {
@@ -5078,19 +4923,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "8 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "20 000 $",
+      "name": "Type",
+      "value": "Pistolet",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Épique",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "L'arme de secours : petite, rapide à sortir.\nDégâts : 34\nCadence : 200 coups/min\nChargeur : 6 balles\nPortée pleine : 35",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -5107,7 +4952,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : LBR-44 Mk1\n\nUn puissant revolver à six coups.\n\nRevente au receleur : 8 000 $\nDéblocage (livraisons) : 100 000 $\nPuis achat au marché noir : 20 000 $",
+   "tweet": "Objet du jour : LBR-44 Mk1 (pistolet)\n\nÀ quoi il sert : L'arme de secours : petite, rapide à sortir.\n\nDégâts : 34\nCadence : 200 coups/min\nChargeur : 6 balles\nPortée pleine : 35\n\nDéblocage : 100 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/lbr-44-mk1.html"
   },
   {
@@ -5123,19 +4968,19 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "5 984 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "14 960 $",
+      "name": "Type",
+      "value": "Grenade",
       "inline": true
      },
      {
       "name": "Rareté",
       "value": "Légendaire",
       "inline": true
+     },
+     {
+      "name": "À quoi il sert",
+      "value": "Retardateur : 3 s\nDégâts max : 300",
+      "inline": false
      },
      {
       "name": "Où le trouver (99 emplacements)",
@@ -5152,7 +4997,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Grenade à fragmentation\n\nUne grenade qui inflige des dégâts importants dans son rayon d'explosion.\n\nRevente au receleur : 5 984 $\nDéblocage (livraisons) : 75 000 $\nPuis achat au marché noir : 14 960 $",
+   "tweet": "Objet du jour : Grenade à fragmentation\n\nUne grenade qui inflige des dégâts importants dans son rayon d'explosion.\n\nRetardateur : 3 s\nDégâts max : 300\n\nDéblocage : 75 000 $ (livraisons), puis marché noir",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/frag-grenade.html"
   },
   {
@@ -5168,13 +5013,8 @@
     },
     "fields": [
      {
-      "name": "Revente au receleur",
-      "value": "300 000 $",
-      "inline": true
-     },
-     {
-      "name": "Prix d'achat",
-      "value": "—",
+      "name": "Type",
+      "value": "Bon de livraison",
       "inline": true
      },
      {
@@ -5187,7 +5027,7 @@
      "text": "Objet du jour · robrun-exe.fr"
     }
    },
-   "tweet": "Objet du jour : Fiche de cargaison\n\nUne fiche de cargaison contenant de précieuses informations logistiques sur le transport de marchandises illégales.\n\nRevente au receleur : 300 000 $",
+   "tweet": "Objet du jour : Fiche de cargaison (bon de livraison)\n\nUne fiche de cargaison contenant de précieuses informations logistiques sur le transport de marchandises illégales.",
    "reponse": "La fiche complète : https://robrun-exe.fr/wiki/cargo-sheet-3-full.html"
   }
  ]
