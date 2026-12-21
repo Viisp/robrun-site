@@ -169,4 +169,4 @@ main > section#guides > .wrap { height: auto; }
 .nav__stream-p { width: 7px; height: 7px; border-radius: 50%; background: #e5484d; box-shadow: 0 0 0 3px rgb(229 72 77 / .22); }
 /* tout ce qui mène à Discord porte le bleu de Discord */
 .btn--primary[href*="discord.gg"], .rl-discord { background: #5865F2; border-color: #5865F2; color: #fff; }
-.btn--primary[href*="discord.gg"]:hover, .rl-discord:hover { background: #4752C4; border-color: #4752C4; color: #fff; }
+html .btn.btn--primary[href*="discord.gg"]:is(:hover, :active, :focus-visible), html .btn.rl-discord:is(:hover, :active, :focus-visible) { --action: #4752C4; background: #4752C4 !important; border-color: #4752C4; color: #fff; }
