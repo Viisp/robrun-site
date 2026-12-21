@@ -86,7 +86,9 @@
 @media (prefers-reduced-motion: reduce) { .dc-pop, .dc-pop-bg { transition: none; transform: none; } }
 /* the bar: seven words on a wide screen; on a small laptop the last two stay in the Outils panel and the footer */
 @media (min-width: 1024px) and (max-width: 1379px) { .nav__item--large { display: none; } }
-@media (min-width: 1024px) and (max-width: 1499px) { .nav__x { display: none; } }
+/* the bar never grows past 1280px: no room for the two icons (they are in the footer) nor for "en jeu" */
+@media (min-width: 1024px) { .nav__x, .nav__live-l { display: none; } }
+.nav__jeton { width: 24px; height: auto; margin-right: 2px; }
 @media (min-width: 1024px) and (max-width: 1179px) { .nav-long { display: none; } }
 .nav__menu .menu-card { align-content: start; gap: var(--s-2); }
 .nav__menu .menu-card:hover .t-card { color: var(--accent); }

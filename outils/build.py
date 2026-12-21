@@ -136,7 +136,7 @@ def nav(p):
       </div>
       <div class="nav__item"><a class="nav__link" href="{p}carte/">Carte</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}wipe/">Wipes</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}roulette/">Roulette</a></div>
+      <div class="nav__item"><a class="nav__link" href="{p}roulette/"><img class="nav__jeton" src="{p}img/objets/roulette_chip_50.webp" alt="" width="24" height="19">Roulette</a></div>
       <div class="nav__item nav__item--large"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
       <div class="nav__item nav__item--large"><a class="nav__link" href="{p}live/">Live<span class="nav__stream" data-stream hidden><span class="nav__stream-p" aria-hidden="true"></span><span class="sr-only">, en direct</span></span></a></div>
     </nav>
