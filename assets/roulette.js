@@ -232,18 +232,19 @@
 
   // ---------- 2 bis. les sons (vrais enregistrements, préparés par outils/sons_roulette.py) ----------
   const sons = {
-    ctx: null, brut: {}, pret: {}, actif: true, bille: null,
+    ctx: null, brut: {}, pret: {}, niveau: 1, sortie: null, bille: null,
     charger(base) { for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
     reveiller() {                                                       // le navigateur n'autorise le son qu'après un geste
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-      if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.decoder(); }
+      if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.sortie = this.ctx.createGain(); this.sortie.gain.value = this.niveau; this.sortie.connect(this.ctx.destination); this.decoder(); }
       if (this.ctx.state === 'suspended') this.ctx.resume();
     },
+    regler(v) { this.niveau = v * v; if (this.sortie) this.sortie.gain.setTargetAtTime(this.niveau, this.ctx.currentTime, .015); },   // au carré : la jauge suit l'oreille
     decoder() { if (this.ctx) for (const [n, b] of Object.entries(this.brut)) if (b) { this.brut[n] = null; this.ctx.decodeAudioData(b, a => { this.pret[n] = a; }, () => {}); } },
     jouer(n, volume = 1, vitesse = 1, depuis = 0) {
-      if (!this.actif || !this.ctx || !this.pret[n]) return null;
+      if (!this.ctx || !this.pret[n]) return null;
       const s = this.ctx.createBufferSource(), g = this.ctx.createGain();
-      s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.ctx.destination); s.start(0, depuis);
+      s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.sortie); s.start(0, depuis);
       return { s, g };
     },
     jeton(volume = .5) { this.jouer('jeton' + (1 + Math.floor(Math.random() * 3)), volume, .94 + Math.random() * .12); },
@@ -282,18 +283,25 @@
   const total = () => Object.values(mises).reduce((a, b) => a + b, 0);
   const somme = o => Object.values(o).reduce((a, b) => a + b, 0);
 
-  function pile(id, m, classe = '') {
-    const p = document.createElement('span'); p.className = 'pile ' + classe; p.dataset.id = id;
+  function jetons(m) {
     const L = []; let r = m;
     for (const v of [...JETONS].reverse()) while (r >= v && L.length < 5) { L.push(v); r -= v; }
-    p.innerHTML = L.map((v, i) => `<img src="${jeu.dataset.img}roulette_chip_${v / 1000}.webp" width="122" height="98" alt="" style="--i:${i}">`).join('') + `<b>${court(m)}</b>`;
+    return L.map((v, i) => `<img src="${jeu.dataset.img}roulette_chip_${v / 1000}.webp" width="122" height="98" alt="" style="--i:${i}">`).join('');
+  }
+  function pile(id, m, classe = '') {
+    const p = document.createElement('span'); p.className = 'pile ' + classe; p.dataset.id = id;
+    p.innerHTML = jetons(m) + `<b>${court(m)}</b>`;
     if (DEHORS[id] || id === 'n0') { p.classList.add('pile--case'); cases[id].append(p); }
     else { const [x, y] = ancre(id); p.style.setProperty('--x', x / 12); p.style.setProperty('--y', y / 3); couche.append(p); }
     return p;
   }
+  function ecarter() {                                                  // seul sur une case, le jeton d'un autre est au centre ; sinon il se décale pour laisser voir le tien
+    $$('.autre').forEach(a => { a.dataset.n = +a.dataset.k + (mises[a.dataset.id] ? 1 : 0); });
+  }
   function dessinerMises(neuve) {
     $$('.pile').forEach(p => p.remove());
     for (const [id, m] of Object.entries(mises)) pile(id, m, id === neuve ? 'pile--neuve' : '');
+    ecarter();
   }
   function nettoyer() {                                                 // on efface le résultat précédent dès qu'on rejoue
     if (!resultat) return; resultat = false;
@@ -504,10 +512,20 @@
   $('.rl-roue').addEventListener('click', () => { if (tourne && !roue.saute) { roue.saute = true; sons.abreger(); } });
 
   const CLE_SON = CLE + '-son', bSon = $('[data-son]');
-  const majSon = () => { bSon.setAttribute('aria-pressed', sons.actif); bSon.title = sons.actif ? 'Couper le son' : 'Remettre le son'; };
-  try { sons.actif = localStorage.getItem(CLE_SON) !== 'non'; } catch { /* idem */ }
-  bSon.addEventListener('click', () => { sons.actif = !sons.actif; try { localStorage.setItem(CLE_SON, sons.actif ? 'oui' : 'non'); } catch { /* idem */ } if (sons.actif) sons.jeton(); else sons.taire(); majSon(); });
-  majSon(); sons.charger(jeu.dataset.sons);
+  const gVol = $('[data-volume]'); let avant = 100;                      // la jauge ; l'icône coupe puis remet au même niveau
+  function volume(v, garder = true) {
+    v = Math.min(100, Math.max(0, Math.round(v))); if (v) avant = v;
+    gVol.value = v; gVol.style.setProperty('--v', v + '%'); gVol.setAttribute('aria-valuetext', v ? v + ' %' : 'coupé'); sons.regler(v / 100);
+    bSon.setAttribute('aria-pressed', v > 0); bSon.title = v ? 'Couper le son' : 'Remettre le son';
+    if (garder) try { localStorage.setItem(CLE_SON, v); } catch { /* idem */ }
+  }
+  gVol.addEventListener('input', () => volume(+gVol.value));
+  gVol.addEventListener('change', () => { if (!tourne) sons.jeton(); });   // un jeton pour juger du niveau
+  gVol.addEventListener('pointerup', () => gVol.blur());                 // rend la main aux raccourcis clavier
+  bSon.addEventListener('click', () => { volume(+gVol.value ? 0 : avant); if (!tourne) sons.jeton(); });
+  let vu0 = null; try { vu0 = localStorage.getItem(CLE_SON); } catch { /* idem */ }
+  volume(vu0 === 'non' ? 0 : /^\d+$/.test(vu0 || '') ? +vu0 : 100, false);
+  sons.charger(jeu.dataset.sons);
   jeu.addEventListener('pointerdown', () => sons.reveiller()); addEventListener('keydown', () => sons.reveiller());
 
   $$('.rl-actions button, [data-son], [data-plein]').forEach(b => b.addEventListener('click', e => { if (e.detail) b.blur(); }));
@@ -563,10 +581,22 @@
   function envoyer(m) {                                                 // un appel à la fois ; null = je suis là, sans toucher à mes mises
     file = file.catch(() => {}).then(() => { if (m) envoye = cle(m); return COMPTE.rpc('roulette_table', { p_mises: m, p_manche: T.manche }); }); return file;
   }
-  function quitter() { T.fin = 0; T.joueurs = []; dessinerCommune(); }
+  function quitter() { T.fin = 0; T.joueurs = []; presents = null; dessinerCommune(); }
+  // le journal : qui arrive, qui part (les 4 dernières lignes)
+  const journal = $('[data-journal]'); let presents = null;
+  function noter(joueurs) {
+    const la = new Map(joueurs.filter(j => !j.moi).map(j => [j.pseudo + '|' + j.avatar, j.pseudo])), avant = presents; presents = la; if (!avant) return;
+    const lignes = [...[...la].filter(([k]) => !avant.has(k)).map(([, p]) => [p, 'a rejoint la table']), ...[...avant].filter(([k]) => !la.has(k)).map(([, p]) => [p, 'a quitté la table'])];
+    for (const [p, quoi] of lignes) {
+      const li = document.createElement('li'), h = document.createElement('time'), b = document.createElement('b');
+      h.textContent = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); b.textContent = p; li.append(h, b, ' ' + quoi); journal.append(li);
+      while (journal.children.length > 4) journal.firstElementChild.remove();
+    }
+    journal.hidden = !journal.children.length; journal.scrollTop = journal.scrollHeight;
+  }
   async function sonder() {
     clearTimeout(minuterie); const n = ++tour;
-    if (!connecte) { T.manche = T.vue = null; return quitter(); }
+    if (!connecte) { T.manche = T.vue = null; journal.replaceChildren(); journal.hidden = true; return quitter(); }
     if (pause.hidden && !cloture && (!document.hidden || commun() && total())) {
       try { const e = await envoyer(tourne || resultat ? {} : mises); if (n !== tour && !connecte) return; recevoir(e); } catch { if (T.fin && T.fin < performance.now() - 5000) { quitter(); maj(); } }
     } else if (!cloture && T.fin) { quitter(); maj(); }
@@ -575,7 +605,7 @@
   function recevoir(e) {
     const avant = commun(), d = e.dernier;
     if (e.manche !== T.manche) { T.manche = e.manche; envoye = null; }
-    T.fin = e.fin === null ? 0 : performance.now() + e.fin; T.joueurs = e.joueurs; T.vue ??= d ? d.manche : 0;
+    T.fin = e.fin === null ? 0 : performance.now() + e.fin; T.joueurs = e.joueurs; noter(e.joueurs); T.vue ??= d ? d.manche : 0;
     if (tourne && !cloture) return;
     if (d && d.manche !== T.vue) { T.vue = d.manche; cloture = tourne = false; resultatCommun(e); return; }
     if (cloture) return;
@@ -615,11 +645,13 @@
       if (!m && j.mise) b.className = net > 0 ? 'plus' : net < 0 ? 'moins' : ''; li.append(portrait(j.avatar, j.pseudo), p, b); return li;
     }));
     const deja = {};
-    for (const j of T.joueurs) if (!j.moi) for (const id of Object.keys(j.mises).slice(0, 25)) {   // leur portrait à côté de la case jouée
+    for (const j of T.joueurs) if (!j.moi) for (const id of Object.keys(j.mises).slice(0, 25)) {   // leurs jetons, avec leur portrait et le montant au-dessus
       const k = deja[id] = (deja[id] ?? -1) + 1; if (k > 2) continue;
-      const a = document.createElement('em'); a.className = 'autre'; a.style.setProperty('--k', k); a.append(portrait(j.avatar, j.pseudo));
+      const a = document.createElement('em'); a.className = 'autre'; a.dataset.id = id; a.dataset.k = k; a.innerHTML = jetons(j.mises[id]); a.style.setProperty('--h', a.children.length - 1);
+      const e = document.createElement('i'), m = document.createElement('b'); m.textContent = court(j.mises[id]); e.append(portrait(j.avatar, j.pseudo), m); a.append(e);
       if (DEHORS[id] || id === 'n0') cases[id].append(a); else { const [x, y] = ancre(id); a.style.setProperty('--x', x / 12); a.style.setProperty('--y', y / 3); couche.append(a); }
     }
+    ecarter();
   }
   setInterval(() => {
     const c = commun(), r = T.fin - performance.now(), s = Math.min(30, Math.max(0, Math.ceil(r / 1000)));
