@@ -1,0 +1,38 @@
+// node outils/test_roulette.mjs : vérifie les règles de assets/roulette.js
+import assert from 'node:assert/strict';
+import '../assets/roulette.js';
+const R = globalThis.ROULETTE;
+
+assert.equal(new Set(R.ORDRE).size, 37);
+assert.equal(R.ROUGES.size, 18);
+// deux cases voisines de la roue n'ont jamais la même couleur
+R.ORDRE.forEach((n, i) => assert.notEqual(R.couleur(n), R.couleur(R.ORDRE[(i + 1) % 37])));
+
+// toutes les mises que le tapis peut produire, au centre et sur chaque bord
+const mises = new Set([...Object.keys(R.DEHORS), 'n0']);
+for (let x = 0.05; x < 12; x += 0.05) for (let y = 0.05; y < 3; y += 0.05) mises.add(R.viser(x, y));
+const nb = {};
+for (const id of mises) {
+  const n = R.numeros(id);
+  assert.equal(new Set(n).size, n.length, id);
+  assert.ok(n.every(k => k >= 0 && k <= 36), id);
+  nb[n.length] = (nb[n.length] || 0) + 1;
+  // avantage de la maison identique partout : 1000 $ misés sur chacun des 37 numéros rendent 36 000 $
+  let rendu = 0; for (let t = 0; t < 37; t++) rendu += R.rendu(id, 1000, t);
+  assert.equal(rendu, 36000, id);
+  if (!R.DEHORS[id] && id !== 'n0') {           // le jeton se pose là où on a cliqué
+    const [x, y] = R.ancre(id);
+    assert.equal(R.viser(Math.min(11.99, Math.max(0.01, x)), Math.min(2.99, y)), id);
+  }
+}
+// table européenne : 37 pleins, 60 chevaux, 12 rangées + 2 trios du zéro, 22 carrés + le 0-1-2-3, 11 doubles rangées
+assert.deepEqual(nb, { 1: 37, 2: 60, 3: 14, 4: 23, 6: 11, 12: 6, 18: 6 });
+
+assert.equal(R.viser(0.5, 2.5), 'n1'); assert.equal(R.viser(0.5, 0.5), 'n3'); assert.equal(R.viser(11.5, 0.5), 'n36');
+assert.equal(R.viser(1.05, 1.5), 'n2-5'); assert.equal(R.viser(1.02, 1.03), 'n2-3-5-6'); assert.equal(R.viser(0.05, 2.95), 'n0-1-2-3');
+assert.equal(R.rendu('n17', 5000, 17), 180000); assert.equal(R.rendu('rouge', 5000, 0), 0); assert.equal(R.rendu('d2', 1000, 24), 3000);
+
+const vus = Array(37).fill(0); for (let i = 0; i < 370000; i++) vus[R.tirer()]++;
+const khi = vus.reduce((s, v) => s + (v - 10000) ** 2 / 10000, 0);
+assert.ok(khi < 80, 'tirage déséquilibré : ' + khi);
+console.log('roulette : ' + mises.size + ' mises vérifiées, tirage équilibré (khi² ' + khi.toFixed(1) + ' pour 36 attendus)');
