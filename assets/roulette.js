@@ -383,7 +383,10 @@
     document.querySelector('[data-record]').textContent = S.record ? fmt(S.record) : 'aucun';
     document.querySelector('[data-lancers]').textContent = S.lancers.toLocaleString('fr-FR');
   }
-  const dire = (texte, ton = '') => { info.textContent = texte; info.dataset.ton = ton; };
+  const dire = (texte, ton = '') => { info.textContent = texte; info.dataset.ton = ton;
+    const m = texte.match(/^(.*Tu touches )([\d\s]+\$)(.*)$/s); if (!m) return;                    // le montant touché ressort sur une pastille
+    const b = document.createElement('b'); b.className = 'rl-touche'; b.textContent = m[2]; info.replaceChildren(m[1], b, m[3]);
+  };
   const ACCUEIL = 'Choisis un jeton, puis clique sur le tapis.';
 
   // la gomme : tant qu'elle est prise, un clic sur une mise enlève le jeton du dessus
@@ -729,11 +732,9 @@
     const gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire, eclairs), 0);
     S.solde += gagne - somme(jouees); S.lancers++; S.record = Math.max(S.record, gagne); if (!S.solde) S.retour = minuit(); return gagne;
   }
-  function agrandir() {                                                 // ordinateur : la roue prend tout le feutre, le tapis se range en petit dans le coin
-    const W = feutre.clientWidth, H = feutre.clientHeight, r = $('.rl-roue'), p = $('.rl-plan'), e = Math.min((H - 28) / r.offsetHeight, W * .74 / r.offsetWidth), k = .44;
-    const centre = (o, x, y) => `translate(${x - o.offsetLeft - o.offsetWidth / 2}px, ${y - o.offsetTop - o.offsetHeight / 2}px)`;
-    feutre.style.setProperty('--roue', `${centre(r, W / 2, H / 2)} scale(${e})`);
-    feutre.style.setProperty('--plan', `${centre(p, 18 + p.offsetWidth * k / 2, H - 18 - p.offsetHeight * k / 2)} scale(${k})`);
+  function ranger() {                                                   // ordinateur : la roue surgit au milieu, le tapis se range en petit dans le coin
+    const W = feutre.clientWidth, H = feutre.clientHeight, p = $('.rl-plan'), k = Math.min(.44, ((W - $('.rl-roue').offsetWidth) / 2 - 30) / p.offsetWidth);
+    feutre.style.setProperty('--plan', `translate(${18 + p.offsetWidth * k / 2 - p.offsetLeft - p.offsetWidth / 2}px, ${H - 18 - p.offsetHeight * k / 2 - p.offsetTop - p.offsetHeight / 2}px) scale(${k})`);
   }
   // ---------- l'orage : 1 à 5 numéros frappés pendant que la bille tourne sur le bord ----------
   const toileFoudre = document.createElement('canvas'), cartes = document.createElement('ol'); toileFoudre.className = 'rl-foudre'; toileFoudre.setAttribute('aria-hidden', 'true');
@@ -769,6 +770,7 @@
   }
   async function orage(eclairs) {
     if (!Object.keys(eclairs).length) return; jeu.classList.add('orage'); await dormir(800); let i = 0;
+    await Promise.race([Promise.allSettled($('.rl-roue').getAnimations().map(a => a.finished)), dormir(700)]);   // la foudre attend que la roue soit en place
     for (const [n, x] of Object.entries(eclairs)) {
       if (!tourne) break; const vite = roue.saute, carte = allumer(n, x);
       if (!vite) { if (!calme.matches) frapper(n, carte); sons.jouer('tonnerre', .75 - .07 * i, .92 + Math.random() * .2); i++; await dormir(460); }
@@ -777,7 +779,7 @@
   async function jouer(jouees, tire, gagne, vu, eclairs = {}) {                        // la bille tombe sur un résultat déjà décidé
     const t = somme(jouees); tourne = true;
     eteindre(); const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
-    dire('Rien ne va plus.'); jeu.classList.add('tourne'); agrandir(); badge.hidden = true;
+    dire('Rien ne va plus.'); ranger(); jeu.classList.add('tourne'); badge.hidden = true;
     const ciel = orage(eclairs); await roue.lancer(tire, sons.lancer(t ? .9 : .4)); await ciel;   // plus discret quand on n'a rien misé
     const x = eclairs[tire]; if (x) $(`.rl-eclairs [data-n="${tire}"]`)?.classList.add('touche');
 
