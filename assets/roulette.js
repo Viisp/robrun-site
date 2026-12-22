@@ -795,7 +795,8 @@
     if (t) dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte && t) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
     setTimeout(() => jeu.classList.remove('orage'), 1100);                 // le ciel s'éclaircit avant que la roue reprenne sa place
-    setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1750);
+    setTimeout(() => { eteindre(); jeu.classList.remove('tourne'); verifier(); }, 1750);   // les éclairs ne valent que pour ce tour : le tapis revient propre
+    setTimeout(() => { if (!tourne && resultat) { nettoyer(); maj(); } }, 6000);          // puis le numéro sorti et les jetons gagnants s'effacent
   }
 
   // ---------- la roulette commune : elle tourne en continu, la même bille pour tout le monde, avec ou sans compte ----------

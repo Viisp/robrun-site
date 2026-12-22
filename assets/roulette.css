@@ -88,6 +88,7 @@
 .rl-son[data-musique][aria-pressed="false"] { color: rgb(244 236 214 / .6); }
 .rl-son[aria-pressed="true"] .off, .rl-son[aria-pressed="false"] .on { display: none; }
 .rl-info { flex: 1; margin: 0; color: #f4ecd6; font-size: 16px; font-weight: 500; }
+.rl { user-select: none; -webkit-user-select: none; } .rl input { user-select: auto; -webkit-user-select: auto; }
 .rl-touche { display: inline-block; margin: 2px 1px; padding: 5px 11px 6px; border-radius: 20px; background: #e5142c; color: #fff; font: 700 1.3em/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .rl-info[data-ton="oui"] { color: #ffe27a; font-weight: 600; } .rl-info[data-ton="non"] { color: #ffc3b4; }
 .rl-hist { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; overflow: hidden; flex: none; }
@@ -293,7 +294,7 @@
 .rl-eclairs span { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; font: 700 21px/1 var(--font-display); } .rl-eclairs b { font: 700 25px/1 var(--font-display); font-variant-numeric: tabular-nums; }
 .rl-eclairs .touche { border-color: #ffd45c; background: #ffd45c; color: #221703; } .rl-eclairs .touche span { color: #fff; }
 .rl-feutre::after { content: ""; position: absolute; inset: 0; z-index: 5; background: radial-gradient(70% 80% at 50% 45%, rgb(20 50 110 / .72), rgb(3 7 22 / .94)); opacity: 0; transition: opacity .6s; pointer-events: none; } .orage .rl-feutre::after { opacity: 1; }
-.rl-table .foudre { background: linear-gradient(115deg, #ff3d77, #ff9d2e 24%, #ffe94a 42%, #35d07f 60%, #2fa8ff 78%, #8b5cff); box-shadow: inset 0 0 0 2px #fff; z-index: 2; }
+.rl-table .foudre { background: linear-gradient(160deg, #a9e4ff, #2f8dff 55%, #123a9c); box-shadow: inset 0 0 0 2px #fff; z-index: 2; }
 .rl-x { position: absolute; z-index: 6; left: 50%; top: 50%; translate: -50% -27px; padding: 2px 5px; border-radius: 0 0 5px 5px; font-style: normal; background: #0b1830; color: #fff; font: 700 13px/1 var(--font-display); pointer-events: none; }
 .rl-couche > .rl-x { left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); } .rl-piste .rl-n.foudre path { fill: #2fa8ff; }
 .rl-hist li { position: relative; } .rl-hist .foudre { box-shadow: 0 0 0 2px #6cc4ff; } .rl-hist i { position: absolute; left: 50%; bottom: 100%; translate: -50% -1px; color: #bfe6ff; font: 700 10px/1 var(--font-display); }
