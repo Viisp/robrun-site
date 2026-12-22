@@ -686,7 +686,7 @@
    "tier": null,
    "buy": 100000,
    "isNew": true,
-   "x": -1260,
+   "x": -1380,
    "y": -360
   },
   {
@@ -706,7 +706,7 @@
    "tier": 1,
    "buy": 800000,
    "isNew": false,
-   "x": -1260,
+   "x": -1380,
    "y": -540
   },
   {
@@ -724,7 +724,7 @@
    "tier": 2,
    "buy": 2000000,
    "isNew": false,
-   "x": -1260,
+   "x": -1380,
    "y": -720
   },
   {
@@ -742,7 +742,7 @@
    "tier": null,
    "buy": 200000,
    "isNew": true,
-   "x": -1380,
+   "x": -1500,
    "y": -360
   },
   {
@@ -762,7 +762,7 @@
    "tier": 1,
    "buy": 2000000,
    "isNew": false,
-   "x": -1380,
+   "x": -1500,
    "y": -540
   },
   {
@@ -780,7 +780,7 @@
    "tier": 2,
    "buy": 6000000,
    "isNew": false,
-   "x": -1380,
+   "x": -1500,
    "y": -720
   },
   {
@@ -1803,7 +1803,7 @@
    "tier": 1,
    "buy": 10000,
    "isNew": false,
-   "x": -660,
+   "x": -780,
    "y": -360
   },
   {
@@ -1821,7 +1821,7 @@
    "tier": 2,
    "buy": 600000,
    "isNew": false,
-   "x": -660,
+   "x": -780,
    "y": -720
   },
   {
@@ -1839,7 +1839,7 @@
    "tier": 1,
    "buy": 15000,
    "isNew": false,
-   "x": -780,
+   "x": -900,
    "y": -360
   },
   {
@@ -1859,7 +1859,7 @@
    "tier": 2,
    "buy": 50000,
    "isNew": false,
-   "x": -780,
+   "x": -900,
    "y": -720
   },
   {
@@ -1877,7 +1877,7 @@
    "tier": 3,
    "buy": 500000,
    "isNew": false,
-   "x": -780,
+   "x": -900,
    "y": -1080
   },
   {
@@ -2541,7 +2541,7 @@
    "tier": 1,
    "buy": 10000,
    "isNew": false,
-   "x": -480,
+   "x": -600,
    "y": -360
   },
   {
@@ -2561,7 +2561,7 @@
    "tier": 1,
    "buy": 25000,
    "isNew": false,
-   "x": -540,
+   "x": -660,
    "y": -540
   },
   {
@@ -2581,7 +2581,7 @@
    "tier": 2,
    "buy": 70000,
    "isNew": false,
-   "x": -540,
+   "x": -660,
    "y": -720
   },
   {
@@ -2599,7 +2599,7 @@
    "tier": 2,
    "buy": 500000,
    "isNew": false,
-   "x": -540,
+   "x": -660,
    "y": -1080
   },
   {
@@ -2619,7 +2619,7 @@
    "tier": 1,
    "buy": 75000,
    "isNew": false,
-   "x": -420,
+   "x": -540,
    "y": -540
   },
   {
@@ -2637,7 +2637,7 @@
    "tier": 1,
    "buy": 100000,
    "isNew": false,
-   "x": -420,
+   "x": -540,
    "y": -720
   },
   {
@@ -3305,7 +3305,7 @@
    "tier": 1,
    "buy": 8000,
    "isNew": false,
-   "x": -1140,
+   "x": -1260,
    "y": -360
   },
   {
@@ -3325,7 +3325,7 @@
    "tier": 2,
    "buy": 40000,
    "isNew": false,
-   "x": -1140,
+   "x": -1260,
    "y": -720
   },
   {
@@ -3343,13 +3343,13 @@
    "tier": 3,
    "buy": 100000,
    "isNew": false,
-   "x": -1140,
+   "x": -1260,
    "y": -1080
   },
   {
    "id": "barbed_wire_1",
    "item": "barbed_wire_1",
-   "name": "Fil barbelé",
+   "name": "Barbed Wire",
    "rarity": 2,
    "category": "custom_node_houses",
    "requires": [],
@@ -3359,15 +3359,15 @@
    "cost": 60000,
    "years": 0,
    "tier": 1,
-   "buy": 0,
-   "isNew": true,
-   "x": 60,
+   "buy": 40000,
+   "isNew": false,
+   "x": -420,
    "y": -360
   },
   {
    "id": "barbed_wire_electric_1",
    "item": "barbed_wire_electric_1",
-   "name": "Fil barbelé électrifié",
+   "name": "Electrified Barbed Wire",
    "rarity": 4,
    "category": "custom_node_houses",
    "requires": [
@@ -3377,9 +3377,9 @@
    "cost": 180000,
    "years": 0,
    "tier": 2,
-   "buy": 0,
-   "isNew": true,
-   "x": 60,
+   "buy": 80000,
+   "isNew": false,
+   "x": -420,
    "y": -720
   }
  ],
@@ -4583,15 +4583,15 @@
   },
   "barbed_wire_1": {
    "id": "barbed_wire_1",
-   "slug": null,
-   "name": "Fil barbelé",
+   "slug": "barbed-wire",
+   "name": "Barbed Wire",
    "icon": "barbed_wire_1",
    "rarity": 2
   },
   "barbed_wire_electric_1": {
    "id": "barbed_wire_electric_1",
-   "slug": null,
-   "name": "Fil barbelé électrifié",
+   "slug": "electrified-barbed-wire",
+   "name": "Electrified Barbed Wire",
    "icon": "barbed_wire_electric_1",
    "rarity": 4
   }
@@ -11585,35 +11585,75 @@
   },
   "barbed_wire_1": {
    "type": "Security & Raids",
-   "size": "",
+   "size": "2 × 2",
    "description": [
     {
-     "t": "Se pose dans l'emplacement "
+     "t": "Fits in the fence's "
     },
     {
      "t": "Système de sécurité",
      "hl": true
     },
     {
-     "t": " de la clôture. Blesse et ralentit quiconque escalade la clôture ou le portail. Colonie de niveau 1 ou plus."
+     "t": " slot. Deals "
+    },
+    {
+     "t": "damage",
+     "hl": true
+    },
+    {
+     "t": " and slows anyone who tries to climb over the fence or gate."
     }
-   ]
+   ],
+   "stats": [
+    [
+     "Damage",
+     "10 every 0.2 s"
+    ],
+    [
+     "Movement",
+     "Slowed to 10%, no sprint or jump"
+    ]
+   ],
+   "sell": 16000,
+   "stack": null,
+   "weapon": null
   },
   "barbed_wire_electric_1": {
    "type": "Security & Raids",
-   "size": "",
+   "size": "2 × 2",
    "description": [
     {
-     "t": "Se pose dans l'emplacement "
+     "t": "Fits in the fence's "
     },
     {
      "t": "Système de sécurité",
      "hl": true
     },
     {
-     "t": " de la clôture. Blesse plus fort et ralentit quiconque escalade la clôture ou le portail. Colonie de niveau 2 ou plus."
+     "t": " slot. Deals "
+    },
+    {
+     "t": "increased damage",
+     "hl": true
+    },
+    {
+     "t": " and slows anyone who tries to climb over the fence or gate."
     }
-   ]
+   ],
+   "stats": [
+    [
+     "Damage",
+     "15 every 0.2 s"
+    ],
+    [
+     "Movement",
+     "Slowed to 10%, no sprint or jump"
+    ]
+   ],
+   "sell": 32000,
+   "stack": null,
+   "weapon": null
   }
  }
 }

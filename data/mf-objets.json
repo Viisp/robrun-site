@@ -10042,7 +10042,7 @@
    "icon": "grenade_launcher_shell_1",
    "size": "2 × 1",
    "stack": null,
-   "sell": 104000,
+   "sell": 200000,
    "buy": null,
    "stats": [],
    "shipment": null
@@ -15452,6 +15452,348 @@
     "price": 5000,
     "tier": "I",
     "after": false,
+    "years": 0
+   }
+  },
+  {
+   "slug": "small-gift",
+   "name": "Small Gift",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 2,
+   "note": null,
+   "text": "A little box with a bow. Wonder what fit inside.",
+   "description": [
+    {
+     "t": "A little box with a bow. Wonder what fit inside."
+    }
+   ],
+   "icon": "gift_1",
+   "size": "1 × 1",
+   "stack": null,
+   "sell": 100,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "medium-gift",
+   "name": "Medium Gift",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "A long box in gift wrap. What did they hide inside?",
+   "description": [
+    {
+     "t": "A long box in gift wrap. What did they hide inside?"
+    }
+   ],
+   "icon": "gift_2",
+   "size": "2 × 1",
+   "stack": null,
+   "sell": 2000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "large-gift",
+   "name": "Large Gift",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "A big box tied with a ribbon. Untie it and see what's inside.",
+   "description": [
+    {
+     "t": "A big box tied with a ribbon. Untie it and see what's inside."
+    }
+   ],
+   "icon": "gift_3",
+   "size": "2 × 2",
+   "stack": null,
+   "sell": 6000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "sheriff-matryoshka",
+   "name": "Sheriff Matryoshka",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 1,
+   "note": null,
+   "text": "A wooden nesting doll with a sheriff's badge. Wonder what it's hiding.",
+   "description": [
+    {
+     "t": "A wooden nesting doll with a sheriff's badge. Wonder what it's hiding."
+    }
+   ],
+   "icon": "doll_1",
+   "size": "1 × 2",
+   "stack": null,
+   "sell": 40,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "robber-matryoshka",
+   "name": "Robber Matryoshka",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 2,
+   "note": null,
+   "text": "A wooden nesting doll in a mask. Maybe its cut is still inside.",
+   "description": [
+    {
+     "t": "A wooden nesting doll in a mask. Maybe its cut is still inside."
+    }
+   ],
+   "icon": "doll_2",
+   "size": "1 × 2",
+   "stack": null,
+   "sell": 400,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "crime-boss-matryoshka",
+   "name": "Crime Boss Matryoshka",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "A wooden nesting doll that looks like everyone owes it money.",
+   "description": [
+    {
+     "t": "A wooden nesting doll that looks like everyone owes it money."
+    }
+   ],
+   "icon": "doll_3",
+   "size": "1 × 1",
+   "stack": null,
+   "sell": 2000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "skull-matryoshka",
+   "name": "Skull Matryoshka",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 5,
+   "note": null,
+   "text": "A wooden nesting doll painted with a skull. Care to look inside?",
+   "description": [
+    {
+     "t": "A wooden nesting doll painted with a skull. Care to look inside?"
+    }
+   ],
+   "icon": "doll_4",
+   "size": "1 × 1",
+   "stack": null,
+   "sell": 15000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "u-pax-parcel",
+   "name": "U-Pax Parcel",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 2,
+   "note": null,
+   "text": "A sealed U-Pax delivery pouch. Worth checking what they were shipping.",
+   "description": [
+    {
+     "t": "A sealed U-Pax delivery pouch. Worth checking what they were shipping."
+    }
+   ],
+   "icon": "package_2",
+   "size": "1 × 2",
+   "stack": null,
+   "sell": 240,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "poker-case",
+   "name": "Poker Case",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "A case full of poker chips. Looks like the game wrapped up.",
+   "description": [
+    {
+     "t": "A case full of poker chips. Looks like the game wrapped up."
+    }
+   ],
+   "icon": "poker_case_1",
+   "size": "2 × 1",
+   "stack": null,
+   "sell": 5000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "police-case",
+   "name": "Police Case",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "A duty case with police markings. The latches are closed.",
+   "description": [
+    {
+     "t": "A duty case with police markings. The latches are closed."
+    }
+   ],
+   "icon": "police_case_1",
+   "size": "2 × 1",
+   "stack": null,
+   "sell": 2000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "jewelry-box",
+   "name": "Boîte à bijoux",
+   "category": "valuables",
+   "type": "Goods",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "A small case for jewelry. Maybe something's still inside.",
+   "description": [
+    {
+     "t": "A small case for jewelry. Maybe something's still inside."
+    }
+   ],
+   "icon": "trinketbox_1",
+   "size": "1 × 1",
+   "stack": null,
+   "sell": 2000,
+   "buy": null,
+   "stats": [],
+   "shipment": null
+  },
+  {
+   "slug": "barbed-wire",
+   "name": "Barbed Wire",
+   "category": "base",
+   "type": "Security & Raids",
+   "tier": null,
+   "rarity": 2,
+   "note": null,
+   "text": "Fits in the fence's Security System slot. Deals damage and slows anyone who tries to climb over the fence or gate.",
+   "description": [
+    {
+     "t": "Fits in the fence's "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " slot. Deals "
+    },
+    {
+     "t": "damage",
+     "hl": true
+    },
+    {
+     "t": " and slows anyone who tries to climb over the fence or gate."
+    }
+   ],
+   "icon": "barbed_wire_1",
+   "size": "2 × 2",
+   "stack": null,
+   "sell": 16000,
+   "buy": 40000,
+   "stats": [
+    [
+     "Damage",
+     "10 every 0.2 s"
+    ],
+    [
+     "Movement",
+     "Slowed to 10%, no sprint or jump"
+    ]
+   ],
+   "shipment": {
+    "price": 60000,
+    "tier": "I",
+    "after": false,
+    "years": 0
+   }
+  },
+  {
+   "slug": "electrified-barbed-wire",
+   "name": "Electrified Barbed Wire",
+   "category": "base",
+   "type": "Security & Raids",
+   "tier": null,
+   "rarity": 4,
+   "note": null,
+   "text": "Fits in the fence's Security System slot. Deals increased damage and slows anyone who tries to climb over the fence or gate.",
+   "description": [
+    {
+     "t": "Fits in the fence's "
+    },
+    {
+     "t": "Système de sécurité",
+     "hl": true
+    },
+    {
+     "t": " slot. Deals "
+    },
+    {
+     "t": "increased damage",
+     "hl": true
+    },
+    {
+     "t": " and slows anyone who tries to climb over the fence or gate."
+    }
+   ],
+   "icon": "barbed_wire_electric_1",
+   "size": "2 × 2",
+   "stack": null,
+   "sell": 32000,
+   "buy": 80000,
+   "stats": [
+    [
+     "Damage",
+     "15 every 0.2 s"
+    ],
+    [
+     "Movement",
+     "Slowed to 10%, no sprint or jump"
+    ]
+   ],
+   "shipment": {
+    "price": 180000,
+    "tier": "II",
+    "after": true,
     "years": 0
    }
   }
