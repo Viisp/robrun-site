@@ -25,8 +25,11 @@ RARE = {1: (143, 138, 130), 2: (111, 191, 74), 3: (74, 143, 214), 4: (176, 106, 
 SITE = "https://robrun-exe.fr/"
 
 
+POLICE = Path("C:/Windows/Fonts/bahnschrift.ttf")
+
+
 def police(taille, gras=False):
-    f = ImageFont.truetype("C:/Windows/Fonts/bahnschrift.ttf", taille)
+    f = ImageFont.truetype(str(POLICE), taille)
     try:
         f.set_variation_by_name("SemiBold" if gras else "Regular")
     except Exception:
@@ -231,6 +234,8 @@ def objets(nb=10):
 def cartes_du_jour(nb=45):
     """Cartes « Objet du jour » des nb prochains jours dans x/ (publié), pour le tweet que poste le bot.
     Même objet que le bot et Discord : bot_flux / discord_objet.candidats()[jour % n]. À relancer avant la fin."""
+    if not POLICE.exists():  # le robot de GitHub (Linux) n'a pas la police : les cartes déjà en ligne restent, 45 jours d'avance
+        return print("cartes du jour : seulement sur le PC")
     import datetime
     import discord_objet
     _, _, livr = wiki.charger()
