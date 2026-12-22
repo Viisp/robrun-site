@@ -439,8 +439,6 @@
     $$('.vise').forEach(b => b.classList.remove('vise'));
     if (!id || tourne) return;
     eclairer(numeros(id)); if (DEHORS[id]) cases[id].classList.add('vise');
-    if (gomme) dire(mises[id] ? `${nom(id)} : ${fmt(mises[id])} posés. Clique pour enlever un jeton.` : 'Gomme : clique sur un jeton posé pour l\'enlever.');
-    else if (!resultat) dire(`${nom(id)} : rapporte ${rapport(id)} fois la mise${numeros(id).length === 1 ? ', jusqu\'à 500 si l\'éclair le frappe' : ''}.`);
   }
   // souris : gauche pose, droit retire (maintenu : retire tout ce qu'on survole), droit dans le vide annule le dernier geste
   table.addEventListener('click', e => { if (glisse || lache) return; const id = idSous(e); if (id) poser(id); if (e.detail) document.activeElement?.blur(); });
@@ -495,7 +493,6 @@
   function montrerAnnonce(titre, ids) {                                          // au survol : les numéros couverts s'éclairent
     montrer(null); if (tourne || resultat) return;
     const n = new Set(ids.flatMap(numeros)); eclairer([...n]); vise = 'annonce';
-    dire(`${titre} : ${n.size} numéro${n.size > 1 ? 's' : ''}, ${plur(ids.length)} de ${court(jeton)}, soit ${fmt(ids.length * jeton)}.`);
   }
   $('[data-annonces]').replaceChildren(...Object.entries(ANNONCES).filter(([k]) => /^(cheval|chevaux|pairs|impairs)/.test(k)).map(([k, [titre, ids]]) => {
     const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.annonce = k; b.append(titre + ' ', document.createElement('b'));
@@ -551,7 +548,6 @@
   reglerVoisins(nbv);
   $$('[data-voisins]').forEach(b => b.addEventListener('click', e => {
     reglerVoisins(nbv + +b.dataset.voisins); if (e.detail) b.blur();
-    if (!tourne && !resultat) dire(nbv ? `${nbv} voisin${nbv > 1 ? 's' : ''} de chaque côté : ${2 * nbv + 1} numéros par clic sur la piste.` : 'Sans voisin : seulement le numéro cliqué.');
   }));
 
   // les panneaux : mises favorites et statistiques, un seul ouvert à la fois
@@ -636,7 +632,7 @@
     else if (k === 'm') bMusique.click();
     else if (k === 'f' && bPlein.offsetParent) plein();
   });
-  table.addEventListener('pointerleave', () => { montrer(null); if (!tourne && !resultat && !total()) dire(ACCUEIL); });
+  table.addEventListener('pointerleave', () => montrer(null));
   table.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) montrer(e.target.dataset.pos); });
   table.addEventListener('keydown', e => { if ((e.key === 'Delete' || e.key === 'Backspace') && e.target.dataset.pos) { e.preventDefault(); retirer(e.target.dataset.pos); } });
   $$('[data-jeton]').forEach(b => b.addEventListener('click', e => { jeton = +b.dataset.jeton; prendreGomme(false); nettoyer(); maj(); sons.jeton(.25); if (e.detail) b.blur(); }));
