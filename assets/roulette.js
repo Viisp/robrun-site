@@ -264,11 +264,14 @@
   // ---------- 2 bis. les sons (vrais enregistrements, préparés par outils/sons_roulette.py) ----------
   const FOND = .35;                                                     // le piano reste derrière les bruits de la table
   const sons = {
-    ctx: null, brut: {}, pret: {}, niveau: 1, sortie: null, bille: null,
+    ctx: null, brut: {}, pret: {}, niveau: 1, sortie: null, bille: null, voies: {}, niveaux: { musique: 1, bille: 1, eclairs: 1, jetons: 1, tic: 1 },
+    voie(n) { return { bille: 'bille', tonnerre: 'eclairs', tic: 'tic' }[n] || 'jetons'; },
+    doser(k, v) { this.niveaux[k] = v * v; if (this.voies[k]) this.voies[k].gain.setTargetAtTime(v * v, this.ctx.currentTime, .015); },   // chaque sorte de son a sa jauge
     charger(base) { this.base = base; for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte', 'tic', 'tonnerre']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
     reveiller() {                                                       // le navigateur n'autorise le son qu'après un geste
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
-      if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.sortie = this.ctx.createGain(); this.sortie.gain.value = this.niveau; this.sortie.connect(this.ctx.destination); this.decoder(); }
+      if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.sortie = this.ctx.createGain(); this.sortie.gain.value = this.niveau; this.sortie.connect(this.ctx.destination);
+        for (const k in this.niveaux) { const g = this.voies[k] = this.ctx.createGain(); g.gain.value = this.niveaux[k]; g.connect(this.sortie); } this.decoder(); }
       if (this.ctx.state === 'suspended') this.ctx.resume();
       if (this.veutPiano && (!this.piano || this.piano.paused)) this.musique();
     },
@@ -277,7 +280,7 @@
     jouer(n, volume = 1, vitesse = 1, depuis = 0, dans = 0) {
       if (!this.ctx || !this.pret[n]) return null;
       const s = this.ctx.createBufferSource(), g = this.ctx.createGain();
-      s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.sortie); s.start(dans && this.ctx.currentTime + dans, depuis);
+      s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.voies[this.voie(n)]); s.start(dans && this.ctx.currentTime + dans, depuis);
       return { s, g };
     },
     piano: null, fond: null, veutPiano: false, base: '',               // l'ambiance : lue au fil de l'eau, téléchargée seulement si on l'écoute
@@ -286,7 +289,7 @@
       if (oui && !document.hidden) {
         if (!this.piano) {
           this.piano = new Audio(`${this.base}ambiance.mp3`); this.piano.loop = true;
-          this.fond = this.ctx.createGain(); this.fond.gain.value = 0; this.ctx.createMediaElementSource(this.piano).connect(this.fond).connect(this.sortie);
+          this.fond = this.ctx.createGain(); this.fond.gain.value = 0; this.ctx.createMediaElementSource(this.piano).connect(this.fond).connect(this.voies.musique);
         }
         clearTimeout(this.arret); this.piano.play().catch(() => {}); this.fond.gain.setTargetAtTime(FOND, this.ctx.currentTime, .5);
       } else if (this.piano) {
@@ -550,7 +553,7 @@
 
   // les panneaux : mises favorites et statistiques, un seul ouvert à la fois
   const panneaux = $$('[data-panneau]');
-  function ouvrir(quel) { panneaux.forEach(b => { const oui = b.dataset.panneau === quel; b.setAttribute('aria-expanded', oui); $('#rl-' + b.dataset.panneau).hidden = !oui; }); dessinerStats(); }
+  function ouvrir(quel) { panneaux.forEach(b => { const oui = b.dataset.panneau === quel; b.setAttribute('aria-expanded', oui); $('#rl-' + b.dataset.panneau).hidden = !oui; }); dessinerStats(); if (quel && innerWidth < 1100) $('#rl-' + quel).scrollIntoView({ block: 'center', behavior: calme.matches ? 'auto' : 'smooth' }); }
   panneaux.forEach(b => b.addEventListener('click', e => { ouvrir(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panneau); if (e.detail) b.blur(); }));
   $$('[data-fermer]').forEach(b => b.addEventListener('click', () => { const q = b.closest('.rl-panneau').id.slice(3); ouvrir(null); $(`[data-panneau="${q}"]`).focus(); }));
   $('.rl-outils').addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && $('.rl-panneau:not([hidden])')) { e.stopPropagation(); ouvrir(null); } });
@@ -689,6 +692,20 @@
   bSon.addEventListener('click', () => { volume(+gVol.value ? 0 : avant); if (!tourne) sons.jeton(); });
   let vu0 = null; try { vu0 = localStorage.getItem(CLE_SON); } catch { /* idem */ }
   volume(vu0 === 'non' ? 0 : /^\d+$/.test(vu0 || '') ? +vu0 : 100, false);
+  const CLE_MELANGE = CLE + '-melange', jauges = $$('[data-voie]'); let melange = {}, essai = null;   // une jauge par sorte de son
+  try { melange = JSON.parse(localStorage.getItem(CLE_MELANGE)) || {}; } catch { /* idem */ }
+  for (const j of jauges) {
+    const k = j.dataset.voie, poser = v => { j.value = v; j.style.setProperty('--v', v + '%'); j.setAttribute('aria-valuetext', v ? v + ' %' : 'coupé'); j.nextElementSibling.textContent = v ? v + ' %' : 'coupé'; sons.doser(k, v / 100); };
+    poser(Number.isFinite(melange[k]) ? Math.min(100, Math.max(0, melange[k])) : 100);
+    j.addEventListener('input', () => { poser(+j.value); melange[k] = +j.value; try { localStorage.setItem(CLE_MELANGE, JSON.stringify(melange)); } catch { /* idem */ } });
+    j.addEventListener('change', () => {                                // un extrait pour juger du niveau ; la musique, elle, joue déjà
+      if (essai) { essai.g.gain.setTargetAtTime(0, sons.ctx.currentTime, .03); essai = null; }
+      if (tourne || k === 'musique') return;
+      if (k === 'jetons') { sons.jeton(); return; }
+      essai = sons.jouer({ bille: 'bille', eclairs: 'tonnerre', tic: 'tic' }[k], .8, 1, k === 'bille' ? 2.6 : 0);
+      if (essai && k === 'bille') essai.s.stop(sons.ctx.currentTime + 2);
+    });
+  }
   const CLE_MUSIQUE = CLE + '-musique', bMusique = $('[data-musique]');
   function musique(oui, garder = true) {
     bMusique.setAttribute('aria-pressed', oui); bMusique.title = (oui ? 'Couper la musique' : 'Remettre la musique') + ' (M)'; sons.musique(oui);
