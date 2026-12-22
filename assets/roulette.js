@@ -17,6 +17,15 @@
     d1: ['1re douzaine', tous.filter(n => n <= 12)], d2: ['2e douzaine', tous.filter(n => n > 12 && n <= 24)], d3: ['3e douzaine', tous.filter(n => n > 24)],
     c1: ['1re colonne', tous.filter(n => n % 3 === 1)], c2: ['2e colonne', tous.filter(n => n % 3 === 2)], c3: ['3e colonne', tous.filter(n => n % 3 === 0)],
   };
+  // Les annonces : une mise toute faite, un jeton par endroit (écrit deux fois = deux jetons)
+  const ANNONCES = {
+    voisins: ['Voisins du 0', ['n0-2-3', 'n0-2-3', 'n4-7', 'n12-15', 'n18-21', 'n19-22', 'n25-26-28-29', 'n25-26-28-29', 'n32-35']],
+    tiers: ['Tiers', ['n5-8', 'n10-11', 'n13-16', 'n23-24', 'n27-30', 'n33-36']],
+    orphelins: ['Orphelins', ['n1', 'n6-9', 'n14-17', 'n17-20', 'n31-34']],
+    zero: ['Jeu 0', ['n0-3', 'n12-15', 'n26', 'n32-35']],
+    chevauxr: ['Chevaux rouges', ['n9-12', 'n16-19', 'n18-21', 'n27-30']],
+    chevauxn: ['Chevaux noirs', ['n8-11', 'n10-13', 'n17-20', 'n26-29', 'n28-31']],
+  };
   const couleur = n => n === 0 ? 'vert' : ROUGES.has(n) ? 'rouge' : 'noir';
   const idDe = nums => 'n' + [...nums].sort((a, b) => a - b).join('-');
   const numeros = id => DEHORS[id] ? DEHORS[id][1] : id.slice(1).split('-').map(Number);
@@ -66,7 +75,7 @@
     const hasard = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
     return hasard() < CHANCE * P / (1 - P) ? bons[Math.floor(hasard() * bons.length)] : n;
   }
-  const R = { tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
+  const R = { ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
   if (typeof document === 'undefined') { globalThis.ROULETTE = R; return; }
 
   // ---------- 2. la roue ----------
@@ -234,7 +243,7 @@
   const FOND = .35;                                                     // le piano reste derrière les bruits de la table
   const sons = {
     ctx: null, brut: {}, pret: {}, niveau: 1, sortie: null, bille: null,
-    charger(base) { this.base = base; for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
+    charger(base) { this.base = base; for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte', 'tic']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
     reveiller() {                                                       // le navigateur n'autorise le son qu'après un geste
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.sortie = this.ctx.createGain(); this.sortie.gain.value = this.niveau; this.sortie.connect(this.ctx.destination); this.decoder(); }
@@ -243,10 +252,10 @@
     },
     regler(v) { this.niveau = v * v; if (this.sortie) this.sortie.gain.setTargetAtTime(this.niveau, this.ctx.currentTime, .015); },   // au carré : la jauge suit l'oreille
     decoder() { if (this.ctx) for (const [n, b] of Object.entries(this.brut)) if (b) { this.brut[n] = null; this.ctx.decodeAudioData(b, a => { this.pret[n] = a; }, () => {}); } },
-    jouer(n, volume = 1, vitesse = 1, depuis = 0) {
+    jouer(n, volume = 1, vitesse = 1, depuis = 0, dans = 0) {
       if (!this.ctx || !this.pret[n]) return null;
       const s = this.ctx.createBufferSource(), g = this.ctx.createGain();
-      s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.sortie); s.start(0, depuis);
+      s.buffer = this.pret[n]; s.playbackRate.value = vitesse; g.gain.value = volume; s.connect(g).connect(this.sortie); s.start(dans && this.ctx.currentTime + dans, depuis);
       return { s, g };
     },
     piano: null, fond: null, veutPiano: false, base: '',               // l'ambiance : lue au fil de l'eau, téléchargée seulement si on l'écoute
@@ -339,6 +348,9 @@
     b.disabled = tourne || (double ? t > libre || Object.values(mises).some(m => m * 2 > MAX_CASE) : !dernieres || somme(dernieres) > libre);
     $('[data-lancer]').disabled = tourne || !t || commun() || connecte || !T.pret;
     if (commun() && connecte && !tourne && !resultat && cle(mises) !== envoye) { clearTimeout(minuterie); minuterie = setTimeout(sonder, 250); }
+    $$('[data-annonce]').forEach(b => {
+      const cout = ANNONCES[b.dataset.annonce][1].length * jeton; b.disabled = tourne; b.classList.toggle('cher', cout > libre); b.lastElementChild.textContent = court(cout);
+    });
     $('[data-garder]').disabled = tourne || !t && !dernieres; $$('.rl-fav').forEach(b => { b.disabled = tourne; });
     majCompte();
     $('.rl-hist').innerHTML = S.hist.slice(0, 15).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
@@ -437,6 +449,29 @@
     dire(`${nom(vers)} : ${fmt(m)} misés, ${fmt(m * rapport(vers))} si ça sort.`);
   });
   addEventListener('pointercancel', e => { if (prise && e.pointerId === prise.doigt) finir(); });
+
+  // les annonces : un jeton de la valeur choisie à chaque endroit, en plus de ce qui est déjà posé
+  function annoncer(k) {
+    if (tourne || !pause.hidden) return;
+    const [titre, ids] = ANNONCES[k], libre = S.solde - total(), cout = ids.length * jeton;
+    if (cout > libre) return dire(`${titre} : ${ids.length} jetons, donc ${fmt(cout)}. Il te reste ${fmt(libre)} : prends un jeton plus petit.`, 'non');
+    const o = resultat ? {} : { ...mises }; for (const id of ids) o[id] = (o[id] || 0) + jeton;
+    if (Object.values(o).some(m => m > MAX_CASE)) return dire(`${fmt(MAX_CASE)} maximum au même endroit.`, 'non');
+    prendreGomme(false); nettoyer(); pas.push({ ...mises }); mises = o; dessinerMises(); maj(); sons.jouer('gain', .45);
+    dire(`${titre} : ${ids.length} jetons de ${court(jeton)} posés, ${fmt(cout)} en tout.`);
+  }
+  function montrerAnnonce(k) {                                          // au survol : les numéros couverts s'éclairent
+    montrer(null); if (!k || tourne || resultat) return;
+    const [titre, ids] = ANNONCES[k], n = new Set(ids.flatMap(numeros)); n.forEach(x => cases['n' + x].classList.add('vise')); vise = 'annonce';
+    dire(`${titre} : ${n.size} numéros couverts, ${ids.length} jetons de ${court(jeton)}, soit ${fmt(ids.length * jeton)}.`);
+  }
+  $('[data-annonces]').replaceChildren(...Object.entries(ANNONCES).map(([k, [titre]]) => {
+    const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.annonce = k; b.append(titre + ' ', document.createElement('b'));
+    b.addEventListener('click', e => { annoncer(k); if (e.detail) b.blur(); });
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') montrerAnnonce(k); }); b.addEventListener('pointerleave', () => { if (vise === 'annonce') montrer(null); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) montrerAnnonce(k); }); b.addEventListener('blur', () => { if (vise === 'annonce') montrer(null); });
+    li.append(b); return li;
+  }));
 
   // mises enregistrées : on garde un tapis entier et on le repose d'un clic (dans ce navigateur)
   const CLE_FAV = CLE + '-favoris', liste = $('[data-favoris]'), bGarder = $('[data-garder]');
@@ -660,7 +695,7 @@
     else if (clos) { jouees = { ...mises }; if (somme(jouees)) gagne = encaisser(jouees, d.tire); }
     S.hist = e.hist; sauver();
     if (!connecte && !clos && total()) { maj(); dessinerCommune(); return; }   // de retour sur l'onglet : la mise posée attend le prochain tour
-    const t = somme(jouees), r = jeu.getBoundingClientRect(), visible = r.bottom > 80 && r.top < innerHeight - 80;
+    const t = somme(jouees), visible = aLecran();
     nettoyer(); pas = [];
     if (d.age > 6000 || !t && !visible) {                               // on revient trop tard, ou on lit le bas de la page : pas d'animation
       if (t) { mises = {}; dernieres = jouees; } if (total() > S.solde) mises = {}; dessinerMises(); maj(); dessinerCommune();
@@ -668,6 +703,8 @@
     }
     mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu); dessinerCommune();
   }
+  const aLecran = () => { const r = jeu.getBoundingClientRect(); return !document.hidden && r.bottom > 80 && r.top < innerHeight - 80; };
+  const temps = bande.querySelector('[data-temps]'), decompte = $('.rl-decompte'); let ticDe = null;
   function dessinerCommune() {
     bande.hidden = !commun(); if (tourne) return;
     const s = JSON.stringify([commun(), connecte, T.nb, T.joueurs]); if (s === dessin) return; dessin = s;
@@ -695,8 +732,12 @@
   setInterval(() => {
     const c = commun(), r = T.fin - performance.now(), s = Math.min(30, Math.max(0, Math.ceil(r / 1000)));
     const mot = c ? (tourne ? 'La bille roule' : `Bille dans ${s} s`) : connecte || !T.pret ? 'Connexion…' : 'Lancer la bille'; if (bLancer.textContent !== mot) bLancer.textContent = mot;
-    if (!c) return;
+    if (!c) { decompte.hidden = true; bLancer.classList.remove('presse'); return; }
     bande.querySelector('[data-secondes]').textContent = tourne ? '' : s; bande.classList.toggle('presse', !tourne && s <= 5);
+    temps.style.transform = `scaleX(${tourne ? 0 : Math.min(1, Math.max(0, r / 30000))})`;
+    const fin = !tourne && s <= 3 && s > 0; decompte.hidden = !fin; bLancer.classList.toggle('presse', fin);
+    if (fin && decompte.textContent !== String(s)) { decompte.textContent = s; decompte.style.animation = 'none'; decompte.offsetWidth; decompte.style.animation = ''; }
+    if (!tourne && r > 0 && r < 3300 && ticDe !== T.manche && aLecran()) { ticDe = T.manche; for (const k of [3, 2, 1]) if (r > k * 1000 - 100) sons.jouer('tic', .8, 1, 0, Math.max(0, r / 1000 - k)); }   // programmés d'avance : réguliers à l'oreille
     if (r < 1000 && !tourne && !cloture) cloturer();
   }, 200);
   addEventListener('visibilitychange', () => { if (!document.hidden) sonder(); });

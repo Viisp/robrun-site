@@ -32,6 +32,14 @@ assert.equal(R.viser(0.5, 2.5), 'n1'); assert.equal(R.viser(0.5, 0.5), 'n3'); as
 assert.equal(R.viser(1.05, 1.5), 'n2-5'); assert.equal(R.viser(1.02, 1.03), 'n2-3-5-6'); assert.equal(R.viser(0.05, 2.95), 'n0-1-2-3');
 assert.equal(R.rendu('n17', 5000, 17), 180000); assert.equal(R.rendu('rouge', 5000, 0), 0); assert.equal(R.rendu('d2', 1000, 24), 3000);
 
+// les annonces : des mises que le tapis connaît, et les bons numéros
+const couvre = k => [...new Set(R.ANNONCES[k][1].flatMap(R.numeros))].sort((a, b) => a - b);
+for (const [k, [, ids]] of Object.entries(R.ANNONCES)) for (const id of ids) assert.ok(mises.has(id), k + ' ' + id);
+assert.deepEqual(Object.values(R.ANNONCES).map(a => a[1].length), [9, 6, 5, 4, 4, 5]);
+assert.equal(couvre('voisins').length, 17); assert.equal(couvre('tiers').length, 12); assert.equal(couvre('orphelins').length, 8); assert.equal(couvre('zero').length, 7);
+assert.equal(new Set(['voisins', 'tiers', 'orphelins'].flatMap(couvre)).size, 37);   // à trois, elles couvrent toute la roue
+assert.ok(couvre('chevauxr').every(n => R.couleur(n) === 'rouge') && couvre('chevauxn').every(n => R.couleur(n) === 'noir'));
+
 const vus = Array(37).fill(0); for (let i = 0; i < 370000; i++) vus[R.tirer()]++;
 const khi = vus.reduce((s, v) => s + (v - 10000) ** 2 / 10000, 0);
 assert.ok(khi < 80, 'tirage déséquilibré : ' + khi);

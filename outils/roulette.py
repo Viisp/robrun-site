@@ -50,11 +50,12 @@ def page(TETE, nav, liens_pied, discord):
       </div>
       <div class="rl" data-roulette data-img="../img/objets/" data-sons="../assets/sons/">
         <div class="rl-feutre">
-          <button type="button" class="rl-roue" aria-label="Roue : clique pendant qu'elle tourne pour passer l'animation" tabindex="-1"><canvas width="1100" height="984" aria-hidden="true"></canvas><span class="rl-badge" hidden></span></button>
+          <button type="button" class="rl-roue" aria-label="Roue : clique pendant qu'elle tourne pour passer l'animation" tabindex="-1"><canvas width="1100" height="984" aria-hidden="true"></canvas><span class="rl-badge" hidden></span><span class="rl-decompte" aria-hidden="true" hidden></span></button>
           <div class="rl-plan">{tapis()}</div>
           <div class="rl-bas"><p class="rl-info" role="status">Choisis un jeton, puis clique sur le tapis.</p><ol class="rl-hist" aria-label="Derniers numéros sortis"></ol><div class="rl-volume"><button type="button" class="rl-son" data-son aria-label="Son" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 8l4 4M17.2 8l-4 4"/></svg></button><input type="range" min="0" max="100" step="5" value="100" data-volume aria-label="Volume du son"><button type="button" class="rl-son" data-musique aria-label="Musique d'ambiance" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15V5l8-1.8V13"/><circle cx="5.5" cy="15" r="2"/><circle cx="13.5" cy="13" r="2"/><path class="off" d="M3 3l14 14"/></svg></button></div><button type="button" class="rl-son rl-plein" data-plein aria-label="Plein écran" aria-pressed="false" title="Plein écran (F)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="off" d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><path class="on" d="M7 3v4H3M17 7h-4V3M13 17v-4h4M3 13h4v4"/></svg></button></div>
-          <div class="rl-commune" data-commune hidden><p><b data-secondes>30</b><span data-monde>Table commune</span></p><ul data-toi></ul><div class="rl-defile"><ul aria-label="Autres joueurs à la table"></ul></div></div>
+          <div class="rl-commune" data-commune hidden><p><b data-secondes>30</b><span data-monde>Table commune</span></p><ul data-toi></ul><div class="rl-defile"><ul aria-label="Autres joueurs à la table"></ul></div><i class="rl-temps" data-temps></i></div>
           <ol class="rl-journal" data-journal role="log" aria-label="Arrivées et départs" hidden></ol>
+          <div class="rl-favoris rl-annonces"><span>Mises toutes prêtes</span><ul data-annonces aria-label="Mises toutes prêtes, avec le jeton choisi"></ul></div>
           <div class="rl-favoris"><button type="button" data-garder disabled>Enregistrer la mise</button><ul data-favoris aria-label="Mises enregistrées"></ul></div>
           <div class="rl-pause" hidden>
             <h2>Plus un jeton</h2>
@@ -105,6 +106,7 @@ def page(TETE, nav, liens_pied, discord):
           <p>Tu peux miser jusqu'à 200 000 $ au même endroit. Pendant que la bille tourne, clique sur la roue pour aller directement au résultat.</p>
           <dl class="rl-touches">
             <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>
+            <div><dt>Mises toutes prêtes</dt><dd>Voisins du 0, Tiers, Orphelins, Jeu 0 et chevaux : un clic pose un jeton de la valeur choisie à chaque endroit</dd></div>
             <div><dt>Glisser un jeton posé</dt><dd>Le déplacer sur une autre case, à la souris ou au doigt</dd></div>
             <div><dt>Gomme</dt><dd>Chaque clic sur une mise enlève un jeton. Double-clic sur la gomme : tout effacer</dd></div>
             <div><dt>Clic droit</dt><dd>Retirer la mise. Maintenu, il retire tout ce que tu survoles</dd></div>
@@ -118,7 +120,7 @@ def page(TETE, nav, liens_pied, discord):
           <p class="rl-note">Cet argent est fictif : il ne s'achète pas et ne se retire pas. Dans la vraie vie, jouer comporte des risques : endettement, isolement, dépendance. Pour être aidé, appelle le 09 74 75 13 13 (Joueurs Info Service, appel non surtaxé).</p>
         </section>
       </div>
-      <p class="wiki-credit">Icônes des jetons : {wiki.CREDIT}. Roue et tapis dessinés pour le site. Sons : Mixkit et Kenney. Piano : <a class="link" href="https://freesound.org/people/szegvari/sounds/570347/" rel="noopener">Late Jazz Piano</a> de szegvari (CC0) et <a class="link" href="https://freesound.org/people/Tri-Tachyon/sounds/541689/" rel="noopener">Jazz Piano Medley</a> de Tri-Tachyon (<a class="link" href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noopener">CC BY 4.0</a>, raccourci et baissé).</p>
+      <p class="wiki-credit">Icônes des jetons : {wiki.CREDIT}. Roue et tapis dessinés pour le site. Sons : Mixkit, Kenney et <a class="link" href="https://commons.wikimedia.org/wiki/File:Clock_ticking.ogg" rel="noopener">natalie</a> (l'horloge, domaine public). Piano : <a class="link" href="https://freesound.org/people/szegvari/sounds/570347/" rel="noopener">Late Jazz Piano</a> de szegvari (CC0) et <a class="link" href="https://freesound.org/people/Tri-Tachyon/sounds/541689/" rel="noopener">Jazz Piano Medley</a> de Tri-Tachyon (<a class="link" href="https://creativecommons.org/licenses/by/4.0/deed.fr" rel="noopener">CC BY 4.0</a>, raccourci et baissé).</p>
     </div>
   </div>
 </main>
