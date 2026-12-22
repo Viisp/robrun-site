@@ -253,12 +253,30 @@
 .rl.plein .rl-info { font-size: clamp(16px, 1.3vw, 24px); }
 .rl.plein .pile { width: 60px; height: 48px; margin: -27px 0 0 -30px; } .rl.plein .pile b { top: 40px; font-size: 14px; }
 
+/* ordinateur : la roue en haut, le tapis dessous, et à droite les derniers numéros, la piste et les outils */
+@media (min-width: 1100px) {
+  .rl-feutre { grid-template-columns: minmax(0, 1fr) 392px; grid-template-rows: auto auto auto auto; gap: 12px 32px; padding: 20px 26px 20px 24px; }
+  .rl-bas { display: contents; }
+  .rl-roue { grid-area: 2 / 1; width: 356px; justify-self: center; } .rl-info { grid-area: 3 / 1; min-height: 24px; text-align: center; } .rl-plan { grid-area: 4 / 1; }
+  .rl-volume { grid-area: 2 / 2; align-self: start; justify-self: end; margin-right: 44px; } .rl-plein { grid-area: 2 / 2; align-self: start; justify-self: end; margin: 0; }
+  .rl-journal { grid-area: 2 / 2; align-self: end; } .rl-hist { grid-area: 3 / 2; gap: 3px; } .rl-hist li { width: 27px; height: 27px; } .rl-hist li:nth-child(n+14) { display: none; }
+  .rl-piste { grid-area: 4 / 2; align-self: start; max-width: none; } .rl-outils { grid-area: 4 / 2; position: static; align-self: end; justify-self: end; }
+  .rl-panneau { left: auto; right: 26px; top: 114px; bottom: auto; width: 392px; max-height: 306px; }
+  .rl-piste text { font-size: 27px; } .rl-zone text { font-size: 25px; }
+  .rl-table { grid-template-rows: repeat(3, 54px) 46px 46px; }
+  .rl-nums button::before { inset: 6% 13%; } .rl-zero::before { inset: 34% 10%; } .rl-nums button > span, .rl-zero > span, .rl-col > span { transform: none; }
+  .rl.plein .rl-feutre { grid-template-columns: minmax(0, 1fr) minmax(392px, 29%); grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 1.6vh 40px; }
+  .rl.plein .rl-roue { width: min(100%, calc((64vh - 230px) * 1.118)); align-self: center; }
+  .rl.plein .rl-table { grid-template-rows: repeat(3, 7.4vh) 6vh 6vh; } .rl.plein .rl-table button { font-size: clamp(18px, 3vh, 36px); }
+  .rl.plein .rl-piste { max-width: none; } .rl.plein .rl-panneau { width: 29%; min-width: 392px; max-height: calc(64vh - 290px); }
+}
+@media (min-width: 1100px) and (max-width: 1279px) { .rl-feutre { grid-template-columns: minmax(0, 1fr) 330px; gap: 12px 22px; } .rl-hist li:nth-child(n+12) { display: none; } .rl-panneau { width: 330px; } .rl-table button { font-size: 16px; } }
 /* ordinateur : pendant que la bille roule, la roue passe en grand et le tapis se range dans le coin */
 @media (min-width: 1100px) {
   .rl-roue, .rl-plan { transition: transform .6s cubic-bezier(.3, .8, .3, 1); } .rl-feutre > :not(.rl-roue, .rl-plan, .rl-pause) { transition: opacity .3s; }
   .tourne .rl-roue { z-index: 6; transform: var(--roue); filter: none; } .tourne .rl-plan { z-index: 7; transform: var(--plan); pointer-events: none; }
   .tourne :is(.rl-commune, .rl-journal, .rl-hist, .rl-volume, .rl-plein, .rl-outils, .rl-piste) { opacity: 0; pointer-events: none; }
-  .tourne .rl-info { position: absolute; right: 26px; bottom: 24px; z-index: 7; width: 23%; font-size: 20px; line-height: 1.35; text-align: right; }
+  .tourne .rl-info { position: absolute; grid-area: auto; right: 26px; bottom: 24px; z-index: 7; width: 23%; font-size: 20px; line-height: 1.35; text-align: right; }
 }
 @media (max-width: 1279px) {
   .rl-bord { grid-template-columns: 1fr auto; }
