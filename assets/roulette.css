@@ -265,7 +265,7 @@
   .rl-roue .rl-minuteur { display: none; }
   .rl-info { grid-area: 2 / 1; align-self: center; font-size: 18px; line-height: 1.4; text-wrap: balance; }
   .rl-volume, .rl-plein { grid-area: 2 / 3; align-self: start; justify-self: end; } .rl-volume { margin-right: 44px; } .rl-plein { margin: 0; }
-  .rl-outils { position: static; grid-area: 2 / 3; align-self: end; justify-self: end; margin: 0; } .rl-outils button { width: 50px; height: 50px; }
+  .rl-outils { position: static; grid-area: 2 / 3; align-self: end; justify-self: end; margin: 0; } .rl-outils [data-panneau] { width: 50px; height: 50px; }
   .rl-plan { grid-area: 3 / 1 / 4 / -1; align-self: center; justify-self: center; width: min(100%, 1160px); }
   .rl-table { grid-template-rows: repeat(3, var(--case)) repeat(2, calc(var(--case) * .68)); } .rl-table button, .rl.plein .rl-table button { font-size: clamp(20px, calc(var(--case) * .33), 38px); }
   .rl-nums button::before { inset: 7% 12%; } .rl-zero::before { inset: 36% 10%; } .rl-nums button > span, .rl-zero > span, .rl-col > span { transform: none; }
