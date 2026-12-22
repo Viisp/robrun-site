@@ -50,13 +50,30 @@ def page(TETE, nav, liens_pied, discord):
       </div>
       <div class="rl" data-roulette data-img="../img/objets/" data-sons="../assets/sons/">
         <div class="rl-feutre">
-          <button type="button" class="rl-roue" aria-label="Roue : clique pendant qu'elle tourne pour passer l'animation" tabindex="-1"><canvas width="1100" height="984" aria-hidden="true"></canvas><span class="rl-badge" hidden></span><span class="rl-decompte" aria-hidden="true" hidden></span></button>
+          <button type="button" class="rl-roue" aria-label="Roue : clique pendant qu'elle tourne pour passer l'animation" tabindex="-1"><canvas width="1100" height="984" aria-hidden="true"></canvas><span class="rl-badge" hidden></span><span class="rl-minuteur" data-minuteur aria-hidden="true" hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="1"/></svg><b></b></span></button>
           <div class="rl-plan">{tapis()}</div>
           <div class="rl-bas"><p class="rl-info" role="status">Choisis un jeton, puis clique sur le tapis.</p><ol class="rl-hist" aria-label="Derniers numéros sortis"></ol><div class="rl-volume"><button type="button" class="rl-son" data-son aria-label="Son" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8v4h3l4 3.5v-11L6 8z"/><path class="on" d="M13 7.5a3.5 3.5 0 0 1 0 5M15.3 5a7 7 0 0 1 0 10"/><path class="off" d="M13.2 8l4 4M17.2 8l-4 4"/></svg></button><input type="range" min="0" max="100" step="5" value="100" data-volume aria-label="Volume du son"><button type="button" class="rl-son" data-musique aria-label="Musique d'ambiance" aria-pressed="true"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 15V5l8-1.8V13"/><circle cx="5.5" cy="15" r="2"/><circle cx="13.5" cy="13" r="2"/><path class="off" d="M3 3l14 14"/></svg></button></div><button type="button" class="rl-son rl-plein" data-plein aria-label="Plein écran" aria-pressed="false" title="Plein écran (F)"><svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="off" d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><path class="on" d="M7 3v4H3M17 7h-4V3M13 17v-4h4M3 13h4v4"/></svg></button></div>
-          <div class="rl-commune" data-commune hidden><p><b data-secondes>30</b><span data-monde>Table commune</span></p><ul data-toi></ul><div class="rl-defile"><ul aria-label="Autres joueurs à la table"></ul></div><i class="rl-temps" data-temps></i></div>
+          <div class="rl-commune" data-commune hidden><p><span class="rl-minuteur rl-minuteur--petit" data-minuteur aria-hidden="true" hidden><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="43"/><circle cx="50" cy="50" r="43" pathLength="1"/></svg><b></b></span><span data-monde>Table commune</span></p><ul data-toi></ul><div class="rl-defile"><ul aria-label="Autres joueurs à la table"></ul></div></div>
           <ol class="rl-journal" data-journal role="log" aria-label="Arrivées et départs" hidden></ol>
-          <div class="rl-favoris"><button type="button" class="rl-deplier" data-deplier aria-expanded="false" aria-controls="rl-annonces">Mises toutes prêtes <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8l5 5 5-5"/></svg></button><button type="button" data-garder disabled>Enregistrer la mise</button><ul data-favoris aria-label="Mises enregistrées"></ul></div>
-          <div class="rl-favoris rl-annonces" id="rl-annonces" hidden><ul data-annonces aria-label="Mises toutes prêtes, avec le jeton choisi"></ul></div>
+          <div class="rl-outils">
+            <button type="button" class="rl-rond" data-panneau="favoris" aria-expanded="false" aria-controls="rl-favoris" aria-label="Mises favorites" title="Mises favorites"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.2l-5.7 3.2 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></button>
+            <button type="button" class="rl-rond" data-panneau="stats" aria-expanded="false" aria-controls="rl-stats" aria-label="Statistiques des tirages" title="Statistiques des tirages"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M4 13h3v7H4zM9 8h3v12H9zM14 11h3v9h-3zM19 4h3v16h-3z"/></svg></button>
+            <div class="rl-panneau rl-favoris" id="rl-favoris" hidden>
+              <div class="rl-panneau-t"><h2>Mises favorites</h2><button type="button" class="rl-fermer" data-fermer aria-label="Fermer">×</button></div>
+              <button type="button" data-garder disabled>Enregistrer la mise</button>
+              <ul data-favoris aria-label="Mises enregistrées"></ul>
+              <h3>Toutes prêtes, avec le jeton choisi</h3>
+              <ul data-annonces></ul>
+            </div>
+            <div class="rl-panneau rl-stats" id="rl-stats" hidden>
+              <div class="rl-panneau-t"><h2>Statistiques</h2><button type="button" class="rl-fermer" data-fermer aria-label="Fermer">×</button></div>
+              <div data-stats></div>
+            </div>
+          </div>
+          <div class="rl-piste" data-piste role="group" aria-label="Piste : la roue à plat, pour miser sur un numéro et ses voisins">
+            <div class="rl-piste-d"></div>
+            <div class="rl-voisins"><button type="button" data-voisins="1" aria-label="Un voisin de plus">+</button><output data-nbv aria-label="Voisins de chaque côté">2</output><button type="button" data-voisins="-1" aria-label="Un voisin de moins">−</button></div>
+          </div>
           <div class="rl-pause" hidden>
             <h2>Plus un jeton</h2>
             <p>La maison t'offre 30 000 $ dans</p>
@@ -106,7 +123,8 @@ def page(TETE, nav, liens_pied, discord):
           <p>Tu peux miser jusqu'à 200 000 $ au même endroit. Pendant que la bille tourne, clique sur la roue pour aller directement au résultat.</p>
           <dl class="rl-touches">
             <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>
-            <div><dt>Mises toutes prêtes</dt><dd>Voisins du 0, Tiers, Orphelins, Jeu 0, chevaux, tous les pairs ou tous les impairs : un clic pose un jeton de la valeur choisie à chaque endroit</dd></div>
+            <div><dt>Piste ovale</dt><dd>La roue mise à plat : un clic sur un numéro mise aussi sur ses voisins, + et − règlent combien</dd></div>
+            <div><dt>Étoile</dt><dd>Tes mises enregistrées, les chevaux, tous les pairs ou tous les impairs en un clic</dd></div>
             <div><dt>Glisser un jeton posé</dt><dd>Le déplacer sur une autre case, à la souris ou au doigt</dd></div>
             <div><dt>Gomme</dt><dd>Chaque clic sur une mise enlève un jeton. Double-clic sur la gomme : tout effacer</dd></div>
             <div><dt>Clic droit</dt><dd>Retirer la mise. Maintenu, il retire tout ce que tu survoles</dd></div>

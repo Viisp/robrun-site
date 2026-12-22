@@ -61,6 +61,14 @@
     if (n.includes(0)) return [0, n.length === 4 ? 3 : moy(1)];
     return [moy(0), n.length === 6 || (n.length === 3) ? 3 : moy(1)];
   }
+  const voisinsDe = (n, k) => { const i = ORDRE.indexOf(n); return Array.from({ length: 2 * k + 1 }, (_, j) => ORDRE[(i - k + j + 37) % 37]); };
+  function stats(hist) {                                                // sur les derniers tirages : combien de fois chaque sorte est sortie
+    const N = hist.length, fois = Object.fromEntries(ORDRE.map(n => [n, 0])), vu = {};
+    hist.forEach((n, i) => { fois[n]++; vu[n] ??= i; });
+    const part = Object.fromEntries(Object.entries(DEHORS).map(([k, [, L]]) => [k, hist.filter(n => L.includes(n)).length])); part.zero = fois[0];
+    const parNb = [...ORDRE].sort((a, b) => fois[b] - fois[a] || (vu[a] ?? N) - (vu[b] ?? N)), absents = [...ORDRE].sort((a, b) => (vu[b] ?? N) - (vu[a] ?? N) || a - b);
+    return { N, fois, part, chauds: parNb.slice(0, 5).filter(n => fois[n]), absents: absents.slice(0, 5).map(n => [n, vu[n] ?? N]) };
+  }
   function tirer() {
     const b = new Uint8Array(1);
     do crypto.getRandomValues(b); while (b[0] >= 222);                  // 222 = 6 × 37 : chaque numéro a la même chance
@@ -76,7 +84,7 @@
     const hasard = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
     return hasard() < CHANCE * P / (1 - P) ? bons[Math.floor(hasard() * bons.length)] : n;
   }
-  const R = { ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
+  const R = { voisinsDe, stats, ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
   if (typeof document === 'undefined') { globalThis.ROULETTE = R; return; }
 
   // ---------- 2. la roue ----------
@@ -352,6 +360,7 @@
     $$('[data-annonce]').forEach(b => {
       const cout = ANNONCES[b.dataset.annonce][1].length * jeton; b.disabled = tourne; b.classList.toggle('cher', cout > libre); b.lastElementChild.textContent = court(cout);
     });
+    dessinerStats();
     $('[data-garder]').disabled = tourne || !t && !dernieres; $$('.rl-fav').forEach(b => { b.disabled = tourne; });
     majCompte();
     $('.rl-hist').innerHTML = S.hist.slice(0, 15).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
@@ -404,11 +413,13 @@
   }
   const table = $('.rl-table');
   let vise = null;
+  const surPiste = {};                                                  // les cases de la piste, par numéro
+  const eclairer = L => L.forEach(n => { cases['n' + n].classList.add('vise'); surPiste[n].classList.add('vise'); });
   function montrer(id) {
     if (id === vise) return; vise = id;
     $$('.vise').forEach(b => b.classList.remove('vise'));
     if (!id || tourne) return;
-    numeros(id).forEach(n => cases['n' + n].classList.add('vise')); if (DEHORS[id]) cases[id].classList.add('vise');
+    eclairer(numeros(id)); if (DEHORS[id]) cases[id].classList.add('vise');
     if (gomme) dire(mises[id] ? `${nom(id)} : ${fmt(mises[id])} posés. Clique pour enlever un jeton.` : 'Gomme : clique sur un jeton posé pour l\'enlever.');
     else if (!resultat) dire(`${nom(id)} : rapporte ${rapport(id)} fois la mise.`);
   }
@@ -452,32 +463,96 @@
   addEventListener('pointercancel', e => { if (prise && e.pointerId === prise.doigt) finir(); });
 
   // les annonces : un jeton de la valeur choisie à chaque endroit, en plus de ce qui est déjà posé
-  function annoncer(k) {
+  function annoncer(titre, ids) {
     if (tourne || !pause.hidden) return;
-    const [titre, ids] = ANNONCES[k], libre = S.solde - total(), cout = ids.length * jeton;
-    if (cout > libre) return dire(`${titre} : ${ids.length} jetons, donc ${fmt(cout)}. Il te reste ${fmt(libre)} : prends un jeton plus petit.`, 'non');
+    const libre = S.solde - total(), cout = ids.length * jeton;
+    if (cout > libre) return dire(`${titre} : ${plur(ids.length)}, donc ${fmt(cout)}. Il te reste ${fmt(libre)} : prends un jeton plus petit.`, 'non');
     const o = resultat ? {} : { ...mises }; for (const id of ids) o[id] = (o[id] || 0) + jeton;
     if (Object.values(o).some(m => m > MAX_CASE)) return dire(`${fmt(MAX_CASE)} maximum au même endroit.`, 'non');
     prendreGomme(false); nettoyer(); pas.push({ ...mises }); mises = o; dessinerMises(); maj(); sons.jouer('gain', .45);
-    dire(`${titre} : ${ids.length} jetons de ${court(jeton)} posés, ${fmt(cout)} en tout.`);
+    dire(`${titre} : ${plur(ids.length)} de ${court(jeton)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`);
   }
-  function montrerAnnonce(k) {                                          // au survol : les numéros couverts s'éclairent
-    montrer(null); if (!k || tourne || resultat) return;
-    const [titre, ids] = ANNONCES[k], n = new Set(ids.flatMap(numeros)); n.forEach(x => cases['n' + x].classList.add('vise')); vise = 'annonce';
-    dire(`${titre} : ${n.size} numéros couverts, ${ids.length} jetons de ${court(jeton)}, soit ${fmt(ids.length * jeton)}.`);
+  const plur = n => `${n} jeton${n > 1 ? 's' : ''}`;
+  function montrerAnnonce(titre, ids) {                                          // au survol : les numéros couverts s'éclairent
+    montrer(null); if (tourne || resultat) return;
+    const n = new Set(ids.flatMap(numeros)); eclairer([...n]); vise = 'annonce';
+    dire(`${titre} : ${n.size} numéro${n.size > 1 ? 's' : ''}, ${plur(ids.length)} de ${court(jeton)}, soit ${fmt(ids.length * jeton)}.`);
   }
-  $('[data-annonces]').replaceChildren(...Object.entries(ANNONCES).map(([k, [titre]]) => {
+  $('[data-annonces]').replaceChildren(...Object.entries(ANNONCES).filter(([k]) => /^(cheval|chevaux|pairs|impairs)/.test(k)).map(([k, [titre, ids]]) => {
     const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.annonce = k; b.append(titre + ' ', document.createElement('b'));
-    b.addEventListener('click', e => { annoncer(k); if (e.detail) b.blur(); });
-    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') montrerAnnonce(k); }); b.addEventListener('pointerleave', () => { if (vise === 'annonce') montrer(null); });
-    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) montrerAnnonce(k); }); b.addEventListener('blur', () => { if (vise === 'annonce') montrer(null); });
+    b.addEventListener('click', e => { annoncer(titre, ids); if (e.detail) b.blur(); });
+    b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') montrerAnnonce(titre, ids); }); b.addEventListener('pointerleave', () => { if (vise === 'annonce') montrer(null); });
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) montrerAnnonce(titre, ids); }); b.addEventListener('blur', () => { if (vise === 'annonce') montrer(null); });
     li.append(b); return li;
   }));
 
-  const bDeplier = $('[data-deplier]'), boite = $('.rl-annonces');       // repliées au départ ; le choix est gardé
-  function deplier(oui) { boite.hidden = !oui; bDeplier.setAttribute('aria-expanded', oui); try { localStorage.setItem(CLE + '-annonces', oui ? 'oui' : 'non'); } catch { /* navigation privée */ } }
-  bDeplier.addEventListener('click', e => { deplier(boite.hidden); if (e.detail) bDeplier.blur(); });
-  try { if (localStorage.getItem(CLE + '-annonces') === 'oui') deplier(true); } catch { /* idem */ }
+  // la piste : la roue mise à plat, un jeton sur le numéro cliqué et sur ses voisins des deux côtés
+  const CLE_VOISINS = CLE + '-voisins', piste = $('[data-piste]'); let nbv = 2;
+  try { const v = localStorage.getItem(CLE_VOISINS); if (/^[0-9]$/.test(v ?? '')) nbv = +v; } catch { /* navigation privée */ }
+  const autour = n => [nbv ? `Le ${n} et ses voisins (${nbv} de chaque côté)` : `Le ${n}`, voisinsDe(n, nbv).map(x => 'n' + x)];
+  (() => {
+    const P = 44, B = 40, H = 158, X = H / 2, r2 = X - 1, r1 = r2 - B, D = X + 15 * P, NS = 'http://www.w3.org/2000/svg', c = X;
+    const el = (t, a, dans) => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, v); dans?.append(e); return e; };
+    const svg = el('svg', { viewBox: `0 0 ${D + X} ${H}` }), pt = (cx, r, a) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(c + r * Math.sin(a)).toFixed(1)}`;
+    const agir = (g, quoi) => {
+      g.addEventListener('click', e => { annoncer(...quoi()); if (e.detail) document.activeElement?.blur(); });
+      g.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') montrerAnnonce(...quoi()); }); g.addEventListener('pointerleave', () => { if (vise === 'annonce') montrer(null); });
+      g.addEventListener('focus', () => { if (g.matches(':focus-visible')) montrerAnnonce(...quoi()); }); g.addEventListener('blur', () => { if (vise === 'annonce') montrer(null); });
+    };
+    const x = k => X + k * P, h = c - r1, b = c + r1;
+    // les zones du milieu : chacune pose la mise du même nom
+    const zones = { tiers: [`M${X} ${h}H${x(3)}L${x(5)} ${b}H${X}A${r1} ${r1} 0 0 1 ${X} ${h}Z`, x(1.7)], orphelins: [`M${x(3)} ${h}H${x(8)}V${b}H${x(5)}Z`, x(6.1)],
+      voisins: [`M${x(8)} ${h}H${x(13)}Q${x(12)} ${c} ${x(13)} ${b}H${x(8)}Z`, x(10.3)], zero: [`M${x(13)} ${h}H${D}A${r1} ${r1} 0 0 1 ${D} ${b}H${x(13)}Q${x(12)} ${c} ${x(13)} ${h}Z`, x(14.1)] };
+    for (const [k, [d, tx]] of Object.entries(zones)) {
+      const g = el('g', { class: 'rl-zone', role: 'button', tabindex: 0, 'aria-label': ANNONCES[k][0] }, svg); el('path', { d }, g);
+      el('text', { x: tx, y: c }, g).textContent = k === 'voisins' ? 'Voisins' : ANNONCES[k][0]; agir(g, () => ANNONCES[k]);
+      g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); annoncer(...ANNONCES[k]); } });
+    }
+    const depart = ORDRE.indexOf(24), tour = [...ORDRE.slice(depart), ...ORDRE.slice(0, depart)];   // en haut du 24 au 35, puis 3 26 0, en bas du 32 au 30, puis 8 23 10 5
+    tour.forEach((n, i) => {
+      let d, tx, ty;
+      const arc = (cx, a0, a1) => { const m = (a0 + a1) / 2; d = `M${pt(cx, r2, a0)}A${r2} ${r2} 0 0 1 ${pt(cx, r2, a1)}L${pt(cx, r1, a1)}A${r1} ${r1} 0 0 0 ${pt(cx, r1, a0)}Z`; [tx, ty] = pt(cx, (r1 + r2) / 2, m).split(' '); };
+      if (i < 15) { d = `M${x(i)} ${c - r2}h${P}v${B}h${-P}Z`; tx = x(i + .5); ty = c - r2 + B / 2; }
+      else if (i < 18) arc(D, -Math.PI / 2 + (i - 15) * Math.PI / 3, -Math.PI / 2 + (i - 14) * Math.PI / 3);
+      else if (i < 33) { const j = 32 - i; d = `M${x(j)} ${c + r1}h${P}v${B}h${-P}Z`; tx = x(j + .5); ty = c + r1 + B / 2; }
+      else arc(X, Math.PI / 2 + (i - 33) * Math.PI / 4, Math.PI / 2 + (i - 32) * Math.PI / 4);
+      const g = surPiste[n] = el('g', { class: 'rl-n n-' + couleur(n), role: 'button', tabindex: n ? -1 : 0, 'aria-label': `Le ${n} et ses voisins` }, svg);
+      el('path', { d }, g); el('text', { x: tx, y: ty }, g).textContent = n; agir(g, () => autour(n));
+      g.addEventListener('keydown', e => {                              // flèches : on suit la roue
+        const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (s) { e.preventDefault(); surPiste[tour[(i + s + 37) % 37]].focus(); } else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); annoncer(...autour(n)); }
+      });
+    });
+    piste.firstElementChild.append(svg);
+  })();
+  function reglerVoisins(k) {
+    nbv = Math.min(9, Math.max(0, k)); $('[data-nbv]').textContent = nbv; const [moins, plus] = [-1, 1].map(v => $(`[data-voisins="${v}"]`)); moins.disabled = nbv === 0; plus.disabled = nbv === 9;
+    try { localStorage.setItem(CLE_VOISINS, nbv); } catch { /* idem */ }
+  }
+  reglerVoisins(nbv);
+  $$('[data-voisins]').forEach(b => b.addEventListener('click', e => {
+    reglerVoisins(nbv + +b.dataset.voisins); if (e.detail) b.blur();
+    if (!tourne && !resultat) dire(nbv ? `${nbv} voisin${nbv > 1 ? 's' : ''} de chaque côté : ${2 * nbv + 1} numéros par clic sur la piste.` : 'Sans voisin : seulement le numéro cliqué.');
+  }));
+
+  // les panneaux : mises favorites et statistiques, un seul ouvert à la fois
+  const panneaux = $$('[data-panneau]');
+  function ouvrir(quel) { panneaux.forEach(b => { const oui = b.dataset.panneau === quel; b.setAttribute('aria-expanded', oui); $('#rl-' + b.dataset.panneau).hidden = !oui; }); dessinerStats(); }
+  panneaux.forEach(b => b.addEventListener('click', e => { ouvrir(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panneau); if (e.detail) b.blur(); }));
+  $$('[data-fermer]').forEach(b => b.addEventListener('click', () => { const q = b.closest('.rl-panneau').id.slice(3); ouvrir(null); $(`[data-panneau="${q}"]`).focus(); }));
+  $('.rl-outils').addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && $('.rl-panneau:not([hidden])')) { e.stopPropagation(); ouvrir(null); } });
+  let statsDe = '';
+  function dessinerStats() {
+    const boite = $('[data-stats]'); if ($('#rl-stats').hidden) return;
+    const c = S.hist.join(); if (c === statsDe && boite.children.length) return; statsDe = c;
+    const s = stats(S.hist); if (!s.N) { boite.innerHTML = '<p>Aucun tirage pour l\'instant.</p>'; return; }
+    const pc = n => Math.round(n / s.N * 100) + '\u00a0%', rond = (n, t) => `<li><span class="n-${couleur(n)}">${n}</span>${t}</li>`;
+    const barre = L => `<div class="rl-part">${L.map(([k, t, ton]) => `<div style="flex:${Math.max(s.part[k], s.N * .1)}" class="${ton}"><b>${pc(s.part[k])}</b><span>${t}</span></div>`).join('')}</div>`;
+    boite.innerHTML = barre([['rouge', 'Rouge', 'n-rouge'], ['zero', 'Zéro', 'n-vert'], ['noir', 'Noir', 'n-noir']]) + barre([['pair', 'Pair', ''], ['impair', 'Impair', '']]) + barre([['manque', '1 à 18', ''], ['passe', '19 à 36', '']])
+      + barre([['d1', '1re 12', ''], ['d2', '2e 12', ''], ['d3', '3e 12', '']])
+      + `<h3>Les plus sortis</h3><ul>${s.chauds.map(n => rond(n, `${s.fois[n]} fois`)).join('')}</ul><h3>Absents depuis</h3><ul>${s.absents.map(([n, k]) => rond(n, `${k} tours`)).join('')}</ul>`
+      + `<h3>Derniers numéros</h3><ol>${S.hist.slice(0, 40).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('')}</ol><p>Sur les ${s.N} derniers tirages. La bille n'a pas de mémoire : ça ne prédit pas le prochain.</p>`;
+  }
 
   // mises enregistrées : on garde un tapis entier et on le repose d'un clic (dans ce navigateur)
   const CLE_FAV = CLE + '-favoris', liste = $('[data-favoris]'), bGarder = $('[data-garder]');
@@ -617,17 +692,23 @@
     const t = total(); if (tourne || !t || t > S.solde || commun() || connecte) return;   // secours sans compte, si la table ne répond pas
     tourne = true; montrer(null);
     const jouees = { ...mises }, vu = { hist: S.hist, record: S.record, lancers: S.lancers }, tire = tirerChanceux(jouees), gagne = encaisser(jouees, tire);
-    S.hist = [tire, ...S.hist].slice(0, 15); sauver();
+    S.hist = [tire, ...S.hist].slice(0, 100); sauver();
     await jouer(jouees, tire, gagne, vu);
   });
   function encaisser(jouees, tire) {                                    // sans compte ; enregistré tout de suite : recharger la page ne rembourse pas
     const gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
     S.solde += gagne - somme(jouees); S.lancers++; S.record = Math.max(S.record, gagne); if (!S.solde) S.retour = minuit(); return gagne;
   }
+  function agrandir() {                                                 // ordinateur : la roue prend tout le feutre, le tapis se range en petit dans le coin
+    const W = feutre.clientWidth, H = feutre.clientHeight, r = $('.rl-roue'), p = $('.rl-plan'), e = Math.min((H - 28) / r.offsetHeight, W * .74 / r.offsetWidth), k = .44;
+    const centre = (o, x, y) => `translate(${x - o.offsetLeft - o.offsetWidth / 2}px, ${y - o.offsetTop - o.offsetHeight / 2}px)`;
+    feutre.style.setProperty('--roue', `${centre(r, W / 2, H / 2)} scale(${e})`);
+    feutre.style.setProperty('--plan', `${centre(p, 18 + p.offsetWidth * k / 2, H - 18 - p.offsetHeight * k / 2)} scale(${k})`);
+  }
   async function jouer(jouees, tire, gagne, vu) {                        // la bille tombe sur un résultat déjà décidé
     const t = somme(jouees); tourne = true;
     const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
-    dire('Rien ne va plus.'); jeu.classList.add('tourne'); badge.hidden = true;
+    dire('Rien ne va plus.'); jeu.classList.add('tourne'); agrandir(); badge.hidden = true;
     await roue.lancer(tire, sons.lancer(t ? .9 : .4));                   // plus discret quand on n'a rien misé
 
     const net = gagne - t, c = couleur(tire), detail = c === 'vert' ? '' : ` ${c}, ${tire % 2 ? 'impair' : 'pair'}`;
@@ -710,7 +791,7 @@
     mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu); dessinerCommune();
   }
   const aLecran = () => { const r = jeu.getBoundingClientRect(); return !document.hidden && r.bottom > 80 && r.top < innerHeight - 80; };
-  const temps = bande.querySelector('[data-temps]'), decompte = $('.rl-decompte'); let ticDe = null;
+  const minuteurs = $$('[data-minuteur]'); let ticDe = null;
   function dessinerCommune() {
     bande.hidden = !commun(); if (tourne) return;
     const s = JSON.stringify([commun(), connecte, T.nb, T.joueurs]); if (s === dessin) return; dessin = s;
@@ -738,11 +819,13 @@
   setInterval(() => {
     const c = commun(), r = T.fin - performance.now(), s = Math.min(30, Math.max(0, Math.ceil(r / 1000)));
     const mot = c ? (tourne ? 'La bille roule' : `Bille dans ${s} s`) : connecte || !T.pret ? 'Connexion…' : 'Lancer la bille'; if (bLancer.textContent !== mot) bLancer.textContent = mot;
-    if (!c) { decompte.hidden = true; bLancer.classList.remove('presse'); return; }
-    bande.querySelector('[data-secondes]').textContent = tourne ? '' : s; bande.classList.toggle('presse', !tourne && s <= 5);
-    temps.style.transform = `scaleX(${tourne ? 0 : Math.min(1, Math.max(0, r / 30000))})`;
-    const fin = !tourne && s <= 3 && s > 0; decompte.hidden = !fin; bLancer.classList.toggle('presse', fin);
-    if (fin && decompte.textContent !== String(s)) { decompte.textContent = s; decompte.style.animation = 'none'; decompte.offsetWidth; decompte.style.animation = ''; }
+    if (!c) { minuteurs.forEach(m => { m.hidden = true; }); bLancer.classList.remove('presse'); return; }
+    const fin = !tourne && s <= 3 && s > 0; bLancer.classList.toggle('presse', fin);
+    minuteurs.forEach(m => {
+      m.hidden = tourne || s <= 0; m.classList.toggle('presse', s <= 5); m.querySelector('circle + circle').style.strokeDashoffset = 1 - Math.min(1, Math.max(0, r / 30000));
+      const n = m.lastElementChild; if (n.textContent === String(s)) return; n.textContent = s;
+      if (fin) { n.style.animation = 'none'; n.offsetWidth; n.style.animation = ''; }
+    }); jeu.classList.toggle('fin', fin);
     if (!tourne && r > 0 && r < 3300 && ticDe !== T.manche && aLecran()) { ticDe = T.manche; for (const k of [3, 2, 1]) if (r > k * 1000 - 100) sons.jouer('tic', .8, 1, 0, Math.max(0, r / 1000 - k)); }   // programmés d'avance : réguliers à l'oreille
     if (r < 1000 && !tourne && !cloture) cloturer();
   }, 200);

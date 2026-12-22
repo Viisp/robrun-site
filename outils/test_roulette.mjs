@@ -39,6 +39,9 @@ assert.deepEqual(Object.values(R.ANNONCES).map(a => a[1].length), [9, 6, 5, 4, 4
 assert.deepEqual(couvre('pairs'), R.DEHORS.pair[1]); assert.deepEqual(couvre('impairs'), R.DEHORS.impair[1]);
 assert.equal(couvre('voisins').length, 17); assert.equal(couvre('tiers').length, 12); assert.equal(couvre('orphelins').length, 8); assert.equal(couvre('zero').length, 7);
 assert.equal(new Set(['voisins', 'tiers', 'orphelins'].flatMap(couvre)).size, 37);   // à trois, elles couvrent toute la roue
+assert.deepEqual(R.voisinsDe(0, 2), [3, 26, 0, 32, 15]); assert.deepEqual(R.voisinsDe(26, 1), [3, 26, 0]); assert.deepEqual(R.voisinsDe(17, 0), [17]);
+for (const n of R.ORDRE) assert.equal(new Set(R.voisinsDe(n, 9)).size, 19);
+{ const s = R.stats([5, 5, 0, 12]); assert.deepEqual([s.N, s.part.rouge, s.part.zero, s.part.noir, s.part.pair, s.part.impair], [4, 3, 1, 0, 1, 2]); assert.equal(s.chauds[0], 5); assert.equal(s.absents.length, 5); assert.equal(s.absents[0][1], 4); assert.equal(R.stats([]).N, 0); }
 assert.ok(couvre('chevauxr').every(n => R.couleur(n) === 'rouge') && couvre('chevauxn').every(n => R.couleur(n) === 'noir'));
 
 const vus = Array(37).fill(0); for (let i = 0; i < 370000; i++) vus[R.tirer()]++;

@@ -11,7 +11,7 @@ _ASSETS = Path(__file__).resolve().parent.parent / "assets"
 
 def version(nom):
     """Empreinte du fichier : le navigateur recharge le CSS/JS dès qu'il change."""
-    return hashlib.md5((_ASSETS / nom).read_bytes()).hexdigest()[:8]
+    return hashlib.md5((_ASSETS / nom).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
 
 CREDIT = '<a class="link" href="https://metaforge.app/rob-run">MetaForge</a>'
 
