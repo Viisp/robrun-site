@@ -31,7 +31,7 @@ def tapis():
 
 def page(TETE, nav, liens_pied, discord):
     jetons = "".join(f'<button type="button" data-jeton="{k * 1000}" aria-pressed="false" aria-label="Jeton de {k} 000 $"><img src="../img/objets/roulette_chip_{k}.webp" width="122" height="98" alt=""><span>{k}k</span></button>' for k in JETONS)
-    gains = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{36 // n} fois</td><td>{n / 37 * 100:.1f}'.replace(".", ",") + " %</td></tr>" for a, b, n in GAINS)
+    gains = "".join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{f"{36 // n} fois" if n > 1 else "30 à 500 fois"}</td><td>{n / 37 * 100:.1f}'.replace(".", ",") + " %</td></tr>" for a, b, n in GAINS)
     corps = f'''{nav("../")}
 
 <main id="top">
@@ -118,8 +118,9 @@ def page(TETE, nav, liens_pied, discord):
         </section>
         <section aria-labelledby="t-regles">
           <h2 id="t-regles">Bon à savoir</h2>
-          <p>Le gain comprend ta mise : 5 000 $ sur un numéro gagnant rendent 180 000 $. Le 0 fait perdre toutes les mises qui ne le couvrent pas.</p>
+          <p>Le gain comprend ta mise : 5 000 $ sur un numéro gagnant rendent 150 000 $. Le 0 fait perdre toutes les mises qui ne le couvrent pas.</p>
           <p>La roulette tourne en continu, et la même bille tombe pour tout le monde. Tu as 30 secondes pour miser, puis elle part toute seule. Les 15 derniers numéros sortis sont affichés, même ceux tombés avant ton arrivée. Connecté avec Discord, tu vois les autres joueurs et leurs mises.</p>
+          <p>À chaque tour, l'orage frappe 1 à 5 numéros pendant que la bille roule, les mêmes pour tout le monde. Si l'un d'eux sort, un jeton posé seul dessus rapporte 50, 100, 200, 300, 400 ou 500 fois la mise. Le x500 est très rare.</p>
           <p>Tu peux miser jusqu'à 200 000 $ au même endroit. Pendant que la bille tourne, clique sur la roue pour aller directement au résultat.</p>
           <dl class="rl-touches">
             <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>

@@ -30,8 +30,15 @@
   const couleur = n => n === 0 ? 'vert' : ROUGES.has(n) ? 'rouge' : 'noir';
   const idDe = nums => 'n' + [...nums].sort((a, b) => a - b).join('-');
   const numeros = id => DEHORS[id] ? DEHORS[id][1] : id.slice(1).split('-').map(Number);
-  const rapport = id => 36 / numeros(id).length;                       // ce qui revient pour 1 misé, mise comprise
-  const rendu = (id, mise, tire) => numeros(id).includes(tire) ? mise * rapport(id) : 0;
+  const rapport = id => numeros(id).length === 1 ? 30 : 36 / numeros(id).length;   // ce qui revient pour 1 misé, mise comprise ; un numéro seul paie 30, ou le multiplicateur de l'éclair
+  const rendu = (id, mise, tire, eclairs = {}) => { const n = numeros(id); return n.includes(tire) ? mise * (n.length === 1 && eclairs[tire] || rapport(id)) : 0; };
+  // Les éclairs : 1 à 5 numéros frappés à chaque tour. Mêmes chances que prive.eclairs() sur le serveur : [jusqu'à, valeur]
+  const NB_ECLAIRS = [[.3, 1], [.6, 2], [.8, 3], [.93, 4], [1, 5]], MULTIS = [[.55, 50], [.82, 100], [.93, 200], [.975, 300], [.992, 400], [1, 500]];
+  function tirerEclairs() {
+    const au = L => { const h = crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32; return L.find(([p]) => h < p)[1]; }, e = {}, k = au(NB_ECLAIRS);
+    while (Object.keys(e).length < k) { const n = tirer(); if (!(n in e)) e[n] = au(MULTIS); }
+    return e;
+  }
   function nom(id) {
     if (DEHORS[id]) return DEHORS[id][0];
     const n = numeros(id);
@@ -84,7 +91,7 @@
     const hasard = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
     return hasard() < CHANCE * P / (1 - P) ? bons[Math.floor(hasard() * bons.length)] : n;
   }
-  const R = { voisinsDe, stats, ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, nom, viser, ancre, tirer };
+  const R = { voisinsDe, stats, ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, tirerEclairs, NB_ECLAIRS, MULTIS, nom, viser, ancre, tirer };
   if (typeof document === 'undefined') { globalThis.ROULETTE = R; return; }
 
   // ---------- 2. la roue ----------
@@ -95,7 +102,7 @@
   class Roue {
     constructor(toile) {
       this.t = toile; this.c = toile.getContext('2d'); this.mesurer();
-      this.angle = 0.35; this.bille = null;
+      this.angle = 0.35; this.bille = null; this.foudre = [];
     }
     mesurer() { this.S = this.t.width; this.R = this.S / 2; this.cy = this.R * PLAT + 4; }
     calque(f) {
@@ -196,13 +203,19 @@
       const e = c.createLinearGradient(0, 0, S, 0); e.addColorStop(0, '#2a130a'); e.addColorStop(.42, '#6d4025'); e.addColorStop(.6, '#8d5a35'); e.addColorStop(1, '#2a130a'); c.fillStyle = e; c.fill();
       c.save(); c.translate(r, cy); c.scale(1, PLAT);
       c.drawImage(this.cuve, -r, -r);
-      c.save(); c.rotate(this.angle); c.drawImage(this.plateau, -r, -r); c.restore();
+      c.save(); c.rotate(this.angle); c.drawImage(this.plateau, -r, -r);
+      for (const n of this.foudre) {                                    // les cases frappées par un éclair restent allumées
+        const a = ORDRE.indexOf(n) * PAS - Math.PI / 2; c.beginPath(); c.arc(0, 0, r * .69, a - PAS / 2, a + PAS / 2); c.arc(0, 0, r * .42, a + PAS / 2, a - PAS / 2, true); c.closePath();
+        c.globalCompositeOperation = 'lighter'; c.fillStyle = 'rgba(90,170,255,.45)'; c.fill(); c.globalCompositeOperation = 'source-over'; c.lineWidth = r * .012; c.strokeStyle = '#d9f1ff'; c.stroke();
+      }
+      c.restore();
       c.drawImage(this.lumiere, -r, -r); c.restore();
       const derriere = this.bille && Math.sin(this.bille.a) < 0;
       if (derriere) this.poserBille(traine);
       this.croisillon();
       if (this.bille && !derriere) this.poserBille(traine);
     }
+    ou(n) { const a = this.angle + ORDRE.indexOf(n) * PAS - Math.PI / 2; return [(this.R + Math.cos(a) * .62 * this.R) / this.S, (this.cy + Math.sin(a) * .62 * this.R * PLAT) / this.t.height]; }   // où est la case, en part de l'image
     poserBille(traine) {
       const { c, R: r, cy } = this, { a, d, h } = this.bille, b = .034 * r, saut = h * r;
       const pos = a => [r + Math.cos(a) * d * r, cy + Math.sin(a) * d * r * PLAT];
@@ -252,7 +265,7 @@
   const FOND = .35;                                                     // le piano reste derrière les bruits de la table
   const sons = {
     ctx: null, brut: {}, pret: {}, niveau: 1, sortie: null, bille: null,
-    charger(base) { this.base = base; for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte', 'tic']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
+    charger(base) { this.base = base; for (const n of ['bille', 'jeton1', 'jeton2', 'jeton3', 'gain', 'touche', 'perte', 'tic', 'tonnerre']) fetch(`${base}${n}.mp3`).then(r => r.ok ? r.arrayBuffer() : null).then(b => { this.brut[n] = b; this.decoder(); }).catch(() => {}); },
     reveiller() {                                                       // le navigateur n'autorise le son qu'après un geste
       const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
       if (!this.ctx) { this.ctx = new C({ latencyHint: 'interactive' }); this.sortie = this.ctx.createGain(); this.sortie.gain.value = this.niveau; this.sortie.connect(this.ctx.destination); this.decoder(); }
@@ -299,7 +312,7 @@
   // l'argent du jour : 30 000 $ à la première visite de chaque jour, 100 000 $ pour tous le 1er du mois
   const jourDe = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const minuit = () => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime(); };
-  const neuf = () => ({ solde: DEPART, retour: 0, hist: [], lancers: 0, record: 0, jour: jourDe(new Date()) });
+  const neuf = () => ({ solde: DEPART, retour: 0, hist: [], mults: [], lancers: 0, record: 0, jour: jourDe(new Date()) });
   let S = neuf(), cadeau = '';
   function donner() {                                                   // sans compte ; avec un compte, c'est la base qui donne
     const j = jourDe(new Date()); if (connecte || tourne || S.jour === j) return false;
@@ -338,7 +351,7 @@
   }
   function nettoyer() {                                                 // on efface le résultat précédent dès qu'on rejoue
     if (!resultat) return; resultat = false;
-    badge.hidden = true; $$('.sorti').forEach(b => b.classList.remove('sorti')); jeu.classList.remove('fini'); dessinerMises();
+    badge.hidden = true; eteindre(); $$('.sorti').forEach(b => b.classList.remove('sorti')); jeu.classList.remove('fini'); dessinerMises();
   }
   function compter(vers) {
     const de = affiche, t0 = performance.now(), el = $('[data-solde]'); affiche = vers;
@@ -363,7 +376,7 @@
     dessinerStats();
     $('[data-garder]').disabled = tourne || !t && !dernieres; $$('.rl-fav').forEach(b => { b.disabled = tourne; });
     majCompte();
-    $('.rl-hist').innerHTML = S.hist.slice(0, 15).map(n => `<li class="n-${couleur(n)}">${n}</li>`).join('');
+    $('.rl-hist').innerHTML = S.hist.slice(0, 15).map((n, i) => `<li class="n-${couleur(n)}${S.mults?.[i] ? ' foudre' : ''}">${n}${S.mults?.[i] ? `<i>x${S.mults[i]}</i>` : ''}</li>`).join('');
     document.querySelector('[data-record]').textContent = S.record ? fmt(S.record) : 'aucun';
     document.querySelector('[data-lancers]').textContent = S.lancers.toLocaleString('fr-FR');
   }
@@ -421,7 +434,7 @@
     if (!id || tourne) return;
     eclairer(numeros(id)); if (DEHORS[id]) cases[id].classList.add('vise');
     if (gomme) dire(mises[id] ? `${nom(id)} : ${fmt(mises[id])} posés. Clique pour enlever un jeton.` : 'Gomme : clique sur un jeton posé pour l\'enlever.');
-    else if (!resultat) dire(`${nom(id)} : rapporte ${rapport(id)} fois la mise.`);
+    else if (!resultat) dire(`${nom(id)} : rapporte ${rapport(id)} fois la mise${numeros(id).length === 1 ? ', jusqu\'à 500 si l\'éclair le frappe' : ''}.`);
   }
   // souris : gauche pose, droit retire (maintenu : retire tout ce qu'on survole), droit dans le vide annule le dernier geste
   table.addEventListener('click', e => { if (glisse || lache) return; const id = idSous(e); if (id) poser(id); if (e.detail) document.activeElement?.blur(); });
@@ -691,12 +704,12 @@
   $('[data-lancer]').addEventListener('click', async () => {
     const t = total(); if (tourne || !t || t > S.solde || commun() || connecte) return;   // secours sans compte, si la table ne répond pas
     tourne = true; montrer(null);
-    const jouees = { ...mises }, vu = { hist: S.hist, record: S.record, lancers: S.lancers }, tire = tirerChanceux(jouees), gagne = encaisser(jouees, tire);
-    S.hist = [tire, ...S.hist].slice(0, 100); sauver();
-    await jouer(jouees, tire, gagne, vu);
+    const jouees = { ...mises }, vu = { hist: S.hist, mults: S.mults, record: S.record, lancers: S.lancers }, tire = tirerChanceux(jouees), eclairs = tirerEclairs(), gagne = encaisser(jouees, tire, eclairs);
+    S.hist = [tire, ...S.hist].slice(0, 100); S.mults = [eclairs[tire] || 0, ...(S.mults || [])].slice(0, 100); sauver();
+    await jouer(jouees, tire, gagne, vu, eclairs);
   });
-  function encaisser(jouees, tire) {                                    // sans compte ; enregistré tout de suite : recharger la page ne rembourse pas
-    const gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire), 0);
+  function encaisser(jouees, tire, eclairs) {                                    // sans compte ; enregistré tout de suite : recharger la page ne rembourse pas
+    const gagne = Object.entries(jouees).reduce((s, [id, m]) => s + rendu(id, m, tire, eclairs), 0);
     S.solde += gagne - somme(jouees); S.lancers++; S.record = Math.max(S.record, gagne); if (!S.solde) S.retour = minuit(); return gagne;
   }
   function agrandir() {                                                 // ordinateur : la roue prend tout le feutre, le tapis se range en petit dans le coin
@@ -705,24 +718,65 @@
     feutre.style.setProperty('--roue', `${centre(r, W / 2, H / 2)} scale(${e})`);
     feutre.style.setProperty('--plan', `${centre(p, 18 + p.offsetWidth * k / 2, H - 18 - p.offsetHeight * k / 2)} scale(${k})`);
   }
-  async function jouer(jouees, tire, gagne, vu) {                        // la bille tombe sur un résultat déjà décidé
+  // ---------- l'orage : 1 à 5 numéros frappés pendant que la bille tourne sur le bord ----------
+  const toileFoudre = document.createElement('canvas'), cartes = document.createElement('ol'); toileFoudre.className = 'rl-foudre'; toileFoudre.setAttribute('aria-hidden', 'true');
+  cartes.className = 'rl-eclairs'; cartes.setAttribute('aria-label', 'Numéros frappés par un éclair'); feutre.append(toileFoudre, cartes);
+  function eteindre() { cartes.replaceChildren(); roue.foudre = []; $$('.rl-x').forEach(b => b.remove()); $$('.rl-table .foudre').forEach(b => b.classList.remove('foudre')); Object.values(surPiste).forEach(g => g.classList.remove('foudre')); }
+  function allumer(n, x) {
+    roue.foudre.push(+n); cases['n' + n].classList.add('foudre');
+    const e = document.createElement('em'); e.className = 'rl-x'; e.textContent = 'x' + x; if (+n) { const [h, v] = ancre('n' + n); e.style.setProperty('--x', h / 12); e.style.setProperty('--y', v / 3); couche.append(e); } else cases.n0.append(e); surPiste[n].classList.add('foudre');
+    const li = document.createElement('li'), a = document.createElement('span'), b = document.createElement('b'); a.className = 'n-' + couleur(+n); a.textContent = n; b.textContent = 'x' + x; li.dataset.n = n; li.append(a, b); cartes.append(li); return li;
+  }
+  function trait(x0, y0, x1, y1, ecart) {                               // une ligne brisée : on casse chaque segment en deux, de moins en moins fort
+    let L = [[x0, y0], [x1, y1]];
+    for (let e = ecart; e > 2.5; e /= 1.9) L = L.flatMap((p, i) => { if (!i) return [p]; const q = L[i - 1], dx = p[0] - q[0], dy = p[1] - q[1], l = Math.hypot(dx, dy) || 1, d = (Math.random() - .5) * 2 * e; return [[(p[0] + q[0]) / 2 - dy / l * d, (p[1] + q[1]) / 2 + dx / l * d], p]; });
+    return L;
+  }
+  function frapper(n, carte) {
+    const o = toileFoudre.getBoundingClientRect(), r = roue.t.getBoundingClientRect(), d = Math.min(1.5, devicePixelRatio || 1), c = toileFoudre.getContext('2d'); if (!o.width) return;
+    toileFoudre.width = o.width * d; toileFoudre.height = o.height * d;
+    const [px, py] = roue.ou(+n), x = r.left - o.left + px * r.width, y = r.top - o.top + py * r.height, x0 = x + (Math.random() - .5) * o.width * .35;
+    const tronc = trait(x0, -10, x, y, Math.max(40, y * .16)), branches = [.3, .5, .7].map(p => { const [a, b] = tronc[Math.floor(tronc.length * p)], s = Math.random() < .5 ? -1 : 1; return trait(a, b, a + s * (50 + Math.random() * 110), b + 40 + Math.random() * 90, 22); });
+    const k = carte.getBoundingClientRect(), bord = k.width * .95 + 6, cx = Math.max(bord, Math.min(o.width - bord, x)), ici = (e, dy) => `translate(${o.left + (dy ? cx : x) - k.left - k.width / 2}px, ${o.top + y - k.top - k.height / 2 + (dy || 0)}px) scale(${e})`;   // la carte jaillit de la case frappée, puis file à sa place
+    carte.animate([{ transform: ici(.2), opacity: 0, easing: 'cubic-bezier(.2, 1.3, .4, 1)' }, { transform: ici(1.9, -46), opacity: 1, offset: .26 }, { transform: ici(1.8, -52), opacity: 1, offset: .62, easing: 'cubic-bezier(.5, 0, .2, 1)' }, { transform: 'none', opacity: 1 }], { duration: 950 });
+    const t0 = performance.now(), jeton = frapper.jeton = {};
+    const image = now => {
+      if (frapper.jeton !== jeton) return; const q = (now - t0) / 420; c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, o.width, o.height); if (q >= 1) return;
+      const f = q < .12 ? 1 : (1 - q) ** 1.6; c.fillStyle = `rgba(150,200,255,${.16 * f})`; c.fillRect(0, 0, o.width, o.height);
+      const g = c.createRadialGradient(x, y, 0, x, y, 130); g.addColorStop(0, `rgba(235,247,255,${.95 * f})`); g.addColorStop(.25, `rgba(120,190,255,${.5 * f})`); g.addColorStop(1, 'rgba(80,140,255,0)'); c.fillStyle = g; c.fillRect(x - 130, y - 130, 260, 260);
+      c.lineJoin = 'round'; const tracer = (L, l, s) => { c.beginPath(); L.forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.lineWidth = l; c.strokeStyle = s; c.stroke(); };
+      for (const [L, k] of [[tronc, 1], ...branches.map(b => [b, .45])]) { tracer(L, 16 * k, `rgba(70,130,255,${.2 * f})`); tracer(L, 8 * k, `rgba(130,195,255,${.45 * f})`); tracer(L, 3 * k, `rgba(255,255,255,${f})`); }
+      requestAnimationFrame(image);
+    };
+    requestAnimationFrame(image);
+  }
+  async function orage(eclairs) {
+    if (!Object.keys(eclairs).length) return; jeu.classList.add('orage'); await dormir(800); let i = 0;
+    for (const [n, x] of Object.entries(eclairs)) {
+      if (!tourne) break; const vite = roue.saute, carte = allumer(n, x);
+      if (!vite) { if (!calme.matches) frapper(n, carte); sons.jouer('tonnerre', .75 - .07 * i, .92 + Math.random() * .2); i++; await dormir(460); }
+    }
+  }
+  async function jouer(jouees, tire, gagne, vu, eclairs = {}) {                        // la bille tombe sur un résultat déjà décidé
     const t = somme(jouees); tourne = true;
-    const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
+    eteindre(); const apres = S; S = { ...S, ...vu }; mises = jouees; maj(); S = apres;                                          // rien ne trahit le résultat avant la bille
     dire('Rien ne va plus.'); jeu.classList.add('tourne'); agrandir(); badge.hidden = true;
-    await roue.lancer(tire, sons.lancer(t ? .9 : .4));                   // plus discret quand on n'a rien misé
+    const ciel = orage(eclairs); await roue.lancer(tire, sons.lancer(t ? .9 : .4)); await ciel;   // plus discret quand on n'a rien misé
+    const x = eclairs[tire]; if (x) $(`.rl-eclairs [data-n="${tire}"]`)?.classList.add('touche');
 
     const net = gagne - t, c = couleur(tire), detail = c === 'vert' ? '' : ` ${c}, ${tire % 2 ? 'impair' : 'pair'}`;
     badge.className = 'rl-badge n-' + c; badge.textContent = tire; badge.hidden = false;
     cases['n' + tire].classList.add('sorti'); jeu.classList.add('fini');
     $$('.pile').forEach(p => {
-      const g = rendu(p.dataset.id, jouees[p.dataset.id], tire);
+      const g = rendu(p.dataset.id, jouees[p.dataset.id], tire, eclairs);
       p.classList.add(g ? 'pile--gagne' : 'pile--perdue'); if (g) p.querySelector('b').textContent = court(g);
     });
-    dire(`Le ${tire}${detail}. ` + (!t ? '' : net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
-    if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (t && !gagne) sons.jouer('perte', .7);
+    dire(`Le ${tire}${detail}${x ? `, frappé par l'éclair x${x} !` : '.'} ` + (!t ? '' : net > 0 ? `Tu touches ${fmt(gagne)} !` : net === 0 ? 'Tu récupères ta mise.' : gagne ? `Tu touches ${fmt(gagne)} pour ${fmt(t)} misés.` : `Perdu : ${fmt(t)}.`), net > 0 ? 'oui' : net < 0 ? 'non' : '');
+    if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (x && jouees['n' + tire]) sons.jouer('tonnerre', .9, .8); if (t && !gagne) sons.jouer('perte', .7);
     if (t) dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte && t) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
-    setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1500);
+    setTimeout(() => jeu.classList.remove('orage'), 1100);                 // le ciel s'éclaircit avant que la roue reprenne sa place
+    setTimeout(() => { jeu.classList.remove('tourne'); verifier(); }, 1750);
   }
 
   // ---------- la roulette commune : elle tourne en continu, la même bille pour tout le monde, avec ou sans compte ----------
@@ -762,7 +816,7 @@
     if (d && d.manche !== T.vue) { T.vue = d.manche; cloture = tourne = false; resultatCommun(e, clos); return; }
     if (cloture) return;
     if (connecte && (e.solde !== S.solde || e.lancers !== S.lancers)) { appliquer(e); if (total() > S.solde) { mises = {}; pas = []; dessinerMises(); } }
-    S.hist = e.hist; maj(); dessinerCommune();
+    S.hist = e.hist; S.mults = e.mults || []; maj(); dessinerCommune();
   }
   async function cloturer() {                                           // dernière seconde : on envoie les mises et on attend le numéro
     cloture = true; finir(); tourne = true; maj(); dire('Rien ne va plus.');
@@ -776,11 +830,11 @@
     dire(e ? 'Tour passé : la bille repart bientôt.' : 'La table ne répond pas. Vérifie ta connexion internet.', 'non');
   }
   async function resultatCommun(e, clos) {
-    const d = e.dernier, vu = { hist: S.hist, record: S.record, lancers: S.lancers };
+    const d = e.dernier, eclairs = d.eclairs || {}, vu = { hist: S.hist, mults: S.mults, record: S.record, lancers: S.lancers };
     let jouees = d.mises || {}, gagne = d.gagne || 0;
     if (connecte) appliquer(e);
-    else if (clos) { jouees = { ...mises }; if (somme(jouees)) gagne = encaisser(jouees, d.tire); }
-    S.hist = e.hist; sauver();
+    else if (clos) { jouees = { ...mises }; if (somme(jouees)) gagne = encaisser(jouees, d.tire, eclairs); }
+    S.hist = e.hist; S.mults = e.mults || []; sauver();
     if (!connecte && !clos && total()) { maj(); dessinerCommune(); return; }   // de retour sur l'onglet : la mise posée attend le prochain tour
     const t = somme(jouees), visible = aLecran();
     nettoyer(); pas = [];
@@ -788,7 +842,7 @@
       if (t) { mises = {}; dernieres = jouees; } if (total() > S.solde) mises = {}; dessinerMises(); maj(); dessinerCommune();
       if (t) dire(`Pendant ton absence, le ${d.tire} est sorti : ${gagne ? 'tu touches ' + fmt(gagne) : 'perdu, ' + fmt(t)}.`); return;
     }
-    mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu); dessinerCommune();
+    mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu, eclairs); dessinerCommune();
   }
   const aLecran = () => { const r = jeu.getBoundingClientRect(); return !document.hidden && r.bottom > 80 && r.top < innerHeight - 80; };
   const minuteurs = $$('[data-minuteur]'); let ticDe = null;
@@ -851,7 +905,7 @@
   const COMPTE = window.COMPTE, barre = document.querySelector('[data-compte]'), tableau = document.querySelector('[data-classement]');
   const q = s => barre.querySelector(s);
   let relu = 0, message = '';
-  function appliquer(e) { moi = { pseudo: e.pseudo, avatar: e.avatar }; S = { solde: e.solde, retour: e.reste ? Date.now() + e.reste * 1000 : 0, hist: S.hist, lancers: e.lancers, record: e.record }; }
+  function appliquer(e) { moi = { pseudo: e.pseudo, avatar: e.avatar }; S = { solde: e.solde, retour: e.reste ? Date.now() + e.reste * 1000 : 0, hist: S.hist, mults: S.mults, lancers: e.lancers, record: e.record }; }
   const portrait = (url, nom) => {
     const s = document.createElement('span'); s.className = 'rl-tete'; s.textContent = [...nom][0].toUpperCase();
     if (url) { const i = new Image(32, 32); i.alt = ''; i.loading = 'lazy'; i.referrerPolicy = 'no-referrer'; i.onerror = () => i.remove(); i.src = url + (url.includes('?') ? '' : '?size=64'); s.append(i); }

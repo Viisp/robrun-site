@@ -19,7 +19,7 @@ for (const id of mises) {
   nb[n.length] = (nb[n.length] || 0) + 1;
   // avantage de la maison identique partout : 1000 $ misés sur chacun des 37 numéros rendent 36 000 $
   let rendu = 0; for (let t = 0; t < 37; t++) rendu += R.rendu(id, 1000, t);
-  assert.equal(rendu, 36000, id);
+  assert.equal(rendu, n.length === 1 ? 30000 : 36000, id);
   if (!R.DEHORS[id] && id !== 'n0') {           // le jeton se pose là où on a cliqué
     const [x, y] = R.ancre(id);
     assert.equal(R.viser(Math.min(11.99, Math.max(0.01, x)), Math.min(2.99, y)), id);
@@ -30,7 +30,7 @@ assert.deepEqual(nb, { 1: 37, 2: 60, 3: 14, 4: 23, 6: 11, 12: 6, 18: 6 });
 
 assert.equal(R.viser(0.5, 2.5), 'n1'); assert.equal(R.viser(0.5, 0.5), 'n3'); assert.equal(R.viser(11.5, 0.5), 'n36');
 assert.equal(R.viser(1.05, 1.5), 'n2-5'); assert.equal(R.viser(1.02, 1.03), 'n2-3-5-6'); assert.equal(R.viser(0.05, 2.95), 'n0-1-2-3');
-assert.equal(R.rendu('n17', 5000, 17), 180000); assert.equal(R.rendu('rouge', 5000, 0), 0); assert.equal(R.rendu('d2', 1000, 24), 3000);
+assert.equal(R.rendu('n17', 5000, 17), 150000); assert.equal(R.rendu('n17', 5000, 17, { 17: 200 }), 1000000); assert.equal(R.rendu('n17', 5000, 17, { 18: 200 }), 150000); assert.equal(R.rendu('n17-20', 1000, 17, { 17: 500 }), 18000); assert.equal(R.rendu('rouge', 5000, 0), 0); assert.equal(R.rendu('d2', 1000, 24), 3000);
 
 // les annonces : des mises que le tapis connaît, et les bons numéros
 const couvre = k => [...new Set(R.ANNONCES[k][1].flatMap(R.numeros))].sort((a, b) => a - b);
@@ -47,6 +47,12 @@ assert.ok(couvre('chevauxr').every(n => R.couleur(n) === 'rouge') && couvre('che
 const vus = Array(37).fill(0); for (let i = 0; i < 370000; i++) vus[R.tirer()]++;
 const khi = vus.reduce((s, v) => s + (v - 10000) ** 2 / 10000, 0);
 assert.ok(khi < 80, 'tirage déséquilibré : ' + khi);
+// les éclairs : 1 à 5 numéros, x50 à x500, et la table garde un petit avantage (sinon miser partout rapporterait toujours)
+{
+  let retour = 0; const N = 40000, vals = new Set(R.MULTIS.map(m => m[1]));
+  for (let i = 0; i < N; i++) { const e = R.tirerEclairs(), k = Object.keys(e); assert.ok(k.length >= 1 && k.length <= 5 && k.every(n => n >= 0 && n <= 36 && vals.has(e[n]))); retour += (30 * (37 - k.length) + Object.values(e).reduce((a, b) => a + b)) / 1369; }
+  assert.ok(Math.abs(retour / N - .933) < .006, 'éclairs : retour ' + retour / N); console.log('éclairs : un numéro seul rend ' + (retour / N * 100).toFixed(1) + ' % en moyenne');
+}
 console.log('roulette : ' + mises.size + ' mises vérifiées, tirage équilibré (khi² ' + khi.toFixed(1) + ' pour 36 attendus)');
 
 // le coup de pouce : 1,1 fois les chances normales, quelle que soit la mise
