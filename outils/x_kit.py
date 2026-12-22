@@ -234,8 +234,6 @@ def objets(nb=10):
 def cartes_du_jour(nb=45):
     """Cartes « Objet du jour » des nb prochains jours dans x/ (publié), pour le tweet que poste le bot.
     Même objet que le bot et Discord : bot_flux / discord_objet.candidats()[jour % n]. À relancer avant la fin."""
-    if not POLICE.exists():  # le robot de GitHub (Linux) n'a pas la police : les cartes déjà en ligne restent, 45 jours d'avance
-        return print("cartes du jour : seulement sur le PC")
     import datetime
     import discord_objet
     _, _, livr = wiki.charger()
@@ -249,18 +247,24 @@ def cartes_du_jour(nb=45):
         if vieux.stem[6:] < auj.isoformat():
             vieux.unlink()
     neuf, faites = {}, 0
+    dessine, retirees = POLICE.exists(), 0  # le robot de GitHub (Linux) n'a pas la police : il garde les bonnes cartes, retire les fausses
     for k in range(nb):
         jour = auj + datetime.timedelta(days=k)
         chemin = d / f"objet-{jour.isoformat()}.jpg"
         o = L[jour.toordinal() % len(L)]
         if not chemin.exists() or deja.get(jour.isoformat()) != o["slug"]:
+            if not dessine:  # mieux vaut pas de carte qu'une carte d'un autre objet : le PC la refera
+                if chemin.exists():
+                    chemin.unlink()
+                    retirees += 1
+                continue
             carte_objet(o, livr, chemin)
             Image.open(chemin).save(chemin, quality=82, optimize=True)
             faites += 1
         neuf[jour.isoformat()] = o["slug"]
     if neuf != deja:
         index.write_text(json.dumps(neuf, indent=1) + "\n", encoding="utf-8")
-    print(nb, "cartes jusqu'au", (auj + datetime.timedelta(days=nb - 1)).isoformat(), f"({faites} refaites)")
+    print(nb, "cartes jusqu'au", (auj + datetime.timedelta(days=nb - 1)).isoformat(), f"({faites} refaites, {retirees} retirées)")
 
 
 if __name__ == "__main__":

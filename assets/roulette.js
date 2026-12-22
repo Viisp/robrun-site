@@ -25,6 +25,7 @@
     zero: ['Jeu 0', ['n0-3', 'n12-15', 'n26', 'n32-35']],
     chevauxr: ['Chevaux rouges', ['n9-12', 'n16-19', 'n18-21', 'n27-30']],
     chevauxn: ['Chevaux noirs', ['n8-11', 'n10-13', 'n17-20', 'n26-29', 'n28-31']],
+    pairs: ['Pairs', DEHORS.pair[1].map(n => 'n' + n)], impairs: ['Impairs', DEHORS.impair[1].map(n => 'n' + n)],
   };
   const couleur = n => n === 0 ? 'vert' : ROUGES.has(n) ? 'rouge' : 'noir';
   const idDe = nums => 'n' + [...nums].sort((a, b) => a - b).join('-');
@@ -472,6 +473,11 @@
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) montrerAnnonce(k); }); b.addEventListener('blur', () => { if (vise === 'annonce') montrer(null); });
     li.append(b); return li;
   }));
+
+  const bDeplier = $('[data-deplier]'), boite = $('.rl-annonces');       // repliées au départ ; le choix est gardé
+  function deplier(oui) { boite.hidden = !oui; bDeplier.setAttribute('aria-expanded', oui); try { localStorage.setItem(CLE + '-annonces', oui ? 'oui' : 'non'); } catch { /* navigation privée */ } }
+  bDeplier.addEventListener('click', e => { deplier(boite.hidden); if (e.detail) bDeplier.blur(); });
+  try { if (localStorage.getItem(CLE + '-annonces') === 'oui') deplier(true); } catch { /* idem */ }
 
   // mises enregistrées : on garde un tapis entier et on le repose d'un clic (dans ce navigateur)
   const CLE_FAV = CLE + '-favoris', liste = $('[data-favoris]'), bGarder = $('[data-garder]');

@@ -17,7 +17,7 @@ def police(gras, taille):
         f = POLICES / nom
         if f.exists():
             return ImageFont.truetype(str(f), taille)
-    return ImageFont.load_default()
+    return ImageFont.load_default(taille)
 
 
 def lignes(d, texte, f, largeur):
@@ -78,7 +78,7 @@ def tout(racine, objets, rarete_fr, prix):
     faits = 0
     for o in objets:
         f = dossier / f'{o["slug"]}.jpg'
-        if f.exists() and f.stat().st_mtime > max(donnees, Path(__file__).stat().st_mtime):
+        if f.exists() and (not POLICES.exists() or f.stat().st_mtime > max(donnees, Path(__file__).stat().st_mtime)):  # le robot (Linux, sans ces polices) ne refait pas une image du PC
             continue
         rf = rarete_fr.get(o.get("rarity") or 1, "")
         sous = o["variante"] if rf in o["variante"] else " · ".join(x for x in (rf, o["variante"]) if x)
@@ -87,7 +87,7 @@ def tout(racine, objets, rarete_fr, prix):
         faits += 1
     for nom, icones, r, titre, sous in CALCULS:
         f = dossier / f"{nom}.jpg"
-        if not f.exists() or f.stat().st_mtime < Path(__file__).stat().st_mtime:
+        if not f.exists() or (POLICES.exists() and f.stat().st_mtime < Path(__file__).stat().st_mtime):
             carte(racine, f, icones, r, titre, sous, "")
             faits += 1
     return faits
