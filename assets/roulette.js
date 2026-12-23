@@ -880,7 +880,7 @@
     bande.querySelector('[data-monde]').textContent = connecte ? 'Table commune' : T.nb ? `${T.nb} joueur${T.nb > 1 ? 's' : ''} à la table` : 'Table commune';
     const vignette = j => {
       const li = document.createElement('li'), p = document.createElement('span'), b = document.createElement('b'), m = somme(j.mises), net = j.gagne - j.mise;
-      p.textContent = j.moi ? 'Toi' : j.pseudo; b.textContent = m ? court(m) : j.mise ? (net > 0 ? '+' : net < 0 ? '\u2212' : '') + court(Math.abs(net)) : '';
+      p.textContent = j.moi ? 'Toi' : j.pseudo; b.textContent = m ? court(m) : j.mise ? (net < 0 ? '\u2212' + court(-net) : (net ? '+' : '') + court(j.gagne)) : '';   // gagné : le montant total touché, comme partout
       if (!m && j.mise) b.className = net > 0 ? 'plus' : net < 0 ? 'moins' : ''; li.append(portrait(j.avatar, j.pseudo), p, b); return li;
     };
     const autres = T.joueurs.filter(j => !j.moi), ul = defile.firstElementChild, L = autres.map(vignette);
