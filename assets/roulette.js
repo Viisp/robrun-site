@@ -828,9 +828,9 @@
     if (gagne) sons.jouer('gain', net > 0 ? .5 : .75); if (net > 0) sons.jouer('touche', .5); if (x && jouees['n' + tire]) sons.jouer('tonnerre', .9, .8); if (t && !gagne) sons.jouer('perte', .7);
     if (t) dernieres = jouees; mises = {}; pas = []; resultat = true; tourne = false; maj(); if (aRetailler) retailler(); if (connecte && t) classement();
     if (!JETONS.some(v => v === jeton && v <= S.solde)) { jeton = [...JETONS].reverse().find(v => v <= S.solde) || 1000; maj(); }
-    setTimeout(() => jeu.classList.remove('orage'), 1100);                 // le ciel s'éclaircit avant que la roue reprenne sa place
-    setTimeout(() => { eteindre(); jeu.classList.remove('tourne'); verifier(); }, 1750);   // les éclairs ne valent que pour ce tour : le tapis revient propre
-    setTimeout(() => { if (!tourne && resultat) { nettoyer(); maj(); } }, 6000);          // puis le numéro sorti et les jetons gagnants s'effacent
+    setTimeout(() => jeu.classList.remove('orage'), 2600);                 // le ciel s'éclaircit avant que la roue reprenne sa place
+    setTimeout(() => { eteindre(); jeu.classList.remove('tourne'); verifier(); }, 3250);   // les éclairs ne valent que pour ce tour : le tapis revient propre
+    setTimeout(() => { if (!tourne && resultat) { nettoyer(); maj(); } }, 7500);          // puis le numéro sorti et les jetons gagnants s'effacent
   }
 
   // ---------- la roulette commune : elle tourne en continu, la même bille pour tout le monde, avec ou sans compte ----------
@@ -860,7 +860,7 @@
   // chacun descend le long du tapis et s'efface au bout de 5 secondes ; à plusieurs, ils partent l'un après l'autre, le plus gros d'abord
   const DESCENTE = 5000, fete = () => jeu.classList.toggle('fete', gagnants.children.length > 0);
   function feter(L) { gagnants.replaceChildren();                          // chaque tour repart d'une liste vide
-    const chemin = gagnants.clientHeight - 22, ecart = Math.max(500, 26 / chemin * DESCENTE), attente = jeu.classList.contains('tourne') ? 1900 : 0;   // la roue s'en va d'abord
+    const chemin = gagnants.clientHeight - 22, ecart = Math.max(500, 26 / chemin * DESCENTE), attente = jeu.classList.contains('tourne') ? 3400 : 0;   // la roue s'en va d'abord
     L.slice(0, Math.min(12, 1 + Math.floor(10000 / ecart))).forEach(([p, n], i) => {
       const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
       b.textContent = p ?? 'Tu'; s.textContent = `${p === null ? 'as' : 'a'} gagné ${court(n)}`; li.append(b, ' ', s); gagnants.append(li);
