@@ -25,6 +25,9 @@ def page(TETE, nav, liens_pied, discord):
           <li><b>Utilisé par le bot :</b> ton identifiant Discord, un simple numéro, pour te donner le rôle du premier sur le serveur et noter ton inscription au concours si tu cliques sur « Je participe ». Il figure aussi dans l'adresse de ton avatar.</li>
           <li><b>Jamais affiché :</b> ton adresse e-mail, et l'adresse IP et le navigateur de ta connexion. Ils servent seulement à faire marcher ton compte.</li>
         </ul>
+        <h2>Si tu signales une erreur</h2>
+        <p>Ton message, ton pseudo et ton identifiant Discord sont enregistrés, et ton message est publié avec ton pseudo sur notre serveur Discord pour que les joueurs vérifient. Si la correction est acceptée, elle s'affiche sur la page avec ton pseudo. Les réponses « Je confirme » et « Non » sont gardées par le bot avec l'identifiant de ceux qui votent.</p>
+        <p>Si tu supprimes ton compte, ton pseudo et ton identifiant sont retirés de tes corrections sur le site. Le message déjà publié sur Discord reste : demande au staff de l'effacer.</p>
         <p>Rien n'est vendu et tu ne recevras pas de publicité.</p>
         <h2>Où c'est rangé, et combien de temps</h2>
         <p>Les comptes sont hébergés par Supabase, sur des serveurs à Paris. Ils sont gardés tant que tu ne supprimes pas ton compte. L'argent est remis à zéro chaque mois ; les 10 premiers du mois fini restent notés, pour le concours.</p>

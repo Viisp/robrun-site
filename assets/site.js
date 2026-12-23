@@ -159,3 +159,11 @@
     })
     .catch(function () {});
 })();
+
+// Corrections des joueurs, seulement sur les pages d'infos (assets/corrections.js)
+(function () {
+  if (!/\/(guides|wiki|batiments|carte|armes|collections|livraisons|revente|decodeurs|peine|planificateur|jeu-en-images|debuter)\//.test(location.pathname)) return;
+  var me = document.querySelector('script[src*="assets/site.js"]'); if (!me) return;
+  var s = document.createElement('script'); s.src = me.src.replace(/site\.js.*$/, 'corrections.js'); s.async = true;
+  document.body.appendChild(s);
+})();

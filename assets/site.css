@@ -170,3 +170,23 @@ main > section#guides > .wrap { height: auto; }
 /* tout ce qui mène à Discord porte le bleu de Discord */
 .btn--primary[href*="discord.gg"], .rl-discord { background: #5865F2; border-color: #5865F2; color: #fff; }
 html .btn.btn--primary[href*="discord.gg"]:is(:hover, :active, :focus-visible), html .btn.rl-discord:is(:hover, :active, :focus-visible) { --action: #4752C4; background: #4752C4 !important; border-color: #4752C4; color: #fff; }
+
+/* Corrections des joueurs */
+.corr-pied { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding-block: 24px 48px; color: var(--muted); font-size: var(--t-small); }
+.corr-notes { display: grid; gap: 8px; margin-top: 24px; max-width: 68ch; }
+.corr-note { padding: 12px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md, 10px); }
+.corr-note__t { margin: 0; overflow-wrap: anywhere; }
+.corr-note__p { margin: 4px 0 0; color: var(--muted); font-size: var(--t-small); overflow-wrap: anywhere; }
+.corr { width: min(480px, calc(100% - 32px)); max-height: calc(100dvh - 32px); margin: auto; padding: 0; overflow: auto; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--r-lg); }
+.corr::backdrop { background: rgba(10,9,8,.6); }
+.corr form { position: relative; display: grid; gap: 12px; padding: 24px; }
+.corr__t { margin: 0 32px 0 0; font: 500 20px/1.3 var(--font-display); outline: none; }
+.corr__page { margin: -8px 0 4px; color: var(--muted); font-size: var(--t-small); }
+.corr label { font-size: var(--t-small); font-weight: 500; }
+.corr textarea { width: 100%; min-height: 120px; padding: 12px; resize: vertical; font: 400 16px/1.5 var(--font-text); color: var(--ink); background: var(--bg); border: 1px solid var(--line-strong, var(--line)); border-radius: 8px; }
+.corr textarea::placeholder { color: var(--muted); opacity: 1; }
+.corr textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.corr__aide, .corr__info { margin: 0; color: var(--muted); font-size: var(--t-small); line-height: 1.5; }
+.corr__info:empty { display: none; }
+.corr__info.is-non { color: #f0907c; }
+.corr .btn { width: 100%; justify-content: center; }
