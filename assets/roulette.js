@@ -803,7 +803,7 @@
     file = file.catch(() => {}).then(() => { if (!connecte) return COMPTE.rpc('roulette_fil', {}, true); if (m) envoye = cle(m); return COMPTE.rpc('roulette_table', { p_mises: m, p_manche: T.manche }); }); return file;
   }
   function quitter() { T.fin = 0; T.joueurs = []; presents = null; dessinerCommune(); }
-  function oublierTable() { T.manche = T.vue = envoye = null; T.pret = false; journal.replaceChildren(); journal.hidden = true; quitter(); }
+  function oublierTable() { T.manche = T.vue = envoye = null; T.pret = false; journal.replaceChildren(); journal.hidden = true; gagnants.replaceChildren(); gagnants.hidden = true; quitter(); }
   // le journal : qui arrive, qui part (les 4 dernières lignes)
   const journal = $('[data-journal]'); let presents = null;
   function noter(joueurs) {
@@ -815,6 +815,17 @@
       while (journal.children.length > 4) journal.firstElementChild.remove();
     }
     journal.hidden = !journal.children.length; journal.scrollTop = journal.scrollHeight;
+  }
+  // les gagnants de chaque tour, du plus ancien au plus récent (gain net, comme dans le bandeau)
+  const gagnants = $('[data-gagnants]');
+  const vainqueurs = (joueurs, moi) => moi ? [[null, moi]] : (joueurs || []).map(j => [j.pseudo, j.gagne - j.mise]).filter(([, n]) => n > 0).sort((a, b) => a[1] - b[1]);
+  function feter(L) {
+    for (const [p, n] of L) {
+      const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
+      b.textContent = p ?? 'Tu'; s.textContent = `${p === null ? 'as' : 'a'} gagné ${court(n)}`; li.append(b, ' ', s); gagnants.append(li);
+    }
+    while (gagnants.children.length > 12) gagnants.firstElementChild.remove();
+    gagnants.hidden = !gagnants.children.length;
   }
   async function sonder() {
     clearTimeout(minuterie); const n = ++tour, qui = connecte;
@@ -852,13 +863,13 @@
     else if (clos) { jouees = { ...mises }; if (somme(jouees)) gagne = encaisser(jouees, d.tire, eclairs); }
     S.hist = e.hist; S.mults = e.mults || []; sauver();
     if (!connecte && !clos && total()) { maj(); dessinerCommune(); return; }   // de retour sur l'onglet : la mise posée attend le prochain tour
-    const t = somme(jouees), visible = aLecran();
+    const t = somme(jouees), visible = aLecran(), L = vainqueurs(e.joueurs, !connecte && gagne > t ? gagne - t : 0);
     nettoyer(); pas = [];
     if (d.age > 6000 || !t && !visible) {                               // on revient trop tard, ou on lit le bas de la page : pas d'animation
       if (t) { mises = {}; dernieres = jouees; } if (total() > S.solde) mises = {}; dessinerMises(); maj(); dessinerCommune();
-      if (t) dire(`Pendant ton absence, le ${d.tire} est sorti : ${gagne ? 'tu touches ' + fmt(gagne) : 'perdu, ' + fmt(t)}.`); return;
+      if (t) dire(`Pendant ton absence, le ${d.tire} est sorti : ${gagne ? 'tu touches ' + fmt(gagne) : 'perdu, ' + fmt(t)}.`); feter(L); return;
     }
-    mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu, eclairs); dessinerCommune();
+    mises = jouees; dessinerMises(); await jouer(jouees, d.tire, gagne, vu, eclairs); feter(L); dessinerCommune();
   }
   const aLecran = () => { const r = jeu.getBoundingClientRect(); return !document.hidden && r.bottom > 80 && r.top < innerHeight - 80; };
   const minuteurs = $$('[data-minuteur]'); let ticDe = null;

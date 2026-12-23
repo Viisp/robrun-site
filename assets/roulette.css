@@ -130,6 +130,12 @@
 .rl-journal[hidden] { display: none; } .rl-journal li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rl-journal time { margin-right: 10px; color: #a9b8a4; font: 500 12px/1 var(--font-mono); } .rl-journal b { color: #f4ecd6; font-weight: 600; }
 .rl.plein .rl-journal li:not(:last-child) { display: none; }
+/* « Viisp a gagné 100k » : en petit et en jaune, le plus récent en bas */
+.rl-gagnants { grid-column: 1 / -1; display: grid; gap: 2px; min-width: 0; margin: 0; padding: 0; list-style: none; color: #ffe27a; font-size: 14px; line-height: 20px; pointer-events: none; }
+.rl-gagnants[hidden], .rl-gagnants li:not(:nth-last-child(-n+3)) { display: none; }
+.rl-gagnants li { display: flex; gap: 4px; min-width: 0; white-space: nowrap; animation: rl-gagnant .25s ease-out; } .rl-gagnants span { flex: none; font-variant-numeric: tabular-nums; }
+.rl-gagnants b { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+@keyframes rl-gagnant { from { opacity: 0; transform: translateY(6px); } }
 
 /* la piste et ses outils */
 .rl-outils { position: relative; align-self: end; display: flex; align-items: center; gap: 12px; }
@@ -270,7 +276,8 @@
   .rl-plan { grid-area: 3 / 1 / 4 / -1; align-self: center; justify-self: center; width: min(100%, 1160px); }
   .rl-table { grid-template-rows: repeat(3, var(--case)) repeat(2, calc(var(--case) * .68)); } .rl-table button, .rl.plein .rl-table button { font-size: clamp(20px, calc(var(--case) * .33), 38px); }
   .rl-nums button::before { inset: 7% 12%; } .rl-zero::before { inset: 36% 10%; } .rl-nums button > span, .rl-zero > span, .rl-col > span { transform: none; }
-  .rl-journal { grid-area: 4 / 1; align-self: end; }
+  .rl-journal { grid-area: 4 / 1; align-self: end; } .rl-journal li:not(:last-child) { display: none; }
+  .rl-gagnants { grid-area: 4 / 1; align-self: end; } .rl-journal:not([hidden]) + .rl-gagnants { margin-bottom: 46px; }
   .rl-hist { grid-area: 4 / 2; align-self: end; flex-wrap: wrap; justify-content: center; gap: 14px 4px; height: 46px; margin: 0 0 14px; padding: 16px 2px 0; } .rl-hist li { width: 28px; height: 28px; }
   .rl-piste { grid-area: 4 / 3; align-self: end; justify-self: end; max-width: 292px; margin: 0 -12px -6px 0; } .rl-voisins button { width: 26px; height: 26px; font-size: 16px; }
   .rl-piste text { font-size: 31px; } .rl-zone text { font-size: 27px; }
@@ -278,13 +285,24 @@
   .rl.plein { --case: clamp(44px, calc((100vh - 470px) / 4.4), 150px); width: auto; margin-inline: 0; } .rl.plein .rl-plan { width: min(100%, 1500px); }
 }
 @media (min-width: 1700px) { .rl.plein .rl-piste { max-width: 364px; } }
+/* assez large : les gagnants dans l'espace libre à gauche du tapis (sous le zéro, ou sur toute la hauteur en plein écran) */
+@media (min-width: 1476px) {
+  .rl:not(.plein) .rl-gagnants, .rl:not(.plein) .rl-journal:not([hidden]) + .rl-gagnants { grid-area: 3 / 1; justify-self: start; width: 160px; margin: 0; }
+  .rl:not(.plein) .rl-gagnants li:nth-last-child(-n+5) { display: flex; }
+}
+/* plein écran sur un écran plus étroit : le tapis touche presque le bord, il ne reste qu'une ligne ou deux dessous */
+@media (min-width: 1100px) and (max-width: 1799px) { .rl.plein .rl-gagnants li:nth-last-child(n+3), .rl.plein .rl-journal:not([hidden]) + .rl-gagnants li:nth-last-child(n+2) { display: none; } .rl.plein .rl-journal:not([hidden]) + .rl-gagnants { margin-bottom: 42px; } }
+@media (min-width: 1800px) {
+  .rl.plein .rl-gagnants, .rl.plein .rl-journal:not([hidden]) + .rl-gagnants { grid-area: 3 / 1; justify-self: start; width: 162px; margin: 0; }
+  .rl.plein .rl-gagnants li { display: flex; }
+}
 /* ordinateur, quand la bille roule : la roue surgit au milieu à sa vraie taille (donc nette) et le tapis se range dans le coin */
 @media (min-width: 1100px) {
   .rl-roue, .rl.plein .rl-roue { position: absolute; inset: 0; z-index: 6; width: auto; height: calc(100% - 28px); aspect-ratio: 1 / .895; margin: auto; opacity: 0; visibility: hidden; transform: scale(.6) rotate(-14deg); filter: none; transition: transform .6s cubic-bezier(.2, 1.1, .35, 1), opacity .25s, visibility 0s .3s; }
   .tourne .rl-roue, .rl.plein.tourne .rl-roue { opacity: 1; visibility: visible; transform: none; transition: transform .6s cubic-bezier(.2, 1.1, .35, 1), opacity .25s; }
   .rl-plan { transition: transform .6s cubic-bezier(.3, .8, .3, 1); } .rl-feutre > :not(.rl-roue, .rl-plan, .rl-pause) { transition: opacity .3s; }
   .tourne .rl-plan { z-index: 7; transform: var(--plan); pointer-events: none; }
-  .tourne :is(.rl-commune, .rl-journal, .rl-hist, .rl-volume, .rl-plein, .rl-outils, .rl-piste, .rl-panneau) { opacity: 0; pointer-events: none; }
+  .tourne :is(.rl-commune, .rl-journal, .rl-gagnants, .rl-hist, .rl-volume, .rl-plein, .rl-outils, .rl-piste, .rl-panneau) { opacity: 0; pointer-events: none; }
   .tourne .rl-info { position: absolute; grid-area: auto; right: 26px; bottom: 24px; z-index: 7; width: 21%; font-size: 20px; line-height: 1.35; text-align: right; } .tourne .rl-x { font-size: 30px; }
 }
 /* l'orage : les numéros frappés, sur le tapis, sur la piste, dans l'historique et en cartes pendant que la bille roule */
