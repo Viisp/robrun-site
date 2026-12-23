@@ -841,7 +841,7 @@
     file = file.catch(() => {}).then(() => { if (!connecte) return COMPTE.rpc('roulette_fil', {}, true); if (m) envoye = cle(m); return COMPTE.rpc('roulette_table', { p_mises: m, p_manche: T.manche }); }); return file;
   }
   function quitter() { T.fin = 0; T.joueurs = []; presents = null; dessinerCommune(); }
-  function oublierTable() { T.manche = T.vue = envoye = null; T.pret = false; journal.replaceChildren(); journal.hidden = true; gagnants.replaceChildren(); gagnants.hidden = true; quitter(); }
+  function oublierTable() { T.manche = T.vue = envoye = null; T.pret = false; journal.replaceChildren(); journal.hidden = true; gagnants.replaceChildren(); fete(); quitter(); }
   // le journal : qui arrive, qui part (les 4 dernières lignes)
   const journal = $('[data-journal]'); let presents = null;
   function noter(joueurs) {
@@ -854,16 +854,19 @@
     }
     journal.hidden = !journal.children.length; journal.scrollTop = journal.scrollHeight;
   }
-  // les gagnants de chaque tour, du plus ancien au plus récent (montant total touché, mise comprise)
+  // les gagnants de chaque tour (montant total touché, mise comprise)
   const gagnants = $('[data-gagnants]');
-  const vainqueurs = (joueurs, moi) => moi ? [[null, moi]] : (joueurs || []).filter(j => j.gagne > j.mise).map(j => [j.pseudo, j.gagne]).sort((a, b) => a[1] - b[1]);
-  function feter(L) {
-    for (const [p, n] of L) {
+  const vainqueurs = (joueurs, moi) => moi ? [[null, moi]] : (joueurs || []).filter(j => j.gagne > j.mise).map(j => [j.pseudo, j.gagne]).sort((a, b) => b[1] - a[1]);
+  // chacun descend le long du tapis et s'efface au bout de 5 secondes ; à plusieurs, ils partent l'un après l'autre, le plus gros d'abord
+  const DESCENTE = 5000, fete = () => jeu.classList.toggle('fete', gagnants.children.length > 0);
+  function feter(L) { gagnants.replaceChildren();                          // chaque tour repart d'une liste vide
+    const chemin = gagnants.clientHeight - 22, ecart = Math.max(500, 26 / chemin * DESCENTE), attente = jeu.classList.contains('tourne') ? 1900 : 0;   // la roue s'en va d'abord
+    L.slice(0, Math.min(12, 1 + Math.floor(10000 / ecart))).forEach(([p, n], i) => {
       const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
       b.textContent = p ?? 'Tu'; s.textContent = `${p === null ? 'as' : 'a'} gagné ${court(n)}`; li.append(b, ' ', s); gagnants.append(li);
-    }
-    while (gagnants.children.length > 12) gagnants.firstElementChild.remove();
-    gagnants.hidden = !gagnants.children.length;
+      li.animate([{ transform: 'none', opacity: 0 }, { opacity: 1, offset: .06 }, { opacity: 1, offset: .85 }, { transform: `translateY(${chemin}px)`, opacity: 0 }], { duration: DESCENTE, delay: attente + i * ecart, fill: 'both' }).onfinish = () => { li.remove(); fete(); };
+    });
+    fete();
   }
   async function sonder() {
     clearTimeout(minuterie); const n = ++tour, qui = connecte;
