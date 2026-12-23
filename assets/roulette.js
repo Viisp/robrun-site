@@ -392,6 +392,7 @@
     const m = texte.match(/^(.*Tu touches )([\d\s]+\$)(.*)$/s); if (!m) return;                    // le montant touché ressort sur une pastille
     const b = document.createElement('b'); b.className = 'rl-touche'; b.textContent = m[2]; info.replaceChildren(m[1], b, m[3]);
   };
+  const muet = texte => dire(texte, 'muet');                            // déjà visible sur le tapis : gardé seulement pour les lecteurs d'écran
   const ACCUEIL = 'Choisis un jeton, puis clique sur le tapis.';
 
   // la gomme : tant qu'elle est prise, un clic sur une mise enlève le jeton du dessus
@@ -401,28 +402,28 @@
   }
   function gommer(id) {
     if (tourne || resultat || !pause.hidden) return;
-    if (!mises[id]) return dire('Gomme : clique sur un jeton posé pour l\'enlever.');
+    if (!mises[id]) return muet('Gomme : clique sur un jeton posé pour l\'enlever.');
     let r = mises[id], v = 0; for (const j of [...JETONS].reverse()) while (r >= j) { r -= j; v = j; }   // le plus petit jeton de la pile est au-dessus
     pas.push({ ...mises }); mises[id] -= v; mises = propre(mises); dessinerMises(); sons.jeton(.25);
     if (!total()) prendreGomme(false);
-    maj(); dire(`${nom(id)} : ${fmt(v)} enlevés, ${mises[id] ? `il reste ${fmt(mises[id])}` : 'plus rien dessus'}.`);
+    maj(); muet(`${nom(id)} : ${fmt(v)} enlevés, ${mises[id] ? `il reste ${fmt(mises[id])}` : 'plus rien dessus'}.`);
   }
   function poser(id) {
     if (gomme) return gommer(id);
     if (tourne || !pause.hidden) return;
     nettoyer();
     const libre = S.solde - total(), deja = mises[id] || 0;
-    if (jeton > libre) return dire(libre ? `Il te reste ${fmt(libre)} : prends un jeton plus petit.` : 'Tout ton argent est sur la table. Lance la bille !', 'non');
-    if (deja + jeton > MAX_CASE) return dire(`${fmt(MAX_CASE)} maximum au même endroit.`, 'non');
+    if (jeton > libre) return dire(libre ? 'Jeton trop gros.' : 'Tout est misé.', 'non');
+    if (deja + jeton > MAX_CASE) return dire(`${fmt(MAX_CASE)} maximum par case.`, 'non');
     mises[id] = deja + jeton; pas.push({ ...mises, [id]: deja });
     dessinerMises(id); maj(); sons.jeton();
-    dire(`${nom(id)} : ${fmt(mises[id])} misés, ${fmt(mises[id] * rapport(id))} si ça sort.`);
+    muet(`${nom(id)} : ${fmt(mises[id])} misés, ${fmt(mises[id] * rapport(id))} si ça sort.`);
   }
   const propre = o => Object.fromEntries(Object.entries(o).filter(([, m]) => m > 0));
-  function annuler() { if (tourne || !pas.length) return; mises = propre(pas.pop()); dessinerMises(); maj(); dire(total() ? 'Dernier geste annulé.' : ACCUEIL); }
+  function annuler() { if (tourne || !pas.length) return; mises = propre(pas.pop()); dessinerMises(); maj(); muet(total() ? 'Dernier geste annulé.' : ACCUEIL); }
   function retirer(id) {
     if (tourne || resultat || !mises[id]) return;
-    pas.push({ ...mises }); delete mises[id]; dessinerMises(); maj(); sons.jeton(.25); dire(`${nom(id)} : mise retirée.`);
+    pas.push({ ...mises }); delete mises[id]; dessinerMises(); maj(); sons.jeton(.25); muet(`${nom(id)} : mise retirée.`);
   }
 
   function idSous(e) {
@@ -483,7 +484,7 @@
   addEventListener('pointerup', e => {
     if (!semis || e.pointerType !== 'mouse' || e.button) return; const t = semis; semis = null; if (!t.parti) return;
     lache = true; setTimeout(() => { lache = false; });
-    if (t.nb > 1) { pas.length = Math.min(pas.length, t.base + 1); if (!t.fini) dire(`${plur(t.nb)} de ${court(jeton)} posés, ${fmt(t.nb * jeton)} en tout.`); }
+    if (t.nb > 1) { pas.length = Math.min(pas.length, t.base + 1); if (!t.fini) muet(`${plur(t.nb)} de ${court(jeton)} posés, ${fmt(t.nb * jeton)} en tout.`); }
   });
   table.addEventListener('pointerdown', e => {
     if (e.button || !e.isPrimary || gomme || tourne || resultat || !pause.hidden) return;
@@ -502,16 +503,16 @@
     }
     prise.fantome.style.translate = `${e.clientX}px ${e.clientY}px`;
     const id = table.contains(e.target) ? idSous(e) : null; montrer(id);
-    if (id) dire(id === prise.id ? 'Repose le jeton ou choisis une autre case.' : `Vers ${nom(id)} : rapporte ${rapport(id)} fois la mise.`);
+    if (id) muet(id === prise.id ? 'Repose le jeton ou choisis une autre case.' : `Vers ${nom(id)} : rapporte ${rapport(id)} fois la mise.`);
   });
   addEventListener('pointerup', e => {
     if (!prise || e.pointerId !== prise.doigt) return;
     const de = prise.id, vers = glisse && table.contains(e.target) ? idSous(e) : null, bouge = glisse; finir(); if (!bouge) return;
     lache = true; setTimeout(() => { lache = false; }); if (e.pointerType !== 'mouse') montrer(null);
-    if (!vers || vers === de || tourne || !mises[de]) return dire(`${nom(de)} : la mise n'a pas bougé.`);
-    const m = (mises[vers] || 0) + mises[de]; if (m > MAX_CASE) return dire(`${fmt(MAX_CASE)} maximum au même endroit.`, 'non');
+    if (!vers || vers === de || tourne || !mises[de]) return muet(`${nom(de)} : la mise n'a pas bougé.`);
+    const m = (mises[vers] || 0) + mises[de]; if (m > MAX_CASE) return dire(`${fmt(MAX_CASE)} maximum par case.`, 'non');
     pas.push({ ...mises }); mises[vers] = m; delete mises[de]; dessinerMises(vers); maj(); sons.jeton();
-    dire(`${nom(vers)} : ${fmt(m)} misés, ${fmt(m * rapport(vers))} si ça sort.`);
+    muet(`${nom(vers)} : ${fmt(m)} misés, ${fmt(m * rapport(vers))} si ça sort.`);
   });
   addEventListener('pointercancel', e => { if (prise && e.pointerId === prise.doigt) finir(); });
 
@@ -519,11 +520,11 @@
   function annoncer(titre, ids) {
     if (tourne || !pause.hidden) return;
     const libre = S.solde - total(), cout = ids.length * jeton;
-    if (cout > libre) return dire(`${titre} : ${plur(ids.length)}, donc ${fmt(cout)}. Il te reste ${fmt(libre)} : prends un jeton plus petit.`, 'non');
+    if (cout > libre) return dire('Mise trop chère.', 'non');
     const o = resultat ? {} : { ...mises }; for (const id of ids) o[id] = (o[id] || 0) + jeton;
-    if (Object.values(o).some(m => m > MAX_CASE)) return dire(`${fmt(MAX_CASE)} maximum au même endroit.`, 'non');
+    if (Object.values(o).some(m => m > MAX_CASE)) return dire(`${fmt(MAX_CASE)} maximum par case.`, 'non');
     prendreGomme(false); nettoyer(); pas.push({ ...mises }); mises = o; dessinerMises(); maj(); sons.jouer('gain', .45);
-    dire(`${titre} : ${plur(ids.length)} de ${court(jeton)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`); return true;
+    muet(`${titre} : ${plur(ids.length)} de ${court(jeton)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`); return true;
   }
   const plur = n => `${n} jeton${n > 1 ? 's' : ''}`;
   function montrerAnnonce(titre, ids) {                                          // au survol : les numéros couverts s'éclairent
@@ -623,7 +624,7 @@
       t.textContent = court(somme(o)); b.append(nomDe(f) + ' ', t); n.innerHTML = CRAYON; n.title = 'Renommer'; n.setAttribute('aria-label', `Renommer la mise ${nomDe(f)}`); x.textContent = '×'; x.setAttribute('aria-label', `Oublier la mise ${nomDe(f)}`);
       b.addEventListener('click', e => { if (rejouer(f)) refermer(e); else if (e.detail) b.blur(); });
       n.addEventListener('click', () => renommer(li, f));
-      x.addEventListener('click', () => { garder(favoris().filter(g => cle(g.mises) !== cle(o))); dessinerFavoris(); maj(); dire('Mise oubliée.'); });
+      x.addEventListener('click', () => { garder(favoris().filter(g => cle(g.mises) !== cle(o))); dessinerFavoris(); maj(); muet('Mise oubliée.'); });
       li.append(b, n, x); return li;
     }));
   }
@@ -631,7 +632,7 @@
     const i = document.createElement('input'); let fini = false; i.type = 'text'; i.maxLength = 20; i.value = f.nom; i.placeholder = titre(f.mises); i.setAttribute('aria-label', 'Nom de la mise');
     const fin = oui => {
       if (fini) return; fini = true; const v = i.value.trim();
-      if (oui && v !== f.nom) { garder(favoris().map(g => cle(g.mises) === cle(f.mises) ? { ...g, nom: v } : g)); dire(v ? `Mise renommée : ${v}.` : 'La mise reprend son nom automatique.'); }
+      if (oui && v !== f.nom) { garder(favoris().map(g => cle(g.mises) === cle(f.mises) ? { ...g, nom: v } : g)); muet(v ? `Mise renommée : ${v}.` : 'La mise reprend son nom automatique.'); }
       dessinerFavoris(); maj();
     };
     i.addEventListener('keydown', e => { e.stopPropagation(); if (e.key === 'Enter') fin(true); else if (e.key === 'Escape') { e.preventDefault(); fin(false); } });
@@ -640,8 +641,8 @@
   function rejouer(f) {
     const o = f.mises;
     if (tourne || !pause.hidden) return;
-    if (somme(o) > S.solde) return dire(`Cette mise coûte ${fmt(somme(o))}, il te reste ${fmt(S.solde)}.`, 'non');
-    nettoyer(); pas.push({ ...mises }); mises = { ...o }; dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${nomDe(f)} : ${fmt(total())} sur la table.`); return true;
+    if (somme(o) > S.solde) return dire('Mise trop chère.', 'non');
+    nettoyer(); pas.push({ ...mises }); mises = { ...o }; dessinerMises(); maj(); sons.jouer('gain', .45); muet(`${nomDe(f)} : ${fmt(total())} sur la table.`); return true;
   }
   const aGarder = () => total() ? mises : dernieres;                    // la mise posée, sinon la dernière jouée
   bGarder.addEventListener('click', () => {
@@ -649,7 +650,7 @@
     if (l.some(f => cle(f.mises) === cle(o))) return dire('Cette mise est déjà enregistrée.');
     if (l.length >= MAX_FAVORIS) return dire(`${MAX_FAVORIS} mises enregistrées maximum : oublies-en une d'abord.`, 'non');
     if (!garder([...l, { nom: '', mises: { ...o } }])) return dire('Ton navigateur bloque l\'enregistrement.', 'non');
-    dessinerFavoris(); dire('Mise enregistrée. Clique dessus pour la reposer, ou sur le crayon pour la renommer.', 'oui');
+    dessinerFavoris(); muet('Mise enregistrée.');
   });
   dessinerFavoris();
   addEventListener('storage', e => { if (e.key === CLE_FAV) dessinerFavoris(); });
@@ -676,13 +677,13 @@
   $('[data-annuler]').addEventListener('click', annuler);
   $('[data-effacer]').addEventListener('click', e => {
     const double = performance.now() - prisA < 350; prisA = double ? 0 : performance.now(); if (e.detail) e.currentTarget.blur();
-    if (double) { pas.push({ ...mises }); mises = {}; prendreGomme(false); dessinerMises(); maj(); return dire('Tout est effacé.'); }
-    prendreGomme(!gomme); dire(gomme ? 'Gomme : clique sur un jeton posé pour l\'enlever.' : 'Gomme rangée.');
+    if (double) { pas.push({ ...mises }); mises = {}; prendreGomme(false); dessinerMises(); maj(); return muet('Tout est effacé.'); }
+    prendreGomme(!gomme); muet(gomme ? 'Gomme : clique sur un jeton posé pour l\'enlever.' : 'Gomme rangée.');
   });
   $('[data-remiser]').addEventListener('click', () => {
     nettoyer(); pas.push({ ...mises });
     mises = total() ? Object.fromEntries(Object.entries(mises).map(([k, m]) => [k, m * 2])) : { ...dernieres };
-    dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${fmt(total())} sur la table.`);
+    dessinerMises(); maj(); sons.jouer('gain', .45); muet(`${fmt(total())} sur la table.`);
   });
 
   const toile = $('canvas');
@@ -976,8 +977,8 @@
   }
   async function charger(saluer) {
     if (!COMPTE.actif) { if (connecte) changer(false); else sonder(); return; }
-    tourne = true; maj(); dire('On retrouve ton compte…');
-    try { const e = await COMPTE.rpc('roulette_moi'); tourne = false; appliquer(e); changer(true); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui. Tu as ${fmt(S.solde)}.`, 'oui'); else if (saluer) dire(S.solde ? `Content de te revoir, ${moi.pseudo}.` : 'Plus un jeton.', 'oui'); }
+    tourne = true; maj(); muet('On retrouve ton compte…');
+    try { const e = await COMPTE.rpc('roulette_moi'); tourne = false; appliquer(e); changer(true); if (e.cadeau) dire(`${fmt(PAR_JOUR)} offerts pour aujourd'hui.`, 'oui'); else if (saluer) S.solde ? muet(`Content de te revoir, ${moi.pseudo}.`) : dire('Plus un jeton.'); }
     catch (e) { tourne = false; if (connecte && COMPTE.actif) { maj(); return dire('Ton compte ne répond pas. Vérifie ta connexion internet.', 'non'); } changer(false); dire(COMPTE.actif ? 'Ton compte ne répond pas : tu joues sans compte pour l\'instant. Recharge la page pour réessayer.' : 'Connecte-toi de nouveau pour retrouver ton compte.', 'non'); }
   }
   // on revient sur l'onglet : le staff a pu donner de l'argent, ou on a joué sur un autre appareil
@@ -1018,7 +1019,7 @@
 
   lire(); affiche = S.solde; $('[data-solde]').textContent = fmt(S.solde);
   if (S.solde && jeton > S.solde) jeton = 1000;
-  dire(ACCUEIL); maj(); verifier(); setInterval(verifier, 1000);
+  if (!S.lancers) dire(ACCUEIL); maj(); verifier(); setInterval(verifier, 1000);
   (async () => { message = await COMPTE.retour(); await charger(true); if (message) dire(message, 'non'); classement(); })();
   (document.fonts ? document.fonts.load('700 30px "Mona Sans"').catch(() => {}) : Promise.resolve()).then(() => { roue.preparer(); jeu.classList.add('pret'); });
 })();

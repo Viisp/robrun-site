@@ -90,7 +90,7 @@
 .rl-info { flex: 1; margin: 0; color: #f4ecd6; font-size: 16px; font-weight: 500; }
 .rl { user-select: none; -webkit-user-select: none; } .rl input { user-select: auto; -webkit-user-select: auto; }
 .rl-touche { display: inline-block; margin: 2px 1px; padding: 5px 11px 6px; border-radius: 20px; background: #e5142c; color: #fff; font: 700 1.3em/1 var(--font-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.rl-info[data-ton="oui"] { color: #ffe27a; font-weight: 600; } .rl-info[data-ton="non"] { color: #ffc3b4; }
+.rl-info[data-ton="oui"] { color: #ffe27a; font-weight: 600; } .rl-info[data-ton="non"] { color: #ffc3b4; } .rl-info[data-ton="muet"] { opacity: 0; }
 .rl-hist { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; overflow: hidden; flex: none; }
 .rl-hist li { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; font: 600 12px/1 var(--font-mono); }
 .rl-hist li:first-child { box-shadow: 0 0 0 2px var(--or); margin-left: 2px; }
