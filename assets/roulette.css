@@ -96,9 +96,8 @@
 .rl-hist li:first-child { box-shadow: 0 0 0 2px var(--or); margin-left: 2px; }
 
 /* table commune : minuteur et joueurs */
-.rl-commune { grid-column: 1 / -1; display: flex; align-items: center; gap: 14px; min-width: 0; padding: 8px 12px; border-radius: 4px; background: rgb(8 30 18 / .55); color: #f4ecd6; }
-.rl-commune[hidden] { display: none; }
-.rl-commune { order: -1; min-height: 40px; }
+/* le chrono au-dessus du tapis (entre 720 et 1099 px, c'est celui de la roue) */
+.rl-commune { display: none; }
 .rl-minuteur { position: absolute; left: 50%; top: 45%; display: grid; place-items: center; width: 118px; height: 118px; margin: -59px 0 0 -59px; border-radius: 50%; background: rgb(18 13 9 / .82); color: #fff; }
 .rl-minuteur[hidden], .tourne .rl-minuteur { display: none; }
 .rl-minuteur svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-width: 9; }
@@ -107,17 +106,6 @@
 .rl-minuteur.presse circle + circle { stroke: #ff5b3d; } .fin .rl-minuteur b { animation: rl-seconde .25s ease-out; }
 @keyframes rl-seconde { from { opacity: .3; transform: scale(1.25); } }
 .rl-minuteur--petit { display: none; }
-.rl-commune p { flex: none; display: flex; align-items: center; gap: 10px; margin: 0; font-size: 15px; font-weight: 500; }
-.rl-commune ul { list-style: none; display: flex; width: max-content; margin: 0; padding: 0; }
-.rl-defile { flex: 1; min-width: 0; overflow: hidden; } .rl-defile li { margin-right: 20px; }
-.rl-defile.va { mask-image: linear-gradient(90deg, transparent, #000 20px, #000 calc(100% - 20px), transparent); }
-.rl-defile.va ul { animation: rl-defile var(--duree, 20s) linear infinite !important; } .rl-defile.va:hover ul { animation-play-state: paused !important; }
-@keyframes rl-defile { to { transform: translateX(-50%); } }
-.rl-commune li { flex: none; display: flex; align-items: center; gap: 8px; font-size: 14px; }
-.rl-commune li > span:not(.rl-tete) { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.rl-commune li b { color: #ffd45c; font: 600 13px/1 var(--font-mono); } .rl-commune li b:empty { display: none; }
-.rl-commune b.plus { color: #c6f135; } .rl-commune b.moins { color: #ffc3b4; }
-.rl-commune .rl-tete { width: 28px; height: 28px; }
 .autre, .rl-table button > .autre { position: absolute; left: calc(var(--x, .5) * 100%); top: calc(var(--y, .5) * 100%); z-index: 4; width: 42px; height: 34px; margin: -17px 0 0 -21px; pointer-events: none; transform: none !important; opacity: 1 !important; writing-mode: horizontal-tb; }
 .autre[data-n="1"] { translate: 15px -13px; } .autre[data-n="2"] { translate: -15px -13px; } .autre[data-n="3"] { translate: 0 -26px; }
 .autre img { position: absolute; left: 0; top: calc(var(--i) * -5px); width: 100%; height: auto; filter: drop-shadow(0 2px 1px rgb(0 0 0 / .5)); }
@@ -266,9 +254,9 @@
 /* ordinateur, pendant les mises : le tapis en grand, le chrono au-dessus, la piste dans le coin en bas à droite ; pas de roue */
 @media (min-width: 1100px) {
   .rl { --large: min(1420px, 100vw - 56px); --case: clamp(62px, 9.6vh, 96px); width: var(--large); margin-inline: calc((100% - var(--large)) / 2); }
-  .rl-feutre, .rl.plein .rl-feutre { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 98px minmax(0, 1fr) auto; gap: 12px 20px; padding: 20px 24px 16px; }
-  .rl-bas { display: contents; } .rl-commune { grid-column: 1 / -1; }
-  .rl-commune .rl-minuteur--petit:not([hidden]) { left: 50%; top: 72px; display: grid; width: 98px; height: 98px; margin: 0 0 0 -49px; } .rl-commune .rl-minuteur--petit b { font-size: 42px; color: #fff; }
+  .rl-feutre, .rl.plein .rl-feutre { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto 98px minmax(0, 1fr) auto; gap: 12px 20px; padding: 8px 24px 16px; }
+  .rl-bas { display: contents; } .rl-commune:not([hidden]) { display: grid; grid-area: 2 / 2; place-self: center; }
+  .rl-commune .rl-minuteur--petit:not([hidden]) { position: relative; left: auto; top: auto; display: grid; width: 98px; height: 98px; margin: 0; } .rl-commune .rl-minuteur--petit b { font-size: 42px; color: #fff; }
   .rl-roue .rl-minuteur { display: none; }
   .rl-info { grid-area: 2 / 1; align-self: center; font-size: 18px; line-height: 1.4; text-wrap: balance; }
   .rl-volume, .rl-plein { grid-area: 2 / 3; align-self: start; justify-self: end; } .rl-volume { margin-right: 44px; } .rl-plein { margin: 0; }
@@ -281,8 +269,8 @@
   .rl-hist { grid-area: 4 / 2; align-self: end; flex-wrap: wrap; justify-content: center; gap: 14px 4px; height: 46px; margin: 0 0 14px; padding: 16px 2px 0; } .rl-hist li { width: 28px; height: 28px; }
   .rl-piste { grid-area: 4 / 3; align-self: end; justify-self: end; max-width: 292px; margin: 0 -12px -6px 0; } .rl-voisins button { width: 26px; height: 26px; font-size: 16px; }
   .rl-piste text { font-size: 31px; } .rl-zone text { font-size: 27px; }
-  .rl-panneau { left: auto; right: 24px; top: 178px; bottom: auto; width: 360px; max-height: calc(100% - 200px); z-index: 8; }
-  .rl.plein { --case: clamp(44px, calc((100vh - 470px) / 4.4), 150px); width: auto; margin-inline: 0; } .rl.plein .rl-plan { width: min(100%, 1500px); }
+  .rl-panneau { left: auto; right: 24px; top: 122px; bottom: auto; width: 360px; max-height: calc(100% - 144px); z-index: 8; }
+  .rl.plein { --case: clamp(44px, calc((100vh - 414px) / 4.4), 150px); width: auto; margin-inline: 0; } .rl.plein .rl-plan { width: min(100%, 1500px); }
 }
 @media (min-width: 1700px) { .rl.plein .rl-piste { max-width: 364px; } }
 /* assez large : les gagnants dans l'espace libre à gauche du tapis (sous le zéro, ou sur toute la hauteur en plein écran) */
@@ -349,7 +337,7 @@
   .rl-losange { width: 30px; height: 60%; }
   .autre, .rl-table button > .autre { width: 36px; height: 29px; margin: -14px 0 0 -18px; }
   .rl-couche > .autre { left: calc((1 - var(--y)) * 100%); top: calc(var(--x) * 100%); }
-  .rl-commune { flex-wrap: wrap; gap: 8px 14px; } .rl-defile { flex: 1 0 100%; }
+  .rl-commune:not([hidden]) { display: grid; place-items: center; order: -1; height: 48px; }
   .rl-couche .pile { left: calc((1 - var(--y)) * 100%); top: calc(var(--x) * 100%); }
   .pile { width: 40px; height: 32px; margin: -18px 0 0 -20px; } .pile b { top: 26px; }
   .rl-bas { flex-direction: column; align-items: stretch; gap: 8px; } .rl-info { min-height: 44px; font-size: 15px; } .rl-hist { justify-content: flex-start; }

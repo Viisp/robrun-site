@@ -26,6 +26,11 @@
     chevauxr: ['Chevaux rouges', ['n9-12', 'n16-19', 'n18-21', 'n27-30']],
     chevauxn: ['Chevaux noirs', ['n8-11', 'n10-13', 'n17-20', 'n26-29', 'n28-31']],
     pairs: ['Pairs', DEHORS.pair[1].map(n => 'n' + n)], impairs: ['Impairs', DEHORS.impair[1].map(n => 'n' + n)],
+    rouges: ['Rouges', DEHORS.rouge[1].map(n => 'n' + n)], noirs: ['Noirs', DEHORS.noir[1].map(n => 'n' + n)],
+    serpent: ['Serpent', [1, 5, 9, 12, 14, 16, 19, 23, 27, 30, 32, 34].map(n => 'n' + n)],
+    finale7: ['Finale 7', ['n7', 'n17', 'n27']], douzaines: ['1re et 2e douzaine', ['d1', 'd2']],
+    bond: ['James Bond', [...Array(14).fill('passe'), ...Array(5).fill('n13-14-15-16-17-18'), 'n0']],
+    tapis: ['Tous les numéros', Array.from({ length: 37 }, (_, n) => 'n' + n)],
   };
   const couleur = n => n === 0 ? 'vert' : ROUGES.has(n) ? 'rouge' : 'noir';
   const idDe = nums => 'n' + [...nums].sort((a, b) => a - b).join('-');
@@ -518,16 +523,16 @@
     const o = resultat ? {} : { ...mises }; for (const id of ids) o[id] = (o[id] || 0) + jeton;
     if (Object.values(o).some(m => m > MAX_CASE)) return dire(`${fmt(MAX_CASE)} maximum au même endroit.`, 'non');
     prendreGomme(false); nettoyer(); pas.push({ ...mises }); mises = o; dessinerMises(); maj(); sons.jouer('gain', .45);
-    dire(`${titre} : ${plur(ids.length)} de ${court(jeton)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`);
+    dire(`${titre} : ${plur(ids.length)} de ${court(jeton)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`); return true;
   }
   const plur = n => `${n} jeton${n > 1 ? 's' : ''}`;
   function montrerAnnonce(titre, ids) {                                          // au survol : les numéros couverts s'éclairent
     montrer(null); if (tourne || resultat) return;
     const n = new Set(ids.flatMap(numeros)); eclairer([...n]); vise = 'annonce';
   }
-  $('[data-annonces]').replaceChildren(...Object.entries(ANNONCES).filter(([k]) => /^(cheval|chevaux|pairs|impairs)/.test(k)).map(([k, [titre, ids]]) => {
+  $('[data-annonces]').replaceChildren(...Object.entries(ANNONCES).filter(([k]) => !['voisins', 'tiers', 'orphelins', 'zero'].includes(k)).map(([k, [titre, ids]]) => {
     const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; b.dataset.annonce = k; b.append(titre + ' ', document.createElement('b'));
-    b.addEventListener('click', e => { annoncer(titre, ids); if (e.detail) b.blur(); });
+    b.addEventListener('click', e => { if (annoncer(titre, ids)) refermer(e); else if (e.detail) b.blur(); });
     b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') montrerAnnonce(titre, ids); }); b.addEventListener('pointerleave', () => { if (vise === 'annonce') montrer(null); });
     b.addEventListener('focus', () => { if (b.matches(':focus-visible')) montrerAnnonce(titre, ids); }); b.addEventListener('blur', () => { if (vise === 'annonce') montrer(null); });
     li.append(b); return li;
@@ -587,6 +592,7 @@
   panneaux.forEach(b => b.addEventListener('click', e => { ouvrir(b.getAttribute('aria-expanded') === 'true' ? null : b.dataset.panneau); if (e.detail) b.blur(); }));
   $$('[data-fermer]').forEach(b => b.addEventListener('click', () => { const q = b.closest('.rl-panneau').id.slice(3); ouvrir(null); $(`[data-panneau="${q}"]`).focus(); }));
   $('.rl-outils').addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && $('.rl-panneau:not([hidden])')) { e.stopPropagation(); ouvrir(null); } });
+  function refermer(e) { ouvrir(null); if (!e.detail) $('[data-panneau="favoris"]').focus(); }   // mise posée : le menu a fait son travail
   let statsDe = '';
   function dessinerStats() {
     const boite = $('[data-stats]'); if ($('#rl-stats').hidden) return;
@@ -615,7 +621,7 @@
       const o = f.mises, li = document.createElement('li'), b = document.createElement('button'), n = document.createElement('button'), x = document.createElement('button'), t = document.createElement('b');
       b.type = n.type = x.type = 'button'; b.className = 'rl-fav'; n.className = 'rl-fav-n'; x.className = 'rl-fav-x'; b.title = Object.entries(o).map(([id, m]) => `${nom(id)} : ${fmt(m)}`).join('\n');
       t.textContent = court(somme(o)); b.append(nomDe(f) + ' ', t); n.innerHTML = CRAYON; n.title = 'Renommer'; n.setAttribute('aria-label', `Renommer la mise ${nomDe(f)}`); x.textContent = '×'; x.setAttribute('aria-label', `Oublier la mise ${nomDe(f)}`);
-      b.addEventListener('click', e => { rejouer(f); if (e.detail) b.blur(); });
+      b.addEventListener('click', e => { if (rejouer(f)) refermer(e); else if (e.detail) b.blur(); });
       n.addEventListener('click', () => renommer(li, f));
       x.addEventListener('click', () => { garder(favoris().filter(g => cle(g.mises) !== cle(o))); dessinerFavoris(); maj(); dire('Mise oubliée.'); });
       li.append(b, n, x); return li;
@@ -635,7 +641,7 @@
     const o = f.mises;
     if (tourne || !pause.hidden) return;
     if (somme(o) > S.solde) return dire(`Cette mise coûte ${fmt(somme(o))}, il te reste ${fmt(S.solde)}.`, 'non');
-    nettoyer(); pas.push({ ...mises }); mises = { ...o }; dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${nomDe(f)} : ${fmt(total())} sur la table.`);
+    nettoyer(); pas.push({ ...mises }); mises = { ...o }; dessinerMises(); maj(); sons.jouer('gain', .45); dire(`${nomDe(f)} : ${fmt(total())} sur la table.`); return true;
   }
   const aGarder = () => total() ? mises : dernieres;                    // la mise posée, sinon la dernière jouée
   bGarder.addEventListener('click', () => {
@@ -827,7 +833,7 @@
   }
 
   // ---------- la roulette commune : elle tourne en continu, la même bille pour tout le monde, avec ou sans compte ----------
-  const T = { fin: 0, manche: null, vue: null, joueurs: [], nb: 0, pret: false }, bande = $('[data-commune]'), defile = $('.rl-defile'), bLancer = $('[data-lancer]');
+  const T = { fin: 0, manche: null, vue: null, joueurs: [], pret: false }, bande = $('[data-commune]'), bLancer = $('[data-lancer]');
   let envoye = null, file = Promise.resolve(), minuterie = 0, tour = 0, cloture = false, dessin = '';
   const commun = () => T.fin > 0, dormir = ms => new Promise(ok => setTimeout(ok, ms));
   function envoyer(m) {                                                 // un appel à la fois ; null = je suis là, sans toucher à mes mises
@@ -869,7 +875,7 @@
   function recevoir(e) {
     const d = e.dernier, clos = cloture;
     if (e.manche !== T.manche) { T.manche = e.manche; envoye = null; }
-    T.fin = performance.now() + e.fin; T.joueurs = e.joueurs || []; T.nb = e.nb || 0; if (connecte) noter(T.joueurs); T.vue ??= d ? d.manche : 0;
+    T.fin = performance.now() + e.fin; T.joueurs = e.joueurs || []; if (connecte) noter(T.joueurs); T.vue ??= d ? d.manche : 0;
     if (tourne && !cloture) return;
     if (d && d.manche !== T.vue) { T.vue = d.manche; cloture = tourne = false; resultatCommun(e, clos); return; }
     if (cloture) return;
@@ -906,19 +912,8 @@
   const minuteurs = $$('[data-minuteur]'); let ticDe = null;
   function dessinerCommune() {
     bande.hidden = !commun(); if (tourne) return;
-    const s = JSON.stringify([commun(), connecte, T.nb, T.joueurs]); if (s === dessin) return; dessin = s;
+    const s = JSON.stringify([commun(), connecte, T.joueurs]); if (s === dessin) return; dessin = s;
     $$('.autre').forEach(a => a.remove()); if (!commun()) return;
-    bande.querySelector('[data-monde]').textContent = connecte ? 'Table commune' : T.nb ? `${T.nb} joueur${T.nb > 1 ? 's' : ''} à la table` : 'Table commune';
-    const vignette = j => {
-      const li = document.createElement('li'), p = document.createElement('span'), b = document.createElement('b'), m = somme(j.mises), net = j.gagne - j.mise;
-      p.textContent = j.moi ? 'Toi' : j.pseudo; b.textContent = m ? court(m) : j.mise ? (net < 0 ? '\u2212' + court(-net) : (net ? '+' : '') + court(j.gagne)) : '';   // gagné : le montant total touché, comme partout
-      if (!m && j.mise) b.className = net > 0 ? 'plus' : net < 0 ? 'moins' : ''; li.append(portrait(j.avatar, j.pseudo), p, b); return li;
-    };
-    const autres = T.joueurs.filter(j => !j.moi), ul = defile.firstElementChild, L = autres.map(vignette);
-    bande.querySelector('[data-toi]').replaceChildren(...T.joueurs.filter(j => j.moi).map(vignette)); ul.replaceChildren(...L);
-    const large = L.length ? L.at(-1).offsetLeft + L.at(-1).offsetWidth - L[0].offsetLeft : 0, trop = large > defile.clientWidth;
-    if (trop) { ul.append(...autres.map(j => { const li = vignette(j); li.setAttribute('aria-hidden', 'true'); return li; })); ul.style.setProperty('--duree', Math.max(8, 4 * L.length) + 's'); }
-    defile.classList.toggle('va', trop);
     const deja = {};
     for (const j of T.joueurs) if (!j.moi) for (const id of Object.keys(j.mises).slice(0, 25)) {   // leurs jetons, avec leur portrait et le montant au-dessus
       const k = deja[id] = (deja[id] ?? -1) + 1; if (k > 2) continue;

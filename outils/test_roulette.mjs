@@ -35,7 +35,8 @@ assert.equal(R.rendu('n17', 5000, 17), 150000); assert.equal(R.rendu('n17', 5000
 // les annonces : des mises que le tapis connaît, et les bons numéros
 const couvre = k => [...new Set(R.ANNONCES[k][1].flatMap(R.numeros))].sort((a, b) => a - b);
 for (const [k, [, ids]] of Object.entries(R.ANNONCES)) for (const id of ids) assert.ok(mises.has(id), k + ' ' + id);
-assert.deepEqual(Object.values(R.ANNONCES).map(a => a[1].length), [9, 6, 5, 4, 4, 5, 18, 18]);
+assert.deepEqual(Object.values(R.ANNONCES).map(a => a[1].length), [9, 6, 5, 4, 4, 5, 18, 18, 18, 18, 12, 3, 2, 20, 37]);
+assert.ok(R.ANNONCES.serpent[1].every(id => R.couleur(+id.slice(1)) === 'rouge')); assert.equal(couvre('tapis').length, 37); assert.equal(couvre('bond').length, 25);
 assert.deepEqual(couvre('pairs'), R.DEHORS.pair[1]); assert.deepEqual(couvre('impairs'), R.DEHORS.impair[1]);
 assert.equal(couvre('voisins').length, 17); assert.equal(couvre('tiers').length, 12); assert.equal(couvre('orphelins').length, 8); assert.equal(couvre('zero').length, 7);
 assert.equal(new Set(['voisins', 'tiers', 'orphelins'].flatMap(couvre)).size, 37);   // à trois, elles couvrent toute la roue
