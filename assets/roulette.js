@@ -816,9 +816,9 @@
     }
     journal.hidden = !journal.children.length; journal.scrollTop = journal.scrollHeight;
   }
-  // les gagnants de chaque tour, du plus ancien au plus récent (gain net, comme dans le bandeau)
+  // les gagnants de chaque tour, du plus ancien au plus récent (montant total touché, mise comprise)
   const gagnants = $('[data-gagnants]');
-  const vainqueurs = (joueurs, moi) => moi ? [[null, moi]] : (joueurs || []).map(j => [j.pseudo, j.gagne - j.mise]).filter(([, n]) => n > 0).sort((a, b) => a[1] - b[1]);
+  const vainqueurs = (joueurs, moi) => moi ? [[null, moi]] : (joueurs || []).filter(j => j.gagne > j.mise).map(j => [j.pseudo, j.gagne]).sort((a, b) => a[1] - b[1]);
   function feter(L) {
     for (const [p, n] of L) {
       const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span');
@@ -863,7 +863,7 @@
     else if (clos) { jouees = { ...mises }; if (somme(jouees)) gagne = encaisser(jouees, d.tire, eclairs); }
     S.hist = e.hist; S.mults = e.mults || []; sauver();
     if (!connecte && !clos && total()) { maj(); dessinerCommune(); return; }   // de retour sur l'onglet : la mise posée attend le prochain tour
-    const t = somme(jouees), visible = aLecran(), L = vainqueurs(e.joueurs, !connecte && gagne > t ? gagne - t : 0);
+    const t = somme(jouees), visible = aLecran(), L = vainqueurs(e.joueurs, !connecte && gagne > t ? gagne : 0);
     nettoyer(); pas = [];
     if (d.age > 6000 || !t && !visible) {                               // on revient trop tard, ou on lit le bas de la page : pas d'animation
       if (t) { mises = {}; dernieres = jouees; } if (total() > S.solde) mises = {}; dessinerMises(); maj(); dessinerCommune();
