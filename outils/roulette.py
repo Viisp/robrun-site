@@ -128,7 +128,7 @@ def page(TETE, nav, liens_pied, discord):
           <p>À chaque tour, l'orage frappe 1 à 5 numéros pendant que la bille roule, les mêmes pour tout le monde. Si l'un d'eux sort, un jeton posé seul dessus rapporte 50, 100, 200, 300, 400 ou 500 fois la mise. Le x500 est très rare.</p>
           <p>Tu peux miser jusqu'à 200 000 $ au même endroit. Pendant que la bille tourne, clique sur la roue pour aller directement au résultat.</p>
           <dl class="rl-touches">
-            <div><dt>Clic gauche</dt><dd>Poser le jeton choisi</dd></div>
+            <div><dt>Clic gauche</dt><dd>Poser le jeton choisi. Maintenu depuis une case vide, il en pose un sur chaque case que tu traverses</dd></div>
             <div><dt>Piste ovale</dt><dd>La roue mise à plat : un clic sur un numéro mise aussi sur ses voisins, + et − règlent combien</dd></div>
             <div><dt>Étoile</dt><dd>Tes mises enregistrées, les chevaux, tous les pairs ou tous les impairs en un clic</dd></div>
             <div><dt>Glisser un jeton posé</dt><dd>Le déplacer sur une autre case, à la souris ou au doigt</dd></div>

@@ -448,7 +448,38 @@
   table.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const id = idSous(e); montrer(id); if (e.buttons & 2 && id && !glisse) retirer(id); });
   // prendre un jeton posé et le poser ailleurs (souris ou doigt)
   let prise = null, glisse = false, lache = false;
-  function finir() { prise?.fantome?.remove(); $$('.pile--prise').forEach(p => p.classList.remove('pile--prise')); jeu.classList.remove('glisse'); prise = null; glisse = false; }
+  function finir() { prise?.fantome?.remove(); $$('.pile--prise').forEach(p => p.classList.remove('pile--prise')); jeu.classList.remove('glisse'); prise = null; glisse = false; semis = null; }
+  // souris : glisser depuis une case vide pose un jeton sur chaque case traversée (une fois par case, et un seul geste à annuler)
+  let semis = null;
+  function semer(id) {
+    if (semis.faits.has(id)) return true;
+    const avant = total(); semis.faits.add(id); poser(id); if (total() <= avant) return false;   // plus d'argent, ou maximum atteint : on s'arrête là
+    semis.base ??= pas.length - 1; semis.nb++; return true;
+  }
+  function tracer(x, y) {
+    const t = semis, n = Math.max(1, Math.ceil(Math.hypot(x - t.x, y - t.y) / 10)), x0 = t.x, y0 = t.y; t.x = x; t.y = y;
+    for (let i = 1; i <= n; i++) {                                      // souris rapide : on repasse par les points intermédiaires
+      const px = x0 + (x - x0) * i / n, py = y0 + (y - y0) * i / n, b = document.elementsFromPoint(px, py).map(o => o.closest('.rl-table [data-pos]')).find(Boolean); if (!b) continue;
+      const r = b.getBoundingClientRect(); if (Math.min(px - r.left, r.right - px) < r.width * .15 || Math.min(py - r.top, r.bottom - py) < r.height * .15) continue;   // un bord frôlé ne compte pas
+      if (!semer(b.dataset.pos)) { t.fini = true; return; }
+    }
+  }
+  table.addEventListener('pointerdown', e => {
+    if (e.button || e.pointerType !== 'mouse' || gomme || tourne || !pause.hidden) return;
+    const id = idSous(e), dessus = e.target.closest('.pile') || !zone.contains(e.target) && mises[id]; if (!id || dessus && !resultat) return;
+    semis = { id, x: e.clientX, y: e.clientY, faits: new Set(), nb: 0, base: null, parti: false, fini: false };
+  });
+  addEventListener('pointermove', e => {
+    if (!semis || e.pointerType !== 'mouse') return;
+    if (tourne || !(e.buttons & 1)) { semis = null; return; }
+    if (!semis.parti) { if (Math.hypot(e.clientX - semis.x, e.clientY - semis.y) < 7) return; semis.parti = true; semis.fini = !semer(semis.id); }
+    if (!semis.fini) tracer(e.clientX, e.clientY);
+  });
+  addEventListener('pointerup', e => {
+    if (!semis || e.pointerType !== 'mouse' || e.button) return; const t = semis; semis = null; if (!t.parti) return;
+    lache = true; setTimeout(() => { lache = false; });
+    if (t.nb > 1) { pas.length = Math.min(pas.length, t.base + 1); if (!t.fini) dire(`${plur(t.nb)} de ${court(jeton)} posés, ${fmt(t.nb * jeton)} en tout.`); }
+  });
   table.addEventListener('pointerdown', e => {
     if (e.button || !e.isPrimary || gomme || tourne || resultat || !pause.hidden) return;
     const p = e.target.closest('.pile'), b = e.target.closest('[data-pos]'), id = p?.dataset.id ?? (e.pointerType === 'mouse' && b && !zone.contains(b) ? b.dataset.pos : null);
