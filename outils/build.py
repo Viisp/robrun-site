@@ -162,10 +162,10 @@ def liens_pied(p):
           <a class="nav__logo" href="{p}index.html"><img class="logo-mask" src="{p}img/masque.png" width="40" height="14" alt="">RobRun.exe</a>
           <p class="footer__lede">Le guide Rob Run des joueurs francophones. Site de fans, non officiel.</p>
         </div>
-        <div class="span-2 footer__col"><h3>Bien démarrer</h3><ul>{a}</ul></div>
-        <div class="span-2 footer__col"><h3>Progresser</h3><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h3>Outils</h3><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Communauté</h3><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Bien démarrer</h2><ul>{a}</ul></div>
+        <div class="span-2 footer__col"><h2>Progresser</h2><ul>{b}</ul></div>
+        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Communauté</h2><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 RobRun.exe · <a href="{p}confidentialite/">Confidentialité</a></span>

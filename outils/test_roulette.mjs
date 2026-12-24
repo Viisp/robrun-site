@@ -3,6 +3,13 @@ import assert from 'node:assert/strict';
 import '../assets/roulette.js';
 const R = globalThis.ROULETTE;
 
+// plus assez d'argent pour le jeton choisi : le plus gros qui passe encore
+assert.equal(R.aPortee(5000, 100000), 5000);
+assert.equal(R.aPortee(100000, 60000), 50000);
+assert.equal(R.aPortee(5000, 3000), 1000);
+assert.equal(R.aPortee(25000, 0), 0);
+assert.equal(R.aPortee(25000, 30000, 5), 5000);
+
 assert.equal(new Set(R.ORDRE).size, 37);
 assert.equal(R.ROUGES.size, 18);
 // deux cases voisines de la roue n'ont jamais la même couleur

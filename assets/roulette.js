@@ -9,6 +9,8 @@
   const ROUGES = new Set([1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]);
   const DEPART = 100000, PAR_JOUR = 30000, MAX_CASE = 200000, MAX_FAVORIS = 6;
   const JETONS = [1000, 5000, 25000, 50000, 100000];
+  // plus assez d'argent pour le jeton choisi (posé nb fois) : le plus gros jeton qui passe encore, 0 si aucun
+  const aPortee = (jeton, libre, nb = 1) => [...JETONS].reverse().find(v => v <= jeton && v * nb <= libre) || 0;
   const tous = Array.from({ length: 36 }, (_, i) => i + 1);
   const DEHORS = {
     rouge: ['Rouge', tous.filter(n => ROUGES.has(n))], noir: ['Noir', tous.filter(n => !ROUGES.has(n))],
@@ -96,7 +98,7 @@
     const hasard = () => crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
     return hasard() < CHANCE * P / (1 - P) ? bons[Math.floor(hasard() * bons.length)] : n;
   }
-  const R = { voisinsDe, stats, ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, tirerEclairs, NB_ECLAIRS, MULTIS, nom, viser, ancre, tirer };
+  const R = { aPortee, voisinsDe, stats, ANNONCES, tirerChanceux, CHANCE, ORDRE, ROUGES, DEHORS, JETONS, DEPART, PAR_JOUR, MAX_CASE, couleur, numeros, rapport, rendu, tirerEclairs, NB_ECLAIRS, MULTIS, nom, viser, ancre, tirer };
   if (typeof document === 'undefined') { globalThis.ROULETTE = R; return; }
 
   // ---------- 2. la roue ----------
@@ -374,12 +376,12 @@
     $$('[data-jeton]').forEach(b => { b.setAttribute('aria-pressed', +b.dataset.jeton === jeton); b.disabled = tourne || +b.dataset.jeton > libre && +b.dataset.jeton !== jeton; });
     $('[data-annuler]').disabled = tourne || !pas.length; $('[data-effacer]').disabled = tourne || !t; if (gomme && (tourne || !t)) prendreGomme(false);
     const b = $('[data-remiser]'), double = t > 0;
-    b.textContent = double ? 'x2' : 'Remiser'; b.title = double ? 'Doubler toutes les mises (R)' : 'Reposer la dernière mise jouée (R)'; b.setAttribute('aria-label', b.title);
+    b.textContent = double ? 'x2' : 'Remiser'; b.title = double ? 'Doubler toutes les mises (R)' : 'Reposer la dernière mise jouée (R)'; b.setAttribute('aria-label', `${b.textContent} : ${b.title}`);
     b.disabled = tourne || (double ? t > libre || Object.values(mises).some(m => m * 2 > MAX_CASE) : !dernieres || somme(dernieres) > libre);
     $('[data-lancer]').disabled = tourne || !t || commun() || connecte || !T.pret;
     if (commun() && connecte && !tourne && !resultat && cle(mises) !== envoye) { clearTimeout(minuterie); minuterie = setTimeout(sonder, 250); }
     $$('[data-annonce]').forEach(b => {
-      const cout = ANNONCES[b.dataset.annonce][1].length * jeton; b.disabled = tourne; b.classList.toggle('cher', cout > libre); b.lastElementChild.textContent = court(cout);
+      const nb = ANNONCES[b.dataset.annonce][1].length, cout = nb * (aPortee(jeton, libre, nb) || jeton); b.disabled = tourne; b.classList.toggle('cher', cout > libre); b.lastElementChild.textContent = court(cout);
     });
     dessinerStats();
     $('[data-garder]').disabled = tourne || !t && !dernieres; $$('.rl-fav').forEach(b => { b.disabled = tourne; });
@@ -412,10 +414,10 @@
     if (gomme) return gommer(id);
     if (tourne || !pause.hidden) return;
     nettoyer();
-    const libre = S.solde - total(), deja = mises[id] || 0;
-    if (jeton > libre) return dire(libre ? 'Jeton trop gros.' : 'Tout est misé.', 'non');
-    if (deja + jeton > MAX_CASE) return dire(`${fmt(MAX_CASE)} maximum par case.`, 'non');
-    mises[id] = deja + jeton; pas.push({ ...mises, [id]: deja });
+    const v = aPortee(jeton, S.solde - total()), deja = mises[id] || 0;
+    if (!v) return dire('Tout est misé.', 'non');
+    if (deja + v > MAX_CASE) return dire(`${fmt(MAX_CASE)} maximum par case.`, 'non');
+    mises[id] = deja + v; pas.push({ ...mises, [id]: deja });
     dessinerMises(id); maj(); sons.jeton();
     muet(`${nom(id)} : ${fmt(mises[id])} misés, ${fmt(mises[id] * rapport(id))} si ça sort.`);
   }
@@ -459,7 +461,7 @@
   let semis = null;
   function semer(id) {
     if (semis.faits.has(id)) return true;
-    const avant = total(); semis.faits.add(id); poser(id); if (total() <= avant) return false;   // plus d'argent, ou maximum atteint : on s'arrête là
+    const avant = total(); semis.faits.add(id); poser(id); if (total() <= avant) return false; semis.somme += total() - avant;   // plus d'argent, ou maximum atteint : on s'arrête là
     semis.base ??= pas.length - 1; semis.nb++; return true;
   }
   function tracer(x, y) {
@@ -473,7 +475,7 @@
   table.addEventListener('pointerdown', e => {
     if (e.button || e.pointerType !== 'mouse' || gomme || tourne || !pause.hidden) return;
     const id = idSous(e), dessus = e.target.closest('.pile') || !zone.contains(e.target) && mises[id]; if (!id || dessus && !resultat) return;
-    semis = { id, x: e.clientX, y: e.clientY, faits: new Set(), nb: 0, base: null, parti: false, fini: false };
+    semis = { id, x: e.clientX, y: e.clientY, faits: new Set(), nb: 0, somme: 0, base: null, parti: false, fini: false };
   });
   addEventListener('pointermove', e => {
     if (!semis || e.pointerType !== 'mouse') return;
@@ -484,7 +486,7 @@
   addEventListener('pointerup', e => {
     if (!semis || e.pointerType !== 'mouse' || e.button) return; const t = semis; semis = null; if (!t.parti) return;
     lache = true; setTimeout(() => { lache = false; });
-    if (t.nb > 1) { pas.length = Math.min(pas.length, t.base + 1); if (!t.fini) muet(`${plur(t.nb)} de ${court(jeton)} posés, ${fmt(t.nb * jeton)} en tout.`); }
+    if (t.nb > 1) { pas.length = Math.min(pas.length, t.base + 1); if (!t.fini) muet(`${plur(t.nb)} posés, ${fmt(t.somme)} en tout.`); }
   });
   table.addEventListener('pointerdown', e => {
     if (e.button || !e.isPrimary || gomme || tourne || resultat || !pause.hidden) return;
@@ -519,12 +521,12 @@
   // les annonces : un jeton de la valeur choisie à chaque endroit, en plus de ce qui est déjà posé
   function annoncer(titre, ids) {
     if (tourne || !pause.hidden) return;
-    const libre = S.solde - total(), cout = ids.length * jeton;
-    if (cout > libre) return dire('Mise trop chère.', 'non');
-    const o = resultat ? {} : { ...mises }; for (const id of ids) o[id] = (o[id] || 0) + jeton;
+    const v = aPortee(jeton, S.solde - total(), ids.length), cout = ids.length * v;
+    if (!v) return dire('Mise trop chère.', 'non');
+    const o = resultat ? {} : { ...mises }; for (const id of ids) o[id] = (o[id] || 0) + v;
     if (Object.values(o).some(m => m > MAX_CASE)) return dire(`${fmt(MAX_CASE)} maximum par case.`, 'non');
     prendreGomme(false); nettoyer(); pas.push({ ...mises }); mises = o; dessinerMises(); maj(); sons.jouer('gain', .45);
-    muet(`${titre} : ${plur(ids.length)} de ${court(jeton)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`); return true;
+    muet(`${titre} : ${plur(ids.length)} de ${court(v)} posé${ids.length > 1 ? 's' : ''}, ${fmt(cout)} en tout.`); return true;
   }
   const plur = n => `${n} jeton${n > 1 ? 's' : ''}`;
   function montrerAnnonce(titre, ids) {                                          // au survol : les numéros couverts s'éclairent
