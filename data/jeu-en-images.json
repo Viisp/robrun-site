@@ -413,7 +413,7 @@
     "src": 31,
     "slug": "louer-parcelle",
     "titre": "Louer une parcelle",
-    "texte": "Un titre de parcelle (160 000 $ pour le niveau 2) loue un terrain pour construire ta maison. Son niveau doit être celui du district. Va dans une colonie qui appartient à un joueur et utilise le titre sur une parcelle libre.",
+    "texte": "Un titre de parcelle (niveau 2 : 200 000 $ de recherche, puis 800 000 $) loue un terrain pour construire ta maison. Son niveau doit être celui du district. Va dans une colonie qui appartient à un joueur et utilise le titre sur une parcelle libre.",
     "lien": "guides/parcelle-maison.html",
     "n": 3
    },
@@ -421,7 +421,7 @@
     "src": 32,
     "slug": "acheter-colonie",
     "titre": "Acheter une colonie",
-    "texte": "Le titre de colonie (240 000 $ pour le niveau 2) se pose sur une colonie libre d'un district du même niveau. Propriétaire, tu gardes une parcelle gratuite et tu touches une taxe quand tes habitants blanchissent ou achètent au marché noir.",
+    "texte": "Le titre de colonie se pose sur une colonie libre d'un district du même niveau. Propriétaire, tu gardes une parcelle gratuite et tu touches une taxe quand tes habitants blanchissent ou achètent au marché noir.",
     "lien": "guides/parcelle-maison.html",
     "n": 3
    },

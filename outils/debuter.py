@@ -4,7 +4,7 @@ from build import ancre
 
 ETAPES = [
     ("Pars du motel de Lenny", "carte-globale-1", "La carte globale : le motel de Lenny, Looty Bay et ta future base",
-     ["L'ordinateur de Lenny vend l'<b>équipement de base</b> contre du liquide.",
+     ["Tu commences avec <b>0 $</b>. L'ordinateur de Lenny vend l'<b>équipement de base</b>, mais seulement contre du liquide.",
       "Ensuite, direction <b>Looty Bay</b> depuis la carte globale.",
       "Ton premier but : mettre de côté pour ta <b>parcelle</b>."],
      ("Premiers pas", "premiers-pas")),
@@ -40,10 +40,10 @@ ROLES = [("Citoyen", "civil-1", "Pas d'armes, soins gratuits, tu ne perds rien e
 # suite de la page : (titre, contenu). Uniquement des règles déjà vérifiées dans les guides.
 SUITE = [
     ("Ta première heure, dans l'ordre", """<ol class="steps">
-          <li><strong>Reste d'abord au motel de Lenny.</strong> C'est une zone sûre : personne ne peut te tirer dessus. Regarde son ordinateur et repère les prix.</li>
+          <li><strong>Reste d'abord au motel de Lenny.</strong> C'est une zone sûre : personne ne peut te tirer dessus. Tu commences avec 0 $, donc tu ne peux rien acheter : regarde son ordinateur pour repérer les prix.</li>
           <li><strong>Entre à Looty Bay en citoyen.</strong> Tu n'as pas d'arme, mais les soins sont gratuits et tu ne perds rien en mourant. Profites-en pour apprendre les rues.</li>
           <li><strong>Choisis une petite cible.</strong> Une maison ou un petit commerce, proche d'une sortie. La <a class="wlink" href="../carte/">carte de Looty Bay</a> montre les coffres et les caméras.</li>
-          <li><strong>Mets ton masque et ne braque qu'un seul endroit.</strong> Crochète les portes, ne casse pas les vitres et tiens le vendeur en joue au lieu de le tuer.</li>
+          <li><strong>Mets ton masque et ne braque qu'un seul endroit.</strong> Sans crochet, contente-toi de ce qui s'ouvre à la main. Ne casse pas les vitres et tiens le vendeur en joue au lieu de le tuer.</li>
           <li><strong>Pars dès que ton sac contient un objet de valeur.</strong> Roule jusqu'à la limite de la zone : le compteur en haut de l'écran donne la distance qui reste.</li>
           <li><strong>Vends au receleur</strong> et ramasse ton argent tout de suite.</li>
           <li><strong>Recommence.</strong> Ton premier objectif est la parcelle de niveau 1 : 150 000 $ en tout.</li></ol>"""),
@@ -118,7 +118,7 @@ def page(TETE, nav, liens_pied):
       </article>
       <section class="db-fin">
         <h2>Ne joue pas seul</h2>
-        <p>Un groupe, c'est 3 joueurs sur le même serveur. Sur le Discord, poste ton numéro de serveur (touche Échap, en haut du menu) et trouve ton groupe.</p>
+        <p>Un groupe, c'est 3 joueurs sur le même serveur. Sur le Discord, clique sur <b>Créer mon groupe</b> et donne ton numéro de serveur (touche Échap) : ton annonce part avec un bouton Rejoindre et un vocal pour ton équipe.</p>
         <div class="db-fin__btns"><a class="btn btn--primary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>
         <a class="btn btn--ghost" href="../guides/premiers-pas.html">Lire le guide complet</a></div>
       </section>

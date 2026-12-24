@@ -7,7 +7,7 @@
   "questions": [
    {
     "q": "Par où commencer ?",
-    "r": "Tu démarres au motel de Lenny : son ordinateur vend l'équipement de base contre du liquide. Ensuite, direction Looty Bay : mets un masque, vole un objet de valeur, sors de la ville vivant et revends au receleur. Mets de côté pour ta première parcelle."
+    "r": "Tu démarres au motel de Lenny avec 0 $. Son ordinateur vend l'équipement de base contre du liquide, mais il faut d'abord en gagner. Direction Looty Bay : mets un masque, vole un objet de valeur, sors de la ville vivant et revends au receleur. Mets de côté pour ta première parcelle."
    },
    {
     "q": "Citoyen, criminel ou policier ?",
@@ -304,7 +304,7 @@
    },
    {
     "q": "Combien de temps prévoir ?",
-    "r": "Ouvrir les 28 emplacements demande 6 min 18 s au total, sans compter les trajets ni les combats. La ville est prévenue dès que le foret tourne : attends-toi à de la visite avant la fin. La police peut aussi fermer les ponts de sortie un moment, garde donc du temps pour repartir."
+    "r": "Compte environ 1 minute par coffre-fort au mini-foret, et un mini-foret par coffre. Le gros foret est annoncé comme long et bruyant dans le jeu, mais nous n'avons pas encore chronométré son ouverture. La ville est prévenue dès qu'il tourne : attends-toi à de la visite avant la fin. La police peut aussi fermer les ponts de sortie un moment, garde donc du temps pour repartir."
    },
    {
     "q": "Seul ou en groupe ?",

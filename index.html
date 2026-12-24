@@ -56,7 +56,7 @@
   .dc__hash { color: var(--muted); font-size: 20px; line-height: 1; } .dc__topic { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; padding-left: 8px; border-left: 1px solid rgba(243,239,232,.12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dc__msg { display: grid; grid-template-columns: 40px 1fr; gap: 12px; padding: 12px 16px 4px; }
   .dc__av { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; color: #f3efe8; }
-  .dc__who { margin: 0 0 4px; } .dc__who b { font-weight: 500; color: var(--accent); margin-right: 8px; } .dc__msg:nth-child(3) .dc__who b { color: #9cc7a4; }
+  .dc__who { margin: 0 0 4px; } .dc__who b { font-weight: 500; color: #9cc7a4; margin-right: 8px; }
   .dc__who time { color: var(--muted); font-size: 12px; }
   .dc__msg p { margin: 0; }
   .dc__code { margin: 4px 0 0; padding: 10px 12px; background: #1d1a17; border: 1px solid rgba(0,0,0,.4); border-radius: 6px; font-family: var(--font-mono); font-size: 13.5px; line-height: 1.6; white-space: pre-wrap; }
@@ -77,6 +77,9 @@
   .dc__b--ok { background: #2c7546; } .dc__b--non { background: #a13b3b; }
   .dc__input { margin: 16px; padding: 11px 14px; background: #34302b; border-radius: 8px; color: #a39c92; font-size: 14px; }
   @media (min-width: 640px) { .close__word { font-size: clamp(64px, 11vw, 160px); } }
+  .dc__ef--3 { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .dc__msg:last-child { padding-bottom: 20px; }
+  @media (max-width: 639px) { .dc__ef--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 1023px) { .guide-feature { margin-bottom: var(--s-6); } .server-clock, .dc { margin-top: var(--s-7); } }
   @media (max-width: 639px) { .guide-feature .panel { --p-h: 200px; } .server-clock { padding: var(--s-5); } .dc__topic { display: none; } }
   @media (max-width: 639px) { .close__word { font-size: 14vw; } .nav-long { display: none; }
@@ -288,9 +291,11 @@
           <h2 id="discord-h">La communauté sur Discord <span class="muted">Pour jouer ensemble, pas seul</span></h2>
         </div>
         <ul class="rows">
-          <li><span class="rows__name">Trouver un groupe</span><p>Tape <code class="kbd">/groupe</code>&nbsp;: une annonce avec un bouton Rejoindre et un vocal d'équipe à ton nom, qui se ferme tout seul quand vous avez fini.</p></li>
-          <li><span class="rows__name">Ton wipe</span><p><code class="kbd">/wipe EU-0 2035</code> te donne le compte à rebours de ton serveur. Avec le rôle Alerte wipe, le bot te prévient en message privé la veille et 1&nbsp;h avant, puis te demande ton nouveau serveur.</p></li>
-          <li><span class="rows__name">Support</span><p>Ouvre un fil privé&nbsp;: seuls toi et l'équipe le voient.</p></li>
+          <li><span class="rows__name">Créer ton groupe</span><p>Dans #rejoignez-nous-en-vocal, clique sur <b>Créer mon groupe</b>&nbsp;: ton annonce part avec un bouton Rejoindre, et un vocal s'ouvre pour ton équipe.</p></li>
+          <li><span class="rows__name">Rejoindre un vocal</span><p>Chaque vocal ouvert a sa carte en direct&nbsp;: qui est dedans, combien de places il reste, et un bouton pour y entrer.</p></li>
+          <li><span class="rows__name">Qui joue où</span><p>Indique ton serveur de jeu en un clic et vois quels joueurs sont sur le même que toi.</p></li>
+          <li><span class="rows__name">Ton wipe</span><p>Active l'alerte wipe&nbsp;: le bot te prévient en message privé la veille et 1&nbsp;h avant, puis te demande ton nouveau serveur.</p></li>
+          <li><span class="rows__name">Support</span><p>Ouvre un ticket privé&nbsp;: seuls toi et l'équipe le voient.</p></li>
         </ul>
         <div class="btn-row" style="margin-top: var(--s-7)">
           <a class="btn btn--secondary" href="https://discord.gg/Tfgf46ymF5">Rejoindre le Discord</a>
@@ -300,22 +305,29 @@
         <p class="dc-live" data-discord-live hidden style="margin-top: var(--s-4)"></p>
       </div>
       <div class="span-5 start-8">
-        <div class="dc" role="img" aria-label="Exemple de commande /groupe sur le Discord : Kaël cherche 2 joueurs pour un braquage sur le serveur EU-12, Nyra a rejoint, un vocal d'équipe est ouvert">
-          <div class="dc__head"><span class="dc__hash">#</span>recherche-équipe<span class="dc__topic">Tape /groupe pour trouver ton équipe</span></div>
-          <p class="dc__cmd"><span class="dc__av dc__av--mini" style="background:#8a5a2b">K</span><b>Kaël</b> a utilisé <span class="dc__slash">/groupe</span></p>
+        <div class="dc" role="img" aria-label="Exemple sur le Discord, dans le salon rejoignez-nous-en-vocal : Kaël cherche des joueurs sur le serveur EU-0 2035, Nyra a rejoint, un vocal d'équipe est ouvert. En dessous, le bouton Créer mon groupe.">
+          <div class="dc__head"><span class="dc__hash">#</span>rejoignez-nous-en-vocal</div>
           <div class="dc__msg">
             <span class="dc__av dc__av--bot"><img src="img/masque.webp" width="26" height="9" alt=""></span>
             <div><p class="dc__who"><b>RobRun.exe</b><span class="dc__tag">BOT</span><time>Aujourd'hui à 18:04</time></p>
             <p><span class="dc__at">@Kaël</span> cherche des joueurs</p>
             <div class="dc__embed">
-              <p class="dc__et">Braquage · serveur EU-12</p>
-              <p class="dc__en">On fait la banque, on a les clés</p>
-              <div class="dc__ef"><div><p class="dc__el">Équipe 2/3</p><p>Kaël<br>Nyra</p></div><div><p class="dc__el">Vocal</p><p><span class="dc__at">Équipe de Kaël</span></p></div></div>
+              <p class="dc__et">Recherche de joueurs · serveur EU-0 2035</p>
+              <p class="dc__en">On fait la banque, il manque une personne</p>
+              <div class="dc__ef dc__ef--3"><div><p class="dc__el">Équipe 2/3</p><p>Kaël<br>Nyra</p></div><div><p class="dc__el">Serveur</p><p>Classique</p></div><div><p class="dc__el">Vocal</p><p><span class="dc__at">Équipe de Kaël</span></p></div></div>
               <p class="dc__ep">Clique sur Rejoindre pour entrer dans l'équipe</p>
             </div>
             <div class="dc__btns"><span class="dc__b dc__b--ok">Rejoindre</span><span class="dc__b">Quitter</span><span class="dc__b dc__b--non">Fermer</span></div></div>
           </div>
-          <div class="dc__input">Envoyer un message dans #recherche-équipe</div>
+          <div class="dc__msg">
+            <span class="dc__av dc__av--bot"><img src="img/masque.webp" width="26" height="9" alt=""></span>
+            <div><p class="dc__who"><b>RobRun.exe</b><span class="dc__tag">BOT</span><time>Aujourd'hui à 18:05</time></p>
+            <div class="dc__embed">
+              <p class="dc__et">Crée ton groupe</p>
+              <p class="dc__en">Ton annonce part avec un bouton Rejoindre, et un vocal s'ouvre pour ton équipe.</p>
+            </div>
+            <div class="dc__btns"><span class="dc__b dc__b--ok">Créer mon groupe</span></div></div>
+          </div>
         </div>
       </div>
     </div>

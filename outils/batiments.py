@@ -74,7 +74,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
     places = sum(s["count"] for s in b.get("spots", []))
     sec = b.get("security", {})
     faits = [("Emplacements de butin", str(places)),
-             ("Temps pour tout ouvrir", duree(b.get("openSeconds"))),
+             ("Temps pour tout ouvrir", (duree(b.get("openSeconds")) or "") + (" au moins" if b.get("untimed") else "")),
              ("Caméras", str(sec.get("cameras", 0))), ("Alarmes", str(sec.get("alarms", 0)))]
     dl = "".join(f"<div><dt>{a}</dt><dd>{v}</dd></div>" for a, v in faits)
     gear = b.get("gear", [])
