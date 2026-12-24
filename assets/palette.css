@@ -1,10 +1,11 @@
+@font-face { font-family: "Mona Secours"; src: local("Arial"), local("Roboto"); size-adjust: 102.9%; }
 :root {
   --p-bg: #171513; --p-surface: #221f1b; --p-ink: #f3efe8; --p-muted: #9a9389;
   --p-accent: #e0a526; --p-accent-ink: #171513; --p-action: #e0a526; --p-action-ink: #171513;
   --p-inv-bg: #f3efe8; --p-inv-surface: #e4ded3; --p-inv-ink: #171513; --p-inv-muted: #625c53;
   --p-inv-accent: #171513; --p-inv-accent-ink: #f3efe8; --p-inv-action: #171513; --p-inv-action-ink: #f3efe8;
-  --font-display: "Mona Sans", system-ui, sans-serif;
-  --font-text: "Mona Sans", system-ui, sans-serif;
+  --font-display: "Mona Sans", "Mona Secours", system-ui, sans-serif;
+  --font-text: "Mona Sans", "Mona Secours", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --display-weight: 500;
   --display-tracking: -0.03em;

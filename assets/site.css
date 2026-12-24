@@ -48,7 +48,7 @@
 .guide-list span { grid-column: 1; color: var(--muted); }
 .guide-list i { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-style: normal; color: var(--muted); font-size: var(--t-small); }
 .guide-list a:hover b { color: var(--accent); }
-.guide-article .steps { margin: var(--s-3) 0 0; padding-left: 1.4em; display: grid; gap: var(--s-2); max-width: 64ch; }
+.guide-article .steps { list-style: decimal; margin: var(--s-3) 0 0; padding-left: 1.4em; display: grid; gap: var(--s-2); max-width: 64ch; }
 .guide-article .steps li::marker { color: var(--accent); font-family: var(--font-mono); }
 .nav__x, .socials a { color: var(--ink); }
 @media (max-width: 639px) { .nav-long { display: none; } }

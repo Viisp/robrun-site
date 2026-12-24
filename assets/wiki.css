@@ -368,7 +368,7 @@ a.bat-obj:hover { color: #E0A526; }
 a.pb-obj:hover b { color: #E0A526; }
 .pb-raz { margin-top: var(--s-3); width: 100%; justify-content: center; }
 /* débuter en 5 minutes */
-.db { display: grid; gap: var(--s-8, 64px); }
+.db { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-8, 64px); }
 .db-etape { display: grid; gap: var(--s-5); align-items: center; }
 @media (min-width: 900px) {
   .db-etape { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 56px; }
@@ -620,3 +620,12 @@ a.ob:hover { background: rgb(255 255 255 / .04); }
 .col__gain dd { color: var(--accent); font-weight: 600; }
 @media (max-width: 420px) { .col-grille { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .col__obj { transition: none; } }
+.db-suite { max-width: 780px; margin-top: 0; }
+.db-suite .bat-table th, .db-suite .bat-table td { white-space: normal; }
+.db-suite .table-scroll { margin-top: var(--s-3); }
+.db-suite .db-points { margin: var(--s-4) 0 0; }
+.db-mots { margin: var(--s-3) 0 0; display: grid; gap: var(--s-3); }
+.db-mots div { display: grid; gap: 2px var(--s-5); }
+.db-mots dt { color: #f2ede4; font-weight: 500; }
+.db-mots dd { margin: 0; color: var(--muted); }
+@media (min-width: 640px) { .db-mots div { grid-template-columns: 140px 1fr; } }

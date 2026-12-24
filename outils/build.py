@@ -14,7 +14,7 @@ RACINE = Path(__file__).resolve().parent.parent
 DISCORD = "https://discord.gg/Tfgf46ymF5"
 X = "https://x.com/RobRun_exe"
 TIKTOK = "https://www.tiktok.com/@robrun_exe"
-MAJ = "13 décembre 2026"
+MAJ = (RACINE / "data/maj.txt").read_text(encoding="utf-8").strip()  # écrit par metaforge.py quand les données changent
 ALTS = {
     "s-bijouterie": "Braquage d'une bijouterie, le vendeur tenu en joue",
     "s-fusillade": "Des policiers en fusillade derrière leurs voitures",
@@ -31,6 +31,7 @@ ALTS = {
     "coucher-soleil": "Deux voitures soulèvent la poussière dans le désert au coucher du soleil",
     "police-poursuite": "Une voiture de police bloque un suspect dans une avenue de Looty Bay",
     "braquage-burgers": "Un joueur masqué entre dans un fast-food pour le braquer",
+    "banque-foret": "Un joueur pose le foret sur la porte de la chambre forte de la banque",
     "desert-mesas": "Une voiture roule dans le désert, entre de grandes mesas rouges",
 }
 GUIDES = json.loads((RACINE / "data/guides.json").read_text(encoding="utf-8"))
@@ -225,7 +226,7 @@ def page_guide(i, g):
         f'        <section id="{ancre(q["q"])}"><h2>{html.escape(q["q"])}</h2>{etapes(q["r"])}</section>'
         for q in g["questions"]
     )
-    desc = f'{g["intro"]} {len(g["questions"])} réponses courtes, à jour au {MAJ}.'
+    desc = f'{g["intro"]} {len(g["questions"])} réponses courtes, tenues à jour.'
     corps = f'''{nav("../")}
 
 <main id="top">
@@ -235,7 +236,7 @@ def page_guide(i, g):
         <p class="crumb t-small"><a href="../index.html#guides">Guides</a> / {html.escape(g["titre"])}</p>
         <h1>{html.escape(g["titre"])}</h1>
         <p class="t-lead">{html.escape(g["intro"])}</p>
-        <p class="meta">{len(g["questions"])} questions · à jour au {MAJ}</p>
+        <p class="meta">{len(g["questions"])} questions · mis à jour le <!--DATE--><!--/DATE--></p>
       </div>
       <div class="span-5 start-8">
         <div class="guide-photo"><img src="../img/{g["img"]}.jpg" alt="{html.escape(ALTS[g["img"]])}" fetchpriority="high"></div>
@@ -255,7 +256,7 @@ def page_guide(i, g):
       </aside>
       <article class="guide-article span-8 start-5">
 {sections}
-        <p class="guide-source">Le jeu est en accès anticipé&nbsp;: les chiffres peuvent changer à chaque mise à jour.</p>
+        <p class="guide-source">Le jeu est en accès anticipé&nbsp;: les chiffres peuvent changer à chaque mise à jour.{g.get("source", "")}</p>
         <nav class="pager" aria-label="Autres guides">
           <a href="{prev_g["slug"]}.html"><span>Guide précédent</span>{html.escape(prev_g["titre"])}</a>
           <a href="{next_g["slug"]}.html"><span>Guide suivant</span>{html.escape(next_g["titre"])}</a>
@@ -278,8 +279,10 @@ def page_guide(i, g):
 '''
     import wiki
     tete = TETE.format(titre=html.escape(g["titre"]), desc=html.escape(wiki.resumer(desc)), img=g["img"])
-    if len(g["titre"]) > 22:  # titre trop long pour Google : sans le nom du site
-        tete = tete.replace(" : guide Rob Run en français | RobRun.exe</title>", " : guide Rob Run en français</title>")
+    # titre pour Google : propre à chaque guide (champ « seo »), avec le nom du site s'il reste de la place
+    seo = g["seo"] + (" | RobRun.exe" if len(g["seo"]) <= 47 else "")
+    tete = tete.replace(f'<title>{html.escape(g["titre"])} : guide Rob Run en français | RobRun.exe</title>', f"<title>{html.escape(seo, quote=False)}</title>")
+    tete = tete.replace(f'content="{html.escape(g["titre"])} : guide Rob Run en français"', f'content="{html.escape(g["seo"])}"')
     return tete + corps
 
 
@@ -385,6 +388,12 @@ def finaliser(s, prefixe, slug=None):
         if "width=" not in tag:
             w, h = Image.open(RACINE / nom).size
             tag = tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+        # grande image du haut : une version légère pour les téléphones
+        petits = [(w, nom.replace(".webp", f"-{w}.webp")) for w in (800, 1200)]
+        petits = [(w, n) for w, n in petits if n != nom and (RACINE / n).exists()]
+        if petits and "srcset" not in tag and ("fetchpriority" in tag or "frame__img" in tag):
+            jeu = ", ".join([f"{prefixe}{n} {w}w" for w, n in petits] + [f"{prefixe}{nom} {Image.open(RACINE / nom).width}w"])
+            tag = tag.replace("<img ", f'<img srcset="{jeu}" sizes="(max-width: 1023px) 100vw, 50vw" ', 1)
         return tag
 
     s = re.sub(r"<img [^>]*>", img, s)

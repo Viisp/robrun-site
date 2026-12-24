@@ -143,6 +143,10 @@ def main():
         ecrire_si_change(RACINE / "data/mf-livraisons.json", livraisons),
         carte(),
     ]
+    if any(changes):  # date « Données à jour au » du pied de page
+        import datetime
+        from seo import en_francais
+        (RACINE / "data/maj.txt").write_text(en_francais(datetime.date.today().isoformat()) + "\n", encoding="utf-8")
     noms = {o["icon"] for o in objets["items"]} | {i["icon"] for i in livraisons["items"].values()}
     neuves = sum(icone(n) for n in sorted(noms))
     print(f"{len(objets['items'])} objets, {len(armes['weapons'])} armes, {len(livraisons['nodes'])} livraisons ;"

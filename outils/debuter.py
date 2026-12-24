@@ -1,5 +1,6 @@
 """Débuter en 5 minutes : les points clés des guides, en six étapes illustrées."""
 import wiki
+from build import ancre
 
 ETAPES = [
     ("Pars du motel de Lenny", "carte-globale-1", "La carte globale : le motel de Lenny, Looty Bay et ta future base",
@@ -36,6 +37,47 @@ ROLES = [("Citoyen", "civil-1", "Pas d'armes, soins gratuits, tu ne perds rien e
          ("Policier", "confiscation-1", "Équipement et voiture gratuits. Tu ne peux tuer que les criminels.")]
 
 
+# suite de la page : (titre, contenu). Uniquement des règles déjà vérifiées dans les guides.
+SUITE = [
+    ("Ta première heure, dans l'ordre", """<ol class="steps">
+          <li><strong>Reste d'abord au motel de Lenny.</strong> C'est une zone sûre : personne ne peut te tirer dessus. Regarde son ordinateur et repère les prix.</li>
+          <li><strong>Entre à Looty Bay en citoyen.</strong> Tu n'as pas d'arme, mais les soins sont gratuits et tu ne perds rien en mourant. Profites-en pour apprendre les rues.</li>
+          <li><strong>Choisis une petite cible.</strong> Une maison ou un petit commerce, proche d'une sortie. La <a class="wlink" href="../carte/">carte de Looty Bay</a> montre les coffres et les caméras.</li>
+          <li><strong>Mets ton masque et ne braque qu'un seul endroit.</strong> Crochète les portes, ne casse pas les vitres et tiens le vendeur en joue au lieu de le tuer.</li>
+          <li><strong>Pars dès que ton sac contient un objet de valeur.</strong> Roule jusqu'à la limite de la zone : le compteur en haut de l'écran donne la distance qui reste.</li>
+          <li><strong>Vends au receleur</strong> et ramasse ton argent tout de suite.</li>
+          <li><strong>Recommence.</strong> Ton premier objectif est la parcelle de niveau 1 : 150 000 $ en tout.</li></ol>"""),
+    ("Les premiers prix à connaître", """<div class="table-scroll"><table class="bat-table"><thead><tr><th scope="col">Achat</th><th scope="col">Prix</th><th scope="col">À quoi ça sert</th></tr></thead><tbody>
+          <tr><th scope="row"><a class="wlink" href="../wiki/lockpick.html">Crochet</a></th><td class="t-mono">5 000 $ de recherche, puis 99 $ pièce</td><td>Ouvrir portes et conteneurs sans alarme</td></tr>
+          <tr><th scope="row"><a class="wlink" href="../wiki/dp-9-mk1.html">DP-9 Mk1</a></th><td class="t-mono">300 $</td><td>La première arme, chargeur de 14</td></tr>
+          <tr><th scope="row"><a class="wlink" href="../wiki/police-radio-police-radio-1.html">Radio de police</a></th><td class="t-mono">1 000 $ environ</td><td>Voir les patrouilles proches sur la carte</td></tr>
+          <tr><th scope="row"><a class="wlink" href="../wiki/cb45-mk1.html">CB45 Mk1</a></th><td class="t-mono">3 780 $</td><td>Un chargeur de 25</td></tr>
+          <tr><th scope="row">Parcelle de niveau 1</th><td class="t-mono">50 000 $ de recherche, puis 100 000 $</td><td>Avoir ta maison et blanchir ton argent</td></tr></tbody></table></div>
+          <p>Ce sont des prix de base : vérifie toujours l'écran d'achat.</p>"""),
+    ("Jouer seul, à deux ou à trois ?", """<p><strong>Seul</strong>, c'est plus risqué mais mieux payé : en mode mixte, tu démarres au niveau 5 de notoriété, donc tes objets se vendent plus cher. <strong>À deux</strong>, tu démarres au niveau 2. <strong>À trois</strong>, c'est le maximum pour un groupe. Tout le groupe prend le même rôle, et un coéquipier peut te relever quand tu es K.O.</p>
+          <p>Pour débuter, le groupe est plus confortable : quelqu'un surveille pendant que tu fouilles. Le guide <a class="wlink" href="../guides/groupe-clan.html">Groupe et clan</a> explique comment inviter un ami.</p>"""),
+    ("Criminel ou policier pour commencer ?", """<p><strong>Policier</strong> est un rôle peu risqué pour découvrir les armes et la ville : l'équipement et la voiture sont gratuits, et tes affaires te sont rendues après le service. En échange, tu gagnes bien moins qu'un braqueur.</p>
+          <p><strong>Criminel</strong> est le rôle qui fait avancer ta partie, mais n'emporte que ce que tu acceptes de perdre. Plus de détails dans <a class="wlink" href="../guides/police-prison.html">Police et prison</a>.</p>"""),
+    ("Mettre ton argent et ton butin à l'abri", """<p>L'argent liquide et le sac peuvent se perdre, le compte en banque non. Ouvre un compte à la banque de Looty Bay. Sans maison, Lenny blanchit ton liquide contre une commission. Avec une maison, le <strong>bureau de blanchiment</strong> le verse petit à petit sur ton compte, même quand tu es hors ligne.</p>
+          <p>Au wipe, le compte en banque est vidé comme le reste, et tes biens sont convertis en années de peine. <a class="wlink" href="../wipe/">Voir quand ton serveur est remis à zéro</a>.</p>"""),
+    ("Un policier te coince : que faire ?", """<p>Rends-toi avec la <strong>touche A</strong>. Tu perds le contenu de ton sac, mais tu gardes ton équipement. Si tu te bats et que tu meurs, tu perds les deux. Une fois arrêté, tu peux aussi proposer un pot-de-vin depuis ton compte en banque pour tout garder.</p>"""),
+    ("Les erreurs qui coûtent cher au début", """<ul class="db-points">
+          <li><b>Quitter le jeu en ville avec le masque.</b> Ton personnage meurt et tu perds tout.</li>
+          <li><b>Rester après les 40 minutes.</b> Les fédéraux arrivent et prennent ton équipement et tes objets.</li>
+          <li><b>Laisser l'argent sur le comptoir du receleur.</b> Un autre joueur peut le prendre.</li>
+          <li><b>Commencer par la banque ou la galerie d'art.</b> Ce sont les cibles les plus risquées : garde-les pour un groupe équipé.</li>
+          <li><b>Tuer des civils.</b> Ton niveau de recherche monte, et au niveau 10 ta position est montrée à toute la ville.</li>
+          <li><b>Lancer une longue recherche juste avant le wipe.</b> Elle sera perdue.</li></ul>"""),
+    ("Les mots du jeu en une ligne", """<dl class="db-mots">
+          <div><dt>Receleur</dt><dd>Il rachète les objets volés contre du liquide.</dd></div>
+          <div><dt>Contrebandier</dt><dd>Il rachète les cargaisons à son fourgon.</dd></div>
+          <div><dt>Notoriété</dt><dd>Elle monte quand tu braques. Plus elle est haute, mieux tu vends.</dd></div>
+          <div><dt>Autorité</dt><dd>Ta peine de prison totale. C'est le seul niveau du jeu et tu le gardes au wipe.</dd></div>
+          <div><dt>Parcelle</dt><dd>Un terrain que tu loues dans une colonie pour poser ta maison.</dd></div>
+          <div><dt>Wipe</dt><dd>La remise à zéro du serveur, 7 jours après son ouverture.</dd></div></dl>"""),
+]
+
+
 def page(TETE, nav, liens_pied):
     blocs = []
     for i, (titre, img, alt, points, (lien, slug)) in enumerate(ETAPES, 1):
@@ -57,6 +99,7 @@ def page(TETE, nav, liens_pied):
         </div>
         {visuel}
       </section>''')
+    suite = chr(10).join(f'        <section id="{ancre(t)}"><h2>{t}</h2>{c}</section>' for t, c in SUITE)
     corps = f'''{nav("../")}
 
 <main id="top">
@@ -64,12 +107,15 @@ def page(TETE, nav, liens_pied):
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Débuter en 5 minutes</p>
       <h1>Débuter dans Rob Run en 5 minutes</h1>
-      <p class="t-lead">Les six choses à savoir avant ta première partie. Le détail est dans les guides.</p>
+      <p class="t-lead">Les six choses à savoir avant ta première partie, puis ta première heure pas à pas.</p>
     </div>
   </header>
   <div class="guide-body">
     <div class="wrap db">
 {chr(10).join(blocs)}
+      <article class="guide-article db-suite">
+{suite}
+      </article>
       <section class="db-fin">
         <h2>Ne joue pas seul</h2>
         <p>Un groupe, c'est 3 joueurs sur le même serveur. Sur le Discord, poste ton numéro de serveur (touche Échap, en haut du menu) et trouve ton groupe.</p>
@@ -82,7 +128,7 @@ def page(TETE, nav, liens_pied):
 
 {wiki.pied(liens_pied)}'''
     return wiki.tete(TETE, "Débuter dans Rob Run en 5 minutes",
-                     "Rob Run pour débutant : le motel de Lenny, les trois rôles, braquer et sortir vivant, revendre, ce que tu perds en mourant et le wipe. Six étapes illustrées.") + corps
+                     "Rob Run pour débutant : les rôles, ton premier braquage, les premiers prix, où mettre ton argent, seul ou en groupe et les erreurs à éviter.") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):

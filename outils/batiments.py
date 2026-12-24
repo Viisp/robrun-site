@@ -117,6 +117,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
           <div class="ocarte__map"><div id="carte" data-batiment="{b["i"]}" role="application" aria-label="Carte de Looty Bay : {html.escape(b["fr"])}"></div></div>
           <p class="t-small"><a class="link" href="../carte/">Ouvrir la carte complète</a></p></section>
           <link rel="stylesheet" href="../assets/leaflet/leaflet.css"><script src="../assets/leaflet/leaflet.js" defer></script><script src="../assets/carte.js" defer></script>'''
+    guide = ' <a class="link" href="../guides/braquer-banque.html">Lire le guide pour braquer la banque</a>' if b["s"] == "banque-de-looty-bay" else ""
     corps = f'''{nav("../")}
 
 <main id="top">
@@ -124,7 +125,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
     <div class="wrap">
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / <a href="index.html">Bâtiments</a> / {html.escape(b["fr"])}</p>
       <h1>{html.escape(b["fr"])}</h1>
-      <p class="t-lead">Un des {total} bâtiments à braquer de Looty Bay. Le butin est tiré au hasard à chaque partie.</p>
+      <p class="t-lead">Un des {total} bâtiments à braquer de Looty Bay. Le butin est tiré au hasard à chaque partie.{guide}</p>
       <dl class="facts">{dl}</dl>
     </div>
   </div>
@@ -165,7 +166,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
 
 {wiki.pied(liens_pied)}'''
     desc = f"Braquer {b['fr']} dans Rob Run : {places} emplacements de butin, clés et outils à prévoir, caméras et alarmes."
-    return wiki.tete(TETE, f"{b['fr']} : braquage Rob Run", desc) + corps
+    return wiki.tete(TETE, f"{b['fr']} : " + ("carte et coffres Rob Run" if guide else "braquage Rob Run"), desc) + corps
 
 
 def index(B, TETE, nav, liens_pied):

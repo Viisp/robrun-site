@@ -9,6 +9,14 @@ import re
 BASE = "https://robrun-exe.fr/"
 
 
+MOIS = "janvier février mars avril mai juin juillet août septembre octobre novembre décembre".split()
+
+
+def en_francais(iso):
+    a, m, j = map(int, iso.split("-"))
+    return f"{'1er' if j == 1 else j} {MOIS[m - 1]} {a}"
+
+
 def url_de(racine, f):
     rel = f.relative_to(racine).as_posix()
     if rel == "index.html":
@@ -69,9 +77,13 @@ def passer(racine):
         for cls in ("nav__link", "mi"):
             s = s.replace(f'<a class="{cls}" href="../{dossier}/"', f'<a class="{cls}" aria-current="page" href="../{dossier}/"') if rel == f"{dossier}/index.html" else s
         corps = re.sub(r"\?v=[0-9a-f]+", "", s[s.find("<main"):s.find("</main>")] + re.search(r"<title>.*?</title>", s, re.S).group(0))
+        if f.parent.name == "guides":  # un guide ne change de date que si son texte change
+            corps = re.sub(r"<[^>]+>", "", re.search(r'<p class="t-lead">.*?</p>', s, re.S).group(0)
+                           + s[s.find('<article class="guide-article'):s.find('<p class="guide-source">')])
         empreinte = hashlib.md5(corps.encode()).hexdigest()[:10]
         if dates.get(rel, [""])[0] != empreinte:
             dates[rel] = [empreinte, aujourdhui]
+        s = re.sub(r"<!--DATE-->.*?<!--/DATE-->", lambda _: f'<!--DATE--><time datetime="{dates[rel][1]}">{en_francais(dates[rel][1])}</time><!--/DATE-->', s)
         s = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|\n<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
         tete = f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
         if f.name == "index.html" and f.parent == racine:
