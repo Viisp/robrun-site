@@ -276,11 +276,11 @@
   "questions": [
    {
     "q": "Que contient la banque ?",
-    "r": "28 emplacements : <strong>13 coffres</strong> qui demandent le foret, <strong>12 coffres de dépôt</strong> et <strong>3 coffres-forts</strong> qui s'ouvrent au mini-foret. On peut y trouver du liquide, des lingots d'or et des rubis dans leur étui, mais le butin est tiré au hasard à chaque partie. Leur place exacte est sur la <a class=\"wlink\" href=\"../batiments/banque-de-looty-bay.html\">fiche de la banque</a>."
+    "r": "Tout est derrière une seule grosse porte ronde, que le foret ouvre. Dedans : jusqu'à <strong>6 tas de liquide</strong>, <strong>12 coffres de dépôt</strong> au mur, <strong>3 coffres-forts</strong> à ouvrir au mini-foret, et des coffres à porter jusqu'à la voiture. Au fond, une grille fermée par la carte d'identité protège <strong>7 piles de 9 lingots d'or</strong>. Leur place exacte est sur la <a class=\"wlink\" href=\"../batiments/banque-de-looty-bay.html\">fiche de la banque</a>."
    },
    {
     "q": "Le matériel à emporter",
-    "r": "<strong>Le masque</strong> : seul un criminel peut braquer. <strong>Le foret</strong> : pour les coffres de la banque, il prend 3 × 2 cases dans le sac. <strong>Jusqu'à 3 mini-forets</strong> : un par coffre-fort, 18 000 $ pièce. <strong>La carte d'identité de la chambre forte à or</strong>, si tu l'as. <strong>Des clés de coffres bancaires</strong> à remplir, pour obtenir cette carte. Garde assez de place dans le sac pour le butin : un lingot prend 2 × 1 cases."
+    "r": "<strong>Le masque</strong> : seul un criminel peut braquer. <strong>Le foret</strong> : un seul suffit, pour la grosse porte. Il prend 3 × 2 cases dans le sac. <strong>Jusqu'à 3 mini-forets</strong> : un par coffre-fort, 18 000 $ pièce. <strong>La carte d'identité de la chambre forte à or</strong>, si tu l'as. <strong>Des clés de coffres bancaires</strong> à remplir, pour obtenir cette carte. Garde assez de place dans le sac pour le butin : un lingot prend 2 × 1 cases."
    },
    {
     "q": "Obtenir le foret",
@@ -292,19 +292,19 @@
    },
    {
     "q": "La banque est-elle rentable ?",
-    "r": "Un lingot d'or vaut 52 000 $ au prix de base, un rubis dans son étui 20 000 $. Pour couvrir les 550 000 $ du foret, il faut l'équivalent de 11 lingots. Si tu as besoin d'argent tout de suite, vendre la caméra et les deux outils USB pleins est plus sûr. La banque devient intéressante en groupe, avec une notoriété haute."
+    "r": "Un lingot d'or vaut 52 000 $ au prix de base, un rubis dans son étui 20 000 $. Pour couvrir les 550 000 $ du foret, il faut l'équivalent de 11 lingots. Si tu as besoin d'argent tout de suite, vendre la caméra et les deux outils USB pleins est plus sûr. La banque devient intéressante en groupe, avec une notoriété haute, et surtout avec la carte de la chambre forte à or : sans elle, tu ne touches pas aux lingots."
    },
    {
     "q": "Ouvrir la chambre forte à or",
-    "r": "1. Débloque les clés de coffres bancaires dans les <a class=\"wlink\" href=\"../livraisons/\">livraisons</a>, après l'outil USB (100 000 $, colonie de niveau 3). 2. Achète-les vides : 100 000 $. 3. Force des coffres de dépôt : 1 point par coffre, il en faut 60. La banque n'en a que 12, donc au moins 5 passages en ouvrant tout à chaque fois. 4. Échange les clés pleines contre la carte d'identité, à la porte suspecte. 5. Reviens à la banque avec la carte : elle ouvre la chambre forte à or."
+    "r": "1. Débloque les clés de coffres bancaires dans les <a class=\"wlink\" href=\"../livraisons/\">livraisons</a>, après l'outil USB (100 000 $, colonie de niveau 3). 2. Achète-les vides : 100 000 $. 3. Force des coffres de dépôt : 1 point par coffre, il en faut 60. La banque n'en a que 12, donc au moins 5 passages en ouvrant tout à chaque fois. 4. Échange les clés pleines contre la carte d'identité, à la porte suspecte. 5. Reviens à la banque avec un foret et la carte : le foret ouvre la grosse porte, la carte ouvre la grille de l'or au fond. La carte ne sert qu'une fois : elle disparaît du sac dès que la grille s'ouvre."
    },
    {
     "q": "Le déroulé du braquage",
-    "r": "1. Entre en ville avec tes 40 minutes devant toi, pas à la fin d'un passage. 2. Repère ta sortie et gare la voiture avant de mettre le masque. 3. Mettez-vous d'accord : un joueur au foret, les autres sur les entrées. 4. Pose le foret : dès qu'il tourne, tout Looty Bay est prévenu. Il est lent et bruyant. 5. Pendant ce temps, ouvre les coffres-forts au mini-foret, environ 60 secondes chacun. 6. Prends d'abord l'or et les rubis, puis pars sans finir si ça chauffe. 7. Roule jusqu'à la limite de la zone pour quitter la ville."
+    "r": "1. Entre en ville avec tes 40 minutes devant toi, pas à la fin d'un passage. 2. Repère ta sortie et gare la voiture avant de mettre le masque. 3. Mettez-vous d'accord : un joueur au foret, les autres sur les entrées. 4. Pose le foret sur la grosse porte : tout Looty Bay est prévenu, et il faut tenir 1 minute. 5. Dès que c'est ouvert, pose les mini-forets sur les 3 coffres-forts : ils mettent environ 2 minutes. 6. Pendant ce temps, prends l'or si tu as la carte, sinon le liquide et les coffres de dépôt. 7. Vide les coffres-forts en dernier, ou pars sans eux si ça chauffe. 8. Roule jusqu'à la limite de la zone pour quitter la ville."
    },
    {
     "q": "Combien de temps prévoir ?",
-    "r": "Compte environ 1 minute par coffre-fort au mini-foret, et un mini-foret par coffre. Le gros foret est annoncé comme long et bruyant dans le jeu, mais nous n'avons pas encore chronométré son ouverture. La ville est prévenue dès qu'il tourne : attends-toi à de la visite avant la fin. La police peut aussi fermer les ponts de sortie un moment, garde donc du temps pour repartir."
+    "r": "Au moins 3 minutes sur place : <strong>1 minute</strong> pour la grosse porte au foret, puis <strong>environ 2 minutes</strong> pour les coffres-forts au mini-foret, deux fois plus que les coffres ordinaires. Pose les 3 mini-forets à la suite pour ne pas attendre trois fois. La ville est prévenue dès que le foret tourne, et un policier peut le confisquer : quelqu'un doit rester à côté. La police peut aussi fermer les ponts de sortie un moment, garde donc du temps pour repartir."
    },
    {
     "q": "Seul ou en groupe ?",
@@ -381,7 +381,7 @@
    },
    {
     "q": "Ouvrir les coffres lourds",
-    "r": "Une clé ouvre la porte, pas les coffres lourds derrière. Il faut un mini-foret par coffre, environ 60 secondes chacun. Il se débloque après le crochet, pour 100 000 $, si tu habites une colonie de niveau 2 ou plus, à ta base ou au motel de Lenny. Il coûte ensuite 18 000 $ pièce. Pirate aussi l'ordinateur de la pièce : 1 ou 2 points pour ton outil USB."
+    "r": "Une clé ouvre la porte, pas les coffres lourds derrière. Il faut un mini-foret par coffre, environ 60 secondes chacun (2 minutes à la banque). Il se débloque après le crochet, pour 100 000 $, si tu habites une colonie de niveau 2 ou plus, à ta base ou au motel de Lenny. Il coûte ensuite 18 000 $ pièce. Pirate aussi l'ordinateur de la pièce : 1 ou 2 points pour ton outil USB."
    },
    {
     "q": "La station-service de Downtown",
@@ -397,7 +397,7 @@
    },
    {
     "q": "Préparer la banque",
-    "r": "1. La chambre forte demande le foret : troc à la porte suspecte du motel de Lenny contre une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. Il vaut environ 32 800 $. Il est lent, bruyant, et toute la ville est prévenue. 2. La chambre forte à or demande une carte d'identité, échangée à la même porte contre des clés de coffres bancaires pleines (environ 20 000 $ à la revente). 3. Ces clés se débloquent dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûtent 100 000 $ vides. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages. La suite est dans le guide <a class=\"wlink\" href=\"braquer-banque.html\">Braquer la banque</a>."
+    "r": "1. La chambre forte demande le foret : troc à la porte suspecte du motel de Lenny contre une caméra d'action épique pleine, 2 outils de piratage USB pleins et 50 000 $. Il vaut environ 32 800 $. Il met 1 minute, et toute la ville est prévenue. 2. La chambre forte à or, derrière la même porte, demande une carte d'identité à usage unique, échangée à la même porte contre des clés de coffres bancaires pleines (environ 20 000 $ à la revente). 3. Ces clés se débloquent dans les cargaisons après l'outil USB (100 000 $, colonie de niveau 3) et coûtent 100 000 $ vides. Chaque coffre de dépôt ouvert donne 1 point, il en faut 60, et la banque n'a que 12 coffres : compte plusieurs passages. La suite est dans le guide <a class=\"wlink\" href=\"braquer-banque.html\">Braquer la banque</a>."
    },
    {
     "q": "Les trocs de la porte suspecte",

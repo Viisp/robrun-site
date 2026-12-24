@@ -22,7 +22,7 @@ def donnees(racine):
             d = "".join(t["t"] for t in d) if isinstance(d, list) else (d or "")
             G[x["slug"]] = [nom, (o or {}).get("icon") or "", r, bool(o), d.rstrip(".") if x["role"] == "key" else ""]
             ouvre = (x.get("opens") or {})
-            g.append([x["slug"], x["role"] == "key", "door" if "door" in ouvre else "safe" if "safe" in ouvre else "", x.get("spots") or 0])
+            g.append([x["slug"], x["role"] == "key", "door" if "door" in ouvre else "safe" if "safe" in ouvre else "", 1 if (b["s"], x["slug"]) == ("banque-de-looty-bay", "drill") else x.get("spots") or 0])  # banque : un seul foret, pour la porte
         L.append({"s": b["s"], "n": b["fr"], "t": b.get("openSeconds") or 0,
                   "c": b["security"].get("cameras", 0), "a": b["security"].get("alarms", 0),
                   "p": sum(s["count"] for s in b.get("spots", [])), "g": g})

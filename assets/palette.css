@@ -1,4 +1,5 @@
-@font-face { font-family: "Mona Secours"; src: local("Arial"), local("Roboto"); size-adjust: 102.9%; }
+@font-face { font-family: "Mona Secours"; src: local("Arial"), local("Roboto"); size-adjust: 102.9%; ascent-override: 105.9%; descent-override: 31.1%; line-gap-override: 0%; }
+@font-face { font-family: "Mona Secours Titre"; src: local("Arial"), local("Roboto"); size-adjust: 108.5%; ascent-override: 100.5%; descent-override: 29.5%; line-gap-override: 0%; }
 :root {
   --p-bg: #171513; --p-surface: #221f1b; --p-ink: #f3efe8; --p-muted: #9a9389;
   --p-accent: #e0a526; --p-accent-ink: #171513; --p-action: #e0a526; --p-action-ink: #171513;
@@ -13,3 +14,5 @@
   --display-stretch: 104%;
   --ly-scale: 0.96;
 }
+/* grands titres : même largeur avant et après le chargement de la police */
+h1 { font-family: "Mona Sans", "Mona Secours Titre", system-ui, sans-serif; }

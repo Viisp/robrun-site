@@ -19,6 +19,8 @@ SPOTS = {"weapons": "Caisses d'armes", "jewellery": "Bijoux", "art": "Œuvres d'
 
 
 # Ce qu'une clé ouvre, vu en jeu par Tom (16/12/2026) : prioritaire sur les données MetaForge.
+# vu dans plusieurs braquages filmés : un seul foret ouvre la porte ronde, la carte ouvre la grille de l'or derrière
+ROLES_VUS = {("banque-de-looty-bay", "drill"): "un seul, pour la grosse porte", ("banque-de-looty-bay", "id-card-5"): "ouvre la grille de l'or"}
 VU_EN_JEU = {("Gas Station", "room-key-5"): "pièce en bas des escaliers : 1 coffre"}
 
 
@@ -82,6 +84,8 @@ def page(b, objets, TETE, nav, liens_pied, total):
         vu = VU_EN_JEU.get((b["name"], g["slug"]))
         if vu:
             return vu
+        if (b["s"], g["slug"]) in ROLES_VUS:
+            return ROLES_VUS[b["s"], g["slug"]]
         if g["role"] == "key":
             o = g.get("opens") or {}
             return "ouvre une porte" if "door" in o else "ouvre un coffre" if "safe" in o else "clé"
