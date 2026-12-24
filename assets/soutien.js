@@ -28,14 +28,18 @@
     try { if (Date.now() - Number(localStorage.getItem(CLE) || 0) < MOIS) return; } catch (e) {}
     var m = document.createElement('aside');
     m.className = 'mot'; m.setAttribute('aria-label', 'Bloqueur de publicité');
-    m.innerHTML = '<div><p class="mot__t">Tu utilises un bloqueur de pub</p>' +
-      '<p class="mot__p">Le site est gratuit, et quelques pubs aident à le garder en ligne. Si tu veux nous soutenir, désactive ton bloqueur ici.</p></div>' +
+    m.innerHTML = '<div><p class="mot__t">Un coup de main pour le site ?</p>' +
+      '<p class="mot__p">Les guides, la carte et les outils sont gratuits, et ils le resteront. Une ou deux pubs par page, jamais en plein écran, c\'est ce qui permet de faire durer le site et de continuer les tutos. Si on t\'a aidé, désactive ton bloqueur ici. Merci !</p>' +
+      '<p class="mot__b"><button type="button" class="btn btn--primary" data-fait>C\'est fait</button><button type="button" class="btn btn--secondary" data-tard>Plus tard</button></p></div>' +
       '<button type="button" class="mot__x" aria-label="Fermer"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>';
     document.body.appendChild(m);
-    m.querySelector('button').addEventListener('click', function () {
+    function fermer() {
       try { localStorage.setItem(CLE, String(Date.now())); } catch (e) {}
       m.remove();
-    });
+    }
+    m.querySelector('.mot__x').addEventListener('click', fermer);
+    m.querySelector('[data-tard]').addEventListener('click', fermer);
+    m.querySelector('[data-fait]').addEventListener('click', function () { location.reload(); });
   }
 
   function controler() {

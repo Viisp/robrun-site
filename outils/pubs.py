@@ -72,6 +72,6 @@ def confidentialite(r):
     return ("Rien n'est vendu, ton compte ne sert pas à la publicité et tu ne recevras pas de publicité par e-mail.",
             '''<h2>Les publicités</h2>
         <p>Le site utilise Google AdSense pour afficher quelques publicités, sauf sur la roulette. Google et ses partenaires peuvent utiliser des cookies et ton adresse IP pour les afficher, les mesurer et, si tu l'acceptes, les adapter à tes centres d'intérêt. En Europe, une fenêtre te demande ton choix avant. <a class="link" href="https://policies.google.com/technologies/partner-sites?hl=fr">Comment Google utilise ces données</a>.</p>
-        <p><button type="button" class="btn" data-choix-pub>Changer mon choix</button></p>
+        <p><button type="button" class="btn btn--secondary" data-choix-pub>Changer mon choix</button></p>
         <p>Si tu bloques les publicités, le site marche pareil. Un petit message s'affiche, tu peux le fermer et il ne revient pas avant un mois. Ce choix reste dans ton navigateur.</p>
         ''')
