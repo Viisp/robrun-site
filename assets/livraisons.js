@@ -173,23 +173,67 @@
     return vu;
   };
   const vide = document.getElementById('pl-list').innerHTML;
+  // livraisons déjà débloquées dans la partie : elles ne coûtent plus rien
+  const CLE_FAIT = 'robrun-faites';
+  let fait = new Set();
+  try { fait = new Set(JSON.parse(localStorage.getItem(CLE_FAIT) || '[]').filter((i) => N[i])); } catch (_) { /* rien */ }
+  const marquer = (id) => {
+    if (fait.has(id)) { for (const i of [...fait]) if (avant([i]).has(id)) fait.delete(i); }
+    else for (const i of avant([id])) fait.add(i);
+    localStorage.setItem(CLE_FAIT, JSON.stringify([...fait]));
+    majPlan();
+  };
+  // un plan reçu par lien s'affiche sans écraser le sien
+  const recu = (new URLSearchParams(location.search).get('plan') || '').split(',').filter((i) => N[i]);
+  let partage = recu.length > 0;
+  if (partage) plan = new Set(recu);
+  const ordre = (ids) => {
+    const reste = new Set(ids), sortie = [];
+    while (reste.size) {
+      const prets = [...reste].filter((i) => !N[i].req.some((r) => reste.has(r)));
+      if (!prets.length) { sortie.push(...reste); break; }
+      prets.sort((a, b) => (N[a].niv || 0) - (N[b].niv || 0) || N[a].cout - N[b].cout);
+      sortie.push(prets[0]); reste.delete(prets[0]);
+    }
+    return sortie;
+  };
   const majPlan = () => {
-    localStorage.setItem(CLE, JSON.stringify([...plan]));
-    const tout = avant(plan);
+    if (!partage) localStorage.setItem(CLE, JSON.stringify([...plan]));
+    const chemin = avant(plan);
+    const tout = new Set([...chemin].filter((i) => !fait.has(i)));
+    const achat = [...plan].reduce((s, i) => s + (N[i].achat || 0), 0);
     let cout = 0, niv = 0, ans = 0;
     for (const i of tout) { const n = N[i]; cout += n.cout; niv = Math.max(niv, n.niv || 0); ans = Math.max(ans, n.ans || 0); }
     document.getElementById('pl-cout').textContent = cout ? prix(cout) : '0' + NBSP + '$';
     document.getElementById('pl-nb').textContent = tout.size;
     document.getElementById('pl-niv').textContent = niv ? 'niveau ' + ROM[niv] : '—';
     document.getElementById('pl-ans').textContent = ans + (ans > 1 ? ' ans' : ' an');
-    document.getElementById('pl-clear').hidden = !plan.size;
+    document.getElementById('pl-achat').textContent = achat ? prix(achat) : '0' + NBSP + '$';
+    document.getElementById('pl-actions').hidden = !plan.size;
+    document.getElementById('pl-garder').hidden = !partage;
+    document.querySelector('.pl-plan__t').textContent = partage ? 'Plan partagé' : 'Mon plan';
+    document.getElementById('ordre').hidden = !plan.size;
+    document.getElementById('pl-reste').textContent = tout.size
+      ? `${tout.size} livraison${tout.size > 1 ? 's' : ''} à rechercher pour ${prix(cout) === '—' ? '0' + NBSP + '$' : prix(cout)}${achat ? `, puis ${prix(achat)} pour acheter ce que tu as choisi` : ''}.`
+      : `Tout est débloqué${achat ? ` : il reste ${prix(achat)} d'achat` : ''}.`;
+    document.getElementById('pl-etapes').innerHTML = ordre(tout).map((i) => { const n = N[i];
+      const c = [n.niv ? 'colonie ' + ROM[n.niv] : '', n.ans ? n.ans + ' ans de peine' : ''].filter(Boolean).join(' · ');
+      return `<li><span class="tile tile--r${n.r}"><img src="../img/objets/${esc(n.ic)}.webp" width="96" height="96" alt="" loading="lazy"></span><span><button type="button" class="pl-nom" data-pick="${i}">${esc(n.nom)}</button>${c ? `<small>${c}</small>` : ''}</span><b>${n.cout ? prix(n.cout) : 'gratuit'}</b><button type="button" class="btn btn--secondary btn--sm" data-fait="${i}" aria-label="${esc(n.nom)} : c'est débloqué"><span>C'est débloqué</span></button></li>`; }).join('');
+    document.getElementById('pl-fait').textContent = `${fait.size} livraison${fait.size > 1 ? 's' : ''} débloquée${fait.size > 1 ? 's' : ''} sur ${D.noeuds.length}`;
+    document.getElementById('pl-oublier').hidden = !fait.size;
     document.getElementById('pl-list').innerHTML = plan.size ? [...plan].map((i) =>
       `<li><button type="button" class="pl-pill" data-pick="${i}"><img src="../img/objets/${esc(N[i].ic)}.webp" width="96" height="96" alt="">${esc(N[i].nom)}</button><button type="button" class="pl-x" data-del="${i}" aria-label="Retirer ${esc(N[i].nom)}">×</button></li>`).join('')
-      + (tout.size > plan.size ? `<li class="muted">+ ${tout.size - plan.size} étape${tout.size - plan.size > 1 ? 's' : ''} d'avant comptée${tout.size - plan.size > 1 ? 's' : ''}</li>` : '') : vide;
-    for (const i in cases) cases[i].classList.toggle('is-plan', tout.has(i));
+      + ((plus) => plus ? `<li class="muted">+ ${plus} étape${plus > 1 ? 's' : ''} d'avant comptée${plus > 1 ? 's' : ''}</li>` : '')([...tout].filter((i) => !plan.has(i)).length) : vide;
+    for (const i in cases) { cases[i].classList.toggle('is-plan', chemin.has(i)); cases[i].classList.toggle('is-fait', fait.has(i)); }
     if (choisi) detail(choisi, false);
   };
   document.getElementById('pl-clear').onclick = () => { plan.clear(); majPlan(); };
+  document.getElementById('pl-garder').onclick = () => { partage = false; majPlan(); history.replaceState(null, '', location.pathname); };
+  document.getElementById('pl-oublier').onclick = () => { fait.clear(); localStorage.removeItem(CLE_FAIT); majPlan(); };
+  document.getElementById('pl-lien').onclick = (e) => {
+    const b = e.currentTarget, dit = (m) => { b.textContent = m; setTimeout(() => { b.textContent = 'Copier le lien du plan'; }, 1600); };
+    navigator.clipboard.writeText(location.origin + location.pathname + '?plan=' + [...plan].join(',')).then(() => dit('Lien copié'), () => dit('Copie refusée'));
+  };
 
   const surligner = (id) => {
     for (const i in cases) cases[i].classList.toggle('is-sel', i === id);
@@ -212,7 +256,7 @@
     choisi = id;
     surligner(id);
     const chemin = avant([id]);
-    const coutChemin = [...chemin].reduce((s, i) => s + N[i].cout, 0);
+    const coutChemin = [...chemin].reduce((s, i) => s + (fait.has(i) ? 0 : N[i].cout), 0);
     const nivMax = Math.max(0, ...[...chemin].map((i) => N[i].niv || 0));
     const dans = plan.has(id);
     const conds = [n.req.length ? 'Débloquer les livraisons d\'avant' : 'Aucune livraison à débloquer avant'];
@@ -233,11 +277,13 @@
         ${n.req.length ? `<div class="pl-req"><span>Après</span><div>${n.req.map(pastille).join('')}</div></div>` : ''}
         ${n.deb.length ? `<div class="pl-req"><span>Ouvre</span><div>${n.deb.map(pastille).join('')}</div></div>` : ''}
         <div class="pl-act"><button class="btn ${dans ? 'btn--secondary' : 'btn--primary'}" type="button" id="pl-add"><span>${dans ? 'Retirer du plan' : '+ Ajouter au plan'}</span></button>
+        <button class="btn btn--secondary" type="button" id="pl-ok" aria-pressed="${fait.has(id)}"><span>${fait.has(id) ? 'Débloquée' : 'Déjà débloquée ?'}</span></button>
         ${n.slug ? `<a class="pl-ext" href="../wiki/${esc(n.slug)}.html" aria-label="Fiche de l'objet"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M9 3h4v4M13 3L7 9M11 9v4H3V5h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>` : ''}</div>
       </div>`;
     fiche.hidden = false;
     fiche.querySelector('.pl-close').onclick = fermer;
     document.getElementById('pl-add').onclick = () => { dans ? plan.delete(id) : plan.add(id); majPlan(); };
+    document.getElementById('pl-ok').onclick = () => marquer(id);
     if (bouger) {
       const r = vue.getBoundingClientRect(), sx = X(n.x) * k + tx, sy = Y(n.y) * k + ty;
       if (sx < 60 || sx > r.width - 60 || sy < 60 || sy > r.height - 60) { tx = r.width * 0.3 - X(n.x) * k; ty = r.height * 0.35 - Y(n.y) * k; }
@@ -250,6 +296,8 @@
   document.addEventListener('click', (e) => {
     const a = e.target.closest('[data-pick]');
     if (a) { e.preventDefault(); detail(a.dataset.pick); if (!vue.contains(a)) vue.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+    const f = e.target.closest('[data-fait]');
+    if (f) { marquer(f.dataset.fait); return; }
     const d = e.target.closest('[data-del]');
     if (d) { plan.delete(d.dataset.del); majPlan(); }
   });

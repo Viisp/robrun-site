@@ -36,7 +36,7 @@
   // ---------- le bouton et le formulaire ----------
   const pied = el('div', 'wrap corr-pied'), ouvrir = el('button', 'btn btn--secondary btn--sm', 'Signaler une erreur');
   ouvrir.type = 'button'; ouvrir.setAttribute('aria-haspopup', 'dialog');
-  pied.append(el('p', '', 'Tu as vu autre chose en jeu\u00a0?'), ouvrir); main.append(pied);
+  pied.append(el('p', '', 'Tu as vu autre chose en jeu\u00a0?'), ouvrir); (main.querySelector('.cm-side') || main).append(pied);
 
   let d, zone, info, envoi;
   const dire = (t, non) => { info.textContent = t; info.classList.toggle('is-non', !!non); };

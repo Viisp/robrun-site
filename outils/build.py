@@ -108,7 +108,7 @@ def nav(p):
           <div class="wrap grid">
             <div class="menu-col span-3">
               <p class="t-label">Préparer un braquage</p>
-              <a class="mi" href="{p}carte/"><span class="tile tile--r5"><img src="{p}img/objets/vip_key_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Carte de Looty Bay</b><span>Butin, coffres, caméras</span></a>
+              <a class="mi" href="{p}carte/"><span class="tile tile--r5"><img src="{p}img/objets/vip_key_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Carte de Looty Bay</b><span>Les lieux et leurs loots</span></a>
               <a class="mi" href="{p}batiments/"><span class="tile tile--r5"><img src="{p}img/objets/home_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Bâtiments à braquer</b><span>Clés, alarmes, cachettes</span></a>
               <a class="mi" href="{p}planificateur/"><span class="tile tile--r5"><img src="{p}img/objets/backpack_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Planificateur de braquage</b><span>Ta session, ton sac</span></a>
               <a class="mi" href="{p}decodeurs/"><span class="tile tile--r5"><img src="{p}img/objets/decoder_3.webp" alt="" width="36" height="36" loading="lazy"></span><b>Décodeurs</b><span>Défense et fusibles</span></a>
@@ -442,7 +442,7 @@ def main():
     import revente
     print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")
     import carte
-    print(carte.generer(RACINE, TETE, nav, liens_pied, finaliser), "points sur la carte")
+    print(carte.generer(RACINE, TETE, nav, liens_pied, finaliser), "lieux sur la carte")
     for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):
         f = RACINE / page / "index.html"
         f.write_text(f.read_text(encoding="utf-8").replace(f'<a class="nav__link" href="{lien}"', f'<a class="nav__link" aria-current="page" href="{lien}"'), encoding="utf-8")

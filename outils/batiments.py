@@ -71,6 +71,19 @@ def lien_obj(o, objets, extra="", suffixe=""):
     return f'<a class="item item--sm" href="../wiki/{o["slug"]}.html">{corps}</a>' if x else f'<span class="item item--sm">{corps}</span>'
 
 
+def role(b, g):
+    """À quoi sert une clé ou un outil dans ce bâtiment."""
+    vu = VU_EN_JEU.get((b["name"], g["slug"]))
+    if vu:
+        return vu
+    if (b["s"], g["slug"]) in ROLES_VUS:
+        return ROLES_VUS[b["s"], g["slug"]]
+    if g["role"] == "key":
+        o = g.get("opens") or {}
+        return "ouvre une porte" if "door" in o else "ouvre un coffre" if "safe" in o else "clé"
+    return f"pour {g['spots']} coffre{'s' if g['spots'] > 1 else ''}" if g.get("spots") else "outil"
+
+
 def page(b, objets, TETE, nav, liens_pied, total):
     h = b.get("haul") or {}
     places = sum(s["count"] for s in b.get("spots", []))
@@ -80,16 +93,6 @@ def page(b, objets, TETE, nav, liens_pied, total):
              ("Caméras", str(sec.get("cameras", 0))), ("Alarmes", str(sec.get("alarms", 0)))]
     dl = "".join(f"<div><dt>{a}</dt><dd>{v}</dd></div>" for a, v in faits)
     gear = b.get("gear", [])
-    def role(g):
-        vu = VU_EN_JEU.get((b["name"], g["slug"]))
-        if vu:
-            return vu
-        if (b["s"], g["slug"]) in ROLES_VUS:
-            return ROLES_VUS[b["s"], g["slug"]]
-        if g["role"] == "key":
-            o = g.get("opens") or {}
-            return "ouvre une porte" if "door" in o else "ouvre un coffre" if "safe" in o else "clé"
-        return f"pour {g['spots']} coffre{'s' if g['spots'] > 1 else ''}" if g.get("spots") else "outil"
     bloc_gear = ""
     if gear:
         noms = [(objets.get(g["slug"]) or g)["name"] for g in gear]
@@ -97,7 +100,7 @@ def page(b, objets, TETE, nav, liens_pied, total):
             if noms.count(n) < 2:
                 return ""
             return " " + wiki.RARETES.get((objets.get(g["slug"]) or g).get("rarity"), "").lower()
-        lis = "".join(f'<li>{lien_obj(g, objets, f"<span class=item__price>{role(g)}</span>", suffixe(g, n))}</li>' for g, n in zip(gear, noms))
+        lis = "".join(f'<li>{lien_obj(g, objets, f"<span class=item__price>{role(b, g)}</span>", suffixe(g, n))}</li>' for g, n in zip(gear, noms))
         bloc_gear = f'<section class="obj-sec"><h2>À prévoir</h2><p>Les clés se trouvent au hasard en fouillant, les outils s\'achètent ou se débloquent en livraison.</p><ul class="items items--sm">{lis}</ul><p class="t-small"><a class="link" href="../planificateur/?batiment={b["s"]}">L\'ajouter à ton plan de braquage</a></p></section>'
     else:
         bloc_gear = '<section class="obj-sec"><h2>À prévoir</h2><p>Aucune clé ni outil particulier : tout s\'ouvre à la main.</p></section>'
@@ -119,8 +122,8 @@ def page(b, objets, TETE, nav, liens_pied, total):
         bloc_found = f'<section class="obj-sec"><h2>On y trouve aussi</h2><ul class="items items--sm">{lis}</ul></section>'
     bloc_carte = f'''<section class="obj-sec"><h2>Sur la carte</h2>
           <div class="ocarte__map"><div id="carte" data-batiment="{b["i"]}" role="application" aria-label="Carte de Looty Bay : {html.escape(b["fr"])}"></div></div>
-          <p class="t-small"><a class="link" href="../carte/">Ouvrir la carte complète</a></p></section>
-          <link rel="stylesheet" href="../assets/leaflet/leaflet.css"><script src="../assets/leaflet/leaflet.js" defer></script><script src="../assets/carte.js" defer></script>'''
+          <p class="t-small"><a class="link" href="../carte/#{b["s"]}">Ouvrir la carte complète</a></p></section>
+          <link rel="stylesheet" href="../assets/leaflet/leaflet.css"><script src="../assets/leaflet/leaflet.js" defer></script><script src="../assets/carte.js?v={wiki.version("carte.js")}" defer></script>'''
     guide = ' <a class="link" href="../guides/braquer-banque.html">Lire le guide pour braquer la banque</a>' if b["s"] == "banque-de-looty-bay" else ""
     corps = f'''{nav("../")}
 

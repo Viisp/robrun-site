@@ -327,8 +327,8 @@ def bloc_carte(o, prefixe="../"):
           <p>{texte} Les emplacements peuvent être vides : le butin est tiré au hasard.</p>
           <div class="ocarte"><div class="ocarte__map"><div id="carte" data-objet="{o["slug"]}" role="application" aria-label="Carte de Looty Bay avec les emplacements de {html.escape(o["name"])}"></div></div>
           <ul class="ocarte__list">{lis}</ul></div>
-          <p class="t-small"><a class="link" href="{prefixe}carte/?objet={o["slug"]}">Ouvrir en grand avec tous les filtres</a></p></section>
-          <link rel="stylesheet" href="{prefixe}assets/leaflet/leaflet.css"><script src="{prefixe}assets/leaflet/leaflet.js" defer></script><script src="{prefixe}assets/carte.js" defer></script>'''
+          <p class="t-small"><a class="link" href="{prefixe}carte/?objet={o["slug"]}">Ouvrir la carte en grand</a></p></section>
+          <link rel="stylesheet" href="{prefixe}assets/leaflet/leaflet.css"><script src="{prefixe}assets/leaflet/leaflet.js" defer></script><script src="{prefixe}assets/carte.js?v={version("carte.js")}" defer></script>'''
 
 
 def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
@@ -552,16 +552,23 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
       <div class="pl-plan__sum">
         <span class="pl-plan__t">Mon plan</span>
         <span>Recherche <b id="pl-cout">0 $</b></span>
+        <span>Achat <b id="pl-achat">0 $</b></span>
         <span>Livraisons <b id="pl-nb">0</b></span>
         <span>Colonie <b id="pl-niv">—</b></span>
         <span>Peine <b id="pl-ans">0 an</b></span>
-        <button class="link-btn" type="button" id="pl-clear" hidden>Vider</button>
+        <span id="pl-actions" hidden><a class="link-btn" href="#ordre">Voir l'ordre</a><button class="link-btn" type="button" id="pl-lien">Copier le lien du plan</button><button class="link-btn" type="button" id="pl-garder" hidden>Garder ce plan</button><button class="link-btn" type="button" id="pl-clear">Vider</button></span>
       </div>
       <ul class="pl-list" id="pl-list"><li class="muted">Ajoute des livraisons depuis leur fiche : les étapes d'avant sont comptées toutes seules.</li></ul>
     </div>
   </section>
   <div class="guide-body">
     <div class="wrap">
+      <section class="pl-ordre" id="ordre" hidden>
+        <h2>Ordre à suivre</h2>
+        <p class="muted" id="pl-reste"></p>
+        <ol id="pl-etapes"></ol>
+      </section>
+      <p class="pl-avance"><span id="pl-fait">0 livraison débloquée sur {len(noeuds)}</span><button class="link-btn" type="button" id="pl-oublier" hidden>Tout remettre à zéro</button></p>
       <details class="pl-all"><summary>Toutes les livraisons en liste</summary><div class="pl-cols">{"".join(liste)}</div></details>
       {credit()}
     </div>

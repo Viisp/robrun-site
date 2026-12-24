@@ -10,9 +10,9 @@ import re
 import wiki
 
 CAISSES = {  # rang : (nom de la caisse, valeur, rareté de tuile, titre de section)
-    "or": ("Caisse de collection unique", 500000, 5, "Collections or"),
-    "violet": ("Caisse de collection rare", 150000, 4, "Collections violettes"),
-    "vert": ("Caisse de collection", 50000, 2, "Collections vertes"),
+    "or": ("Caisse de collection unique", 500000, 5, "Or"),
+    "violet": ("Caisse de collection rare", 150000, 4, "Épique"),
+    "vert": ("Caisse de collection", 50000, 2, "Normale"),
 }
 
 ENSEMBLES = [
@@ -94,11 +94,12 @@ def carte(e):
 
 
 def page(TETE, nav, liens_pied, E):
-    sections = []
+    sections, onglets = [], []
     for rang, (caisse, valeur, r, titre) in CAISSES.items():
         L = sorted((e for e in E if e["rang"] == rang), key=lambda e: -e["gain"])
-        sections.append(f'''      <section class="col-rang" id="{rang}" aria-labelledby="t-{rang}">
-        <h2 id="t-{rang}"><span class="col-pastille col-pastille--r{r}" aria-hidden="true"></span>{titre}</h2>
+        ouvert = rang == "or"
+        onglets.append(f'''<button type="button" role="tab" id="t-{rang}" aria-controls="{rang}" aria-selected="{str(ouvert).lower()}"{"" if ouvert else ' tabindex="-1"'}><span class="col-pastille col-pastille--r{r}" aria-hidden="true"></span>{titre}<small>{wiki.prix(valeur)}</small></button>''')
+        sections.append(f'''      <section class="col-rang" id="{rang}" role="tabpanel" aria-labelledby="t-{rang}"{"" if ouvert else " hidden"}>
         <p class="muted">{len(L)} ensembles · la caisse se revend {wiki.prix(valeur)}</p>
         <div class="col-grille">
         {"".join(carte(e) for e in L)}
@@ -112,17 +113,30 @@ def page(TETE, nav, liens_pied, E):
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Collections</p>
       <h1>Les collections de Rob Run</h1>
       <p class="t-lead">Réunis les objets d'un ensemble, emballe-les à la Table de collections et revends la caisse au receleur de Looty Bay. Elle vaut bien plus que les objets vendus un par un.</p>
-      <p class="meta"><a class="link" href="#or">Or : 500 000 $</a> · <a class="link" href="#violet">Violet : 150 000 $</a> · <a class="link" href="#vert">Vert : 50 000 $</a></p>
     </div>
   </header>
   <div class="guide-body">
     <div class="wrap">
-      <ol class="col-etapes">
-        <li><b>Trouve les objets</b> de l'ensemble pendant tes braquages. Clique sur un objet pour voir où il tombe.</li>
-        <li><b>Emballe-les</b> à la Table de collections : l'ensemble devient une caisse.</li>
-        <li><b>Revends la caisse</b> au receleur de Looty Bay.</li>
-      </ol>
+      <h2 class="sr-only">Les ensembles par catégorie</h2>
+      <div class="col-onglets" role="tablist" aria-label="Catégories de collections">{"".join(onglets)}</div>
 {chr(10).join(sections)}
+      <script>
+      (function () {{
+        var T = [].slice.call(document.querySelectorAll('.col-onglets [role=tab]'));
+        function ouvrir(t, garder) {{
+          T.forEach(function (x) {{ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }});
+          if (!garder) history.replaceState(null, '', '#' + t.getAttribute('aria-controls'));
+        }}
+        T.forEach(function (t, i) {{
+          t.addEventListener('click', function () {{ ouvrir(t); }});
+          t.addEventListener('keydown', function (e) {{
+            var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+            if (d) {{ var n = T[(i + d + T.length) % T.length]; n.focus(); ouvrir(n); }}
+          }});
+        }});
+        var h = document.getElementById('t-' + location.hash.slice(1)); if (T.indexOf(h) >= 0) ouvrir(h, true);
+      }})();
+      </script>
       <p class="wiki-credit">Ensembles et prix : {wiki.CREDIT}. Les chiffres bougent à chaque patch du jeu.</p>
     </div>
   </div>
@@ -130,7 +144,7 @@ def page(TETE, nav, liens_pied, E):
 
 {wiki.pied(liens_pied)}'''
     return wiki.tete(TETE, "Collections Rob Run : ensembles et prix des caisses",
-                     f"Les {len(E)} collections de Rob Run : quels objets réunir, combien vaut la caisse (or, violet, vert) et ce que tu gagnes par rapport à la revente à l'unité.") + corps
+                     f"Les {len(E)} collections de Rob Run : quels objets réunir, combien vaut la caisse (or, épique, normale) et ce que tu gagnes par rapport à la revente à l'unité.") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser):
