@@ -1,8 +1,10 @@
 """Page « Confidentialité » : ce que le site garde quand on se connecte avec Discord."""
+import pubs
 import wiki
 
 
-def page(TETE, nav, liens_pied, discord):
+def page(TETE, nav, liens_pied, discord, reglages):
+    phrase, section = pubs.confidentialite(reglages)
     corps = f'''{nav("../")}
 
 <main id="top">
@@ -28,7 +30,7 @@ def page(TETE, nav, liens_pied, discord):
         <h2>Si tu signales une erreur</h2>
         <p>Ton message, ton pseudo et ton identifiant Discord sont enregistrés, et ton message est publié avec ton pseudo sur notre serveur Discord pour que les joueurs vérifient. Si la correction est acceptée, elle s'affiche sur la page avec ton pseudo. Les réponses « Je confirme » et « Non » sont gardées par le bot avec l'identifiant de ceux qui votent.</p>
         <p>Si tu supprimes ton compte, ton pseudo et ton identifiant sont retirés de tes corrections sur le site. Le message déjà publié sur Discord reste : demande au staff de l'effacer.</p>
-        <p>Rien n'est vendu et tu ne recevras pas de publicité.</p>
+        <p>{phrase}</p>
         <h2>Où c'est rangé, et combien de temps</h2>
         <p>Les comptes sont hébergés par Supabase, sur des serveurs à Paris. Ils sont gardés tant que tu ne supprimes pas ton compte. L'argent est remis à zéro chaque mois ; les 10 premiers du mois fini restent notés, pour le concours.</p>
         <h2>Supprimer ton compte</h2>
@@ -36,7 +38,7 @@ def page(TETE, nav, liens_pied, discord):
         <h2>Les autres services</h2>
         <p>Le site est hébergé par GitHub Pages. Les avatars du classement viennent de Discord, et la page Live affiche le lecteur de Twitch : ces services voient ton adresse IP quand ces éléments se chargent.</p>
         <p>Les visites sont comptées avec GoatCounter, sans cookie : page vue, provenance, type de navigateur, taille d'écran et pays. Ces chiffres ne sont pas reliés à ton compte.</p>
-        <h2>Une question ?</h2>
+        {section}<h2>Une question ?</h2>
         <p>RobRun.exe est un site de fans tenu par Viisp. Pour consulter, corriger ou effacer tes données, ouvre un ticket sur <a class="link" href="{discord}">le Discord</a>. Tu peux aussi t'adresser à la <a class="link" href="https://www.cnil.fr/">CNIL</a>.</p>
       </div>
     </div>
@@ -51,4 +53,4 @@ def page(TETE, nav, liens_pied, discord):
 def generer(racine, TETE, nav, liens_pied, finaliser, discord):
     d = racine / "confidentialite"
     d.mkdir(exist_ok=True)
-    (d / "index.html").write_text(finaliser(page(TETE, nav, liens_pied, discord), "../"), encoding="utf-8")
+    (d / "index.html").write_text(finaliser(page(TETE, nav, liens_pied, discord, pubs.reglages(racine)), "../"), encoding="utf-8")

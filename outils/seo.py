@@ -6,6 +6,8 @@ import html
 import json
 import re
 
+import pubs
+
 BASE = "https://robrun-exe.fr/"
 
 
@@ -61,6 +63,9 @@ def passer(racine):
         + [racine / "patch-notes/index.html", racine / "livraisons/index.html", racine / "jeu-en-images/index.html", racine / "carte/index.html", racine / "revente/index.html", racine / "collections/index.html", racine / "planificateur/index.html", racine / "debuter/index.html", racine / "wipe/index.html", racine / "peine/index.html", racine / "decodeurs/index.html", racine / "live/index.html", racine / "roulette/index.html", racine / "confidentialite/index.html"]
     aujourdhui = datetime.date.today().isoformat()
     vers = {n: hashlib.md5((racine / "assets" / n).read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8] for n in ("site.css", "wiki.css", "wiki.js", "livraisons.js", "site.js", "carte.js", "revente.js", "wipe.js", "calculateurs.js", "live.js", "roulette.js", "roulette.css", "compte.js", "joueurs.js", "accueil.css")}
+    reglages = pubs.reglages(racine)
+    v_soutien = hashlib.md5((racine / "assets/soutien.js").read_bytes().replace(b"\r\n", b"\n")).hexdigest()[:8]
+    pubs.ads_txt(racine, reglages)
     plan = []
     # date de dernier vrai changement : seulement quand le contenu de la page bouge, pas à chaque construction
     f_dates = racine / "outils/dates.json"
@@ -76,6 +81,7 @@ def passer(racine):
         dossier = rel.split("/")[0]  # page ouverte marquée dans le menu
         for cls in ("nav__link", "mi"):
             s = s.replace(f'<a class="{cls}" href="../{dossier}/"', f'<a class="{cls}" aria-current="page" href="../{dossier}/"') if rel == f"{dossier}/index.html" else s
+        s = pubs.poser(s, rel, {"client": ""}, "")  # la date de la page ne dépend pas des pubs
         corps = re.sub(r"\?v=[0-9a-f]+", "", s[s.find("<main"):s.find("</main>")] + re.search(r"<title>.*?</title>", s, re.S).group(0))
         if f.parent.name == "guides":  # un guide ne change de date que si son texte change
             corps = re.sub(r"<[^>]+>", "", re.search(r'<p class="t-lead">.*?</p>', s, re.S).group(0)
@@ -100,6 +106,7 @@ def passer(racine):
         s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?:\.\./)?(?!https?:)([^"]+)"', lambda m: m.group(1) + BASE + m.group(2) + '"', s)
         for n, v in vers.items():
             s = re.sub(r'(assets/' + re.escape(n) + r')(\?v=[0-9a-f]+)?"', lambda m, v=v: m.group(1) + '?v=' + v + '"', s)
+        s = pubs.poser(s, rel, reglages, v_soutien)
         f.write_text(s, encoding="utf-8")
         if f.name != "404.html":
             plan.append(f"  <url><loc>{url}</loc><lastmod>{dates[rel][1]}</lastmod></url>")
