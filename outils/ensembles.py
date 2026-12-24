@@ -77,7 +77,6 @@ def ensembles(objets):
 
 
 def carte(e):
-    caisse, valeur, _, _ = CAISSES[e["rang"]]
     objets = "".join(
         f'<li><a class="col__obj" href="../wiki/{o["slug"]}.html">{wiki.tuile(o)}'
         f'<span class="col__nom">{f"<b>{q}×</b> " if q > 1 else ""}{html.escape(o["name"])}</span>'
@@ -86,8 +85,7 @@ def carte(e):
     return f'''<article class="col">
           <ul class="col__objs">{objets}</ul>
           <dl class="col__chiffres">
-            <div><dt>Vendus un par un</dt><dd>{wiki.prix(e["vente"])}</dd></div>
-            <div><dt>{caisse}</dt><dd>{wiki.prix(valeur)}</dd></div>
+            <div><dt>À l'unité</dt><dd>{wiki.prix(e["vente"])}</dd></div>
             <div class="col__gain"><dt>Gain</dt><dd>+{wiki.prix(e["gain"])}</dd></div>
           </dl>
         </article>'''
@@ -98,9 +96,9 @@ def page(TETE, nav, liens_pied, E):
     for rang, (caisse, valeur, r, titre) in CAISSES.items():
         L = sorted((e for e in E if e["rang"] == rang), key=lambda e: -e["gain"])
         ouvert = rang == "or"
-        onglets.append(f'''<button type="button" role="tab" id="t-{rang}" aria-controls="{rang}" aria-selected="{str(ouvert).lower()}"{"" if ouvert else ' tabindex="-1"'}><span class="col-pastille col-pastille--r{r}" aria-hidden="true"></span>{titre}<small>{wiki.prix(valeur)}</small></button>''')
+        onglets.append(f'''<button type="button" role="tab" id="t-{rang}" aria-controls="{rang}" aria-selected="{str(ouvert).lower()}"{"" if ouvert else ' tabindex="-1"'}><span class="col-pastille col-pastille--r{r}" aria-hidden="true"></span>{titre}</button>''')
         sections.append(f'''      <section class="col-rang" id="{rang}" role="tabpanel" aria-labelledby="t-{rang}"{"" if ouvert else " hidden"}>
-        <p class="muted">{len(L)} ensembles · la caisse se revend {wiki.prix(valeur)}</p>
+        <p class="col-info">{len(L)} ensembles. Emballe les objets à la Table de collections, la caisse se revend <b>{wiki.prix(valeur)}</b> au receleur.</p>
         <div class="col-grille">
         {"".join(carte(e) for e in L)}
         </div>
@@ -108,16 +106,9 @@ def page(TETE, nav, liens_pied, E):
     corps = f'''{nav("../")}
 
 <main id="top">
-  <header class="guide-head">
+  <div class="col-page">
     <div class="wrap">
-      <p class="crumb t-small"><a href="../index.html">Accueil</a> / Collections</p>
-      <h1>Les collections de Rob Run</h1>
-      <p class="t-lead">Réunis les objets d'un ensemble, emballe-les à la Table de collections et revends la caisse au receleur de Looty Bay. Elle vaut bien plus que les objets vendus un par un.</p>
-    </div>
-  </header>
-  <div class="guide-body">
-    <div class="wrap">
-      <h2 class="sr-only">Les ensembles par catégorie</h2>
+      <h1>Collections</h1>
       <div class="col-onglets" role="tablist" aria-label="Catégories de collections">{"".join(onglets)}</div>
 {chr(10).join(sections)}
       <script>
@@ -125,7 +116,7 @@ def page(TETE, nav, liens_pied, E):
         var T = [].slice.call(document.querySelectorAll('.col-onglets [role=tab]'));
         function ouvrir(t, garder) {{
           T.forEach(function (x) {{ var on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; }});
-          if (!garder) history.replaceState(null, '', '#' + t.getAttribute('aria-controls'));
+          if (!garder) {{ history.replaceState(null, '', '#' + t.getAttribute('aria-controls')); window.scrollTo({{ top: 0, behavior: 'instant' }}); }}
         }}
         T.forEach(function (t, i) {{
           t.addEventListener('click', function () {{ ouvrir(t); }});
