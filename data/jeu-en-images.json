@@ -421,7 +421,7 @@
     "src": 32,
     "slug": "acheter-colonie",
     "titre": "Acheter une colonie",
-    "texte": "Le titre de colonie se pose sur une colonie libre d'un district du même niveau. Propriétaire, tu gardes une parcelle gratuite et tu touches une taxe quand tes habitants blanchissent ou achètent au marché noir.",
+    "texte": "Le titre de colonie (niveau 2 : 500 000 $ de recherche, puis 2 000 000 $) se pose sur une colonie libre d'un district du même niveau. Propriétaire, tu gardes une parcelle gratuite et tu touches une taxe quand tes habitants blanchissent ou achètent au marché noir.",
     "lien": "guides/parcelle-maison.html",
     "n": 3
    },
