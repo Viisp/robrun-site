@@ -117,6 +117,7 @@ def nav(p):
               <p class="t-label">Objets et argent</p>
               <a class="mi" href="{p}wiki/"><span class="tile tile--r4"><img src="{p}img/objets/phone_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Objets</b><span>481 fiches</span></a>
               <a class="mi" href="{p}wiki/armes.html"><span class="tile tile--r5"><img src="{p}img/objets/drm14_m1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Armes</b><span>Dégâts, cadence, prix</span></a>
+              <a class="mi" href="{p}duel/"><span class="tile tile--r4"><img src="{p}img/objets/rc556_m1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Duel d'armes</b><span>Laquelle gagne, à quelle distance</span></a>
               <a class="mi" href="{p}revente/"><span class="tile tile--r2"><img src="{p}img/objets/cash_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Revente</b><span>Avec ta notoriété</span></a>
               <a class="mi" href="{p}collections/"><span class="tile tile--r5"><img src="{p}img/objets/blade_5.webp" alt="" width="36" height="36" loading="lazy"></span><b>Collections</b><span>Jusqu'à 500 000 $ la caisse</span></a>
             </div>
@@ -165,7 +166,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h2>Bien démarrer</h2><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h2>Progresser</h2><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}duel/">Duel d'armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h2>Communauté</h2><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -441,6 +442,8 @@ def main():
     roulette.generer(RACINE, TETE, nav, liens_pied, finaliser, DISCORD)
     import revente
     print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")
+    import duel
+    print(duel.generer(RACINE, TETE, nav, liens_pied, finaliser), "armes dans le duel")
     import carte
     print(carte.generer(RACINE, TETE, nav, liens_pied, finaliser), "lieux sur la carte")
     for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):

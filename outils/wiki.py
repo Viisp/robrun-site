@@ -388,6 +388,7 @@ def page_objet(o, objets, noeuds, par_id, TETE, nav, liens_pied):
           <p class="t-lead obj__desc">{description(o)}</p>
           <dl class="facts">{dl}</dl>
           {bloc_jauge}
+          {f'<p class="t-small obj__calc"><a class="link" href="../duel/?a={o["slug"]}">Comparer en duel avec une autre arme</a></p>' if o["type"] in ("Assault Rifle", "Submachine Gun", "Shotgun", "Pistol") else ""}
           {f'<p class="t-small obj__calc"><a class="link" href="../revente/?objet={o["slug"]}">Calculer la revente avec ta notoriété</a></p>' if o["sell"] else ""}
         </div>
       </div>
@@ -466,6 +467,7 @@ def page_armes(objets, armes, TETE, nav, liens_pied):
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / <a href="index.html">Objets</a> / Armes</p>
       <h1>Comparer les armes de Rob Run</h1>
       <p class="t-lead">{len(familles)} armes et leurs {len(W)} versions. Choisis une version pour voir ses stats.</p>
+      <p><a class="link" href="../duel/">Faire un duel entre deux armes</a></p>
       <p class="meta">Dégâts par tir, cadence en coups par minute, portée à pleins dégâts · Données : {CREDIT}</p>
     </div>
   </header>
