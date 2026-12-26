@@ -6,6 +6,7 @@ import html
 import json
 import re
 
+import cartes_discord
 import pubs
 
 BASE = "https://robrun-exe.fr/"
@@ -90,7 +91,7 @@ def passer(racine):
         if dates.get(rel, [""])[0] != empreinte:
             dates[rel] = [empreinte, aujourdhui]
         s = re.sub(r"<!--DATE-->.*?<!--/DATE-->", lambda _: f'<!--DATE--><time datetime="{dates[rel][1]}">{en_francais(dates[rel][1])}</time><!--/DATE-->', s)
-        s = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|\n<script type="application/ld\+json" data-seo>.*?</script>', "", s, flags=re.S)
+        s = re.sub(r'\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|\n<script type="application/ld\+json" data-seo>.*?</script>|\n<script id="discord:component-embed"[^>]*>.*?</script>', "", s, flags=re.S)
         tete = f'\n<link rel="canonical" href="{url}">\n<meta property="og:url" content="{url}">'
         if f.name == "index.html" and f.parent == racine:
             tete += '\n<script type="application/ld+json" data-seo>' + json.dumps({
@@ -104,6 +105,7 @@ def passer(racine):
                 tete += f'\n<script type="application/ld+json" data-seo>{article(s, url, dates[rel][1])}</script>'
         s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + tete, 1)
         s = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")(?:\.\./)?(?!https?:)([^"]+)"', lambda m: m.group(1) + BASE + m.group(2) + '"', s)
+        s = s.replace("</head>", cartes_discord.carte(s, rel, url) + "</head>", 1)
         for n, v in vers.items():
             s = re.sub(r'(assets/' + re.escape(n) + r')(\?v=[0-9a-f]+)?"', lambda m, v=v: m.group(1) + '?v=' + v + '"', s)
         s = pubs.poser(s, rel, reglages, v_soutien)
