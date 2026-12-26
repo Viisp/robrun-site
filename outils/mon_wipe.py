@@ -49,7 +49,7 @@ def page(TETE, nav, liens_pied, E, noeuds, bouton):
           <li><b>Tes livraisons</b> : ce qu'il reste à débloquer, et pour combien</li>
         </ul>
         {bouton}
-        <p class="t-small muted">Ce que tu coches n'est visible que par toi. <a class="link" href="../confidentialite/">Ce que le site garde</a></p>
+        <p class="t-small muted">Les autres joueurs ne voient pas ce que tu coches. <a class="link" href="../confidentialite/">Ce que le site garde</a></p>
       </section>
       <p class="mw-msg" data-msg role="status"></p>
       <div data-dedans hidden>
