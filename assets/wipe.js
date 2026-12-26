@@ -40,7 +40,7 @@
       + '<p class="t-small muted">Wipe dans</p><p class="wp-card__cpt t-mono" data-cpt></p>'
       + '<div class="wp-bar" aria-hidden="true"><span style="width:' + (p * 100).toFixed(1) + '%"></span></div>'
       + '<dl class="wp-card__dl"><div><dt>Ouvert</dt><dd>' + date(ouvert) + '</dd></div><div><dt>Wipe</dt><dd>' + date(fin) + '</dd></div></dl>'
-      + (src ? '<p class="t-small muted">' + src + '</p>' : '') + '<p><a class="link" href="../mon-wipe/?s=' + s[0] + '%20' + s[2] + '&t=' + s[1] + '">Suivre ce serveur dans Mon wipe</a></p></article>';
+      + (src ? '<p class="t-small muted">' + src + '</p>' : '') + '</article>';
   }
   function tic() {
     res.querySelectorAll('[data-fin]').forEach(function (c) {
