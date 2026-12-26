@@ -109,6 +109,7 @@ def page(TETE, nav, liens_pied, E):
   <div class="col-page">
     <div class="wrap">
       <h1>Collections</h1>
+      <p class="col-info"><a class="link" href="../mon-wipe/">Cocher ce que j'ai déjà dans Mon wipe</a></p>
       <div class="col-onglets" role="tablist" aria-label="Catégories de collections">{"".join(onglets)}</div>
 {chr(10).join(sections)}
       <script>

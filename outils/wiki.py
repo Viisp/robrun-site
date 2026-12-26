@@ -570,7 +570,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
         <p class="muted" id="pl-reste"></p>
         <ol id="pl-etapes"></ol>
       </section>
-      <p class="pl-avance"><span id="pl-fait">0 livraison débloquée sur {len(noeuds)}</span><button class="link-btn" type="button" id="pl-oublier" hidden>Tout remettre à zéro</button></p>
+      <p class="pl-avance"><span id="pl-fait">0 livraison débloquée sur {len(noeuds)}</span><button class="link-btn" type="button" id="pl-oublier" hidden>Tout remettre à zéro</button> <a class="link" href="../mon-wipe/">Retrouver mon plan dans Mon wipe</a></p>
       <details class="pl-all"><summary>Toutes les livraisons en liste</summary><div class="pl-cols">{"".join(liste)}</div></details>
       {credit()}
     </div>
@@ -578,7 +578,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
 </main>
 <script type="application/json" id="pl-data">{donnees}</script>
 
-{pied(liens_pied, '<script src="../assets/livraisons.js?v=' + version("livraisons.js") + '" defer></script>' + chr(10))}'''
+{pied(liens_pied, '<script src="../assets/compte.js" defer></script>\n<script src="../assets/partie.js" defer></script>\n<script src="../assets/livraisons.js?v=' + version("livraisons.js") + '" defer></script>' + chr(10))}'''
     return tete(TETE, "Planificateur de livraisons Rob Run", "L'arbre complet des livraisons de Rob Run : prix de recherche, niveau de colonie, peine requise. Calcule le coût de ton plan.", img="partage/livraisons") + corps
 
 

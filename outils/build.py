@@ -123,6 +123,7 @@ def nav(p):
             </div>
             <div class="menu-col span-3">
               <p class="t-label">Suivre sa partie</p>
+              <a class="mi" href="{p}mon-wipe/"><span class="tile tile--r5"><img src="{p}img/objets/watch_5.webp" alt="" width="36" height="36" loading="lazy"></span><b>Mon wipe</b><span>Serveur, collections, livraisons</span></a>
               <a class="mi" href="{p}wipe/"><span class="tile tile--r4"><img src="{p}img/objets/watch_4.webp" alt="" width="36" height="36" loading="lazy"></span><b>Quand wipe mon serveur ?</b><span>Compte à rebours</span></a>
               <a class="mi" href="{p}livraisons/"><span class="tile tile--r4"><img src="{p}img/objets/cargo_manifest_2_cumulative.webp" alt="" width="36" height="36" loading="lazy"></span><b>Livraisons</b><span>Ce qu'il faut débloquer</span></a>
               <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
@@ -166,7 +167,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h2>Bien démarrer</h2><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h2>Progresser</h2><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}duel/">Duel d'armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}mon-wipe/">Mon wipe</a></li><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}duel/">Duel d'armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h2>Communauté</h2><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -444,6 +445,8 @@ def main():
     print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")
     import duel
     print(duel.generer(RACINE, TETE, nav, liens_pied, finaliser), "armes dans le duel")
+    import mon_wipe
+    print(mon_wipe.generer(RACINE, TETE, nav, liens_pied, finaliser), "collections à cocher")
     import carte
     print(carte.generer(RACINE, TETE, nav, liens_pied, finaliser), "lieux sur la carte")
     for page, lien in (("wiki", "../wiki/"), ("livraisons", "../livraisons/")):

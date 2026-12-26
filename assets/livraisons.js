@@ -181,6 +181,7 @@
     if (fait.has(id)) { for (const i of [...fait]) if (avant([i]).has(id)) fait.delete(i); }
     else for (const i of avant([id])) fait.add(i);
     localStorage.setItem(CLE_FAIT, JSON.stringify([...fait]));
+    window.PARTIE?.changer();
     majPlan();
   };
   // un plan reçu par lien s'affiche sans écraser le sien
@@ -198,7 +199,7 @@
     return sortie;
   };
   const majPlan = () => {
-    if (!partage) localStorage.setItem(CLE, JSON.stringify([...plan]));
+    if (!partage) { localStorage.setItem(CLE, JSON.stringify([...plan])); window.PARTIE?.changer(); }
     const chemin = avant(plan);
     const tout = new Set([...chemin].filter((i) => !fait.has(i)));
     const achat = [...plan].reduce((s, i) => s + (N[i].achat || 0), 0);
@@ -229,7 +230,7 @@
   };
   document.getElementById('pl-clear').onclick = () => { plan.clear(); majPlan(); };
   document.getElementById('pl-garder').onclick = () => { partage = false; majPlan(); history.replaceState(null, '', location.pathname); };
-  document.getElementById('pl-oublier').onclick = () => { fait.clear(); localStorage.removeItem(CLE_FAIT); majPlan(); };
+  document.getElementById('pl-oublier').onclick = () => { fait.clear(); localStorage.removeItem(CLE_FAIT); window.PARTIE?.changer(); majPlan(); };
   document.getElementById('pl-lien').onclick = (e) => {
     const b = e.currentTarget, dit = (m) => { b.textContent = m; setTimeout(() => { b.textContent = 'Copier le lien du plan'; }, 1600); };
     navigator.clipboard.writeText(location.origin + location.pathname + '?plan=' + [...plan].join(',')).then(() => dit('Lien copié'), () => dit('Copie refusée'));
@@ -316,8 +317,18 @@
   });
   q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const t = norm(q.value.trim()); if (t) ouvrir(t); } });
 
+  // connecté avec Discord : le plan et les livraisons débloquées suivent le compte (partie.js)
+  window.PARTIE?.ecouter((quoi) => {
+    if (quoi !== 'charge' && quoi !== 'conflit') return;
+    const relire = (c) => { try { return new Set(JSON.parse(localStorage.getItem(c) || '[]').filter((i) => N[i])); } catch (_) { return new Set(); } };
+    if (!partage) plan = relire(CLE);
+    fait = relire(CLE_FAIT);
+    majPlan();
+  });
+
   // départ
   majPlan();
+  window.PARTIE?.charger();
   const h = decodeURIComponent(location.hash.slice(1));
   requestAnimationFrame(() => {
     if (N[h]) { montrer(N[h].cat); detail(h); }
