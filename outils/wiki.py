@@ -15,6 +15,13 @@ def version(nom):
 
 CREDIT = '<a class="link" href="https://metaforge.app/rob-run">MetaForge</a>'
 
+
+def fraicheur(categorie):
+    """« vérifiées chaque jour, dernier changement le 22 décembre 2026 » (dates écrites par metaforge.py)."""
+    from seo import en_francais
+    dates = json.loads((Path(__file__).resolve().parent.parent / "data/maj.json").read_text(encoding="utf-8"))
+    return f"vérifiées chaque jour, dernier changement le {en_francais(dates[categorie])}"
+
 CATEGORIES = {
     "weapons": "Armes", "ammo-grenades": "Munitions et grenades", "armor-bags": "Gilets et sacs",
     "medicine": "Soins", "keys-tools": "Clés et outils", "drugs": "Drogue", "valuables": "Objets de valeur",
@@ -236,7 +243,7 @@ def page_liste(objets, TETE, nav, liens_pied):
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Objets</p>
       <h1>Wiki Rob Run : tous les objets</h1>
       <p class="t-lead">{len(objets)} objets avec leur prix au receleur, leurs stats et la livraison qui les débloque.</p>
-      <p class="meta"><a class="link" href="armes.html">Comparer les armes</a> · <a class="link" href="../livraisons/">Planificateur de livraisons</a> · Données : {CREDIT}</p>
+      <p class="meta"><a class="link" href="armes.html">Comparer les armes</a> · <a class="link" href="../livraisons/">Planificateur de livraisons</a> · Données : {CREDIT}, {fraicheur("objets")}</p>
     </div>
   </header>
   <div class="guide-body">
@@ -468,7 +475,7 @@ def page_armes(objets, armes, TETE, nav, liens_pied):
       <h1>Comparer les armes de Rob Run</h1>
       <p class="t-lead">{len(familles)} armes et leurs {len(W)} versions. Choisis une version pour voir ses stats.</p>
       <p><a class="link" href="../duel/">Faire un duel entre deux armes</a></p>
-      <p class="meta">Dégâts par tir, cadence en coups par minute, portée à pleins dégâts · Données : {CREDIT}</p>
+      <p class="meta">Dégâts par tir, cadence en coups par minute, portée à pleins dégâts · Données : {CREDIT}, {fraicheur("armes")}</p>
     </div>
   </header>
   <div class="guide-body">
@@ -529,7 +536,7 @@ def page_livraisons(livr, objets, TETE, nav, liens_pied):
       <p class="crumb t-small"><a href="../index.html">Accueil</a> / Livraisons</p>
       <h1>Planificateur de livraisons</h1>
       <p class="t-lead">L'arbre complet des {len(noeuds)} livraisons à débloquer, avant d'acheter au marché noir. Choisis ce que tu veux débloquer : le plan ajoute les étapes d'avant et compte le prix.</p>
-      <p class="meta">{nombre(total)}\u00a0$ pour tout rechercher · Données : {CREDIT}</p>
+      <p class="meta">{nombre(total)}\u00a0$ pour tout rechercher · Données : {CREDIT}, {fraicheur("livraisons")}</p>
     </div>
   </header>
   <section class="planner" aria-label="Arbre des livraisons">

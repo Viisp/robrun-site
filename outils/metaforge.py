@@ -73,7 +73,7 @@ def carte():
     """Points de la carte de Looty Bay (butin, bâtiments) et image de fond assemblée une fois."""
     d = json.loads(lire(f"{API}/map/looty-bay"))
     corriger(d)
-    ecrire_si_change(RACINE / "data/mf-carte-brut.json", d)
+    brut = ecrire_si_change(RACINE / "data/mf-carte-brut.json", d)
     points = []
     for m in d["markers"]:
         rr = m.get("robrun") or {}
@@ -97,7 +97,7 @@ def carte():
                 time.sleep(0.05)
         # recadrée sur les îles : x 80-1010, y 160-900 sur 1024 (CADRE dans wiki.py)
         im.resize((1024, 1024), Image.LANCZOS).crop((80, 160, 1010, 900)).save(fond, "WEBP", quality=82, method=6)
-    return chg
+    return chg or brut
 
 
 # Objets listés par MetaForge mais pas encore dans le jeu : retirés du site (Tom, 17/12/2026)
@@ -137,20 +137,24 @@ def main():
     objets["items"] = [o for o in objets["items"] if o["slug"] not in PAS_ENCORE]
     armes = json.loads(lire(f"{API}/weapons"))
     livraisons = completer(json.loads(lire(f"{API}/shipments?locale=fr")))
-    changes = [
-        ecrire_si_change(RACINE / "data/mf-objets.json", objets),
-        ecrire_si_change(RACINE / "data/mf-armes.json", armes),
-        ecrire_si_change(RACINE / "data/mf-livraisons.json", livraisons),
-        carte(),
-    ]
-    if any(changes):  # date « Données à jour au » du pied de page
+    changes = {
+        "objets": ecrire_si_change(RACINE / "data/mf-objets.json", objets),
+        "armes": ecrire_si_change(RACINE / "data/mf-armes.json", armes),
+        "livraisons": ecrire_si_change(RACINE / "data/mf-livraisons.json", livraisons),
+        "carte": carte(),
+    }
+    if any(changes.values()):  # date du dernier changement, par catégorie et pour le pied de page
         import datetime
         from seo import en_francais
-        (RACINE / "data/maj.txt").write_text(en_francais(datetime.date.today().isoformat()) + "\n", encoding="utf-8")
+        jour = datetime.date.today().isoformat()
+        f = RACINE / "data/maj.json"
+        dates = json.loads(f.read_text(encoding="utf-8")) | {c: jour for c, oui in changes.items() if oui}
+        f.write_text(json.dumps(dates, indent=1) + "\n", encoding="utf-8")
+        (RACINE / "data/maj.txt").write_text(en_francais(jour) + "\n", encoding="utf-8")
     noms = {o["icon"] for o in objets["items"]} | {i["icon"] for i in livraisons["items"].values()}
     neuves = sum(icone(n) for n in sorted(noms))
     print(f"{len(objets['items'])} objets, {len(armes['weapons'])} armes, {len(livraisons['nodes'])} livraisons ;"
-          f" {sum(changes)} fichiers changés, {neuves} icônes ajoutées")
+          f" {sum(changes.values())} fichiers changés, {neuves} icônes ajoutées")
 
 
 if __name__ == "__main__":

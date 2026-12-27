@@ -172,7 +172,7 @@ def liens_pied(p):
       <div class="footer__legal">
         <span>&copy; 2026 RobRun.exe · <a href="{p}confidentialite/">Confidentialité</a></span>
         <div class="socials"><a href="{DISCORD}" aria-label="Discord">{svg(DC_SVG, "Discord")}</a><a href="{TIKTOK}" aria-label="TikTok">{svg(TT_SVG, "TikTok")}</a><a href="{X}" aria-label="X">{svg(X_SVG, "X")}</a></div>
-        <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Objets, armes et livraisons : <a href="https://metaforge.app/rob-run">MetaForge</a>. Données à jour au {MAJ}.</span>
+        <span class="credits">Captures officielles © Kefir (page Steam de ROB RUN) et de nos parties. Objets, armes et livraisons : <a href="https://metaforge.app/rob-run">MetaForge</a>. Données vérifiées chaque jour, dernier changement le {MAJ}.</span>
       </div>
     </div>'''
 
@@ -450,6 +450,7 @@ def main():
         f = RACINE / page / "index.html"
         f.write_text(f.read_text(encoding="utf-8").replace(f'<a class="nav__link" href="{lien}"', f'<a class="nav__link" aria-current="page" href="{lien}"'), encoding="utf-8")
     print(nb, "fiches d'objets")
+    import verifier
     idx = RACINE / "index.html"
     s = idx.read_text(encoding="utf-8")
     s = re.sub(r"<!--NAV-->.*?<!--/NAV-->", lambda _: "<!--NAV-->\n" + nav("") + "\n<!--/NAV-->", s, flags=re.S)
@@ -458,6 +459,7 @@ def main():
         s = re.sub(r"<!--NOTE-->.*?<!--/NOTE-->", lambda _: f"<!--NOTE-->{derniere_note(liste[0])}<!--/NOTE-->", s, flags=re.S)
         s = re.sub(r"<!--MAJ-->.*?<!--/MAJ-->", lambda _: f'<!--MAJ--><a class="link" href="patch-notes/">{date_fr(liste[0]["date"])}</a><!--/MAJ-->', s, flags=re.S)
         s = re.sub(r"<!--MAJD-->.*?<!--/MAJD-->", lambda _: f'<!--MAJD-->{date_fr(liste[0]["date"])}<!--/MAJD-->', s, flags=re.S)
+    s = verifier.nombres(s)  # objets, lieux et guides : les vrais nombres, jamais écrits à la main
     idx.write_text(finaliser(s, ""), encoding="utf-8")
     page_404()
     import recherche

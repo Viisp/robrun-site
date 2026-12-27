@@ -120,14 +120,14 @@ def page(TETE, nav, liens_pied, data):
     <div id="c-info" class="cm-info" aria-live="polite" hidden></div>
     <ul id="c-res" class="cm-res" hidden></ul>
     <nav class="cm-lieux" id="c-lieux" aria-label="Les {len(data["b"])} lieux">{"".join(blocs)}</nav>
-    <p class="cm-note">Données et fond de carte : {wiki.CREDIT}. Le butin est tiré au hasard : un emplacement peut être vide.</p>
+    <p class="cm-note">Données et fond de carte : {wiki.CREDIT}, {wiki.fraicheur("carte")}. Le butin est tiré au hasard : un emplacement peut être vide.</p>
   </div>
 </main>
 
 {wiki.pied(liens_pied)}
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/carte.js?v={wiki.version("carte.js")}"></script>'''
-    t = wiki.tete(TETE, "Carte interactive de Looty Bay", "Carte interactive Rob Run de Looty Bay : les 28 lieux à braquer, leurs loots, les clés et outils à prévoir, les caméras et les alarmes.") + corps
+    t = wiki.tete(TETE, "Carte interactive de Looty Bay", f"Carte interactive Rob Run de Looty Bay : les {len(data["b"])} lieux à braquer, leurs loots, les clés et outils à prévoir, les caméras et les alarmes.") + corps
     return t.replace("</head>", '<link rel="stylesheet" href="../assets/leaflet/leaflet.css">\n</head>', 1)
 
 
