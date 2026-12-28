@@ -303,13 +303,6 @@
     "titre": "Les taxes",
     "texte": "Au fourgon des recouvreurs, le propriétaire d'une colonie récupère la taxe prise sur le blanchiment de ses habitants. Les clans encaissent aussi les taxes des commerces et des districts qu'ils contrôlent.",
     "n": 3
-   },
-   {
-    "src": 57,
-    "slug": "roulette",
-    "titre": "La roulette",
-    "texte": "Mise tes jetons sur un numéro ou un secteur : plus ton pari est précis, plus il rapporte. Les jetons gagnés s'échangent contre du liquide.",
-    "n": 3
    }
   ]
  },

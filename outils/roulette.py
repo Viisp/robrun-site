@@ -5,6 +5,15 @@
 """
 import wiki
 
+# Retirée du site et de Discord le 28/12/2026 (demande de Tom), sans rien supprimer. Pour la remettre : True ici,
+# les morceaux de data/roulette-en-reserve.json à leur place, et ROULETTE = True dans le bot (discord-serveur/bot.py).
+ACTIVE = False
+# les anciens liens ramènent à l'accueil, et Google oublie la page
+FERMEE = '''<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>RobRun.exe</title><meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=../"></head><body><p><a href="../">Retour à l'accueil</a></p></body></html>
+'''
+
 ROUGES = {1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36}
 JETONS = (1, 5, 25, 50, 100)
 GAINS = [  # mise, cases, nombre de numéros couverts
@@ -158,4 +167,7 @@ def page(TETE, nav, liens_pied, discord):
 def generer(racine, TETE, nav, liens_pied, finaliser, discord):
     d = racine / "roulette"
     d.mkdir(exist_ok=True)
+    if not ACTIVE:
+        (d / "index.html").write_text(FERMEE, encoding="utf-8")
+        return
     (d / "index.html").write_text(finaliser(page(TETE, nav, liens_pied, discord), "../"), encoding="utf-8")

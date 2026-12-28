@@ -1,0 +1,26 @@
+{
+ "mode_emploi": "Roulette retirée le 28/12/2026 à la demande de Tom. Pour la remettre : ACTIVE = True dans outils/roulette.py, remettre les morceaux ci-dessous, relancer build.py.",
+ "guide_argent_revente": {
+  "position": 4,
+  "question": {
+   "q": "Le casino",
+   "r": "Aucune tactique gagnante. À la roulette du motel, plus le pari est précis, plus il rapporte."
+  },
+  "img": "s-casino"
+ },
+ "jeu_en_images": {
+  "section": "L'argent",
+  "position": 4,
+  "carte": {
+   "src": 57,
+   "slug": "roulette",
+   "titre": "La roulette",
+   "texte": "Mise tes jetons sur un numéro ou un secteur : plus ton pari est précis, plus il rapporte. Les jetons gagnés s'échangent contre du liquide.",
+   "n": 3
+  }
+ },
+ "accueil": {
+  "ac-faits": "<a href=\"roulette/\"><span>Roulette du casino</span><b>Jouer gratuitement</b></a>",
+  "ac-bento (en premier)": "<a class=\"ac-c ac-c--roul\" href=\"roulette/\"><span class=\"ac-c__t\"><b>Roulette</b><span>La table du casino de Looty Bay, avec 100 000 $ fictifs pour jouer. À sec, tu reviens le lendemain.</span><span class=\"btn btn--primary\">Jouer</span></span><img src=\"img/s-casino.webp\" width=\"1920\" height=\"1080\" alt=\"Des joueurs autour de la roulette du casino\" loading=\"lazy\"></a>"
+ }
+}

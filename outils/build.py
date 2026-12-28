@@ -10,11 +10,25 @@ import json
 import re
 from pathlib import Path
 
+import roulette
+
 RACINE = Path(__file__).resolve().parent.parent
 DISCORD = "https://discord.gg/Tfgf46ymF5"
 X = "https://x.com/RobRun_exe"
 TIKTOK = "https://www.tiktok.com/@robrun_exe"
 MAJ = (RACINE / "data/maj.txt").read_text(encoding="utf-8").strip()  # écrit par metaforge.py quand les données changent
+CARTE_ROULETTE = '''            <a class="menu-card span-3" href="{p}roulette/">
+              <div class="panel"><img class="frame__img" src="{p}img/s-casino.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Roulette</span>
+              <span class="t-small muted">100 000 $ fictifs pour jouer</span>
+            </a>'''
+CARTE_DISCORD = f'''            <a class="menu-card span-3" href="{DISCORD}">
+              <div class="panel"><img class="frame__img" src="{{p}}img/s-labo.webp" alt="" loading="lazy"></div>
+              <span class="t-card">Trouver un groupe</span>
+              <span class="t-small muted">Sur le Discord RobRun.exe</span>
+            </a>'''
+LIEN_ROULETTE = '''      <div class="nav__item"><a class="nav__link" href="{p}roulette/"><img class="nav__jeton" src="{p}img/objets/roulette_chip_50.webp" alt="" width="24" height="19">Roulette</a></div>
+'''
 ALTS = {
     "s-bijouterie": "Braquage d'une bijouterie, le vendeur tenu en joue",
     "s-fusillade": "Des policiers en fusillade derrière leurs voitures",
@@ -128,18 +142,13 @@ def nav(p):
               <a class="mi" href="{p}peine/"><span class="tile tile--r4"><img src="{p}img/objets/fluffy_cuffs_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Peine de prison</b><span>Tes années au wipe</span></a>
               <a class="mi" href="{p}patch-notes/"><span class="tile tile--r1"><img src="{p}img/objets/picture_fake_1.webp" alt="" width="36" height="36" loading="lazy"></span><b>Patch notes</b><span>Traduites en français</span></a>
             </div>
-            <a class="menu-card span-3" href="{p}roulette/">
-              <div class="panel"><img class="frame__img" src="{p}img/s-casino.webp" alt="" loading="lazy"></div>
-              <span class="t-card">Roulette</span>
-              <span class="t-small muted">100 000 $ fictifs pour jouer</span>
-            </a>
+{CARTE_ROULETTE.format(p=p) if roulette.ACTIVE else CARTE_DISCORD.format(p=p)}
           </div>
         </div>
       </div>
       <div class="nav__item"><a class="nav__link" href="{p}carte/">Carte</a></div>
       <div class="nav__item"><a class="nav__link" href="{p}wipe/">Wipes</a></div>
-      <div class="nav__item"><a class="nav__link" href="{p}roulette/"><img class="nav__jeton" src="{p}img/objets/roulette_chip_50.webp" alt="" width="24" height="19">Roulette</a></div>
-      <div class="nav__item nav__item--large"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
+{LIEN_ROULETTE.format(p=p) if roulette.ACTIVE else ""}      <div class="nav__item nav__item--large"><a class="nav__link" href="{p}patch-notes/">Patch notes</a></div>
       <div class="nav__item nav__item--large"><a class="nav__link" href="{p}live/">Live<span class="nav__stream" data-stream hidden><span class="nav__stream-p" aria-hidden="true"></span><span class="sr-only">, en direct</span></span></a></div>
     </nav>
     <div class="nav__actions">
@@ -166,7 +175,7 @@ def liens_pied(p):
         </div>
         <div class="span-2 footer__col"><h2>Bien démarrer</h2><ul>{a}</ul></div>
         <div class="span-2 footer__col"><h2>Progresser</h2><ul>{b}</ul></div>
-        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}duel/">Duel d'armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li><li><a href="{p}roulette/">Roulette</a></li><li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
+        <div class="span-2 footer__col"><h2>Outils</h2><ul><li><a href="{p}wiki/">Objets</a></li><li><a href="{p}wiki/armes.html">Armes</a></li><li><a href="{p}duel/">Duel d'armes</a></li><li><a href="{p}carte/">Carte de Looty Bay</a></li><li><a href="{p}revente/">Calculateur de revente</a></li><li><a href="{p}collections/">Collections</a></li><li><a href="{p}jeu-en-images/">Le jeu en images</a></li><li><a href="{p}livraisons/">Livraisons</a></li><li><a href="{p}patch-notes/">Patch notes</a></li><li><a href="{p}wipe/">Quand wipe mon serveur ?</a></li>{f'<li><a href="{p}roulette/">Roulette</a></li>' if roulette.ACTIVE else ""}<li><a href="{p}live/">Live de Viisp</a></li><li><a href="{p}index.html#faq">FAQ</a></li></ul></div>
         <div class="span-2 footer__col"><h2>Communauté</h2><ul><li><a href="{DISCORD}">Discord</a></li><li><a href="{TIKTOK}">TikTok (@robrun_exe)</a></li><li><a href="{X}">X (@RobRun_exe)</a></li></ul></div>
       </div>
       <div class="footer__legal">
@@ -438,7 +447,6 @@ def main():
     print(ensembles.generer(RACINE, TETE, nav, liens_pied, finaliser), "collections")
     import confidentialite
     confidentialite.generer(RACINE, TETE, nav, liens_pied, finaliser, DISCORD)
-    import roulette
     roulette.generer(RACINE, TETE, nav, liens_pied, finaliser, DISCORD)
     import revente
     print(revente.generer(RACINE, TETE, nav, liens_pied, finaliser), "objets dans le calculateur")

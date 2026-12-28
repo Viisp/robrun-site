@@ -159,7 +159,7 @@
   "slug": "argent-revente",
   "titre": "Argent et revente",
   "intro": "Revendre le butin, blanchir son liquide et garder son argent à l'abri sur un compte.",
-  "img": "s-casino",
+  "img": "maison-base",
   "questions": [
    {
     "q": "Mettre mon argent en banque",
@@ -176,10 +176,6 @@
    {
     "q": "La dette de Lenny",
     "r": "1 000 000 $. La rembourser donne un skin de personnage permanent et 10 ans de peine."
-   },
-   {
-    "q": "Le casino",
-    "r": "Aucune tactique gagnante. À la roulette du motel, plus le pari est précis, plus il rapporte."
    },
    {
     "q": "Échanger avec d'autres joueurs",
