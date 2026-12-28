@@ -127,7 +127,7 @@ def page(TETE, nav, liens_pied, data):
 {wiki.pied(liens_pied)}
 <script src="../assets/leaflet/leaflet.js"></script>
 <script src="../assets/carte.js?v={wiki.version("carte.js")}"></script>'''
-    t = wiki.tete(TETE, "Carte interactive de Looty Bay", f"Carte interactive Rob Run de Looty Bay : les {len(data["b"])} lieux à braquer, leurs loots, les clés et outils à prévoir, les caméras et les alarmes.") + corps
+    t = wiki.tete(TETE, "Carte Rob Run interactive de Looty Bay", f"Carte interactive Rob Run de Looty Bay : les {len(data["b"])} lieux à braquer, leurs loots, les clés et outils à prévoir, les caméras et les alarmes.") + corps
     return t.replace("</head>", '<link rel="stylesheet" href="../assets/leaflet/leaflet.css">\n</head>', 1)
 
 
