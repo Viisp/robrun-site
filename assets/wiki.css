@@ -779,3 +779,57 @@ a.ob:hover { background: rgb(255 255 255 / .04); }
   .du-top__h { display: grid; justify-items: start; gap: 0; }
   .du-arme__t { display: grid; font-size: 14px; }
 }
+
+/* ---------- Viseurs : générateur, galerie, partage ---------- */
+.vi { display: grid; gap: var(--s-10, 56px); }
+.vi > *, .vi-gen > * { min-width: 0; }
+.vi h2 { margin: 0 0 var(--s-4); font-size: 22px; }
+.vi-gen { display: grid; gap: var(--s-6); scroll-margin-top: 96px; }
+.vi-gen > h2 { margin: 0; }
+.vi-scene { position: relative; aspect-ratio: 2; border-radius: var(--r-md); overflow: hidden; background: #26231f; border: 1px solid var(--line); }
+.vi-scene[data-clair="1"] { background: #c9d6da; }
+.vi-scene svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vi-fonds { position: absolute; right: 12px; bottom: 12px; display: flex; border-radius: 8px; overflow: hidden; background: #14120f; }
+.vi-fonds button { min-height: 36px; padding: 0 12px; border: 0; background: none; color: #b8b1a6; font: inherit; font-size: 13px; cursor: pointer; }
+.vi-fonds button[aria-pressed="true"] { background: #3a352f; color: #f3efe8; }
+.vi-codel, .vi-partage > label { display: block; margin: var(--s-5) 0 8px; font-size: 14px; color: var(--muted); }
+.vi-code { display: flex; gap: 8px; }
+.vi-code input { flex: 1; min-width: 0; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font: inherit; font-size: 16px; }
+#vi-code { font-family: var(--font-mono); font-size: 14px; }
+.vi-code .btn { flex: none; min-height: 44px; }
+#vi-copier { min-width: 96px; justify-content: center; }
+.vi-info, .vi-aide { margin: 8px 0 0; font-size: var(--t-small); color: var(--muted); }
+.vi-info { color: var(--ink); } .vi-info:empty { display: none; } .vi-info.is-non { color: #f0907c; }
+.vi-partage { margin-top: var(--s-5); border-top: 1px solid var(--line); }
+.vi-droite { display: grid; gap: var(--s-5); align-content: start; }
+.vi-formes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.vi-forme { display: grid; justify-items: center; gap: 4px; padding: 12px 4px 10px; border: 1px solid var(--line); border-radius: 10px; background: none; color: var(--muted); font: inherit; font-size: 14px; cursor: pointer; }
+.vi-forme:hover { color: var(--ink); border-color: var(--line-strong); }
+.vi-forme[aria-pressed="true"] { color: var(--ink); border-color: var(--accent); background: var(--surface); }
+.vi-regles { display: grid; gap: var(--s-4) var(--s-6); }
+.vi-regle { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; font-size: 14px; color: var(--muted); }
+.vi-regle output { color: var(--ink); font-variant-numeric: tabular-nums; }
+.vi-regle input { grid-column: 1 / -1; width: 100%; height: 32px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.vi-regle.is-off { opacity: .4; } .vi-regle.is-off input { cursor: default; }
+.vi-couleurs p { margin: 0 0 8px; font-size: 14px; color: var(--muted); }
+.vi-couleurs > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.vi-couleurs button { aspect-ratio: 1; max-height: 40px; width: 100%; padding: 0; border: 0; border-radius: 6px; background: var(--c); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2); }
+.vi-couleurs button[aria-checked="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+.vi-bloc { display: grid; gap: var(--s-3) var(--s-6); align-items: center; }
+.vi-coche { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; cursor: pointer; }
+.vi-coche input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.vi :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.vi-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s-4); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
+.vi-carte { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
+.vi-carte[hidden] { display: none; }
+.vi-carte__vue { aspect-ratio: 2; background: #26231f; }
+.vi-carte__vue svg { display: block; width: 100%; height: 100%; }
+.vi-carte__t { display: grid; padding: 12px 12px 0; overflow-wrap: anywhere; } .vi-carte__t b { font-weight: 500; } .vi-carte__t span { font-size: 13px; color: var(--muted); }
+.vi-carte__a { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; padding: 10px 12px 12px; }
+.vi-lien { min-height: 36px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.vi-lien:hover { color: var(--ink); }
+.vi-vide { margin: var(--s-5) 0; color: var(--muted); }
+@media (max-width: 479px) { .vi-grille { grid-template-columns: 1fr 1fr; gap: 10px; } .vi-carte__a .btn { width: 100%; justify-content: center; padding: 0 8px; } .vi-partage .vi-code { flex-wrap: wrap; } .vi-partage .vi-code input { flex-basis: 100%; } .vi-partage .btn { width: 100%; justify-content: center; } .vi-couleurs > div { grid-template-columns: repeat(5, 1fr); } .vi-couleurs button { aspect-ratio: auto; height: 36px; } }
+@media (min-width: 560px) { .vi-regles, .vi-bloc { grid-template-columns: 1fr 1fr; } .vi-formes { grid-template-columns: repeat(6, 1fr); } }
+@media (max-width: 999px) { .vi-gauche { display: contents; } .vi-bas { order: 3; } .vi-droite { order: 2; } .vi-scene { position: sticky; top: 72px; z-index: 2; } }
+@media (min-width: 1000px) { .vi-gen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6) var(--s-8); } .vi-gen > h2 { grid-column: 1 / -1; } }

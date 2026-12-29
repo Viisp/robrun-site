@@ -29,6 +29,9 @@ def page(TETE, nav, liens_pied, discord, reglages):
         <h2>Si tu signales une erreur</h2>
         <p>Ton message, ton pseudo et ton identifiant Discord sont enregistrés, et ton message est publié avec ton pseudo sur notre serveur Discord pour que les joueurs vérifient. Si la correction est acceptée, elle s'affiche sur la page avec ton pseudo. Les réponses « Je confirme » et « Non » sont gardées par le bot avec l'identifiant de ceux qui votent.</p>
         <p>Si tu supprimes ton compte, ton pseudo et ton identifiant sont retirés de tes corrections sur le site. Le message déjà publié sur Discord reste : demande au staff de l'effacer.</p>
+        <h2>Si tu partages un viseur</h2>
+        <p>Le nom que tu lui donnes, son code, ton pseudo et ton identifiant Discord sont enregistrés. Le viseur s'affiche sur le site et sur notre serveur Discord avec ton pseudo. Un code envoyé dans le salon des viseurs de notre Discord s'affiche aussi sur le site avec ton pseudo.</p>
+        <p>Le bouton « Supprimer » de la page des viseurs l'enlève du site. Effacer ton message sur Discord l'enlève aussi. Si tu supprimes ton compte, tes viseurs partagés depuis le site disparaissent du site.</p>
         <p>{phrase}</p>
         <h2>Où c'est rangé, et combien de temps</h2>
         <p>Les comptes sont hébergés par Supabase, sur des serveurs à Paris. Ils sont gardés tant que tu ne supprimes pas ton compte.</p>

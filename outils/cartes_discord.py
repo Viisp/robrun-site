@@ -21,6 +21,7 @@ BOUTONS = {
     "livraisons": ("Préparer mes livraisons", ("Voir la carte", "carte/")),
     "planificateur": ("Préparer un braquage", ("Voir la carte", "carte/")),
     "duel": ("Comparer deux armes", ("Toutes les armes", "wiki/")),
+    "viseurs": ("Créer mon viseur", ("Toutes les armes", "wiki/armes.html")),
     "decodeurs": ("Ouvrir le calculateur", ("Tous les guides", "#guides")),
     "peine": ("Calculer ma peine", ("Tous les guides", "#guides")),
     "wipe": ("Voir les dates", ("Tous les guides", "#guides")),

@@ -98,6 +98,7 @@ CALCULS = [
     ("decodeurs", ["decoder_3", "decoder_1"], 5, "Calculateur de décodeurs", "Combien de décodeurs pour chaque bâtiment"),
     ("revente", ["cash_1", "watch_4"], 4, "Calculateur de revente", "Ce que le receleur te paie, selon ta notoriété"),
     ("duel", ["jp7_m1", "kl545_m1"], 4, "Duel d'armes", "Laquelle met à terre la première, selon la distance"),
+    ("viseurs", ["drm14_m1"], 5, "Viseurs Rob Run", "Crée le tien et copie le code dans le jeu"),
     ("live", ["action_camera_3_full"], 4, "Le live Rob Run de Viisp", "Braquages et wipes en direct, avec le chat"),
     ("livraisons", ["cargo_manifest_2_cumulative"], 4, "Planificateur de livraisons", "L'arbre complet, coûts et peine requise"),
 ]
