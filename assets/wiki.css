@@ -815,9 +815,9 @@ a.ob:hover { background: rgb(255 255 255 / .04); }
 .vi-couleurs > div { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
 .vi-couleurs button { aspect-ratio: 1; max-height: 40px; width: 100%; padding: 0; border: 0; border-radius: 6px; background: var(--c); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .2); }
 .vi-couleurs button[aria-checked="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
-.vi-bloc { display: grid; gap: var(--s-3) var(--s-6); align-items: center; }
 .vi-coche { display: flex; align-items: center; gap: 10px; min-height: 36px; font-size: 15px; cursor: pointer; }
 .vi-coche input { width: 20px; height: 20px; margin: 0; accent-color: var(--ink); }
+.vi-cases { display: grid; gap: 4px var(--s-6); } .vi-cc { display: grid; gap: var(--s-5); } .vi-cc[hidden] { display: none; }
 .vi :is(button, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .vi-grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: var(--s-4); margin: var(--s-5) 0 0; padding: 0; list-style: none; }
 .vi-carte { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--r-md); overflow: hidden; background: var(--surface); }
@@ -830,6 +830,6 @@ a.ob:hover { background: rgb(255 255 255 / .04); }
 .vi-lien:hover { color: var(--ink); }
 .vi-vide { margin: var(--s-5) 0; color: var(--muted); }
 @media (max-width: 479px) { .vi-grille { grid-template-columns: 1fr 1fr; gap: 10px; } .vi-carte__a .btn { width: 100%; justify-content: center; padding: 0 8px; } .vi-partage .vi-code { flex-wrap: wrap; } .vi-partage .vi-code input { flex-basis: 100%; } .vi-partage .btn { width: 100%; justify-content: center; } .vi-couleurs > div { grid-template-columns: repeat(5, 1fr); } .vi-couleurs button { aspect-ratio: auto; height: 36px; } }
-@media (min-width: 560px) { .vi-regles, .vi-bloc { grid-template-columns: 1fr 1fr; } .vi-formes { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 560px) { .vi-regles, .vi-cases { grid-template-columns: 1fr 1fr; } .vi-formes { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 999px) { .vi-gauche { display: contents; } .vi-bas { order: 3; } .vi-droite { order: 2; } .vi-scene { position: sticky; top: 72px; z-index: 2; } }
 @media (min-width: 1000px) { .vi-gen { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-6) var(--s-8); } .vi-gen > h2 { grid-column: 1 / -1; } }

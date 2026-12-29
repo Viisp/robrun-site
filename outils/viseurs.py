@@ -32,6 +32,8 @@ def coder(v):
     o = BASE[:]
     o[6], o[2], o[3], o[4], o[5], o[8] = v["forme"], round(v.get("long", 6) * 10), round(v["ep"] * 10), v["ecart"], round(v["point"] * 10), round(v.get("contour", 1) * 10)
     o[7], o[12] = v.get("trait", 0), v.get("couleur", 0)
+    o[0] = 6 if v["point"] else 4  # 2 = point, 4 = contour
+    o[5] = o[5] or 20
     return fermer(o)
 
 
@@ -42,6 +44,10 @@ def curseur(cle, nom, mini, maxi, pas):
 def couleurs(cle, nom):
     return f'<div class="vi-couleurs"><p id="vi-c-{cle}">{nom}</p><div role="radiogroup" aria-labelledby="vi-c-{cle}">' + "".join(
         f'<button type="button" role="radio" aria-checked="false" data-couleur="{cle}" value="{i}" aria-label="{n}" title="{n}" style="--c:{c}"></button>' for i, (n, c) in enumerate(COULEURS)) + "</div></div>"
+
+
+def coche(cle, nom):
+    return f'<label class="vi-coche"><input type="checkbox" data-c="{cle}"><span>{nom}</span></label>'
 
 
 def page(liste, TETE, nav, liens_pied, discord):
@@ -81,10 +87,11 @@ def page(liste, TETE, nav, liens_pied, discord):
         </div>
         <div class="vi-droite">
           <div class="vi-formes" role="group" aria-label="Forme">{formes}</div>
-          <div class="vi-regles">{curseur("long", "Longueur", 0, 20, 0.5)}{curseur("ep", "Épaisseur", 1, 6, 0.5)}{curseur("ecart", "Écart au centre", 1, 30, 1)}{curseur("taille", "Taille du point", 1, 8, 0.5)}{curseur("cEp", "Contour noir", 0.5, 3, 0.5)}</div>
+          <div class="vi-regles">{curseur("long", "Longueur", 0, 20, 0.5)}{curseur("ep", "Épaisseur", 1, 6, 0.5)}{curseur("ecart", "Écart au centre", 1, 30, 1)}{curseur("taille", "Taille du point", 1, 8, 0.5)}{curseur("cEp", "Épaisseur du contour", 0.5, 3, 0.5)}</div>
+          <div class="vi-cases">{coche("point", "Point au centre")}{coche("contour", "Contour noir")}{coche("dyn", "S'écarte quand tu bouges ou tires")}{coche("cible", "Change de couleur sur un ennemi")}</div>
           {couleurs("trait", "Couleur des traits")}
-          {couleurs("point", "Couleur du point")}
-          <label class="vi-coche"><input type="checkbox" data-c="dyn"><span>Dynamique : il s'écarte quand tu bouges ou tires</span></label>
+          <div id="vi-cp">{couleurs("point", "Couleur du point")}</div>
+          <div id="vi-cc" class="vi-cc" hidden>{couleurs("ennemi", "Couleur sur un ennemi")}</div>
         </div>
       </section>
       <section aria-labelledby="vi-t2">

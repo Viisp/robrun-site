@@ -13,16 +13,19 @@ const VISEUR = (() => {
   }
   const coder = o => 'TPC1-' + btoa(String.fromCharCode(...o.slice(0, 20), controle(o)));
 
+  // premier octet : 2 = point, 4 = contour, 8 = change de couleur sur une cible, 16 = dynamique
+  const CASES = { point: 2, contour: 4, cible: 8, dyn: 16 };
+  const PLACES = { trait: [7], point: [12], ennemi: [16] };
   function reglages(o) {
     return { forme: o[6], long: o[2] / 10, ep: o[3] / 10, ecart: o[4], taille: o[5] / 10, cEp: o[8] / 10,
-      cOp: o[9] / 100, opT: o[1] / 100, opP: o[10] / 100, cTrait: o[7], cPoint: o[12], dyn: !!(o[0] & 16) };
+      cOp: o[9] / 100, opT: o[1] / 100, opP: o[10] / 100, cTrait: o[7], cPoint: o[12], ennemi: o[16], point: !!(o[0] & 2), contour: !!(o[0] & 4), cible: !!(o[0] & 8), dyn: !!(o[0] & 16) };
   }
 
   // les traits : [angle, en travers], angle 0 = à droite, dans le sens des aiguilles
   const BRAS = { 1: [0, 180], 2: [0, 90, 180, 270], 3: [0, 90, 180, 270], 4: [90, 210, 330], 5: [0, 90, 180] };
   const n = x => +x.toFixed(2);
   function dessin(r) {
-    const cT = COULEURS[r.cTrait]?.[1] || COULEURS[0][1], cP = COULEURS[r.cPoint]?.[1] || COULEURS[0][1], c = r.cEp * .57;   // mesuré sur les captures : le contour est plus fin que les traits
+    const cT = COULEURS[r.cTrait]?.[1] || COULEURS[0][1], cP = COULEURS[r.cPoint]?.[1] || COULEURS[0][1], c = r.contour ? r.cEp * .57 : 0;   // mesuré sur les captures : le contour est plus fin que les traits
     let traits = '', fonds = '';
     if (r.forme === 0) {
       fonds = c ? `<circle r="${n(r.ecart)}" fill="none" stroke="#000" stroke-width="${n(r.ep + 2 * c)}"/>` : '';
@@ -32,12 +35,12 @@ const VISEUR = (() => {
       if (c) fonds += `<rect x="${n(x - c)}" y="${n(-h / 2 - c)}" width="${n(w + 2 * c)}" height="${n(h + 2 * c)}" transform="rotate(${a})"/>`;
       traits += `<rect x="${n(x)}" y="${n(-h / 2)}" width="${n(w)}" height="${n(h)}" fill="${cT}" transform="rotate(${a})"/>`;
     }
-    const pt = r.taille > 0 ? (c ? `<circle r="${n(r.taille / 2 + c)}" fill="#000" fill-opacity="${r.cOp}"/>` : '') + `<circle r="${n(r.taille / 2)}" fill="${cP}"/>` : '';
+    const pt = r.point && r.taille > 0 ? (c ? `<circle r="${n(r.taille / 2 + c)}" fill="#000" fill-opacity="${r.cOp}"/>` : '') + `<circle r="${n(r.taille / 2)}" fill="${cP}"/>` : '';
     return `<g opacity="${r.opT}"><g fill-opacity="${r.cOp}" stroke-opacity="${r.cOp}">${fonds}</g>${traits}</g><g opacity="${r.opP}">${pt}</g>`;
   }
-  const portee = r => Math.max(8, r.taille / 2 + 2, (r.forme === 0 ? r.ecart + r.ep / 2 : r.long ? r.ecart + (r.forme === 3 ? Math.hypot(r.ep, r.long / 2) : r.long) : 0) + r.cEp);
+  const portee = r => Math.max(8, r.point ? r.taille / 2 + 2 : 0, (r.forme === 0 ? r.ecart + r.ep / 2 : r.long ? r.ecart + (r.forme === 3 ? Math.hypot(r.ep, r.long / 2) : r.long) : 0) + r.cEp);
   const svg = (r, demi) => `<svg viewBox="${-demi * 2} ${-demi} ${demi * 4} ${demi * 2}" aria-hidden="true">${dessin(r)}</svg>`;
-  return { COULEURS, FORMES, DEPART, octets, coder, reglages, dessin, portee, svg };
+  return { COULEURS, FORMES, DEPART, CASES, PLACES, octets, coder, reglages, dessin, portee, svg };
 })();
 if (typeof module !== 'undefined') module.exports = VISEUR;
 
@@ -63,19 +66,20 @@ if (typeof document !== 'undefined') (() => {
     if (!garderChamp) champ.value = V.coder(o);
     gen.querySelectorAll('[data-forme]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.forme === r.forme));
     for (const [k, [i, m]] of Object.entries(REGLES)) { const e = $(`[data-r="${k}"]`, gen); e.value = o[i] / m; $('output', e.parentElement).textContent = (o[i] / m).toLocaleString('fr-FR', { minimumFractionDigits: m > 1 ? 1 : 0 }); }
-    gen.querySelectorAll('[data-couleur]').forEach(b => b.setAttribute('aria-checked', +b.value === (b.dataset.couleur === 'trait' ? r.cTrait : r.cPoint)));
-    $('[data-c="dyn"]', gen).checked = r.dyn;
+    gen.querySelectorAll('[data-couleur]').forEach(b => b.setAttribute('aria-checked', +b.value === o[V.PLACES[b.dataset.couleur][0]]));
+    gen.querySelectorAll('[data-c]').forEach(e => { e.checked = r[e.dataset.c]; });
     const vide = (k, non) => { const l = $(`[data-r="${k}"]`, gen); l.disabled = non; l.parentElement.classList.toggle('is-off', non); };
-    vide('long', r.forme === 0);
+    vide('long', r.forme === 0); vide('taille', !r.point); vide('cEp', !r.contour);
+    $('#vi-cp', gen).hidden = !r.point; $('#vi-cc', gen).hidden = !r.cible;
   }
   gen.querySelectorAll('[data-forme]').forEach(b => b.addEventListener('click', () => { o[6] = +b.dataset.forme; maj(); }));
   for (const [k, [i, m]] of Object.entries(REGLES)) $(`[data-r="${k}"]`, gen).addEventListener('input', e => { o[i] = Math.round(e.target.value * m); maj(); });
-  gen.querySelectorAll('[data-couleur]').forEach(b => b.addEventListener('click', () => { o[b.dataset.couleur === 'trait' ? 7 : 12] = +b.value; maj(); }));
+  gen.querySelectorAll('[data-couleur]').forEach(b => b.addEventListener('click', () => { V.PLACES[b.dataset.couleur].forEach(i => { o[i] = +b.value; }); maj(); }));
   gen.querySelectorAll('[role=radiogroup]').forEach(g => g.addEventListener('keydown', e => {
     const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!s) return;
     const l = [...g.children], b = l[(l.indexOf(document.activeElement) + s + l.length) % l.length]; e.preventDefault(); b.focus(); b.click();
   }));
-  $('[data-c="dyn"]', gen).addEventListener('change', e => { o[0] = e.target.checked ? o[0] | 16 : o[0] & ~16; maj(); });
+  gen.querySelectorAll('[data-c]').forEach(c => c.addEventListener('change', () => { const b = V.CASES[c.dataset.c]; o[0] = c.checked ? o[0] | b : o[0] & ~b; maj(); }));
   champ.addEventListener('input', () => {
     const n = V.octets(champ.value.trim());
     if (n) { o = n; dire(info, ''); maj(true); } else dire(info, champ.value.trim() ? 'Ce code n\'est pas complet ou contient une erreur.' : '', true);
