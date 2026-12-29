@@ -335,6 +335,10 @@
     "r": "Prix de base, vérifie à l'écran d'achat : DP-9 Mk1, 300 $ (chargeur de 14). CB45 Mk1, 3 780 $ (25). KL-545 Mk1, 6 000 $ (30). Vulture 50 Mk1, 50 000 $ (7, mais 36 de dégâts par balle). On en trouve aussi en fouillant la ville, au marché noir de Lenny et sur l'ordinateur de ta base."
    },
    {
+    "q": "Personnaliser son viseur",
+    "r": "Depuis le 29 décembre, tout se règle dans Paramètres, onglet « Crosshair », en grande partie en anglais. <strong>Shape and Lines</strong> : la forme, la longueur et l'épaisseur des traits, et l'écart au centre. <strong>Center Dot</strong> : le point du milieu. <strong>Outline</strong> : le contour, utile sur fond clair. À droite, choisis les couleurs du viseur, du point et du marqueur de touche, avec des onglets séparés pour un allié et un ennemi. Pour un viseur fixe, décoche « Expand on Movement » et « Expand When Firing ». Tout en bas, « Current Code » copie ton viseur et « Import Preset » colle celui d'un autre joueur. Clique sur « Confirmer » pour garder tes réglages.<img src=\"../img/viseur.webp\" width=\"1200\" height=\"522\" loading=\"lazy\" alt=\"L'onglet Crosshair des paramètres du jeu, avec l'aperçu du viseur et les couleurs\" style=\"display:block;width:100%;height:auto;margin-top:20px;border-radius:12px\">"
+   },
+   {
     "q": "Débloquer les cargaisons",
     "r": "Les cargaisons se débloquent dans un arbre de progression : touche <strong>H</strong>, ou le menu latéral dans le désert, au motel de Lenny ou à Looty Bay. Un objet peut aussi demander un niveau de colonie, une peine minimale ou un emplacement de base : le menu l'indique."
    },
@@ -488,7 +492,7 @@
    },
    {
     "q": "Crosshair X est-il autorisé ?",
-    "r": "Le studio dit ne pas sanctionner Crosshair X, et à sa connaissance l'anti-triche non plus. En revanche, modifier le jeu lui-même est interdit, même pour changer le viseur ou une texture. Un overlay qui donne un avantage injuste peut aussi te faire bannir."
+    "r": "Le studio dit ne pas sanctionner Crosshair X, et à sa connaissance l'anti-triche non plus. En revanche, modifier le jeu lui-même est interdit, même pour changer le viseur ou une texture. Un overlay qui donne un avantage injuste peut aussi te faire bannir. Le jeu a maintenant son propre réglage : <a style=\"color:inherit\" href=\"objets-vehicules.html#personnaliser-son-viseur\">personnaliser son viseur</a>."
    },
    {
     "q": "Je suis banni, que faire ?",
