@@ -1,5 +1,12 @@
 [
  {
+  "gid": "1852363463774556",
+  "date": 1798547861,
+  "titre": "Small Update",
+  "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463774556",
+  "html": "<p>Hey everyone! We've prepared a few small updates for ROB RUN:</p><ul><li>The Sicario, DeBank, and Coach contracts are now available in the Customization section. Earn seasonal currency to unlock free items from your chosen contract. With a Premium Pass, the same progress also unlocks cosmetics. Your progress is saved when switching between contracts.</li><li>You can now send mail to other players using the mailboxes outside their houses. The delivery fee depends on the value of the attachments. Only players with a sentence of 5 years or more can send mail. Messages without attachments are stored for up to 7 days; those with attachments expire after 2 hours. Once expired — or if you turn yourself in to the feds — the mail and its contents are deleted.</li><li>Added crosshair customization for hip-fire.</li><li>Added a hotkey to quickly toggle voice chat.</li><li>Added an option to hide the kill feed from the cop radio while in Streamer Mode.</li><li>Added a warning before buying a Plot or Settlement Title if no free spots are currently available.</li><li>Significantly increased payouts for cops stopping major heists and cleaning up the aftermath (closing bank vaults, removing drills, confiscating glass cutters, etc.). For example, the base reward for closing a vault is now 100,000. As before, the payout is split among all nearby cops.</li><li>Increased the cut cops receive from the value of a robber's gear and bag contents upon arrest. Bringing Criminals in alive is now even more profitable.</li><li>Increased the main menu logout timer for base owners to 10 minutes if they are inside their base while raid-blocked.</li><li>Optimized physics and fixed several issues with collisions and exiting vehicles.</li><li>Implemented various other bug fixes and improvements.</li></ul><p>See you in-game!</p>"
+ },
+ {
   "gid": "1852363463737177",
   "date": 1797601061,
   "titre": "Update",
