@@ -113,7 +113,7 @@ def page(liste, TETE, nav, liens_pied, discord):
 <script src="../assets/viseurs.js"></script>'''
     corps = corps.replace("</body>\n</html>\n\n", "") + "\n</body>\n</html>\n"
     return wiki.tete(TETE, "Viseurs Rob Run : codes et générateur de crosshair",
-                     "Crée ton viseur Rob Run avec l'aperçu en direct, ou copie un code de crosshair tout prêt : croix, cercle, point, cadre, triangle et T.", img="partage/viseurs") + corps
+                     "Crée ton viseur Rob Run avec l'aperçu en direct, ou copie un code de crosshair tout prêt : croix, cercle, point, cadre, triangle et T.", img="partage/viseurs-generateur") + corps
 
 
 def generer(racine, TETE, nav, liens_pied, finaliser, discord):
