@@ -417,5 +417,75 @@
    }
   ],
   "seo": "Clés et coffres Rob Run : les 33 clés et où elles vont"
+ },
+ {
+  "slug": "erreurs-bugs",
+  "titre": "Erreurs et bugs",
+  "intro": "Le jeu refuse de se lancer, plante ou affiche un code : ce que veut dire chaque erreur et quoi essayer.",
+  "img": "s-fusillade",
+  "seo": "Erreur Rob Run : codes E-05, plantages, solutions",
+  "source": " Codes et solutions : <a class=\"link\" href=\"https://kefirgames.helpshift.com/hc/en/14-rob-run/\">aide officielle du studio</a>, relevée le 29 décembre 2026 et réécrite en français.",
+  "questions": [
+   {
+    "q": "Le jeu ne se lance pas ou plante",
+    "r": "1. Redémarre Steam puis le jeu, toujours lancé depuis ta bibliothèque Steam. 2. Dans Steam : clic droit sur le jeu, Propriétés, Fichiers installés, puis vérifie l'intégrité des fichiers. 3. Mets à jour le pilote de ta carte graphique. 4. Ferme les logiciels inutiles et redémarre le PC. 5. Si ça continue, écris au support avec ta configuration et le texte de l'erreur."
+   },
+   {
+    "q": "Erreurs E-01 et E-02 : connexion",
+    "r": "<strong>E-0101, E-0110</strong> : le jeu n'arrive pas à joindre le serveur, vérifie ta connexion. <strong>E-0102</strong> : les données arrivent abîmées ou bloquées. Évite le Wi-Fi public, coupe le proxy et l'analyse HTTPS de ton antivirus. <strong>E-0124</strong> : vérifie les fichiers du jeu dans Steam. <strong>E-0201</strong> : connexion perdue en pleine partie, relance le jeu. <strong>E-0202</strong> : le serveur de connexion ne répond pas, vérifie que ton fournisseur internet ne le bloque pas."
+   },
+   {
+    "q": "Erreurs E-03 : version du jeu",
+    "r": "<strong>E-0301, E-0302</strong> : ton jeu n'est pas à jour. Ferme-le, redémarre Steam et lance la mise à jour. <strong>E-0303, E-0304</strong> : fichiers abîmés ou d'une autre version. Attends 10 à 15 minutes, coupe le proxy, vérifie les fichiers du jeu, puis mets à jour."
+   },
+   {
+    "q": "Erreurs E-04 : compte Steam",
+    "r": "<strong>E-0401, E-0406, E-0407, E-0408</strong> : Steam ne confirme pas ton compte. Vérifie qu'il est en ligne et sur le bon compte, puis redémarre Steam et le jeu. <strong>E-0403, E-0404</strong> : vérifie les fichiers du jeu, ajoute-le aux exceptions de ton antivirus et redémarre le PC. <strong>E-0405</strong> : Steam ne répond pas ou l'antivirus a bloqué un fichier. Regarde dans sa quarantaine."
+   },
+   {
+    "q": "E-0501, E-0502, E-0503 : anti-triche",
+    "r": "Easy Anti-Cheat est absent, abîmé ou bloqué par un autre logiciel. 1. Lance le jeu depuis Steam. 2. Coupe ton antivirus le temps d'un essai, puis rallume-le. 3. Dans Steam : clic droit sur le jeu, Propriétés, Fichiers installés, puis vérifie l'intégrité des fichiers. 4. Redémarre le PC. Pour <strong>E-0503</strong>, essaie aussi de passer du Wi-Fi au câble, ou l'inverse."
+   },
+   {
+    "q": "E-0511 : Secure Boot",
+    "r": "L'anti-triche ne voit pas Secure Boot activé. 1. Fais Windows + R, tape <strong>msinfo32</strong> : il faut « UEFI » en mode BIOS et « Activé » pour le démarrage sécurisé. 2. Si le mode est « Hérité », ton disque système doit être en GPT : sauvegarde tes fichiers avant toute conversion. 3. Dans le BIOS, désactive CSM. 4. Active Secure Boot avec les clés par défaut. 5. Reviens dans msinfo32 pour vérifier. Les noms changent selon la carte mère."
+   },
+   {
+    "q": "E-0510 et E-0512 à E-0514 : démarrage du PC",
+    "r": "<strong>E-0510</strong> : fais les étapes de E-0511, puis celles de E-0512. <strong>E-0512</strong> : utilise « Redémarrer » et non « Arrêter », puis désactive le démarrage rapide et la veille prolongée de Windows. <strong>E-0513, E-0514</strong> : remets les clés Secure Boot d'usine dans le BIOS. Attention, un second système comme Linux peut ne plus démarrer."
+   },
+   {
+    "q": "E-0520 à E-0532 : TPM",
+    "r": "1. Fais Windows + R, tape <strong>tpm.msc</strong> : il doit être prêt à l'emploi. 2. S'il est introuvable, active-le dans le BIOS (AMD fTPM ou Intel PTT). 3. Mets à jour le BIOS de ta carte mère. 4. Redémarre le PC. 5. Pour E-0520 et E-0522 à E-0524, répare aussi l'anti-triche avec EasyAntiCheat_EOS_Setup.exe, dans le dossier du jeu. N'efface pas le TPM sans avoir ta clé BitLocker : tu pourrais perdre l'accès à ton disque."
+   },
+   {
+    "q": "Erreurs E-06 et E-09",
+    "r": "<strong>E-0601</strong> : clavier ou souris introuvable, souvent en jouant à distance. <strong>E-0905</strong> : plantage en entrant sur une parcelle. Relance, et ne déplace pas d'amélioration de coffre de voiture pour l'instant. <strong>E-0906</strong> : l'antivirus a bloqué EOSSDK-Win64-Shipping.dll, restaure-le. <strong>E-0907</strong> : baisse un peu les graphismes et ferme les overlays. <strong>E-0908</strong> : sors le jeu d'un dossier OneDrive. <strong>E-0909</strong> : mets à jour le pilote graphique. <strong>E-0910</strong> : garde au moins 20 Go libres. <strong>E-0904</strong> : relance le jeu."
+   },
+   {
+    "q": "Erreurs P : achat en jeu",
+    "r": "Ne repaie pas tout de suite. 1. Regarde ton historique d'achats Steam : si le paiement est en attente, patiente. 2. Redémarre Steam et le jeu. 3. Regarde ton courrier en jeu. 4. Si tu as été débité sans rien recevoir, écris au support avec ton UID, ton Steam ID et le reçu Steam."
+   },
+   {
+    "q": "Mes FPS chutent quand je bouge la souris",
+    "r": "La fréquence de ta souris est trop haute. Dans son logiciel (Logitech, Razer…), baisse le « Polling Rate ». Si ça continue, mets à jour le pilote graphique et coupe les overlays comme celui de Discord."
+   },
+   {
+    "q": "Écran rouge ou voix qui ne marche pas",
+    "r": "<strong>Écran rouge</strong> : désactive le HDR dans les réglages graphiques du jeu. <strong>Voix</strong> : autorise le micro dans Windows, choisis le bon micro et le bon mode vocal dans le jeu, puis relance."
+   },
+   {
+    "q": "Crosshair X est-il autorisé ?",
+    "r": "Le studio dit ne pas sanctionner Crosshair X, et à sa connaissance l'anti-triche non plus. En revanche, modifier le jeu lui-même est interdit, même pour changer le viseur ou une texture. Un overlay qui donne un avantage injuste peut aussi te faire bannir."
+   },
+   {
+    "q": "Je suis banni, que faire ?",
+    "r": "Un bannissement dure de 24 heures à 5 ans, et la durée s'affiche sur l'écran principal. Ton personnage est gardé, mais un wipe pendant ce temps efface tes biens comme pour tout le monde. Si tu penses que c'est une erreur, fais appel avec le <a class=\"link\" href=\"https://kefirgames.helpshift.com/hc/en/14-rob-run/faq/1409-my-account-was-banned-how-can-i-appeal/\">formulaire officiel</a>. Sont punis : triche, macros, bugs exploités, vente contre de l'argent réel, et suivre le live d'un joueur pour le piéger."
+   },
+   {
+    "q": "Contacter le support",
+    "r": "Écris à <strong>robrun.support@kefircyprus.com</strong>. Donne ton UID (touche Échap, sous ton nom, bouton pour le copier), l'heure du problème, ce que tu faisais et une capture. Pour signaler un tricheur, ajoute son identifiant exact, le serveur et une vidéo si tu en as une."
+   }
+  ]
  }
 ]
