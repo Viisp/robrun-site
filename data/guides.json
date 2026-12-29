@@ -356,7 +356,19 @@
    },
    {
     "q": "Les contrats Sicario, DeBank et Coach",
-    "r": "Ils sont dans la section Personnalisation depuis le 29 décembre. Choisis un contrat et gagne de la monnaie de saison : elle débloque ses objets gratuits. Avec le Premium Pass, la même progression débloque aussi des cosmétiques. Tu peux changer de contrat sans perdre ta progression."
+    "r": "Ils sont dans la section Personnalisation depuis le 29 décembre. Choisis-en un : chaque couronne gagnée le fait avancer, jusqu'à 1 000, et tes couronnes ne sont pas dépensées. La ligne du haut est gratuite. Celle du bas est réservée à ceux qui achètent le contrat, 1 049 B-Coins chacun, et ne contient que des cosmétiques. Pense à cliquer sur « Récupérer ». Tu peux changer de contrat sans perdre ta progression.<img src=\"../img/contrats.webp\" width=\"1200\" height=\"496\" loading=\"lazy\" alt=\"Les tenues des contrats Sicario, DeBank et Coach, de gauche à droite\" style=\"display:block;width:100%;height:auto;margin-top:20px;border-radius:12px\">"
+   },
+   {
+    "q": "Contrat Sicario : les récompenses",
+    "r": "<strong>Gratuit</strong>, dans l'ordre : 3 <a style=\"color:inherit\" href=\"../wiki/loose-leaves.html\">feuilles en vrac</a>, 3 <a style=\"color:inherit\" href=\"../wiki/vitamin-e.html\">vitamine E</a>, 3 <a style=\"color:inherit\" href=\"../wiki/sugar.html\">sucre</a>, 3 <a style=\"color:inherit\" href=\"../wiki/painkillers-2.html\">antidouleurs épiques</a>, <a style=\"color:inherit\" href=\"../wiki/chewing-gum.html\">chewing-gum</a>, <a style=\"color:inherit\" href=\"../wiki/powder.html\">poudre</a>. <strong>Payant</strong> : la tenue légendaire Lowrider, deux masques, un porte-clés, deux apparences de fusil d'assaut et une de pistolet."
+   },
+   {
+    "q": "Contrat DeBank : les récompenses",
+    "r": "<strong>Gratuit</strong>, dans l'ordre : 15 <a style=\"color:inherit\" href=\"../wiki/lockpick.html\">crochets</a>, <a style=\"color:inherit\" href=\"../wiki/tactical-multitool.html\">outil multifonction tactique</a>, <a style=\"color:inherit\" href=\"../wiki/decoder-1.html\">décodeur peu commun</a>, <a style=\"color:inherit\" href=\"../wiki/smoke-grenade.html\">grenade fumigène</a>, <a style=\"color:inherit\" href=\"../wiki/thermal-imager.html\">imageur thermique</a>, <a style=\"color:inherit\" href=\"../wiki/powerful-flashlight.html\">lampe torche puissante</a>. <strong>Payant</strong> : la tenue légendaire Taches, un masque à gaz, un sac, un porte-clés et trois apparences d'armes, dont un fusil à pompe et un pistolet."
+   },
+   {
+    "q": "Contrat Coach : les récompenses",
+    "r": "<strong>Gratuit</strong>, dans l'ordre : 3 <a style=\"color:inherit\" href=\"../wiki/airheads-headphones.html\">casques AIRHEADS</a>, 4 <a style=\"color:inherit\" href=\"../wiki/painkillers-1.html\">antidouleurs peu communs</a>, 1 250 $ en liquide, 2 <a style=\"color:inherit\" href=\"../wiki/injector-1.html\">injecteurs</a>, <a style=\"color:inherit\" href=\"../wiki/sports-bag-2.html\">sac de sport peu commun</a>, <a style=\"color:inherit\" href=\"../wiki/penarai-watch.html\">montre PENARAI</a>. <strong>Payant</strong> : la tenue légendaire Dame grise et deux autres survêtements, deux sacs, un porte-clés et une apparence de pistolet-mitrailleur."
    }
   ],
   "seo": "Objets et véhicules Rob Run : armes, labo, voiture"

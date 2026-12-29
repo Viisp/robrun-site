@@ -475,6 +475,8 @@ def main():
         s = re.sub(r"<!--NOTE-->.*?<!--/NOTE-->", lambda _: f"<!--NOTE-->{derniere_note(liste[0])}<!--/NOTE-->", s, flags=re.S)
         s = re.sub(r"<!--MAJ-->.*?<!--/MAJ-->", lambda _: f'<!--MAJ--><a class="link" href="patch-notes/">{date_fr(liste[0]["date"])}</a><!--/MAJ-->', s, flags=re.S)
         s = re.sub(r"<!--MAJD-->.*?<!--/MAJD-->", lambda _: f'<!--MAJD-->{date_fr(liste[0]["date"])}<!--/MAJD-->', s, flags=re.S)
+    for g in GUIDES:  # liste des guides : le nombre de questions de chacun
+        s = re.sub(rf'(<li><a href="guides/{g["slug"]}\.html"><b>.*?<i>)\d+ questions', rf'\g<1>{len(g["questions"])} questions', s)
     s = verifier.nombres(s)  # objets, lieux et guides : les vrais nombres, jamais écrits à la main
     idx.write_text(finaliser(s, ""), encoding="utf-8")
     page_404()
