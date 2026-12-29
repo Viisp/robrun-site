@@ -31,7 +31,7 @@
    },
    {
     "q": "Je peux quitter le jeu n'importe où ?",
-    "r": "Ton personnage reste vulnérable un moment après la fermeture. Exception : un criminel qui quitte en ville meurt et perd tout. Sors de la ville d'abord."
+    "r": "Ton personnage reste vulnérable un moment après la fermeture. Exception : un criminel qui quitte en ville meurt et perd tout. Sors de la ville d'abord. Si tu es dans ta base pendant un blocage de raid, le délai de déconnexion au menu principal est de 10 minutes."
    }
   ],
   "seo": "Premiers pas dans Rob Run : rôles, mort et ville"
@@ -100,6 +100,10 @@
     "r": "Vérifie qu'il est sur le même serveur. Les invitations ne marchent que depuis la carte globale ou une colonie, et pas avec un joueur en conflit avec ton clan. Pour entrer quelque part ensemble, tout le groupe doit être sur la carte globale."
    },
    {
+    "q": "Envoyer un courrier à un autre joueur",
+    "r": "Depuis le 29 décembre, la boîte aux lettres devant la maison d'un joueur sert à lui écrire, avec ou sans pièces jointes. 1. Il te faut au moins 5 ans de peine. 2. Les frais d'envoi dépendent de la valeur de ce que tu joins. 3. Préviens-le : avec des pièces jointes, le courrier disparaît au bout de 2 heures, contenu compris. Sans pièce jointe, il reste jusqu'à 7 jours. Se rendre aux fédéraux supprime aussi le courrier."
+   },
+   {
     "q": "Créer ou changer de clan ?",
     "r": "Créer un clan coûte 5 000 pièces du compte. Après avoir quitté un clan, il faut attendre 8 heures pour en rejoindre ou en créer un autre."
    },
@@ -122,7 +126,7 @@
    },
    {
     "q": "Prix des titres (recherche / achat)",
-    "r": "Parcelle : niv. 1 50 k$ / 100 k$, niv. 2 200 k$ / 800 k$, niv. 3 1 M$ / 2 M$. Colonie : niv. 1 100 k$ / 200 k$, niv. 2 500 k$ / 2 M$, niv. 3 2 M$ / 6 M$. La recherche peut varier selon le serveur."
+    "r": "Parcelle : niv. 1 50 k$ / 100 k$, niv. 2 200 k$ / 800 k$, niv. 3 1 M$ / 2 M$. Colonie : niv. 1 100 k$ / 200 k$, niv. 2 500 k$ / 2 M$, niv. 3 2 M$ / 6 M$. La recherche peut varier selon le serveur. S'il ne reste aucun emplacement libre, le jeu te prévient avant l'achat."
    },
    {
     "q": "Parcelle ou colonie ?",
@@ -150,7 +154,7 @@
    },
    {
     "q": "Expulser un joueur",
-    "r": "Il faut un droit d'expulsion, posé sur le plan de parcelle une fois toute la sécurité piratée : le joueur perd sa parcelle et ses biens, tu en récupères une partie, voiture comprise. Le droit d'expulsion est retiré du troc depuis le 17 novembre."
+    "r": "Il faut un droit d'expulsion, posé sur le plan de parcelle une fois toute la sécurité piratée : le joueur perd sa parcelle et ses biens, tu en récupères une partie, voiture comprise. Retiré du troc en novembre, le droit d'expulsion y est revenu le 18 décembre : il demande plus de décodeurs qu'avant, et l'expulsion prend plus de temps."
    }
   ],
   "seo": "Parcelle et maison Rob Run : prix, location, raids"
@@ -200,7 +204,7 @@
    },
    {
     "q": "Combien gagne un flic ?",
-    "r": "Les gains s'accumulent pendant le service et se récupèrent à la fin auprès de l'officier des biens confisqués, surtout en marchandises. Ils sont plafonnés et bien plus faibles que ceux des braqueurs."
+    "r": "Les gains s'accumulent pendant le service et se récupèrent à la fin auprès de l'officier des biens confisqués, surtout en marchandises. Ils sont plafonnés. Depuis le 29 décembre, arrêter un gros braquage et remettre les lieux en ordre rapporte beaucoup plus : fermer une chambre forte, retirer les forets, confisquer les coupe-verre. Fermer une chambre forte donne 100 000 $ de base, partagés entre tous les policiers à proximité. Tu touches aussi une plus grosse part de l'équipement et du sac d'un braqueur que tu arrêtes : mieux vaut le ramener vivant."
    },
    {
     "q": "Comment on prend une peine ?",
@@ -300,7 +304,7 @@
    },
    {
     "q": "Combien de temps prévoir ?",
-    "r": "Au moins 3 minutes sur place : <strong>1 minute</strong> pour la grosse porte au foret, puis <strong>environ 2 minutes</strong> pour les coffres-forts au mini-foret, deux fois plus que les coffres ordinaires. Pose les 3 mini-forets à la suite pour ne pas attendre trois fois. La ville est prévenue dès que le foret tourne, et un policier peut le confisquer : quelqu'un doit rester à côté. La police peut aussi fermer les ponts de sortie un moment, garde donc du temps pour repartir."
+    "r": "Au moins 3 minutes sur place : <strong>1 minute</strong> pour la grosse porte au foret, puis <strong>environ 2 minutes</strong> pour les coffres-forts au mini-foret, deux fois plus que les coffres ordinaires. Pose les 3 mini-forets à la suite pour ne pas attendre trois fois. La ville est prévenue dès que le foret tourne, et un policier peut le confisquer : quelqu'un doit rester à côté. La police peut aussi fermer les ponts de sortie un moment, garde donc du temps pour repartir. Depuis le 29 décembre, fermer la chambre forte rapporte 100 000 $ de base aux policiers présents : attends-toi à en voir plus."
    },
    {
     "q": "Seul ou en groupe ?",
@@ -349,6 +353,10 @@
    {
     "q": "Acheter une voiture",
     "r": "D'abord une maison. Les voitures se recherchent et s'achètent à l'ordinateur de commerce ; les plus chères demandent un district de niveau supérieur. Pas de nitro, et la peinture passe uniquement par les skins."
+   },
+   {
+    "q": "Les contrats Sicario, DeBank et Coach",
+    "r": "Ils sont dans la section Personnalisation depuis le 29 décembre. Choisis un contrat et gagne de la monnaie de saison : elle débloque ses objets gratuits. Avec le Premium Pass, la même progression débloque aussi des cosmétiques. Tu peux changer de contrat sans perdre ta progression."
    }
   ],
   "seo": "Objets et véhicules Rob Run : armes, labo, voiture"

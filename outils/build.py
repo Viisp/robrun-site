@@ -314,7 +314,15 @@ def notes():
     for n in json.loads(brut.read_text(encoding="utf-8")):
         t = fr.get(n["gid"])
         sortie.append({**n, "titre": t["titre"] if t else n["titre"], "html": t["html"] if t else n["html"], "fr": bool(t)})
-    return sortie
+    # Notes sorties sur le Discord du studio avant Steam, ajoutées à la main. Quand Steam publie la même annonce
+    # (reconnue à son mot « repere »), on ne garde que son lien : même gid, donc même adresse et pas de second message du bot.
+    avance = RACINE / "data/patchnotes-avance.json"
+    for a in json.loads(avance.read_text(encoding="utf-8")) if avance.exists() else []:
+        steam = next((n for n in sortie if a["repere"] in n["html"] and abs(n["date"] - a["date"]) < 7 * 86400), None)
+        if steam:
+            sortie.remove(steam)
+        sortie.append({**a, "url": steam["url"] if steam else a["url"], "fr": True})
+    return sorted(sortie, key=lambda n: n["date"], reverse=True)
 
 
 def page_notes(liste):
@@ -325,7 +333,7 @@ def page_notes(liste):
             <h2>{html.escape(n["titre"])}</h2>
             {"" if n["fr"] else '<p class="note__lang">Texte original en anglais, traduction à venir.</p>'}
             {n["html"]}
-            <p class="note__src"><a class="link" href="{html.escape(n["url"])}">Annonce officielle sur Steam</a></p>
+            <p class="note__src">{f'<a class="link" href="{html.escape(n["url"])}">Annonce officielle sur Steam</a>' if n["url"] else "Annonce du studio sur Discord"}</p>
           </div>
         </article>''' for i, n in enumerate(liste))
     desc = "Les mises à jour officielles de Rob Run, traduites en français et ajoutées chaque jour."

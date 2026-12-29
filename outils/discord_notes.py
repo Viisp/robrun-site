@@ -19,7 +19,7 @@ POSTES = RACINE / "data/discord-postes.json"
 PAGE = "https://robrun-exe.fr/patch-notes/"
 
 
-def texte(h, limite=700):
+def texte(h, limite=1500):
     h = re.sub(r"<li>", "\n• ", h)
     h = re.sub(r"</(p|h2|h3|ul)>", "\n", h)
     t = html.unescape(re.sub(r"<[^>]+>", "", h))
