@@ -84,6 +84,7 @@ def page(liste, TETE, nav, liens_pied, discord):
           <div class="vi-regles">{curseur("long", "Longueur", 0, 20, 0.5)}{curseur("ep", "Épaisseur", 1, 6, 0.5)}{curseur("ecart", "Écart au centre", 1, 30, 1)}{curseur("taille", "Taille du point", 1, 8, 0.5)}{curseur("cEp", "Contour noir", 0.5, 3, 0.5)}</div>
           {couleurs("trait", "Couleur des traits")}
           {couleurs("point", "Couleur du point")}
+          <label class="vi-coche"><input type="checkbox" data-c="dyn"><span>Dynamique : il s'écarte quand tu bouges ou tires</span></label>
         </div>
       </section>
       <section aria-labelledby="vi-t2">

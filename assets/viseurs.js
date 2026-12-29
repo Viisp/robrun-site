@@ -15,7 +15,7 @@ const VISEUR = (() => {
 
   function reglages(o) {
     return { forme: o[6], long: o[2] / 10, ep: o[3] / 10, ecart: o[4], taille: o[5] / 10, cEp: o[8] / 10,
-      cOp: o[9] / 100, opT: o[1] / 100, opP: o[10] / 100, cTrait: o[7], cPoint: o[12] };
+      cOp: o[9] / 100, opT: o[1] / 100, opP: o[10] / 100, cTrait: o[7], cPoint: o[12], dyn: !!(o[0] & 16) };
   }
 
   // les traits : [angle, en travers], angle 0 = à droite, dans le sens des aiguilles
@@ -64,6 +64,7 @@ if (typeof document !== 'undefined') (() => {
     gen.querySelectorAll('[data-forme]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.forme === r.forme));
     for (const [k, [i, m]] of Object.entries(REGLES)) { const e = $(`[data-r="${k}"]`, gen); e.value = o[i] / m; $('output', e.parentElement).textContent = (o[i] / m).toLocaleString('fr-FR', { minimumFractionDigits: m > 1 ? 1 : 0 }); }
     gen.querySelectorAll('[data-couleur]').forEach(b => b.setAttribute('aria-checked', +b.value === (b.dataset.couleur === 'trait' ? r.cTrait : r.cPoint)));
+    $('[data-c="dyn"]', gen).checked = r.dyn;
     const vide = (k, non) => { const l = $(`[data-r="${k}"]`, gen); l.disabled = non; l.parentElement.classList.toggle('is-off', non); };
     vide('long', r.forme === 0);
   }
@@ -74,6 +75,7 @@ if (typeof document !== 'undefined') (() => {
     const s = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!s) return;
     const l = [...g.children], b = l[(l.indexOf(document.activeElement) + s + l.length) % l.length]; e.preventDefault(); b.focus(); b.click();
   }));
+  $('[data-c="dyn"]', gen).addEventListener('change', e => { o[0] = e.target.checked ? o[0] | 16 : o[0] & ~16; maj(); });
   champ.addEventListener('input', () => {
     const n = V.octets(champ.value.trim());
     if (n) { o = n; dire(info, ''); maj(true); } else dire(info, champ.value.trim() ? 'Ce code n\'est pas complet ou contient une erreur.' : '', true);
