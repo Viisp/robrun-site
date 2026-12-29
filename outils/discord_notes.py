@@ -19,11 +19,29 @@ POSTES = RACINE / "data/discord-postes.json"
 PAGE = "https://robrun-exe.fr/patch-notes/"
 
 
-def texte(h, limite=1500):
-    h = re.sub(r"<li>", "\n• ", h)
-    h = re.sub(r"</(p|h2|h3|ul)>", "\n", h)
+THEMES = (  # premier mot trouvé dans le titre : son repère sur Discord (le site n'en met pas)
+    ("contrat", "📜"), ("courrier", "📬"), ("polic", "👮"), ("prison", "👮"), ("horaire", "🕒"), ("serveur", "🖥️"), ("wipe", "⏳"),
+    ("arme", "🔫"), ("viseur", "🎯"), ("véhicule", "🚗"), ("économie", "💰"), ("argent", "💰"), ("braquage", "💰"), ("colonie", "🏠"),
+    ("parcelle", "🏠"), ("base", "🏠"), ("triche", "🛡️"), ("solo", "👤"), ("noël", "🎄"), ("objet", "📦"), ("bug", "🐛"), ("correct", "🐛"),
+    ("technique", "🐛"), ("changement", "🛠️"))
+
+
+def repere(titre):
+    bas = titre.lower()
+    return next((e for mot, e in THEMES if mot in bas), "🔹")
+
+
+def texte(h, limite=3600):
+    """Le HTML de la note en mise en forme Discord : titres par thème, gras, listes. Un embed accepte 4 096 caractères."""
+    h = re.sub(r"<h[23]>(.*?)</h[23]>", lambda m: f"\n\n### {repere(m.group(1))} {m.group(1)}\n", h, flags=re.S)
+    h = re.sub(r"</?strong>", "**", h)
+    h = re.sub(r'<a [^>]*href="(https?://[^"]+)"[^>]*>(.*?)</a>', r"[\2](\1)", h, flags=re.S)
+    h = re.sub(r"<ul>|</ul>|</p>", "\n", h)
+    h = re.sub(r"<li>", "\n- ", h)
     t = html.unescape(re.sub(r"<[^>]+>", "", h))
-    t = re.sub(r"\n\s*\n+", "\n", t).strip()
+    t = re.sub(r"[ \t]+\n", "\n", t)
+    t = re.sub(r"\n{2,}(?=- )", "\n", t)
+    t = re.sub(r"\n{3,}", "\n\n", t).strip()
     if len(t) > limite:
         t = t[:limite].rsplit("\n", 1)[0].rstrip() + "\n…"
     return t
